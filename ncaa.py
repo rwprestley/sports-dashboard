@@ -277,8 +277,27 @@ elif run == 'live':
 games_df = pd.concat([fb_df, vb_week_df])
 games_df = games_df.sort_values('Total', ascending=False)
 
-# Create Streamlit display and customize
+# Create Streamlit dashboard
 st.set_page_config(page_title='NCAA Scoreboard - Week ' + week, layout='wide')
 st.title("NCAA – Scoreboard")
-styled = games_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap='Greens')
-st.dataframe(styled, use_container_width=True)
+
+# Create ability to show matches by day
+available_dates = sorted([d for d in games_df["Date"].dropna().unique()])
+if not available_dates:
+    st.warning("No dates found in the data.")
+else:
+    default_date = min(max(datetime.now().date(), available_dates[0]), available_dates[-1])
+    selected_date = st.date_input(
+        "Select a date:",
+        value=default_date,
+        min_value=min(available_dates),
+        max_value=max(available_dates)
+    )
+
+    filtered_df = games_df[games_df["Date"] == selected_date]
+
+    if filtered_df.empty:
+        st.info(f"No matches scheduled for {selected_date}.")
+    else:
+        styled = filtered_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap='Greens')
+        st.dataframe(styled, use_container_width=True)
