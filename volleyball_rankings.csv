@@ -1,0 +1,349 @@
+Team,Rank
+Texas,1
+Nebraska,2
+Pittsburgh,3
+Kentucky,4
+Wisconsin,5
+Stanford,6
+Louisville,7
+Purdue,8
+BYU,9
+Arizona St,10
+SMU,11
+TCU,12
+USC,13
+Minnesota,14
+Texas A&M,15
+Kansas,16
+Penn St,17
+Creighton,18
+Oregon,19
+Florida,20
+Tennessee,21
+Baylor,22
+Miami FL,23
+Indiana,24
+Georgia Tech,25
+Iowa St,26
+Kansas St,27
+Michigan,28
+UCLA,29
+Marquette,30
+Auburn,31
+Utah,32
+UTEP,33
+San Diego,34
+Oklahoma,35
+LSU,36
+North Carolina,37
+Missouri,38
+Florida St,39
+Michigan St,40
+Mississippi St,41
+Colorado,42
+UC Santa Barbara,43
+Cal Poly,44
+Northern Iowa,45
+WKU,46
+Washington,47
+Tulsa,48
+Georgia,49
+Illinois,50
+Clemson,51
+Mississippi,52
+S Dakota St,53
+Cincinnati,54
+West Virginia,55
+Arizona,56
+Houston,57
+Pepperdine,58
+NC State,59
+Colorado St,60
+South Florida,61
+Wichita St,62
+Virginia,63
+UC Davis,64
+Villanova,65
+South Carolina,66
+Long Beach St,67
+Wright St,68
+Arkansas St,69
+Northwestern,70
+UCF,71
+Grand Canyon,72
+Connecticut,73
+Rice,74
+Ga Southern,75
+Appalachian St,76
+South Dakota,77
+Dayton,78
+Oregon St,79
+Vanderbilt,80
+FGCU,81
+Liberty,82
+Washington St,83
+Utah St,84
+Boise St,85
+Boston College,86
+Coastal Car,87
+Maryland,88
+Bowling Green,89
+Denver,90
+Iowa,91
+Hofstra,92
+Alabama,93
+Utah Tech,94
+Hawaii,95
+Notre Dame,96
+Texas St,97
+Ohio St,98
+San Diego St,99
+Drake,100
+Xavier,101
+East Carolina,102
+California,103
+Arkansas,104
+Wake Forest,105
+Colgate,106
+Texas Tech,107
+Loy Marymount,108
+South Alabama,109
+Weber St,110
+North Texas,111
+Yale,112
+James Madison,113
+Ball St,114
+San Jose St,115
+IL Chicago,116
+Northern Arizona,117
+Toledo,118
+CS Sacramento,119
+Illinois St,120
+Wyoming,121
+Kennesaw,122
+SF Austin,123
+E Kentucky,124
+SE Louisiana,125
+Florida Intl,126
+FL Atlantic,127
+N Colorado,128
+UNLV,129
+CS Northridge,130
+NE Omaha,131
+Loyola-Chicago,132
+Lipscomb,133
+Towson,134
+Utah Valley,135
+Princeton,136
+St Thomas MN,137
+DePaul,138
+Syracuse,139
+Davidson,140
+VCU,141
+Santa Clara,142
+ETSU,143
+Morehead St,144
+Montana,145
+Pacific,146
+Temple,147
+Wofford,148
+Valparaiso,149
+E Illinois,150
+UC Irvine,151
+Fairfield,152
+New Mexico,153
+Georgia St,154
+Rutgers,155
+N Dakota St,156
+Jacksonville,157
+St Louis,158
+Akron,159
+SE Missouri St,160
+Samford,161
+Army,162
+UT San Antonio,163
+Air Force,164
+Louisiana,165
+Troy,166
+Duke,167
+Portland,168
+New Mexico St,169
+W Michigan,170
+American Univ,171
+St Mary's CA,172
+High Point,173
+Tulane,174
+UTRGV,175
+St John's,176
+Charlotte,177
+Incarnate Word,178
+Winthrop,179
+Southern Miss,180
+Montana St,181
+Marshall,182
+Fresno St,183
+UAB,184
+UT Arlington,185
+Brown,186
+Nevada,187
+Furman,188
+Campbell,189
+Howard,190
+Idaho St,191
+MTSU,192
+Cornell,193
+Penn,194
+Butler,195
+G Washington,196
+Memphis,197
+Virginia Tech,198
+Jacksonville St,199
+Belmont,200
+George Mason,201
+Portland St,202
+William & Mary,203
+Lindenwood,204
+Cal Baptist,205
+Gonzaga,206
+C Michigan,207
+UC San Diego,208
+San Francisco,209
+North Florida,210
+Col Charleston,211
+Lehigh,212
+N Illinois,213
+Sam Houston St,214
+E Michigan,215
+Bucknell,216
+N Kentucky,217
+Seton Hall,218
+TAM C. Christi,219
+New Hampshire,220
+UC Riverside,221
+Cent Arkansas,222
+North Alabama,223
+Bradley,224
+Georgetown,225
+Missouri St,226
+Duquesne,227
+S Illinois,228
+Ark Little Rock,229
+Mercer,230
+Miami OH,231
+Fordham,232
+Providence,233
+Bryant,234
+Buffalo,235
+IUPUI,236
+Stony Brook,237
+CS Bakersfield,238
+Old Dominion,239
+Queens NC,240
+Ohio,241
+Binghamton,242
+SC Upstate,243
+SUNY Albany,244
+Cleveland St,245
+Seattle,246
+NC A&T,247
+Navy,248
+Bellarmine,249
+WI Green Bay,250
+Delaware,251
+Chattanooga,252
+W Carolina,253
+UMBC,254
+ULM,255
+Southern Indiana,256
+E Washington,257
+Coppin St,258
+Tennessee Tech,259
+Kent,260
+Northeastern,261
+WI Milwaukee,262
+Radford,263
+Tarleton St,264
+Abilene Chr,265
+Charleston So,266
+Stetson,267
+SIUE,268
+Indiana St,269
+F Dickinson,270
+Houston Chr,271
+McNeese St,272
+Evansville,273
+UNC Greensboro,274
+Presbyterian,275
+Murray St,276
+Lamar,277
+CS Fullerton,278
+Delaware St,279
+W Illinois,280
+Gardner Webb,281
+North Dakota,282
+Southern Utah,283
+Alabama A&M,284
+Louisiana Tech,285
+Prairie View,286
+Dartmouth,287
+Loyola MD,288
+Robert Morris,289
+St Francis PA,290
+East Texas A&M,291
+Youngstown St,292
+Quinnipiac,293
+Lafayette,294
+Florida A&M,295
+Harvard,296
+LIU Brooklyn,297
+Rhode Island,298
+PFW,299
+MD E Shore,300
+Nicholls St,301
+Missouri KC,302
+Elon,303
+UNC Asheville,304
+Chicago St,305
+Rider,306
+Bethune-Cookman,307
+New Haven,308
+Austin Peay,309
+Sacred Heart,310
+NC Central,311
+Oakland,312
+Oral Roberts,313
+Idaho,314
+Jackson St,315
+Marist,316
+Alabama St,317
+Citadel,318
+UNC Wilmington,319
+Iona,320
+New Orleans,321
+West Georgia,322
+TN Martin,323
+Siena,324
+Canisius,325
+St Peter's,326
+Columbia,327
+Merrimack,328
+Manhattan,329
+NJIT,330
+Northwestern LA,331
+Norfolk St,332
+Southern Univ,333
+TX Southern,334
+Niagara,335
+Morgan St,336
+Holy Cross,337
+Grambling,338
+Tennessee St,339
+Mercyhurst,340
+Hampton,341
+Central Conn,342
+Stonehill,343
+S Carolina St,344
+Le Moyne,345
+Ark Pine Bluff,346
+MS Valley St,347
+Alcorn St,348

@@ -1,0 +1,1047 @@
+[
+    {
+        "id": "9f0c39a454dbb72e6d5d3d8175d63f24",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-25T23:30:00Z",
+        "home_team": "East Carolina Pirates",
+        "away_team": "Army Black Knights",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Army Black Knights",
+                                "price": 104
+                            },
+                            {
+                                "name": "East Carolina Pirates",
+                                "price": -125
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "0aa30bdb9295af4b13475b7aabb2cfea",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-26T23:00:00Z",
+        "home_team": "Virginia Cavaliers",
+        "away_team": "Florida State Seminoles",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Florida State Seminoles",
+                                "price": -275
+                            },
+                            {
+                                "name": "Virginia Cavaliers",
+                                "price": 220
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "f921de41ef2918f15fc38af1091d6206",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T01:00:00Z",
+        "home_team": "Arizona State Sun Devils",
+        "away_team": "TCU Horned Frogs",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona State Sun Devils",
+                                "price": -134
+                            },
+                            {
+                                "name": "TCU Horned Frogs",
+                                "price": 114
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "8d2d9d2d52be2c1b040572a949cbeb8d",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T02:30:00Z",
+        "home_team": "Oregon State Beavers",
+        "away_team": "Houston Cougars",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Cougars",
+                                "price": -480
+                            },
+                            {
+                                "name": "Oregon State Beavers",
+                                "price": 360
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "f0e1630f32dc039064b2536422a040ce",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T13:45:00Z",
+        "home_team": "Vanderbilt Commodores",
+        "away_team": "Utah State Aggies",
+        "bookmakers": []
+    },
+    {
+        "id": "9c00e60e6d66a511cce53c0a0f5bde43",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Arkansas Razorbacks",
+        "away_team": "Notre Dame Fighting Irish",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Arkansas Razorbacks",
+                                "price": 184
+                            },
+                            {
+                                "name": "Notre Dame Fighting Irish",
+                                "price": -225
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "00e4a622dd9d352a89042411d98011c2",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Ohio Bobcats",
+        "away_team": "Bowling Green Falcons",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Bowling Green Falcons",
+                                "price": 375
+                            },
+                            {
+                                "name": "Ohio Bobcats",
+                                "price": -500
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "d0d5d76137834bd53f2f2d9b89185b45",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Buffalo Bulls",
+        "away_team": "UConn Huskies",
+        "bookmakers": []
+    },
+    {
+        "id": "b4e694771eec00d29e8b0e767fd89844",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Kansas Jayhawks",
+        "away_team": "Cincinnati Bearcats",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Bearcats",
+                                "price": 152
+                            },
+                            {
+                                "name": "Kansas Jayhawks",
+                                "price": -184
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e29f3c5ebdb03de4f11f032cd29fdc30",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Syracuse Orange",
+        "away_team": "Duke Blue Devils",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Duke Blue Devils",
+                                "price": -245
+                            },
+                            {
+                                "name": "Syracuse Orange",
+                                "price": 198
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "63b6a142067e7f67ea91cc67e534ca6f",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Florida Atlantic Owls",
+        "away_team": "Memphis Tigers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Florida Atlantic Owls",
+                                "price": 400
+                            },
+                            {
+                                "name": "Memphis Tigers",
+                                "price": -550
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "276535da04befff08724bafd3838f086",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Wake Forest Demon Deacons",
+        "away_team": "Georgia Tech Yellow Jackets",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Georgia Tech Yellow Jackets",
+                                "price": -750
+                            },
+                            {
+                                "name": "Wake Forest Demon Deacons",
+                                "price": 520
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "af7edb090e4bdcac144f29453cc9b416",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Iowa Hawkeyes",
+        "away_team": "Indiana Hoosiers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Indiana Hoosiers",
+                                "price": -245
+                            },
+                            {
+                                "name": "Iowa Hawkeyes",
+                                "price": 198
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "1c9f81f98890e8287c3a203f1b95a78b",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Kansas State Wildcats",
+        "away_team": "UCF Knights",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas State Wildcats",
+                                "price": -230
+                            },
+                            {
+                                "name": "UCF Knights",
+                                "price": 188
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "f0daa9672398345c140434330134b8e2",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Ole Miss Rebels",
+        "away_team": "LSU Tigers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "LSU Tigers",
+                                "price": 100
+                            },
+                            {
+                                "name": "Ole Miss Rebels",
+                                "price": -120
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "c7e9d66aaf9eb361d2c3b2077d637ef6",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Pittsburgh Panthers",
+        "away_team": "Louisville Cardinals",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Louisville Cardinals",
+                                "price": -205
+                            },
+                            {
+                                "name": "Pittsburgh Panthers",
+                                "price": 168
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "d7402904994b361eb19c9e7d1c46c221",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Minnesota Golden Gophers",
+        "away_team": "Rutgers Scarlet Knights",
+        "bookmakers": []
+    },
+    {
+        "id": "ad226dc6bd485c9b53acebd5ceae531f",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "Mississippi State Bulldogs",
+        "away_team": "Tennessee Volunteers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Mississippi State Bulldogs",
+                                "price": 285
+                            },
+                            {
+                                "name": "Tennessee Volunteers",
+                                "price": -365
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "89ed3d21b7cc87bb80ba621f040d538e",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "NC State Wolfpack",
+        "away_team": "Virginia Tech Hokies",
+        "bookmakers": []
+    },
+    {
+        "id": "0fddb3073ac2e4cf64b1fbab530bd46a",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "North Texas Mean Green",
+        "away_team": "South Alabama Jaguars",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "North Texas Mean Green",
+                                "price": -400
+                            },
+                            {
+                                "name": "South Alabama Jaguars",
+                                "price": 310
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "b9ca3daaa52f5e5e91ac5def4b9b0789",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:00:00Z",
+        "home_team": "West Virginia Mountaineers",
+        "away_team": "Utah Utes",
+        "bookmakers": []
+    },
+    {
+        "id": "b084a084e383c1025454bfcf8fed4dfe",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:30:00Z",
+        "home_team": "Navy Midshipmen",
+        "away_team": "Rice Owls",
+        "bookmakers": []
+    },
+    {
+        "id": "09386790d17406b6cf395cc3f5eb7a10",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T16:30:00Z",
+        "home_team": "Northern Illinois Huskies",
+        "away_team": "San Diego State Aztecs",
+        "bookmakers": []
+    },
+    {
+        "id": "7a898acd2cc5f139754fd615d5d03b5b",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T17:00:00Z",
+        "home_team": "Central Michigan Chippewas",
+        "away_team": "Eastern Michigan Eagles",
+        "bookmakers": []
+    },
+    {
+        "id": "58c785bf8f43b721c53ca155b8dff5f8",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T17:00:00Z",
+        "home_team": "New Mexico Lobos",
+        "away_team": "New Mexico State Aggies",
+        "bookmakers": []
+    },
+    {
+        "id": "4079ac405679c86d2ef11dde29e5713a",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T17:30:00Z",
+        "home_team": "James Madison Dukes",
+        "away_team": "Georgia Southern Eagles",
+        "bookmakers": []
+    },
+    {
+        "id": "f48274120104b3dd6de484cecdbc7e02",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T18:00:00Z",
+        "home_team": "Air Force Falcons",
+        "away_team": "Hawaii Rainbow Warriors",
+        "bookmakers": []
+    },
+    {
+        "id": "fb1b5add87c95152d9887785fdfaff81",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:00:00Z",
+        "home_team": "Southern Mississippi Golden Eagles",
+        "away_team": "Jacksonville State Gamecocks",
+        "bookmakers": []
+    },
+    {
+        "id": "2af41e5b7328a096d3f710fa3601cf7a",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Toledo Rockets",
+        "away_team": "Akron Zips",
+        "bookmakers": []
+    },
+    {
+        "id": "5c42d56cd31ee19b3d7baba7a220b103",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Texas A&M Aggies",
+        "away_team": "Auburn Tigers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Auburn Tigers",
+                                "price": 205
+                            },
+                            {
+                                "name": "Texas A&M Aggies",
+                                "price": -255
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "95a5fa32d92ea8e02948487d72448740",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Oklahoma State Cowboys",
+        "away_team": "Baylor Bears",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Baylor Bears",
+                                "price": -1000
+                            },
+                            {
+                                "name": "Oklahoma State Cowboys",
+                                "price": 640
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e88139ad8e275ed8101bbcb08dc7425b",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Boston College Eagles",
+        "away_team": "California Golden Bears",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston College Eagles",
+                                "price": -166
+                            },
+                            {
+                                "name": "California Golden Bears",
+                                "price": 138
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "9211d988a7a37c1171c0402c46bd3ed5",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Illinois Fighting Illini",
+        "away_team": "USC Trojans",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Illinois Fighting Illini",
+                                "price": 184
+                            },
+                            {
+                                "name": "USC Trojans",
+                                "price": -225
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "1b22149e990bdff226742aa529b1147c",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T19:30:00Z",
+        "home_team": "Northwestern Wildcats",
+        "away_team": "UCLA Bruins",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Northwestern Wildcats",
+                                "price": -230
+                            },
+                            {
+                                "name": "UCLA Bruins",
+                                "price": 188
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "eebdc0d5bb5bf588dc76ef79c2d2f205",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T22:00:00Z",
+        "home_team": "Old Dominion Monarchs",
+        "away_team": "Liberty Flames",
+        "bookmakers": []
+    },
+    {
+        "id": "c0f4af0d027dc651e1eb60ede8415ec1",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:00:00Z",
+        "home_team": "Iowa State Cyclones",
+        "away_team": "Arizona Wildcats",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Wildcats",
+                                "price": 215
+                            },
+                            {
+                                "name": "Iowa State Cyclones",
+                                "price": -265
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "38ec707066a2e19151e10f088803554b",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:00:00Z",
+        "home_team": "Washington Huskies",
+        "away_team": "Ohio State Buckeyes",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Ohio State Buckeyes",
+                                "price": -365
+                            },
+                            {
+                                "name": "Washington Huskies",
+                                "price": 285
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "b41939807dad226f718eeb8fa56d7342",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:30:00Z",
+        "home_team": "Georgia Bulldogs",
+        "away_team": "Alabama Crimson Tide",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Alabama Crimson Tide",
+                                "price": 146
+                            },
+                            {
+                                "name": "Georgia Bulldogs",
+                                "price": -176
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-21T16:36:45Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:36:45Z",
+                        "outcomes": [
+                            {
+                                "name": "Alabama Crimson Tide",
+                                "price": 145
+                            },
+                            {
+                                "name": "Georgia Bulldogs",
+                                "price": -175
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "5e919b1126a9cf2a7de96993f9c9b43a",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:30:00Z",
+        "home_team": "Boise State Broncos",
+        "away_team": "Appalachian State Mountaineers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Appalachian State Mountaineers",
+                                "price": 550
+                            },
+                            {
+                                "name": "Boise State Broncos",
+                                "price": -820
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "b50c9a0239712b72d97978f4adcd4dae",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:30:00Z",
+        "home_team": "Missouri Tigers",
+        "away_team": "UMass Minutemen",
+        "bookmakers": []
+    },
+    {
+        "id": "0aed7c08799beb9a4ed133518b11194a",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:30:00Z",
+        "home_team": "Penn State Nittany Lions",
+        "away_team": "Oregon Ducks",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Oregon Ducks",
+                                "price": 140
+                            },
+                            {
+                                "name": "Penn State Nittany Lions",
+                                "price": -170
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-21T16:36:45Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:36:45Z",
+                        "outcomes": [
+                            {
+                                "name": "Oregon Ducks",
+                                "price": 145
+                            },
+                            {
+                                "name": "Penn State Nittany Lions",
+                                "price": -175
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e436c32bc827c2699f7254c2ca5409b0",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-27T23:45:00Z",
+        "home_team": "South Carolina Gamecocks",
+        "away_team": "Kentucky Wildcats",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "Kentucky Wildcats",
+                                "price": 152
+                            },
+                            {
+                                "name": "South Carolina Gamecocks",
+                                "price": -184
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "c3b917feed8e8d174995ae62cfd8942c",
+        "sport_key": "americanfootball_ncaaf",
+        "sport_title": "NCAAF",
+        "commence_time": "2025-09-28T02:15:00Z",
+        "home_team": "Colorado Buffaloes",
+        "away_team": "BYU Cougars",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-21T16:37:39Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-21T16:37:39Z",
+                        "outcomes": [
+                            {
+                                "name": "BYU Cougars",
+                                "price": -215
+                            },
+                            {
+                                "name": "Colorado Buffaloes",
+                                "price": 176
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
