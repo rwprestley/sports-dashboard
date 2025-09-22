@@ -282,7 +282,10 @@ st.set_page_config(page_title='NCAA Scoreboard - Week ' + week, layout='wide')
 st.title("NCAA – Scoreboard")
 
 # Create ability to show matches by day
-available_dates = sorted([d for d in games_df["Date"].dt.date.dropna().unique()])
+games_df['Date'] = pd.to_datetime(games_df['Date'], format='mixed').dt.date
+available_dates = sorted([d for d in games_df["Date"].dropna().unique()])
+print(available_dates)
+default_date = date.today()
 if not available_dates:
     st.warning("No dates found in the data.")
 else:
