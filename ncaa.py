@@ -14,7 +14,9 @@ vb_ranks = pd.read_csv('volleyball_rankings.csv')
 mlb_rank = pd.read_csv('mlb_rank.csv')
 odds_data = pd.read_csv('odds_api_output_clean.csv')
 odds_data_mlb = pd.read_csv('odds_api_output_baseball_mlb_clean.csv')
-
+tv_data = pd.read_csv('broadcast_data.csv')
+tv_data['index'] = (tv_data['team1_name'] + tv_data['team2_name'] + tv_data['Date1'] +
+                    tv_data['time'].apply(lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2]))))
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
@@ -171,6 +173,16 @@ for date in week_dates:
     vb_df = pd.merge(vb_df, contrib, how='left', left_on='Rank_away2', right_on='Rank')
     vb_df = pd.merge(vb_df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
 
+    # Merge with TV data to pull in broadcast data
+    tv_data_vb = tv_data.loc[tv_data['league'] == 'CVB']
+    if len(tv_data_vb) > 0:
+        vb_df['index'] = (vb_df['Team (Full)_away'] + vb_df['Team (Full)_home'] +
+                          vb_df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
+                          vb_df['Start Time (ET)'].apply(
+                              lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+        vb_df = pd.merge(vb_df, tv_data_vb, how='left', on='index')
+        vb_df['Broadcast'] = vb_df['broadcaster_1']
+
     # Calculate excitement ranking
     vb_df['Contribution_home3'] = vb_df['Contribution_home3'] / 100.0
     vb_df['Contribution_away3'] = vb_df['Contribution_away3'] / 100.0
@@ -223,6 +235,16 @@ if run == 'pre':
     # fb_df.loc[fb_df['h2h_home_avg'] <= 0, 'home_odds_pre'] = (-fb_df['h2h_home_avg'] / (-fb_df['h2h_home_avg'] + 100))
     fb_df['away_odds_pre'] = 1 - fb_df['home_odds_pre']
 
+    # Merge with TV data to pull in broadcast data
+    tv_data_fb = tv_data.loc[tv_data['league'] == 'CFB']
+    if len(tv_data_fb) > 0:
+        fb_df['index'] = (fb_df['Team (Full)_away'] + fb_df['Team (Full)_home'] +
+                          fb_df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
+                          fb_df['Start Time (ET)'].apply(
+                              lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+        fb_df = pd.merge(fb_df, tv_data_fb, how='left', on='index')
+        fb_df['Broadcast'] = fb_df['broadcaster_1']
+
     # Static contributions to rank - calculate pre-event
     fb_df['Contribution_home2'] = fb_df['Contribution_home2'] / 100.0
     fb_df['Contribution_away2'] = fb_df['Contribution_away2'] / 100.0
@@ -240,7 +262,7 @@ if run == 'pre':
 
     # Simplify data for dashboard display
     fb_df = fb_df.sort_values('Total', ascending=False)
-    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Total']
+    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
     fb_df = fb_df[show_cols]
 
 elif run == 'live':
@@ -294,6 +316,7 @@ odds_data_mlb['h2h_away_avg'] = 1 - odds_data_mlb['h2h_home_avg']
 
 # Convert timestamp to date and time
 odds_data_mlb['commence_time'] = pd.to_datetime(odds_data_mlb['commence_time'], utc=True)
+odds_data_mlb['commence_time_ET'] = odds_data_mlb['commence_time'].dt.tz_convert('US/Eastern')
 odds_data_mlb['commence_time'] = odds_data_mlb['commence_time'].dt.tz_convert('US/Mountain')
 odds_data_mlb['Date'] = odds_data_mlb['commence_time'].dt.date
 odds_data_mlb['Start Time (MT)'] = odds_data_mlb['commence_time'].dt.strftime('%I:%M %p')
@@ -302,6 +325,20 @@ odds_data_mlb['Start Time (MT)'] = odds_data_mlb['commence_time'].dt.strftime('%
 odds_data_mlb = pd.merge(odds_data_mlb, mlb_rank, how='left', left_on='home_team', right_on='Team')
 odds_data_mlb = pd.merge(odds_data_mlb, mlb_rank, how='left', left_on='away_team', right_on='Team',
               suffixes=('_away', '_home'))
+
+# Merge with TV data to pull in broadcast data
+tv_data_mlb = tv_data.loc[tv_data['league'] == 'MLB']
+if len(tv_data_mlb) > 0:
+    odds_data_mlb['index'] = (odds_data_mlb['Team2_home'] + odds_data_mlb['Team2_away'] +
+                      odds_data_mlb['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
+                      odds_data_mlb['commence_time_ET'].apply(
+                          lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+    odds_data_mlb = pd.merge(odds_data_mlb, tv_data_mlb, how='left', on='index')
+    odds_data_mlb['Broadcast'] = odds_data_mlb['broadcaster_1']
+
+# Filter out non-nationally televised games (except for Brewers games)
+odds_data_mlb = odds_data_mlb.loc[(odds_data_mlb['Game'].str.contains('Brewers')) |
+                                  (~odds_data_mlb['Broadcast'].isnull()) & (odds_data_mlb['Broadcast'] != 'MLB.tv')]
 print(odds_data_mlb)
 
 # Merge with rank contributions data
@@ -326,7 +363,7 @@ odds_data_mlb.to_csv('mlb_pre.csv')
 
 # Simplify data for dashboard display
 odds_data_mlb = odds_data_mlb.sort_values('Total', ascending=False)
-show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Total']
+show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
 odds_data_mlb = odds_data_mlb[show_cols]
 
 #======================================================================================================================#

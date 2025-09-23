@@ -1,168 +1,168 @@
 Team,Team (NCAA),Team (Full),Team (Odds API),Team (Massey VB),Rank,like_dislike_fb,like_dislike_vb
-,,Abilene Christian,,Abilene Chr,,0,0
+,abilene-christian,Abilene Christian,,Abilene Chr,,0,0
 AFA,air-force,Air Force,Air Force Falcons,Air Force,111,0,0
 AKR,akron,Akron,Akron Zips,Akron,135,0,0
 ALA,alabama,Alabama,Alabama Crimson Tide,Alabama,18,0,0
 UAB,uab,Alabama - Birmingham,,UAB,125,0,0
-,,Alabama A&M,,Alabama A&M,,0,0
-,,Alabama State,,Alabama St,,0,0
-,,Alcorn State,,Alcorn St,,0,0
-,,American,,American Univ,,0,0
+,alabama-am,Alabama A&M,,Alabama A&M,,0,0
+,alabama-st,Alabama State,,Alabama St,,0,0
+,alcorn,Alcorn State,,Alcorn St,,0,0
+,american,American,,American Univ,,0,0
 APP,appalachian-st,Appalachian State,Appalachian State Mountaineers,Appalachian St,96,0,0
 ARIZ,arizona,Arizona,Arizona Wildcats,Arizona,44,0,0
 ASU,arizona-st,Arizona State,Arizona State Sun Devils,Arizona St,31,0,0
 ARK,arkansas,Arkansas,Arkansas Razorbacks,Arkansas,52,0,0
-,,Arkansas - Little Rock,,Ark Little Rock,,0,0
-,,Arkansas - Pine Bluff,,Ark Pine Bluff,,0,0
+,ualr,Arkansas - Little Rock,,Ark Little Rock,,0,0
+,ark-pine-bluff,Arkansas - Pine Bluff,,Ark Pine Bluff,,0,0
 ARST,arkansas-st,Arkansas State,,Arkansas St,86,0,0
 ARMY,army,Army,Army Black Knights,Army,68,0,0
 AUB,auburn,Auburn,Auburn Tigers,Auburn,12,0,0
-,,Austin Peay,,Austin Peay,,0,0
+,austin-peay,Austin Peay,,Austin Peay,,0,0
 BALL,ball-st,Ball State,,Ball St,131,0,0
 BAY,baylor,Baylor,Baylor Bears,Baylor,30,0,0
-,,Bellarmine,,Bellarmine,,0,0
-,,Belmont,,Belmont,,0,0
-,,Bethune-Cookman,,Bethune-Cookman,,0,0
-,,Binghamton,,Binghamton,,0,0
+,bellarmine,Bellarmine,,Bellarmine,,0,0
+,belmont,Belmont,,Belmont,,0,0
+,bethune-cookman,Bethune-Cookman,,Bethune-Cookman,,0,0
+,binghamton,Binghamton,,Binghamton,,0,0
 BSU,boise-st,Boise State,Boise State Broncos,Boise St,60,0,0
-BC,,Boston College,Boston College Eagles,Boston College,80,0,0
+BC,boston-college,Boston College,Boston College Eagles,Boston College,80,0,0
 BGSU,bowling-green,Bowling Green,Bowling Green Falcons,Bowling Green,98,0,0
-,,Bradley,,Bradley,,0,0
-,,Brown,,Brown,,0,0
-,,Bryant,,Bryant,,0,0
-,,Bucknell,,Bucknell,,0,0
+,bradley,Bradley,,Bradley,,0,0
+,brown,Brown,,Brown,,0,0
+,bryant,Bryant,,Bryant,,0,0
+,bucknell,Bucknell,,Bucknell,,0,0
 BUFF,buffalo,Buffalo,Buffalo Bulls,Buffalo,81,0,0
-,,Butler,,Butler,,0,0
+,butler,Butler,,Butler,,0,0
 BYU,byu,BYU,BYU Cougars,BYU,36,0,0
 CAL,california,Cal,California Golden Bears,California,34,0,0
-,,Cal Baptist,,Cal Baptist,,0,0
-,,Cal Poly,,Cal Poly,,0,0
-,,Campbell,,Campbell,,0,0
-,,Canisius,,Canisius,,0,0
-,,Central Arkansas,,Cent Arkansas,,0,0
-,,Central Connecticut,,Central Conn,,0,0
+,california-baptist,Cal Baptist,,Cal Baptist,,0,0
+,cal-poly,Cal Poly,,Cal Poly,,0,0
+,campbell,Campbell,,Campbell,,0,0
+,canisius,Canisius,,Canisius,,0,0
+,central-ark,Central Arkansas,,Cent Arkansas,,0,0
+,central-conn-st,Central Connecticut,,Central Conn,,0,0
 CMU,central-mich,Central Michigan,Central Michigan Chippewas,C Michigan,106,0,0
-,,Charleston,,Col Charleston,,0,0
-,,Charleston Southern,,Charleston So,,0,0
+,col-of-charleston,Charleston,,Col Charleston,,0,0
+,charleston-so,Charleston Southern,,Charleston So,,0,0
 CHAR,charlotte,Charlotte,,Charlotte,126,0,0
-,,Chattanooga,,Chattanooga,,0,0
-,,Chicago State,,Chicago St,,0,0
+,chattanooga,Chattanooga,,Chattanooga,,0,0
+,chicago-st,Chicago State,,Chicago St,,0,0
 CIN,cincinnati,Cincinnati,Cincinnati Bearcats,Cincinnati,61,0,0
 CLEM,clemson,Clemson,,Clemson,32,0,0
-,,Cleveland State,,Cleveland St,,0,0
+,cleveland-st,Cleveland State,,Cleveland St,,0,0
 CCAR,coastal-caro,Coastal Carolina,,Coastal Car,119,0,0
-,,Colgate,,Colgate,,0,0
+,colgate,Colgate,,Colgate,,0,0
 COLO,colorado,Colorado,Colorado Buffaloes,Colorado,59,0.25,0
 CSU,colorado-st,Colorado State,,Colorado St,103,0.5,0.5
-,,Columbia,,Columbia,,0,0
-,,Coppin State,,Coppin St,,0,0
-,,Cornell,,Cornell,,0,0
+,columbia,Columbia,,Columbia,,0,0
+,coppin-st,Coppin State,,Coppin St,,0,0
+,cornell,Cornell,,Cornell,,0,0
 ,creighton,Creighton,,Creighton,,0,0
-,,CSU Bakersfield,,CS Bakersfield,,0,0
-,,CSU Fullerton,,CS Fullerton,,0,0
-,,CSU Northridge,,CS Northridge,,0,0
-,,CSU Sacramento,,CS Sacramento,,0,0
-,,Dartmouth,,Dartmouth,,0,0
-,,Davidson,,Davidson,,0,0
-,,Dayton,,Dayton,,0,0
+,bakersfield,CSU Bakersfield,,CS Bakersfield,,0,0
+,cal-st-fullerton,CSU Fullerton,,CS Fullerton,,0,0
+,cal-st-northridge,CSU Northridge,,CS Northridge,,0,0
+,sacramento-st,CSU Sacramento,,CS Sacramento,,0,0
+,dartmouth,Dartmouth,,Dartmouth,,0,0
+,davidson,Davidson,,Davidson,,0,0
+,dayton,Dayton,,Dayton,,0,0
 DEL,delaware,Delaware,,Delaware,87,0,0
-,,Delaware State,,Delaware St,,0,0
-,,Denver,,Denver,,0,0
-,,DePaul,,DePaul,,0,0
-,,Drake,,Drake,,0,0
+,delaware-st,Delaware State,,Delaware St,,0,0
+,denver,Denver,,Denver,,0,0
+,depaul,DePaul,,DePaul,,0,0
+,drake,Drake,,Drake,,0,0
 DUKE,duke,Duke,Duke Blue Devils,Duke,58,0,0
 DUQ,duquesne,Duquesne,,Duquesne,150,0,0
-,,East Texas A&M,,East Texas A&M,,0,0
-,,Eastern Illinois,,E Illinois,,0,0
-,,Eastern Kentucky,,E Kentucky,,0,0
+,tex-am-commerce,East Texas A&M,,East Texas A&M,,0,0
+,eastern-ill,Eastern Illinois,,E Illinois,,0,0
+,eastern-ky,Eastern Kentucky,,E Kentucky,,0,0
 EMU,eastern-mich,Eastern Michigan,Eastern Michigan Eagles,E Michigan,134,0,0
-,,Eastern Washington,,E Washington,,0,0
+,eastern-wash,Eastern Washington,,E Washington,,0,0
 ECU,east-carolina,ECU,East Carolina Pirates,East Carolina,73,0,0
-,,Elon,,Elon,,0,0
-,,ETSU,,ETSU,,0,0
-,,Evansville,,Evansville,,0,0
-,,Fairfield,,Fairfield,,0,0
-,,Fairleigh Dickinson,,F Dickinson,,0,0
-FAU,,FAU,Florida Atlantic Owls,Fl Atlantic,121,0,0
-,,FGCU,,FGCU,,0,0
+,elon,Elon,,Elon,,0,0
+,east-tenn-st,ETSU,,ETSU,,0,0
+,evansville,Evansville,,Evansville,,0,0
+,fairfield,Fairfield,,Fairfield,,0,0
+,fdu,Fairleigh Dickinson,,F Dickinson,,0,0
+FAU,fla-atlantic,FAU,Florida Atlantic Owls,Fl Atlantic,121,0,0
+,fgcu,FGCU,,FGCU,,0,0
 FIU,fiu,FIU,,Florida Intl,117,0,0
 FLA,florida,Florida,,Florida,50,0,0
-,,Florida A&M,,Florida A&M,,0,0
+,florida-am,Florida A&M,,Florida A&M,,0,0
 FSU,florida-st,Florida State,Florida State Seminoles,Florida St,4,0,0
-,,Fordham,,Fordham,,0,0
+,fordham,Fordham,,Fordham,,0,0
 FRES,fresno-st,Fresno State,,Fresno St,62,0,0
-,,Furman,,Furman,,0,0
+,furman,Furman,,Furman,,0,0
 GWEB,gardner-webb,Gardner-Webb,,Gardner Webb,150,0,0
-,,George Mason,,George Mason,,0,0
-,,George Washington,,G Washington,,0,0
-,,Georgetown,,Georgetown,,0,0
+,george-mason,George Mason,,George Mason,,0,0
+,george-washington,George Washington,,G Washington,,0,0
+,georgetown,Georgetown,,Georgetown,,0,0
 UGA,georgia,Georgia,Georgia Bulldogs,Georgia,5,0,0
 GASO,ga-southern,Georgia Southern,Georgia Southern Eagles,Ga Southern,99,0,0
 GAST,georgia-st,Georgia State,,Georgia St,122,0,0
 GT,georgia-tech,Georgia Tech,Georgia Tech Yellow Jackets,Georgia Tech,15,0,0
-,,Gonzaga,,Gonzaga,,0,0
-,,Grambling,,Grambling,,0,0
-,,Grand Canyon,,Grand Canyon,,0,0
-,,Green Bay,,WI Green Bay,,0,0.25
-,,Hampton,,Hampton,,0,0
-,,Harvard,,Harvard,,0,0
+,gonzaga,Gonzaga,,Gonzaga,,0,0
+,grambling,Grambling,,Grambling,,0,0
+,grand-canyon,Grand Canyon,,Grand Canyon,,0,0
+,green-bay,Green Bay,,WI Green Bay,,0,0.25
+,hampton,Hampton,,Hampton,,0,0
+,harvard,Harvard,,Harvard,,0,0
 HAW,hawaii,Hawaii,Hawaii Rainbow Warriors,Hawaii,77,0,0
-,,High Point,,High Point,,0,0
-,,Hofstra,,Hofstra,,0,0
-,,Holy Cross,,Holy Cross,,0,0
+,high-point,High Point,,High Point,,0,0
+,hofstra,Hofstra,,Hofstra,,0,0
+,holy-cross,Holy Cross,,Holy Cross,,0,0
 HOU,houston,Houston,Houston Cougars,Houston,45,0,0
-,,Houston Christian,,Houston Chr,,0,0
-,,Howard,,Howard,,0,0
+,houston-christian,Houston Christian,,Houston Chr,,0,0
+,howard,Howard,,Howard,,0,0
 IDHO,idaho,Idaho,,Idaho,150,0,0
-,,Idaho State,,Idaho St,,0,0
+,idaho-st,Idaho State,,Idaho St,,0,0
 ILL,illinois,Illinois,Illinois Fighting Illini,Illinois,10,0,0
-,,Illinois - Chicago,,IL Chicago,,0,0
-,,Illinois State,,Illinois St,,0,0
-,,Incarnate Word,,Incarnate Word,,0,0
+,il-chicago,Illinois - Chicago,,IL Chicago,,0,0
+,illinois-st,Illinois State,,Illinois St,,0,0
+,uiw,Incarnate Word,,Incarnate Word,,0,0
 IND,indiana,Indiana,Indiana Hoosiers,Indiana,23,0,0
-,,Indiana State,,Indiana St,,0,0
-,,Iona,,Iona,,0,0
+,indiana-st,Indiana State,,Indiana St,,0,0
+,iona,Iona,,Iona,,0,0
 IOWA,iowa,Iowa,Iowa Hawkeyes,Iowa,37,0,0
 ISU,iowa-st,Iowa State,Iowa State Cyclones,Iowa St,11,0,0
 IUIN,iu-indy,IU Indianapolis,,IUPUI,,0,0
-,,Jackson State,,Jackson St,,0,0
-,,Jacksonville,,Jacksonville,,0,0
+,jackson-st,Jackson State,,Jackson St,,0,0
+,jacksonville,Jacksonville,,Jacksonville,,0,0
 JVST,jacksonville-st,Jacksonville State,Jacksonville State Gamecocks,Jacksonville St,105,0,0
 JMU,james-madison,James Madison,James Madison Dukes,James Madison,56,0,0
 KU,kansas,Kansas,Kansas Jayhawks,Kansas,38,0,0
-KSU,,Kansas State,,Kansas St,82,0,0
+KSU,kansas-st,Kansas State,,Kansas St,82,0,0
 KENN,kennesaw-st,Kennesaw State,,Kennesaw,128,0,0
 KENT,kent-st,Kent State,,Kent,130,0,0
 UK,kentucky,Kentucky,Kentucky Wildcats,Kentucky,63,0,0
-,,Lafayette,,Lafayette,,0,0
-,,Lamar,,Lamar,,0,0
-,,Le Moyne,,Le Moyne,,0,0
-,,Lehigh,,Lehigh,,0,0
+,lafayette,Lafayette,,Lafayette,,0,0
+,lamar,Lamar,,Lamar,,0,0
+,le-moyne,Le Moyne,,Le Moyne,,0,0
+,lehigh,Lehigh,,Lehigh,,0,0
 LIB,liberty,Liberty,Liberty Flames,Liberty,108,0,0
 LIN,lindenwood-mo,Lindenwood,,Lindenwood,150,0,0
-,,Lipscomb,,Lipscomb,,0,0
-,,LIU Brooklyn,,LIU Brooklyn,,0,0
-,,Long Beach State,,Long Beach St,,0,0
+,lipscomb,Lipscomb,,Lipscomb,,0,0
+,long-island,Long Island,,LIU Brooklyn,,0,0
+,long-beach-st,Long Beach State,,Long Beach St,,0,0
 ULL,la-lafayette,Louisiana Lafayette,,Louisiana,91,0,0
 ULM,la-monroe,Louisiana Monroe,,ULM,115,0,0
 LT,louisiana-tech,Louisiana Tech,,Louisiana Tech,104,0,0
 LOU,louisville,Louisville,Louisville Cardinals,Louisville,26,0,0
-,,Loyola Chicago,,Loyola-Chicago,,0,0
-,,Loyola Maryland,,Loyola MD,,0,0
-,,Loyola Marymount,,Loy Marymount,,0,0
+,loyola-chicago,Loyola Chicago,,Loyola-Chicago,,0,0
+,loyola-maryland,Loyola Maryland,,Loyola MD,,0,0
+,loyola-marymount,Loyola Marymount,,Loy Marymount,,0,0
 LSU,lsu,LSU,LSU Tigers,LSU,3,0,0
 ME,maine,Maine,,,150,0,0
-,,Manhattan,,Manhattan,,0,0
-,,Marist,,Marist,,0,0
+,manhattan,Manhattan,,Manhattan,,0,0
+,marist,Marist,,Marist,,0,0
 ,marquette,Marquette,,Marquette,,0,0.25
 MRSH,marshall,Marshall,,Marshall,124,0,0
 UMD,maryland,Maryland,,Maryland,71,0,0
-,,Maryland - East Shore,,MD E Shore,,0,0
+,md-east-shore,Maryland - East Shore,,MD E Shore,,0,0
 MCN,mcneese,McNeese State,,McNeese St,150,0,0
 MEM,memphis,Memphis,Memphis Tigers,Memphis,49,0,0
-,,Mercer,,Mercer,,0,0
-,,Mercyhurst,,Mercyhurst,,0,0
-,,Merrimack,,Merrimack,,0,0
+,mercer,Mercer,,Mercer,,0,0
+,mercyhurst,Mercyhurst,,Mercyhurst,,0,0
+,merrimack,Merrimack,,Merrimack,,0,0
 MIA,miami-fl,Miami (FL),,Miami FL,2,0,0
 M-OH,miami-oh,Miami (OH),,Miami OH,100,0,0
 MICH,michigan,Michigan,,Michigan,27,0,0
@@ -171,183 +171,183 @@ MTSU,middle-tenn,Middle Tennessee,,MTSU,132,0,0
 MILW,milwaukee,Milwaukee,,WI Milwaukee,,0,0
 MINN,minnesota,Minnesota,Minnesota Golden Gophers,Minnesota,53,0,0
 MSST,mississippi-st,Mississippi State,Mississippi State Bulldogs,Mississippi St,29,0,0
-,,Mississippi Valley State,,MS Valley St,,0,0
+,mississippi-val,Mississippi Valley State,,MS Valley St,,0,0
 MIZ,missouri,Missouri,Missouri Tigers,Missouri,17,0,0
-,,Missouri - Kansas City,,Missouri KC,,0,0
+,umkc,Missouri - Kansas City,,Missouri KC,,0,0
 MOST,missouri-st,Missouri State,,Missouri St,114,0,0
-,,Montana,,Montana,,0,0
-,,Montana State,,Montana St,,0,0
-,,Morehead State,,Morehead St,,0,0
-,,Morgan State,,Morgan St,,0,0
+,montana,Montana,,Montana,,0,0
+,montana-st,Montana State,,Montana St,,0,0
+,morehead-st,Morehead State,,Morehead St,,0,0
+,morgan-st,Morgan State,,Morgan St,,0,0
 MUR,murray-st,Murray State,,Murray St,150,0,0
-NAVY,,Navy,Navy Midshipmen,Navy,48,0,0
+NAVY,navy,Navy,Navy Midshipmen,Navy,48,0,0
 NCST,north-carolina-st,NC State,NC State Wolfpack,NC State,43,0,0
 NEB,nebraska,Nebraska,,Nebraska,39,0,0
 NEV,nevada,Nevada,,Nevada,133,0,0
-,,New Hampshire,,New Hampshire,,0,0
-,,New Haven,,New Haven,,0,0
+,new-hampshire,New Hampshire,,New Hampshire,,0,0
+,new-haven,New Haven,,New Haven,,0,0
 UNM,new-mexico,New Mexico,New Mexico Lobos,New Mexico,83,0,0
 NMSU,new-mexico-st,New Mexico State,New Mexico State Aggies,New Mexico St,113,0,0
-,,New Orleans,,New Orleans,,0,0
-,,Niagara,,Niagara,,0,0
+,new-orleans,New Orleans,,New Orleans,,0,0
+,niagara,Niagara,,Niagara,,0,0
 NICH,nicholls-st,Nicholls,,Nicholls St,150,0,0
-,,NJIT,,NJIT,,0,0
-,,Norfolk State,,Norfolk St,,0,0
-,,North Alabama,,North Alabama,,0,0
+,njit,NJIT,,NJIT,,0,0
+,norfolk-st,Norfolk State,,Norfolk St,,0,0
+,north-ala,North Alabama,,North Alabama,,0,0
 UNC,north-carolina,North Carolina,,North Carolina,74,0,0
-,,North Carolina A&T,,NC A&T,,0,0
-,,North Carolina Central,,NC Central,,0,0
-,,North Dakota,,North Dakota,,0,0
-,,North Dakota State,,N Dakota St,,0,0
-,,North Florida,,North Florida,,0,0
+,nc-at,North Carolina A&T,,NC A&T,,0,0
+,nc-central,North Carolina Central,,NC Central,,0,0
+,north-dakota,North Dakota,,North Dakota,,0,0
+,north-dakota-st,North Dakota State,,N Dakota St,,0,0
+,north-florida,North Florida,,North Florida,,0,0
 UNT,north-texas,North Texas,North Texas Mean Green,North Texas,72,0,0
-,,Northeastern,,Northeastern,,0,0
-,,Northern Arizona,,Northern Arizona,,0,0
-,,Northern Colorado,,N Colorado,,0,0
+,northeastern,Northeastern,,Northeastern,,0,0
+,northern-ariz,Northern Arizona,,Northern Arizona,,0,0
+,northern-colo,Northern Colorado,,N Colorado,,0,0
 NIU,northern-ill,Northern Illinois,Northern Illinois Huskies,N Illinois,123,0,0
-,,Northern Iowa,,Northern Iowa,,0,0
-,,Northern Kentucky,,N Kentucky,,0,0
+,uni,Northern Iowa,,Northern Iowa,,0,0
+,northern-ky,Northern Kentucky,,N Kentucky,,0,0
 NW,northwestern,Northwestern,Northwestern Wildcats,Northwestern,89,0,0
-,,Northwestern Louisiana,,Northwestern LA,,0,0
+,northwestern-st,Northwestern Louisiana,,Northwestern LA,,0,0
 ND,notre-dame,Notre Dame,Notre Dame Fighting Irish,Notre Dame,21,0,0
-,,Oakland,,Oakland,,0,0
+,oakland,Oakland,,Oakland,,0,0
 OHIO,ohio,Ohio,Ohio Bobcats,Ohio,64,0,0
 OSU,ohio-st,Ohio State,Ohio State Buckeyes,Ohio St,1,0,0
 OKLA,oklahoma,Oklahoma,,Oklahoma,13,0,0
 OKST,oklahoma-st,Oklahoma State,Oklahoma State Cowboys,,85,0,0
-ODU,,Old Dominion,Old Dominion Monarchs,Old Dominion,84,0,0
+ODU,old-dominion,Old Dominion,Old Dominion Monarchs,Old Dominion,84,0,0
 MISS,ole-miss,Ole Miss,Ole Miss Rebels,Mississippi,16,0,0
-,,Omaha,,NE Omaha,,0,0
-,,Oral Roberts,,Oral Roberts,,0,0
+,neb-omaha,Omaha,,NE Omaha,,0,0
+,oral-roberts,Oral Roberts,,Oral Roberts,,0,0
 ORE,oregon,Oregon,Oregon Ducks,Oregon,8,0,0
 ORST,oregon-st,Oregon State,Oregon State Beavers,Oregon St,102,0,0
-,,Pacific,,Pacific,,0,0
-,,Penn,,Penn,,0,0
+,pacific,Pacific,,Pacific,,0,0
+,penn,Pennsylvania,,Penn,,0,0
 PSU,penn-st,Penn State,Penn State Nittany Lions,Penn St,9,0,2
-,,Pepperdine,,Pepperdine,,0,0
-PITT,,Pittsburgh,Pittsburgh Panthers,Pittsburgh,47,0,0
-,,Portland,,Portland,,0,0
-,,Portland State,,Portland St,,0,0
-,,Prairie View,,Prairie View,,0,0
-,,Presbyterian,,Presbyterian,,0,0
-,,Princeton,,Princeton,,0,0
-,,Providence,,Providence,,0,0
+,pepperdine,Pepperdine,,Pepperdine,,0,0
+PITT,pittsburgh,Pittsburgh,Pittsburgh Panthers,Pittsburgh,47,0,0
+,portland,Portland,,Portland,,0,0
+,portland-st,Portland State,,Portland St,,0,0
+,prairie-view,Prairie View,,Prairie View,,0,0
+,presbyterian,Presbyterian,,Presbyterian,,0,0
+,princeton,Princeton,,Princeton,,0,0
+,providence,Providence,,Providence,,0,0
 PUR,purdue,Purdue,,Purdue,78,0,0
-,,Purdue - Fort Wayne,,PFW,,0,0
-,,Queens NC,,Queens NC,,0,0
-,,Quinnipiac,,Quinnipiac,,0,0
-,,Radford,,Radford,,0,0
+,ipfw,Purdue - Fort Wayne,,PFW,,0,0
+,queens-nc,Queens (NC),,Queens NC,,0,0
+,quinnipiac,Quinnipiac,,Quinnipiac,,0,0
+,radford,Radford,,Radford,,0,0
 URI,rhode-island,Rhode Island,,Rhode Island,150,0,0
 RICE,rice,Rice,Rice Owls,Rice,70,0,0
-,,Rider,,Rider,,0,0
-,,Robert Morris,,Robert Morris,,0,0
+,rider,Rider,,Rider,,0,0
+,robert-morris,Robert Morris,,Robert Morris,,0,0
 RUTG,rutgers,Rutgers,Rutgers Scarlet Knights,Rutgers,57,0,0
-,,Sacred Heart,,Sacred Heart,,0,0
+,sacred-heart,Sacred Heart,,Sacred Heart,,0,0
 SHSU,sam-houston-st,Sam Houston State,,Sam Houston St,129,0,0
-,,Samford,,Samford,,0,0
-,,San Diego,,San Diego,,0,0
+,samford,Samford,,Samford,,0,0
+,san-diego,San Diego,,San Diego,,0,0
 SDSU,san-diego-st,San Diego State,San Diego State Aztecs,San Diego St,110,0,0
-,,San Francisco,,San Francisco,,0,0
+,san-francisco,San Francisco,,San Francisco,,0,0
 SJSU,san-jose-st,San José State,,San Jose St,107,0,0
-,,Santa Clara,,Santa Clara,,0,0
-,,Seattle,,Seattle,,0,0
-,,Seton Hall,,Seton Hall,,0,0
-,,Siena,,Siena,,0,0
-,,SIUE,,SIUE,,0,0
+,santa-clara,Santa Clara,,Santa Clara,,0,0
+,seattle,Seattle,,Seattle,,0,0
+,seton-hall,Seton Hall,,Seton Hall,,0,0
+,siena,Siena,,Siena,,0,0
+,siu-edwardsville,SIUE,,SIUE,,0,0
 SMU,smu,SMU,,SMU,35,0,0
 USA,south-ala,South Alabama,South Alabama Jaguars,South Alabama,97,0,0
 SC,south-carolina,South Carolina,South Carolina Gamecocks,South Carolina,28,0,0
 SCST,south-carolina-st,South Carolina State,,S Carolina St,150,0,0
-,,South Carolina Upstate,,SC Upstate,,0,0
-,,South Dakota,,South Dakota,,0,0
-,,South Dakota State,,S Dakota St,,0,0
+,usc-upstate,South Carolina Upstate,,SC Upstate,,0,0
+,south-dakota,South Dakota,,South Dakota,,0,0
+,south-dakota-st,South Dakota State,,S Dakota St,,0,0
 USF,south-fla,South Florida,,South Florida,22,0,0
-,,Southeast Missouri State,,SE Missouri St,,0,0
-SELA,southeastern-la,Southeastern Louisiana,,SE Louisiana,150,0,0
-,,Southern,,Southern,,0,0
-,,Southern Illinois,,S Illinois,,0,0
-,,Southern Indiana,,Southern Indiana,,0,0
+,southeast-mo-st,Southeast Missouri State,,SE Missouri St,,0,0
+SELA,southeastern-la,SE Louisiana,,SE Louisiana,150,0,0
+,southern-u,Southern,,Southern,,0,0
+,southern-ill,Southern Illinois,,S Illinois,,0,0
+,southern-ind,Southern Indiana,,Southern Indiana,,0,0
 USM,southern-miss,Southern Miss,Southern Mississippi Golden Eagles,Southern Miss,95,0,0
-,,Southern Utah,,Southern Utah,,0,0
-,,St Francis PA,,St Francis PA,,0,0
-,,St John's,,St John's,,0,0
-,,St Louis,,St Louis,,0,0
-,,St Mary's CA,,St Mary's CA,,0,0
-,,St Peter's,,St Peter's,,0,0
-,,St Thomas MN,,St Thomas MN,,0,0
+,southern-utah,Southern Utah,,Southern Utah,,0,0
+,st-francis-pa,St Francis PA,,St Francis PA,,0,0
+,st-johns-ny,St John's,,St John's,,0,0
+,saint-louis,St Louis,,St Louis,,0,0
+,st-marys-ca,St Mary's CA,,St Mary's CA,,0,0
+,st-peters,St Peter's,,St Peter's,,0,0
+,st-thomas-mn,St Thomas MN,,St Thomas MN,,0,0
 STAN,stanford,Stanford,,Stanford,79,0,0
-,,Stephen F. Austin,,SF Austin,,0,0
-,,Stetson,,Stetson,,0,0
-,,Stonehill,,Stonehill,,0,0
-,,Stony Brook,,Stony Brook,,0,0
-,,SUNY Albany,,SUNY Albany,,0,0
+,stephen-f-austin,Stephen F. Austin,,SF Austin,,0,0
+,stetson,Stetson,,Stetson,,0,0
+,stonehill,Stonehill,,Stonehill,,0,0
+,stony-brook,Stony Brook,,Stony Brook,,0,0
+,albany-ny,SUNY Albany,,SUNY Albany,,0,0
 SYR,syracuse,Syracuse,Syracuse Orange,Syracuse,51,0,0
-,,Tarleton State,,Tarleton St,,0,0
+,tarleton-st,Tarleton State,,Tarleton St,,0,0
 TCU,tcu,TCU,TCU Horned Frogs,TCU,24,0,0
 TEM,temple,Temple,,Temple,109,0,0
 TENN,tennessee,Tennessee,Tennessee Volunteers,Tennessee,20,0,0
 UTM,ut-martin,Tennessee - Martin,,TN Martin,150,0,0
-,,Tennessee State,,Tennessee St,,0,0
-,,Tennessee Tech,,Tennessee Tech,,0,0
+,tennessee-st,Tennessee State,,Tennessee St,,0,0
+,tennessee-tech,Tennessee Tech,,Tennessee Tech,,0,0
 TEX,texas,Texas,,Texas,7,0,0
-TAMU,,Texas A&M,Texas A&M Aggies,Texas A&M,6,0,0
-,,Texas A&M Corpus Christi,,TAM C. Christi,,0,0
-,,Texas Southern,,TX Southern,,0,0
+TAMU,texas-am,Texas A&M,Texas A&M Aggies,Texas A&M,6,0,0
+,am-corpus-chris,Texas A&M Corpus Christi,,TAM C. Christi,,0,0
+,texas-southern,Texas Southern,,TX Southern,,0,0
 TXST,texas-st,Texas State,,Texas St,54,0,0
 TTU,texas-tech,Texas Tech,,Texas Tech,33,0,0
-,,The Citadel,,Citadel,,0,0
+,citadel,The Citadel,,Citadel,,0,0
 TOL,toledo,Toledo,Toledo Rockets,Toledo,65,0,0
-,,Towson,,Towson,,0,0
+,towson,Towson,,Towson,,0,0
 TROY,troy,Troy,,Troy,112,0,0
 TULN,tulane,Tulane,,Tulane,25,0,0
 TLSA,tulsa,Tulsa,,Tulsa,127,0,0
-,,UC Davis,,UC Davis,,0,0
-,,UC Irvine,,UC Irvine,,0,0
-,,UC Riverside,,UC Riverside,,0,0
-,,UC San Diego,,UC San Diego,,0,0
-,,UC Santa Barbara,,UC Santa Barbara,,0,0
+,uc-davis,UC Davis,,UC Davis,,0,0
+,uc-irvine,UC Irvine,,UC Irvine,,0,0
+,uc-riverside,UC Riverside,,UC Riverside,,0,0
+,uc-san-diego,UC San Diego,,UC San Diego,,0,0
+,uc-santa-barbara,UC Santa Barbara,,UC Santa Barbara,,0,0
 UCF,ucf,UCF,UCF Knights,UCF,76,0,0
 UCLA,ucla,UCLA,UCLA Bruins,UCLA,93,0,0
 CONN,uconn,UConn,UConn Huskies,Connecticut,88,0,0
 UMASS,massachusetts,UMass,UMass Minutemen,,136,0,0
-,,UMBC,,UMBC,,0,0
-,,UNC Asheville,,UNC Asheville,,0,0
-,,UNC Greensboro,,UNC Greensboro,,0,0
-,,UNC Wilmington,,UNC Wilmington,,0,0
+,umbc,UMBC,,UMBC,,0,0
+,unc-asheville,UNC Asheville,,UNC Asheville,,0,0
+,unc-greensboro,UNC Greensboro,,UNC Greensboro,,0,0
+,unc-wilmington,UNC Wilmington,,UNC Wilmington,,0,0
 UNLV,unlv,UNLV,,UNLV,55,0,0
 USC,southern-california,USC,USC Trojans,USC,41,0,0
-,,UT Arlington,,UT Arlington,,0,0
+,texas-arlington,UT Arlington,,UT Arlington,,0,0
 UTAH,utah,Utah,Utah Utes,Utah,19,0,0
 USU,utah-st,Utah State,Utah State Aggies,Utah St,101,0,0
-,,Utah Tech,,Utah Tech,,0,0
-,,Utah Valley,,Utah Valley,,0,0
+,utah-tech,Utah Tech,,Utah Tech,,0,0
+,utah-valley,Utah Valley,,Utah Valley,,0,0
 UTEP,utep,UTEP,,UTEP,116,0,0
-,,UTRGV,,UTRGV,,0,0
+,utrgv,UTRGV,,UTRGV,,0,0
 UTSA,utsa,UTSA,,UT San Antonio,69,0,0
-,,Valparaiso,,Valparaiso,,0,0
+,valparaiso,Valparaiso,,Valparaiso,,0,0
 VAN,vanderbilt,Vanderbilt,Vanderbilt Commodores,Vanderbilt,14,0,0
-,,VCU,,VCU,,0,0
-,,Villanova,,Villanova,,0,0
+,vcu,VCU,,VCU,,0,0
+,villanova,Villanova,,Villanova,,0,0
 UVA,virginia,Virginia,Virginia Cavaliers,Virginia,75,0,0
 VT,virginia-tech,Virginia Tech,Virginia Tech Hokies,Virginia Tech,92,0,0
 WAG,wagner,Wagner,,,150,0,0
-WAKE,,Wake Forest,Wake Forest Demon Deacons,Wake Forest,90,0,0
+WAKE,wake-forest,Wake Forest,Wake Forest Demon Deacons,Wake Forest,90,0,0
 WASH,washington,Washington,Washington Huskies,Washington,40,0,0
 WSU,washington-st,Washington State,,Washington St,94,0,0
-,,Weber State,,Weber St,,0,0
-,,West Georgia,,West Georgia,,0,0
+,weber-st,Weber State,,Weber St,,0,0
+,west-ga,West Georgia,,West Georgia,,0,0
 WVU,west-virginia,West Virginia,West Virginia Mountaineers,West Virginia,46,0,0
-,,Western Carolina,,W Carolina,,0,0
-,,Western Illinois,,W Illinois,,0,0
+,western-caro,Western Carolina,,W Carolina,,0,0
+,western-ill,Western Illinois,,W Illinois,,0,0
 WMU,western-mich,Western Michigan,,W Michigan,120,0,0
-,,Wichita State,,Wichita St,,0,0
-,,William & Mary,,William & Mary,,0,0
-,,Winthrop,,Winthrop,,0,0
+,wichita-st,Wichita State,,Wichita St,,0,0
+,william-mary,William & Mary,,William & Mary,,0,0
+,winthrop,Winthrop,,Winthrop,,0,0
 WIS,wisconsin,Wisconsin,,Wisconsin,66,0.25,0
 WKU,western-ky,WKU,,WKU,67,0,0
 WOF,wofford,Wofford,,Wofford,150,0,0
-,,Wright State,,Wright St,,0,0
+,wright-st,Wright State,,Wright St,,0,0
 WYO,wyoming,Wyoming,,Wyoming,118,0,0
-,,Xavier,,Xavier,,0,0
-,,Yale,,Yale,,0,0
-,,Youngstown State,,Youngstown St,,0,0
+,xavier,Xavier,,Xavier,,0,0
+,yale,Yale,,Yale,,0,0
+,youngstown-st,Youngstown State,,Youngstown St,,0,0

@@ -6,7 +6,7 @@ import json
 # Get a free API key at https://api.the-odds-api.com/
 API_KEY = '3237b6a85b44e366cd0123e6204d9de3'
 
-SPORT = 'baseball_mlb' # 'americanfootball_ncaaf' # use the sport_key from the /sports endpoint below, or use 'upcoming' to see the next 8 games across all sports
+SPORT = 'basketball_wnba' # 'americanfootball_ncaaf' # use the sport_key from the /sports endpoint below, or use 'upcoming' to see the next 8 games across all sports
 
 REGIONS = 'us' # uk | us | eu | au. Multiple can be specified if comma delimited
 

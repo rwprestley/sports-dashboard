@@ -1,31 +1,31 @@
-Team,Abbrev,Rank,Bonus
-Milwaukee Brewers,MIL,1,2
-New York Yankees,NYY,2,-0.5
-Los Angeles Dodgers,LAD,3,-0.5
-Chicago Cubs,CHC,4,0
-Philadelphia Phillies,PHI,5,0
-Boston Red Sox,BOS,6,0
-Texas Rangers,TEX,7,0
-Detroit Tigers,DET,8,0
-Seattle Mariners,SEA,9,0
-Toronto Blue Jays,TOR,10,0.25
-San Diego Padres,SDP,11,0
-New York Mets,NYM,12,-0.25
-Tampa Bay Rays,TBR,13,0
-Cincinnati Reds,CIN,14,0
-Arizona Diamondbacks,ARI,15,0
-Houston Astros,HOU,16,0
-San Francisco Giants,SFG,17,0
-Kansas City Royals,KCR,18,0
-Cleveland Guardians,CLE,19,0.25
-Atlanta Braves,ATL,20,0
-St. Louis Cardinals,STL,21,-0.25
-Pittsburgh Pirates,PIT,22,0
-Oakland Athletics,ATH,23,0
-Miami Marlins,MIA,24,0
-Chicago White Sox,CWS,25,0
-Minnesota Twins,MIN,26,0
-Baltimore Orioles,BAL,27,0
-Los Angeles Angels,LAA,28,0
-Washington Nationals,WAS,29,0
-Colorado Rockies,COL,30,0
+Team,Team2,Abbrev,Rank,Bonus
+Milwaukee Brewers,Milwaukee Brewers,MIL,1,2
+New York Yankees,New York Yankees,NYY,2,-0.5
+Los Angeles Dodgers,Los Angeles Dodgers,LAD,3,-0.5
+Chicago Cubs,Chicago Cubs,CHC,4,0
+Philadelphia Phillies,Philadelphia Phillies,PHI,5,0
+Boston Red Sox,Boston Red Sox,BOS,6,0
+Texas Rangers,Texas Rangers,TEX,7,0
+Detroit Tigers,Detroit Tigers,DET,8,0
+Seattle Mariners,Seattle Mariners,SEA,9,0
+Toronto Blue Jays,Toronto Blue Jays,TOR,10,0.25
+San Diego Padres,San Diego Padres,SDP,11,0
+New York Mets,New York Mets,NYM,12,-0.25
+Tampa Bay Rays,Tampa Bay Rays,TBR,13,0
+Cincinnati Reds,Cincinnati Reds,CIN,14,0
+Arizona Diamondbacks,Arizona Diamondbacks,ARI,15,0
+Houston Astros,Houston Astros,HOU,16,0
+San Francisco Giants,San Francisco Giants,SFG,17,0
+Kansas City Royals,Kansas City Royals,KCR,18,0
+Cleveland Guardians,Cleveland Guardians,CLE,19,0.25
+Atlanta Braves,Atlanta Braves,ATL,20,0
+St. Louis Cardinals,St. Louis Cardinals,STL,21,-0.25
+Pittsburgh Pirates,Pittsburgh Pirates,PIT,22,0
+Oakland Athletics,Athletics,ATH,23,0
+Miami Marlins,Miami Marlins,MIA,24,0
+Chicago White Sox,Chicago White Sox,CWS,25,0
+Minnesota Twins,Minnesota Twins,MIN,26,0
+Baltimore Orioles,Baltimore Orioles,BAL,27,0
+Los Angeles Angels,Los Angeles Angels,LAA,28,0
+Washington Nationals,Washington Nationals,WAS,29,0
+Colorado Rockies,Colorado Rockies,COL,30,0
