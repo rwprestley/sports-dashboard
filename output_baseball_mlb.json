@@ -1,0 +1,2714 @@
+[
+    {
+        "id": "35d3392c0e3cea0c865f57921119d056",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-22T23:17:00Z",
+        "home_team": "Atlanta Braves",
+        "away_team": "Washington Nationals",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -205
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 158
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:15:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:15:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -260
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 231
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:14:38Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:14:38Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -260
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 231
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -278
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 229
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -184
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 140
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -200
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 155
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -260
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 210
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:14:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:14:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -260
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 222
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betrivers",
+                "title": "BetRivers",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -210
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 150
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "a511104efdc87346c91d6c6c32f0c1b7",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T01:41:00Z",
+        "home_team": "San Diego Padres",
+        "away_team": "Milwaukee Brewers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -110
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -106
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -111
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -105
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betrivers",
+                "title": "BetRivers",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -117
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -105
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -115
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -106
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -108
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -102
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -108
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -102
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -115
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -105
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": -108
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -102
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Milwaukee Brewers",
+                                "price": 101
+                            },
+                            {
+                                "name": "San Diego Padres",
+                                "price": -121
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "1f59bc9c3d3f62a71143ab6526d8fd3c",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T01:45:00Z",
+        "home_team": "San Francisco Giants",
+        "away_team": "St. Louis Cardinals",
+        "bookmakers": [
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -143
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 130
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -140
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 127
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -148
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 126
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -149
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 127
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -149
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 122
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -150
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 125
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -147
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 123
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -142
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 128
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betrivers",
+                "title": "BetRivers",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -150
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 123
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e29ef687bd09e6d544825884bb6c47e6",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T22:35:00Z",
+        "home_team": "Baltimore Orioles",
+        "away_team": "Tampa Bay Rays",
+        "bookmakers": [
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": 101
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": 101
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": -104
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -114
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": -106
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -114
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": -109
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": 100
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -118
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": -110
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -110
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Baltimore Orioles",
+                                "price": 101
+                            },
+                            {
+                                "name": "Tampa Bay Rays",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "a9fac611f8f813245b4356d5c4010615",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T22:41:00Z",
+        "home_team": "Cincinnati Reds",
+        "away_team": "Pittsburgh Pirates",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -154
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 130
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -150
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 136
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -150
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 136
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -152
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 129
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -157
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 128
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -157
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 131
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -160
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 135
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Cincinnati Reds",
+                                "price": -150
+                            },
+                            {
+                                "name": "Pittsburgh Pirates",
+                                "price": 134
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "6760c09f991d4e8aeb07fe87ce1d2833",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T22:41:00Z",
+        "home_team": "Cleveland Guardians",
+        "away_team": "Detroit Tigers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 138
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -164
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 128
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -157
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 135
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -159
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 138
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -164
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 136
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -150
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 136
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -150
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 125
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -155
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:05Z",
+                        "outcomes": [
+                            {
+                                "name": "Cleveland Guardians",
+                                "price": 134
+                            },
+                            {
+                                "name": "Detroit Tigers",
+                                "price": -150
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e5542b4765a927d7d389830e2819b86f",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T22:46:00Z",
+        "home_team": "Philadelphia Phillies",
+        "away_team": "Miami Marlins",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 180
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -215
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 180
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -200
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 180
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -200
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 168
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -208
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 172
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -204
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 171
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -211
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 180
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -220
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Miami Marlins",
+                                "price": 174
+                            },
+                            {
+                                "name": "Philadelphia Phillies",
+                                "price": -200
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "6fb2ea698ec2852f9dde7c0894bfb51e",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T23:06:00Z",
+        "home_team": "New York Yankees",
+        "away_team": "Chicago White Sox",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 205
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -250
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 208
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -233
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 208
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -233
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 200
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -238
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 201
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -252
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 195
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -240
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 200
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -250
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:05Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago White Sox",
+                                "price": 201
+                            },
+                            {
+                                "name": "New York Yankees",
+                                "price": -233
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e4ba7e2a787fece64d7b97487b390349",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T23:08:00Z",
+        "home_team": "Toronto Blue Jays",
+        "away_team": "Boston Red Sox",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 136
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -162
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 138
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -152
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 138
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -152
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 135
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -165
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 137
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -161
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 139
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -165
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:05Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 142
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -160
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Boston Red Sox",
+                                "price": 145
+                            },
+                            {
+                                "name": "Toronto Blue Jays",
+                                "price": -175
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "a1c7b9d63b4472a7d0c46668cb14eeae",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T23:16:00Z",
+        "home_team": "Atlanta Braves",
+        "away_team": "Washington Nationals",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -196
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 164
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -186
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 168
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -186
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 168
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -199
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 162
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -200
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 161
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -193
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 158
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -200
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 165
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Atlanta Braves",
+                                "price": -186
+                            },
+                            {
+                                "name": "Washington Nationals",
+                                "price": 163
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "40e3f3f898cf233edb2bf7aa5ff01994",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-23T23:41:00Z",
+        "home_team": "Chicago Cubs",
+        "away_team": "New York Mets",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -118
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 100
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -121
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 110
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -121
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 110
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -127
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 103
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -126
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 104
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -128
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 107
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -121
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 110
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Chicago Cubs",
+                                "price": -120
+                            },
+                            {
+                                "name": "New York Mets",
+                                "price": 100
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "c38b5a8fed92009138c3abbfecdb2bb8",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-24T01:39:00Z",
+        "home_team": "Los Angeles Angels",
+        "away_team": "Kansas City Royals",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -146
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 124
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -148
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 134
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -148
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 134
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -157
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 128
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -156
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 127
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -153
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 128
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:05Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -148
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 133
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Kansas City Royals",
+                                "price": -150
+                            },
+                            {
+                                "name": "Los Angeles Angels",
+                                "price": 125
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "cf3fb87d7f53ada925cc488fe87af8cd",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-24T01:41:00Z",
+        "home_team": "Arizona Diamondbacks",
+        "away_team": "Los Angeles Dodgers",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 144
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -172
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 139
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -154
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 139
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -154
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 128
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -157
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 129
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -159
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 134
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -160
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 138
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -155
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Arizona Diamondbacks",
+                                "price": 125
+                            },
+                            {
+                                "name": "Los Angeles Dodgers",
+                                "price": -155
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "a9e0a6325468e03f70f29ed52560b925",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-24T01:46:00Z",
+        "home_team": "San Francisco Giants",
+        "away_team": "St. Louis Cardinals",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -190
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 160
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -192
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 173
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -192
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 173
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -200
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 162
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -200
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 161
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -202
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 166
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "San Francisco Giants",
+                                "price": -200
+                            },
+                            {
+                                "name": "St. Louis Cardinals",
+                                "price": 165
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "9c7ad00ede9a9d8830abc2638ac7ddcd",
+        "sport_key": "baseball_mlb",
+        "sport_title": "MLB",
+        "commence_time": "2025-09-24T02:06:00Z",
+        "home_team": "Oakland Athletics",
+        "away_team": "Houston Astros",
+        "bookmakers": [
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-22T23:20:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -104
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -112
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -109
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -101
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-22T23:18:42Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:18:42Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -109
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -101
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "draftkings",
+                "title": "DraftKings",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -110
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "mybookieag",
+                "title": "MyBookie.ag",
+                "last_update": "2025-09-22T23:19:59Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:19:59Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -110
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -111
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-22T23:10:49Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:10:49Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -106
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -114
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-22T23:20:05Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:05Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -109
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -101
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betmgm",
+                "title": "BetMGM",
+                "last_update": "2025-09-22T23:20:03Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-22T23:20:03Z",
+                        "outcomes": [
+                            {
+                                "name": "Houston Astros",
+                                "price": -110
+                            },
+                            {
+                                "name": "Oakland Athletics",
+                                "price": -110
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

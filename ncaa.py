@@ -5,11 +5,15 @@ import streamlit as st
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
 
+pd.set_option('future.no_silent_downcasting', True)
+
 # Read in data
 ncaa = pd.read_csv('ncaa_map.csv')
 contrib = pd.read_csv('rank_contribution.csv')
 vb_ranks = pd.read_csv('volleyball_rankings.csv')
+mlb_rank = pd.read_csv('mlb_rank.csv')
 odds_data = pd.read_csv('odds_api_output_clean.csv')
+odds_data_mlb = pd.read_csv('odds_api_output_baseball_mlb_clean.csv')
 
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
@@ -20,9 +24,12 @@ week_dates = pd.date_range(date(2025, 9, 22),
 run = 'pre' # whether calculating pre-event or live updates to scoreboard
 vb_level = 'Regular Season'
 fb_level = 'Regular Season'
+mlb_level = 'Regular Season'
 vb_mult = 4
 fb_mult = 6.5
+mlb_mult = 4
 league = 'NCAA'
+league_mlb = 'MLB'
 #======================================================================================================================#
 
 #======================================================================================================================#
@@ -131,7 +138,7 @@ def ncaa_parse(api_data, league, level, mult, sport):
 
 
 #======================================================================================================================#
-#  VOLLEYBALL DATA PARSING
+#  NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
 
 # Cycle through each day in the week and pull data from NCAA scoreboard API
@@ -185,7 +192,7 @@ show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Total']
 vb_week_df = vb_week_df[show_cols]
 
 #======================================================================================================================#
-#  FOOTBALL DATA PARSING
+#  NCAA FOOTBALL DATA PARSING
 #======================================================================================================================#
 
 # Pre-event rankings
@@ -209,11 +216,12 @@ if run == 'pre':
 
     # Merge with odds data (from Odds API)
     fb_df = pd.merge(fb_df, odds_data, how='left', left_on='Team (Odds API)_away', right_on='away_team')
+    fb_df = fb_df.rename(columns={'h2h_home_avg': 'home_odds_pre'})
 
-    # Convert American odds to fractional percentages
-    fb_df.loc[fb_df['h2h_avg'] > 0, 'away_odds_pre'] =  100 / (fb_df['h2h_avg'] + 100)
-    fb_df.loc[fb_df['h2h_avg'] <= 0, 'away_odds_pre'] = (-fb_df['h2h_avg'] / (-fb_df['h2h_avg'] + 100))
-    fb_df['home_odds_pre'] = 1 - fb_df['away_odds_pre']
+    # # Convert American odds to fractional percentages
+    # fb_df.loc[fb_df['h2h_home_avg'] > 0, 'home_odds_pre'] =  100 / (fb_df['h2h_home_avg'] + 100)
+    # fb_df.loc[fb_df['h2h_home_avg'] <= 0, 'home_odds_pre'] = (-fb_df['h2h_home_avg'] / (-fb_df['h2h_home_avg'] + 100))
+    fb_df['away_odds_pre'] = 1 - fb_df['home_odds_pre']
 
     # Static contributions to rank - calculate pre-event
     fb_df['Contribution_home2'] = fb_df['Contribution_home2'] / 100.0
@@ -239,11 +247,12 @@ elif run == 'live':
     # Read in data - from pre-event cleaned dataset - and merge with updated odds data
     startData = pd.read_csv('ncaaf_pre.csv')
     fb_df = pd.merge(startData, odds_data, how='left', left_on='Team (Odds API)_away', right_on='away_team')
+    fb_df = fb_df.rename(columns={'h2h_home_avg': 'home_odds'})
 
     # Convert American odds to fractional percentages
-    fb_df.loc[fb_df['h2h_avg'] > 0, 'away_odds'] = 100 / (fb_df['h2h_avg'] + 100)
-    fb_df.loc[fb_df['h2h_avg'] <= 0, 'away_odds'] = (-fb_df['h2h_avg'] / (-fb_df['h2h_avg'] + 100))
-    fb_df['home_odds'] = 1 - fb_df['away_odds']
+    # fb_df.loc[fb_df['h2h_home_avg'] > 0, 'away_odds'] = 100 / (fb_df['h2h_home_avg'] + 100)
+    # fb_df.loc[fb_df['h2h_avg'] <= 0, 'away_odds'] = (-fb_df['h2h_avg'] / (-fb_df['h2h_avg'] + 100))
+    fb_df['away_odds'] = 1 - fb_df['home_odds']
 
     # Format score and game clock
     fb_df['Away Score'] = fb_df['Away Score'].replace({'': np.nan})
@@ -270,11 +279,62 @@ elif run == 'live':
     fb_df = fb_df[show_cols]
 
 #======================================================================================================================#
+#  MLB DATA PARSING
+#======================================================================================================================#
+# Set default variables
+odds_data_mlb['Level'] = mlb_level
+odds_data_mlb['League'] = league_mlb
+odds_data_mlb['League Level Mult'] = mlb_mult
+odds_data_mlb['Sport'] = '⚾ Baseball'
+odds_data_mlb['Broadcast'] = ''
+
+# Clean data
+odds_data_mlb['Game'] = odds_data_mlb['away_team'] + ' @ ' + odds_data_mlb['home_team']
+odds_data_mlb['h2h_away_avg'] = 1 - odds_data_mlb['h2h_home_avg']
+
+# Convert timestamp to date and time
+odds_data_mlb['commence_time'] = pd.to_datetime(odds_data_mlb['commence_time'], utc=True)
+odds_data_mlb['commence_time'] = odds_data_mlb['commence_time'].dt.tz_convert('US/Mountain')
+odds_data_mlb['Date'] = odds_data_mlb['commence_time'].dt.date
+odds_data_mlb['Start Time (MT)'] = odds_data_mlb['commence_time'].dt.strftime('%I:%M %p')
+
+# Merge with MLB mapping to get ranks
+odds_data_mlb = pd.merge(odds_data_mlb, mlb_rank, how='left', left_on='home_team', right_on='Team')
+odds_data_mlb = pd.merge(odds_data_mlb, mlb_rank, how='left', left_on='away_team', right_on='Team',
+              suffixes=('_away', '_home'))
+print(odds_data_mlb)
+
+# Merge with rank contributions data
+odds_data_mlb = pd.merge(odds_data_mlb, contrib, how='left', left_on='Rank_away', right_on='Rank')
+odds_data_mlb = pd.merge(odds_data_mlb, contrib, how='left', left_on='Rank_home', right_on='Rank',
+                 suffixes=('_away2', '_home2'))
+
+# Static contributions to rank - calculate pre-event
+odds_data_mlb['Contribution_home2'] = odds_data_mlb['Contribution_home2'] / 100.0
+odds_data_mlb['Contribution_away2'] = odds_data_mlb['Contribution_away2'] / 100.0
+odds_data_mlb['rank_contrib_total'] = odds_data_mlb['Contribution_home2'] + odds_data_mlb['Contribution_away2']
+odds_data_mlb['rank_contrib_diff'] = 1 - abs(odds_data_mlb['Contribution_home2'] - odds_data_mlb['Contribution_away2'])
+odds_data_mlb['bonus'] = odds_data_mlb['Bonus_home'] + odds_data_mlb['Bonus_away']
+
+# Dynamic contributions to excitement rank - needed for pre-event calculation
+odds_data_mlb['per_diff_pre'] = abs(odds_data_mlb['h2h_home_avg'] - odds_data_mlb['h2h_away_avg'])
+odds_data_mlb['Total'] = (odds_data_mlb['League Level Mult'] * odds_data_mlb['rank_contrib_total'] *
+                     odds_data_mlb['rank_contrib_diff'] + odds_data_mlb['bonus']) * (1 - odds_data_mlb['per_diff_pre'])
+
+# Save output (to add broadcast data and for use in live calculations later)
+odds_data_mlb.to_csv('mlb_pre.csv')
+
+# Simplify data for dashboard display
+odds_data_mlb = odds_data_mlb.sort_values('Total', ascending=False)
+show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Total']
+odds_data_mlb = odds_data_mlb[show_cols]
+
+#======================================================================================================================#
 #  MERGING SPORT DATA AND DASHBOARD DISPLAY
 #======================================================================================================================#
 
 # Concatenate volleyball and football games data and sort
-games_df = pd.concat([fb_df, vb_week_df])
+games_df = pd.concat([fb_df, vb_week_df, odds_data_mlb])
 games_df = games_df.sort_values('Total', ascending=False)
 
 # Create Streamlit dashboard
@@ -284,7 +344,6 @@ st.title("NCAA – Scoreboard")
 # Create ability to show matches by day
 games_df['Date'] = pd.to_datetime(games_df['Date'], format='mixed').dt.date
 available_dates = sorted([d for d in games_df["Date"].dropna().unique()])
-print(available_dates)
 default_date = date.today()
 if not available_dates:
     st.warning("No dates found in the data.")
@@ -303,4 +362,4 @@ else:
         st.info(f"No matches scheduled for {selected_date}.")
     else:
         styled = filtered_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap='Greens')
-        st.dataframe(styled, use_container_width=True)
+        st.dataframe(styled, width='stretch')

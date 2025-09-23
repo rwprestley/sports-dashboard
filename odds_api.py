@@ -6,7 +6,7 @@ import json
 # Get a free API key at https://api.the-odds-api.com/
 API_KEY = '3237b6a85b44e366cd0123e6204d9de3'
 
-SPORT = 'americanfootball_ncaaf' # use the sport_key from the /sports endpoint below, or use 'upcoming' to see the next 8 games across all sports
+SPORT = 'baseball_mlb' # 'americanfootball_ncaaf' # use the sport_key from the /sports endpoint below, or use 'upcoming' to see the next 8 games across all sports
 
 REGIONS = 'us' # uk | us | eu | au. Multiple can be specified if comma delimited
 
@@ -48,5 +48,5 @@ else:
     print('Remaining requests', odds_response.headers['x-requests-remaining'])
     print('Used requests', odds_response.headers['x-requests-used'])
 
-with open("output.json", "w") as f:
+with open("output_" + SPORT + ".json", "w") as f:
     json.dump(odds_json, f, indent=4)
