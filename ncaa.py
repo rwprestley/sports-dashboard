@@ -4,6 +4,7 @@ import numpy as np
 import streamlit as st
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
+from matplotlib.colors import LinearSegmentedColormap
 
 pd.set_option('future.no_silent_downcasting', True)
 
@@ -12,8 +13,10 @@ ncaa = pd.read_csv('ncaa_map.csv')
 contrib = pd.read_csv('rank_contribution.csv')
 vb_ranks = pd.read_csv('volleyball_rankings.csv')
 mlb_rank = pd.read_csv('mlb_rank.csv')
+wnba_rank = pd.read_csv('wnba_rank.csv')
 odds_data = pd.read_csv('odds_api_output_clean.csv')
 odds_data_mlb = pd.read_csv('odds_api_output_baseball_mlb_clean.csv')
+wnba_df = pd.read_csv('odds_api_output_basketball_wnba_clean.csv')
 tv_data = pd.read_csv('broadcast_data.csv')
 tv_data['index'] = (tv_data['team1_name'] + tv_data['team2_name'] + tv_data['Date1'] +
                     tv_data['time'].apply(lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2]))))
@@ -27,11 +30,14 @@ run = 'pre' # whether calculating pre-event or live updates to scoreboard
 vb_level = 'Regular Season'
 fb_level = 'Regular Season'
 mlb_level = 'Regular Season'
+wnba_level = 'Semifinals'
 vb_mult = 4
 fb_mult = 6.5
 mlb_mult = 4
+wnba_mult = 7
 league = 'NCAA'
 league_mlb = 'MLB'
+league_wnba = 'WNBA'
 #======================================================================================================================#
 
 #======================================================================================================================#
@@ -339,7 +345,6 @@ if len(tv_data_mlb) > 0:
 # Filter out non-nationally televised games (except for Brewers games)
 odds_data_mlb = odds_data_mlb.loc[(odds_data_mlb['Game'].str.contains('Brewers')) |
                                   (~odds_data_mlb['Broadcast'].isnull()) & (odds_data_mlb['Broadcast'] != 'MLB.tv')]
-print(odds_data_mlb)
 
 # Merge with rank contributions data
 odds_data_mlb = pd.merge(odds_data_mlb, contrib, how='left', left_on='Rank_away', right_on='Rank')
@@ -367,12 +372,81 @@ show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
 odds_data_mlb = odds_data_mlb[show_cols]
 
 #======================================================================================================================#
+#  WNBA DATA PARSING
+#======================================================================================================================#
+# Set default variables
+wnba_df['Level'] = wnba_level
+wnba_df['League'] = league_wnba
+wnba_df['League Level Mult'] = wnba_mult
+wnba_df['Sport'] = '🏀 Basketball'
+wnba_df['Broadcast'] = ''
+
+# Clean data
+wnba_df['Game'] = wnba_df['away_team'] + ' @ ' + wnba_df['home_team']
+wnba_df['h2h_away_avg'] = 1 - wnba_df['h2h_home_avg']
+
+# Convert timestamp to date and time
+wnba_df['commence_time'] = pd.to_datetime(wnba_df['commence_time'], utc=True)
+wnba_df['commence_time_ET'] = wnba_df['commence_time'].dt.tz_convert('US/Eastern')
+wnba_df['commence_time'] = wnba_df['commence_time'].dt.tz_convert('US/Mountain')
+wnba_df['Date'] = wnba_df['commence_time'].dt.date
+wnba_df['Start Time (MT)'] = wnba_df['commence_time'].dt.strftime('%I:%M %p')
+
+# Merge with MLB mapping to get ranks
+wnba_df = pd.merge(wnba_df, wnba_rank, how='left', left_on='home_team', right_on='Team')
+wnba_df = pd.merge(wnba_df, wnba_rank, how='left', left_on='away_team', right_on='Team',
+              suffixes=('_away', '_home'))
+
+# Merge with TV data to pull in broadcast data
+tv_data_wnba = tv_data.loc[tv_data['league'] == 'WNBA']
+print()
+if len(tv_data_wnba) > 0:
+    wnba_df['index'] = (wnba_df['Team_home'] + wnba_df['Team_away'] +
+                      wnba_df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
+                      wnba_df['commence_time_ET'].apply(
+                          lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+    wnba_df = pd.merge(wnba_df, tv_data_wnba, how='left', on='index')
+    wnba_df['Broadcast'] = wnba_df['broadcaster_1']
+
+# Filter out non-nationally televised games
+wnba_df = wnba_df.loc[~wnba_df['Broadcast'].isnull()]
+
+# Merge with rank contributions data
+wnba_df = pd.merge(wnba_df, contrib, how='left', left_on='Rank_away', right_on='Rank')
+wnba_df = pd.merge(wnba_df, contrib, how='left', left_on='Rank_home', right_on='Rank',
+                 suffixes=('_away2', '_home2'))
+
+# Static contributions to rank - calculate pre-event
+wnba_df['Contribution_home2'] = wnba_df['Contribution_home2'] / 100.0
+wnba_df['Contribution_away2'] = wnba_df['Contribution_away2'] / 100.0
+wnba_df['rank_contrib_total'] = wnba_df['Contribution_home2'] + wnba_df['Contribution_away2']
+wnba_df['rank_contrib_diff'] = 1 - abs(wnba_df['Contribution_home2'] - wnba_df['Contribution_away2'])
+wnba_df['bonus'] = wnba_df['Bonus_home'] + wnba_df['Bonus_away']
+
+# Dynamic contributions to excitement rank - needed for pre-event calculation
+wnba_df['per_diff_pre'] = abs(wnba_df['h2h_home_avg'] - wnba_df['h2h_away_avg'])
+wnba_df['Total'] = (wnba_df['League Level Mult'] * wnba_df['rank_contrib_total'] *
+                     wnba_df['rank_contrib_diff'] + wnba_df['bonus']) * (1 - wnba_df['per_diff_pre'])
+
+# Save output (to add broadcast data and for use in live calculations later)
+wnba_df.to_csv('wnba_pre.csv')
+
+# Simplify data for dashboard display
+wnba_df = wnba_df.sort_values('Total', ascending=False)
+show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+wnba_df = wnba_df[show_cols]
+
+#======================================================================================================================#
 #  MERGING SPORT DATA AND DASHBOARD DISPLAY
 #======================================================================================================================#
 
 # Concatenate volleyball and football games data and sort
-games_df = pd.concat([fb_df, vb_week_df, odds_data_mlb])
+games_df = pd.concat([fb_df, vb_week_df, odds_data_mlb, wnba_df])
 games_df = games_df.sort_values('Total', ascending=False)
+
+# Set colormap
+colors =['dimgray', 'darkgreen']
+gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
 # Create Streamlit dashboard
 st.set_page_config(page_title='NCAA Scoreboard - Week ' + week, layout='wide')
@@ -398,5 +472,5 @@ else:
     if filtered_df.empty:
         st.info(f"No matches scheduled for {selected_date}.")
     else:
-        styled = filtered_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap='Greens')
+        styled = filtered_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
         st.dataframe(styled, width='stretch')
