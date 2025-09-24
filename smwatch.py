@@ -46,7 +46,9 @@ for game in games:
         # Collapse multiple spaces
         full_text = re.sub(r'\s+', ' ', full_text)
         # Split only on commas (not spaces or tags)
-        broadcasts.extend([x.strip() for x in full_text.split(',') if x.strip()])
+        raw_broadcasts = [x.strip() for x in full_text.split(',') if x.strip()]
+        # Remove anything after a dash
+        broadcasts.extend(re.sub(r'\s*-\s.*', '', b).strip() for b in raw_broadcasts)
     # Capture text outside networkfcolor (e.g., after a Canadian flag or separator)
     tail_text = ' '.join(game.stripped_strings)
     # Find anything after pipes | or flags that looks like a network name (letters only)
@@ -143,11 +145,3 @@ df = df.join(df.pop('broadcasts').apply(pd.Series).rename(
 df['Date1'] = datetime.today().strftime('%m/%d/%Y')
 print(df)
 df.to_csv('broadcast_data.csv')
-end
-
-soup = BeautifulSoup(page_source, 'html.parser')
-games = soup.select("p.game-entry")
-for game in games:
-    text = game.get_text()
-    print(text)
-    print('\n')

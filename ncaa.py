@@ -24,7 +24,7 @@ tv_data['index'] = (tv_data['team1_name'] + tv_data['team2_name'] + tv_data['Dat
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
 week = '05' # for NCAAF url
-week_dates = pd.date_range(date(2025, 9, 22),
+week_dates = pd.date_range(datetime.today().date(),
                            date(2025, 9, 28), freq='d') # for NCAA VB urls
 run = 'pre' # whether calculating pre-event or live updates to scoreboard
 vb_level = 'Regular Season'
@@ -132,8 +132,8 @@ def ncaa_parse(api_data, league, level, mult, sport):
     df['Start Time (ET)'] = df['Start Time'].apply(parse_et_time_safe)
     df['Start Time (MT)'] = df['Start Time (ET)'].apply(
         lambda x: x.astimezone(ZoneInfo('US/Mountain')) if pd.notna(x) else pd.NaT)
-    df['Start Time (MT)'] = df['Start Time (MT)'].apply(
-        lambda x: x.strftime('%I:%M %p') if pd.notna(x) else 'TBA')
+    # df['Start Time (MT)'] = df['Start Time (MT)'].apply(
+    #     lambda x: x.strftime('%I:%M %p') if pd.notna(x) else 'TBA')
 
     # Set default variables
     df['Level'] = level
@@ -206,7 +206,7 @@ if run == 'pre':
 
     # Sort and simplify output for display
     vb_week_df = vb_week_df.sort_values('Total', ascending=False)
-    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Total']
+    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
     vb_week_df = vb_week_df[show_cols]
 
 #======================================================================================================================#
@@ -326,7 +326,7 @@ if run == 'pre':
     odds_data_mlb['commence_time_ET'] = odds_data_mlb['commence_time'].dt.tz_convert('US/Eastern')
     odds_data_mlb['commence_time'] = odds_data_mlb['commence_time'].dt.tz_convert('US/Mountain')
     odds_data_mlb['Date'] = odds_data_mlb['commence_time'].dt.date
-    odds_data_mlb['Start Time (MT)'] = odds_data_mlb['commence_time'].dt.strftime('%I:%M %p')
+    odds_data_mlb['Start Time (MT)'] = odds_data_mlb['commence_time']
 
     # Merge with MLB mapping to get ranks
     odds_data_mlb = pd.merge(odds_data_mlb, mlb_rank, how='left', left_on='home_team', right_on='Team')
@@ -364,8 +364,8 @@ if run == 'pre':
     odds_data_mlb.to_csv('mlb_pre.csv')
 
     # Filter out non-nationally televised games (except for Brewers games) for display
-    odds_data_mlb = odds_data_mlb.loc[(odds_data_mlb['Game'].str.contains('Brewers')) |
-                                      (~odds_data_mlb['Broadcast'].isnull()) & (odds_data_mlb['Broadcast'] != 'MLB.tv')]
+    # odds_data_mlb = odds_data_mlb.loc[(odds_data_mlb['Game'].str.contains('Brewers')) |
+    #                                   (~odds_data_mlb['Broadcast'].isnull()) & (odds_data_mlb['Broadcast'] != 'MLB.tv')]
 
     # Simplify data for dashboard display
     odds_data_mlb = odds_data_mlb.sort_values('Total', ascending=False)
@@ -447,7 +447,7 @@ if run == 'pre':
     wnba_df['commence_time_ET'] = wnba_df['commence_time'].dt.tz_convert('US/Eastern')
     wnba_df['commence_time'] = wnba_df['commence_time'].dt.tz_convert('US/Mountain')
     wnba_df['Date'] = wnba_df['commence_time'].dt.date
-    wnba_df['Start Time (MT)'] = wnba_df['commence_time'].dt.strftime('%I:%M %p')
+    wnba_df['Start Time (MT)'] = wnba_df['commence_time']
 
     # Merge with MLB mapping to get ranks
     wnba_df = pd.merge(wnba_df, wnba_rank, how='left', left_on='home_team', right_on='Team')
@@ -508,6 +508,7 @@ st.title("NCAA – Scoreboard")
 # Concatenate volleyball and football games data and sort
 if run == 'pre':
     games_df = pd.concat([fb_df, vb_week_df, odds_data_mlb, wnba_df])
+    print(games_df[['Game', 'Start Time (MT)']])
     games_df = games_df.sort_values('Total', ascending=False)
 
     # Create ability to show matches by day
@@ -531,7 +532,10 @@ if run == 'pre':
             st.info(f"No matches scheduled for {selected_date}.")
         else:
             styled = filtered_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
-            st.dataframe(styled, width='stretch')
+            st.dataframe(styled, width='stretch',
+                         column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+                                                                                           format='h:mm a',
+                                                                                           timezone='US/Mountain')})
 
 if run == 'live':
     games_df = pd.concat([fb_df, mlb_df])
