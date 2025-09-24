@@ -1,49 +1,28 @@
 [
     {
-        "id": "b635f8f7e20f68d8b56bb3bd7b36cb4a",
+        "id": "aed2ffbad858c392c389a6d0d272cf9e",
         "sport_key": "basketball_wnba",
         "sport_title": "WNBA",
-        "commence_time": "2025-09-23T23:30:00Z",
-        "home_team": "Minnesota Lynx",
-        "away_team": "Phoenix Mercury",
+        "commence_time": "2025-09-26T23:30:00Z",
+        "home_team": "Indiana Fever",
+        "away_team": "Las Vegas Aces",
         "bookmakers": [
             {
                 "key": "draftkings",
                 "title": "DraftKings",
-                "last_update": "2025-09-23T21:55:39Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:55:39Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Minnesota Lynx",
-                                "price": -325
+                                "name": "Indiana Fever",
+                                "price": 160
                             },
                             {
-                                "name": "Phoenix Mercury",
-                                "price": 260
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "fanduel",
-                "title": "FanDuel",
-                "last_update": "2025-09-23T21:56:59Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:59Z",
-                        "outcomes": [
-                            {
-                                "name": "Minnesota Lynx",
-                                "price": -320
-                            },
-                            {
-                                "name": "Phoenix Mercury",
-                                "price": 245
+                                "name": "Las Vegas Aces",
+                                "price": -192
                             }
                         ]
                     }
@@ -52,61 +31,19 @@
             {
                 "key": "mybookieag",
                 "title": "MyBookie.ag",
-                "last_update": "2025-09-23T21:55:58Z",
+                "last_update": "2025-09-24T16:34:05Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:55:58Z",
+                        "last_update": "2025-09-24T16:34:05Z",
                         "outcomes": [
                             {
-                                "name": "Minnesota Lynx",
-                                "price": -323
+                                "name": "Indiana Fever",
+                                "price": 151
                             },
                             {
-                                "name": "Phoenix Mercury",
-                                "price": 252
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "betonlineag",
-                "title": "BetOnline.ag",
-                "last_update": "2025-09-23T21:56:45Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:45Z",
-                        "outcomes": [
-                            {
-                                "name": "Minnesota Lynx",
-                                "price": -335
-                            },
-                            {
-                                "name": "Phoenix Mercury",
-                                "price": 270
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "lowvig",
-                "title": "LowVig.ag",
-                "last_update": "2025-09-23T21:56:21Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:21Z",
-                        "outcomes": [
-                            {
-                                "name": "Minnesota Lynx",
-                                "price": -335
-                            },
-                            {
-                                "name": "Phoenix Mercury",
-                                "price": 270
+                                "name": "Las Vegas Aces",
+                                "price": -213
                             }
                         ]
                     }
@@ -115,19 +52,82 @@
             {
                 "key": "betmgm",
                 "title": "BetMGM",
-                "last_update": "2025-09-23T21:56:23Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:23Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Minnesota Lynx",
-                                "price": -300
+                                "name": "Indiana Fever",
+                                "price": 155
                             },
                             {
-                                "name": "Phoenix Mercury",
-                                "price": 250
+                                "name": "Las Vegas Aces",
+                                "price": -190
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-24T16:35:56Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:35:56Z",
+                        "outcomes": [
+                            {
+                                "name": "Indiana Fever",
+                                "price": 156
+                            },
+                            {
+                                "name": "Las Vegas Aces",
+                                "price": -194
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "lowvig",
+                "title": "LowVig.ag",
+                "last_update": "2025-09-24T16:35:54Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:35:54Z",
+                        "outcomes": [
+                            {
+                                "name": "Indiana Fever",
+                                "price": 161
+                            },
+                            {
+                                "name": "Las Vegas Aces",
+                                "price": -185
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-24T16:35:21Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:35:21Z",
+                        "outcomes": [
+                            {
+                                "name": "Indiana Fever",
+                                "price": 161
+                            },
+                            {
+                                "name": "Las Vegas Aces",
+                                "price": -185
                             }
                         ]
                     }
@@ -136,40 +136,19 @@
             {
                 "key": "bovada",
                 "title": "Bovada",
-                "last_update": "2025-09-23T21:56:43Z",
+                "last_update": "2025-09-24T16:34:04Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:43Z",
+                        "last_update": "2025-09-24T16:34:04Z",
                         "outcomes": [
                             {
-                                "name": "Minnesota Lynx",
-                                "price": -370
+                                "name": "Indiana Fever",
+                                "price": 160
                             },
                             {
-                                "name": "Phoenix Mercury",
-                                "price": 285
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "betus",
-                "title": "BetUS",
-                "last_update": "2025-09-23T21:56:24Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:24Z",
-                        "outcomes": [
-                            {
-                                "name": "Minnesota Lynx",
-                                "price": -305
-                            },
-                            {
-                                "name": "Phoenix Mercury",
-                                "price": 253
+                                "name": "Las Vegas Aces",
+                                "price": -185
                             }
                         ]
                     }
@@ -178,19 +157,40 @@
             {
                 "key": "betrivers",
                 "title": "BetRivers",
-                "last_update": "2025-09-23T21:56:45Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:45Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Minnesota Lynx",
-                                "price": -360
+                                "name": "Indiana Fever",
+                                "price": 148
                             },
                             {
-                                "name": "Phoenix Mercury",
-                                "price": 260
+                                "name": "Las Vegas Aces",
+                                "price": -190
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-24T16:35:21Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:35:21Z",
+                        "outcomes": [
+                            {
+                                "name": "Indiana Fever",
+                                "price": 163
+                            },
+                            {
+                                "name": "Las Vegas Aces",
+                                "price": -190
                             }
                         ]
                     }
@@ -199,50 +199,29 @@
         ]
     },
     {
-        "id": "b4edd1f9782679f5880c88521f805a83",
+        "id": "f7cac514d2d9c07fae4615e4a3dc6791",
         "sport_key": "basketball_wnba",
         "sport_title": "WNBA",
-        "commence_time": "2025-09-24T01:30:00Z",
-        "home_team": "Las Vegas Aces",
-        "away_team": "Indiana Fever",
+        "commence_time": "2025-09-27T01:30:00Z",
+        "home_team": "Phoenix Mercury",
+        "away_team": "Minnesota Lynx",
         "bookmakers": [
             {
                 "key": "draftkings",
                 "title": "DraftKings",
-                "last_update": "2025-09-23T21:55:39Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:55:39Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 340
+                                "name": "Minnesota Lynx",
+                                "price": -185
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -440
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "fanduel",
-                "title": "FanDuel",
-                "last_update": "2025-09-23T21:56:59Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:59Z",
-                        "outcomes": [
-                            {
-                                "name": "Indiana Fever",
-                                "price": 370
-                            },
-                            {
-                                "name": "Las Vegas Aces",
-                                "price": -520
+                                "name": "Phoenix Mercury",
+                                "price": 154
                             }
                         ]
                     }
@@ -251,40 +230,19 @@
             {
                 "key": "mybookieag",
                 "title": "MyBookie.ag",
-                "last_update": "2025-09-23T21:55:58Z",
+                "last_update": "2025-09-24T16:34:05Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:55:58Z",
+                        "last_update": "2025-09-24T16:34:05Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 343
+                                "name": "Minnesota Lynx",
+                                "price": -204
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -476
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "key": "betonlineag",
-                "title": "BetOnline.ag",
-                "last_update": "2025-09-23T21:56:45Z",
-                "markets": [
-                    {
-                        "key": "h2h",
-                        "last_update": "2025-09-23T21:56:45Z",
-                        "outcomes": [
-                            {
-                                "name": "Indiana Fever",
-                                "price": 344
-                            },
-                            {
-                                "name": "Las Vegas Aces",
-                                "price": -440
+                                "name": "Phoenix Mercury",
+                                "price": 144
                             }
                         ]
                     }
@@ -293,61 +251,61 @@
             {
                 "key": "lowvig",
                 "title": "LowVig.ag",
-                "last_update": "2025-09-23T21:56:21Z",
+                "last_update": "2025-09-24T16:35:54Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:21Z",
+                        "last_update": "2025-09-24T16:35:54Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 344
+                                "name": "Minnesota Lynx",
+                                "price": -185
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -440
+                                "name": "Phoenix Mercury",
+                                "price": 161
                             }
                         ]
                     }
                 ]
             },
             {
-                "key": "betus",
-                "title": "BetUS",
-                "last_update": "2025-09-23T21:56:24Z",
+                "key": "betonlineag",
+                "title": "BetOnline.ag",
+                "last_update": "2025-09-24T16:35:21Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:24Z",
+                        "last_update": "2025-09-24T16:35:21Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 338
+                                "name": "Minnesota Lynx",
+                                "price": -185
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -440
+                                "name": "Phoenix Mercury",
+                                "price": 161
                             }
                         ]
                     }
                 ]
             },
             {
-                "key": "bovada",
-                "title": "Bovada",
-                "last_update": "2025-09-23T21:56:43Z",
+                "key": "fanduel",
+                "title": "FanDuel",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:43Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 320
+                                "name": "Minnesota Lynx",
+                                "price": -184
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -430
+                                "name": "Phoenix Mercury",
+                                "price": 148
                             }
                         ]
                     }
@@ -356,19 +314,40 @@
             {
                 "key": "betmgm",
                 "title": "BetMGM",
-                "last_update": "2025-09-23T21:56:23Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:23Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 340
+                                "name": "Minnesota Lynx",
+                                "price": -190
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -450
+                                "name": "Phoenix Mercury",
+                                "price": 155
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bovada",
+                "title": "Bovada",
+                "last_update": "2025-09-24T16:34:04Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:34:04Z",
+                        "outcomes": [
+                            {
+                                "name": "Minnesota Lynx",
+                                "price": -185
+                            },
+                            {
+                                "name": "Phoenix Mercury",
+                                "price": 160
                             }
                         ]
                     }
@@ -377,19 +356,40 @@
             {
                 "key": "betrivers",
                 "title": "BetRivers",
-                "last_update": "2025-09-23T21:56:45Z",
+                "last_update": "2025-09-24T16:35:56Z",
                 "markets": [
                     {
                         "key": "h2h",
-                        "last_update": "2025-09-23T21:56:45Z",
+                        "last_update": "2025-09-24T16:35:56Z",
                         "outcomes": [
                             {
-                                "name": "Indiana Fever",
-                                "price": 310
+                                "name": "Minnesota Lynx",
+                                "price": -182
                             },
                             {
-                                "name": "Las Vegas Aces",
-                                "price": -435
+                                "name": "Phoenix Mercury",
+                                "price": 143
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "betus",
+                "title": "BetUS",
+                "last_update": "2025-09-24T16:35:21Z",
+                "markets": [
+                    {
+                        "key": "h2h",
+                        "last_update": "2025-09-24T16:35:21Z",
+                        "outcomes": [
+                            {
+                                "name": "Minnesota Lynx",
+                                "price": -185
+                            },
+                            {
+                                "name": "Phoenix Mercury",
+                                "price": 160
                             }
                         ]
                     }
