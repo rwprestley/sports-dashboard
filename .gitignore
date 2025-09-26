@@ -1,3 +1,6 @@
 *.log
 *.gsheet
-text.csv
+test.csv
+test.py
+odds_api_output*.csv
+.streamlit/secrets.toml
