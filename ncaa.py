@@ -2,17 +2,27 @@ import requests
 import pandas as pd
 import numpy as np
 import streamlit as st
-from datetime import datetime, date
-from zoneinfo import ZoneInfo
+from datetime import datetime
 from matplotlib.colors import LinearSegmentedColormap
-import json
 import time
-
 pd.set_option('future.no_silent_downcasting', True)
+
+#======================================================================================================================#
+#  USER VARIABLES - UPDATE AS NEEDED
+#======================================================================================================================#
+sports = ['🏐 Volleyball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball']
+lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'wnba']
+
+API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
+REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
+MARKETS = 'h2h'  # h2h | spreads | totals. Multiple can be specified if comma-delimited
+ODDS_FORMAT = 'american'  # decimal | american
+DATE_FORMAT = 'iso'  # iso | unix
 
 DATA_CACHE_TTL_SECONDS = 30 * 60 # 30 minutes cache for schedule/odds
 LIVE_CACHE_TTL_SECONDS = 60 # 1 minute for live ESPN events
 AUTO_REFRESH_MS_DEFAULT = 10 * 60 * 1000 # 10 minutes for optional auto-refresh in Live mode
+#======================================================================================================================#
 
 # Read in data
 mults = pd.read_csv('mults.csv')
@@ -22,25 +32,6 @@ mlb_rank = pd.read_csv('mlb_rank.csv') # MLB rankings
 wnba_rank = pd.read_csv('wnba_rank.csv') # WNBa rankings
 nfl_rank = pd.read_csv('nfl_rank.csv') # NFL rankings
 tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
-#======================================================================================================================#
-#  USER VARIABLES - UPDATE AS NEEDED
-#======================================================================================================================#
-week = '05' # for NCAAF url
-week_dates = pd.date_range(datetime.today().date(),
-                           date(2025, 9, 28), freq='d') # for NCAA VB urls
-run = 'pre' # whether calculating pre-event or live updates to scoreboard
-vb_level = 'Regular Season'
-fb_level = 'Regular Season'
-mlb_level = 'Regular Season'
-wnba_level = 'Semifinals'
-vb_mult = 4
-fb_mult = 6.5
-mlb_mult = 4
-wnba_mult = 7
-league = 'NCAA'
-league_mlb = 'MLB'
-league_wnba = 'WNBA'
-#======================================================================================================================#
 
 #======================================================================================================================#
 #  FUNCTIONS
@@ -60,13 +51,6 @@ def flatten(obj, parent_key='', sep='_'):
     else:
         items.append((parent_key, obj))
     return dict(items)
-
-
-API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
-REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
-MARKETS = 'h2h'  # h2h | spreads | totals. Multiple can be specified if comma delimited
-ODDS_FORMAT = 'american'  # decimal | american
-DATE_FORMAT = 'iso'  # iso | unix
 
 @st.cache_data(ttl=15*60)
 def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
@@ -211,13 +195,13 @@ def fetch_espn_events(sport, league, day=None):
                 'displayClock': comp.get('status', {}).get('displayClock')
             })
         df = pd.DataFrame(rows)
-        return(df)
+        return df
 
     except Exception as e:
         st.write(f'Failed to fetch ESPN events: {e}')
         return pd.DataFrame()
 
-def process_espn_events(df, sport, league):
+def process_espn_events(df, sport, league, run):
     # Remove duplicates
     df = df.drop_duplicates(subset=['id'])
 
@@ -274,6 +258,40 @@ def process_espn_events(df, sport, league):
         df['Start Time (MT)'] = df['startDate_UTC'].dt.tz_convert('US/Mountain')
         df['Date'] = df['startDate_ET'].dt.date
 
+        # Format score and game clock
+        df['Away Score'] = df['away_team_score'].replace({'': np.nan})
+        df['Home Score'] = df['home_team_score'].replace({'': np.nan})
+        df.loc[df['Away Score'] > df['Home Score'], 'Score'] = (
+                df['Away Score'].astype('Int64').astype(str) + '-' +
+                df['Home Score'].astype('Int64').astype(str) + ' ' + df['away_team_abbrev'])
+        df.loc[df['Away Score'] < df['Home Score'], 'Score'] = (
+                df['Home Score'].astype('Int64').astype(str) + '-' +
+                df['Away Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
+        df.loc[df['Away Score'] == df['Home Score'], 'Score'] = (
+                df['Away Score'].astype('Int64').astype(str) + '-' + df['Home Score'].astype('Int64').astype(str))
+
+        if (league == 'womens-college-volleyball') | (league == 'mlb'):
+            df['Clock'] = ''
+        else:
+            df['Clock'] = df['displayClock']
+
+        # Map game progress to excitement multipliers
+        df['Progress'] = df['status_shortDetail']
+        if sport[2:] == 'Baseball':
+            df['game_per'] = df['period'].map(
+                {1.0: 0.33, 2.0: 0.33, 3.0: 0.33, 4.0: 0.67, 5.0: 0.67, 6.0: 0.67, 7.0: 1,
+                 8.0: 1, 9.0: 1, 10.0: 1.33, 11.0: 1.33, 12.0: 1.33, 13.0: 1.5,
+                 14.0: 1.5, 15.0: 1.5, 16.0: 1.67, 17.0: 1.67, 18.0: 1.67, 19.0: 1.8,
+                 20.0: 1.8, 21.0: 1.8, 22.0: 1.9, 23.0: 1.9, 24.0: 1.9, 25.0: 2,
+                 26.0: 2, 27.0: 2})
+        elif sport[2:] == 'Volleyball':
+            df['game_per'] = df['period'].map({1.0: 0.33, 2.0: 0.5, 3.0: 0.75, 4.0: 1, 5.0: 1.25})
+        else:
+            df['game_per'] = df['Progress'].map({
+                1.0: 0.25, 2.0: 0.5, 3.0: 0.75, 4.0: 1, 5.0: 1.25, 6.0: 1.5,
+                7.0: 1.75, 8.0: 2, 9.0: 2, 10.0: 2, 11.0: 2.25, 12.0: 2.25, 13.0: 2.5, 14.0: 2.5})
+
+
         # Merge with multipliers data
         df['league_stage'] = df['league'] + '_' + df['stage']
         df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
@@ -325,6 +343,50 @@ def process_espn_events(df, sport, league):
             # Filter - only include matchups involving at least one Top 25 team
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
 
+            if run == 'Live':
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.2
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.15
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.05
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.25
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.75
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.1
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.67
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.45
+
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.2
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.15
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 0), 'upset'] = 0.75
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.25
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 1), 'upset'] = 0.67
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.1
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
+                        df['home_team_score'] == 2), 'upset'] = 0.45
+
+                df['Live'] = df['Total']
+                df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
+                                  (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) * 0.6 *
+                              (1 + (df['upset'] - 0.5)))
+
         else:
             # Merge with rank contributions data
             df = pd.merge(df, contrib, how='left', left_on='Rank_away', right_on='Rank')
@@ -338,8 +400,12 @@ def process_espn_events(df, sport, league):
             #     df = pd.merge(df, odds, how='left', left_on='Team (Odds API)_away', right_on='away_team')
             # else:
             #     df = pd.merge(df, odds, how='left', left_on='Team_away', right_on='away_team')
-            df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
-            df['home_odds_pre'] = 1 - df['away_odds_pre']
+            if run == 'Pre-Event':
+                df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
+                df['home_odds_pre'] = 1 - df['away_odds_pre']
+            else: # Live
+                df = df.rename(columns={'h2h_away_avg': 'away_odds_live'})
+                df['home_odds_live'] = 1 - df['away_odds_live']
 
             # Static contributions to rank - calculate pre-event
             df['Contribution_home2'] = df['Contribution_home2'] / 100.0
@@ -352,10 +418,19 @@ def process_espn_events(df, sport, league):
             else:
                 df['bonus'] = df['Bonus_home'] + df['Bonus_away']
 
-            # Dynamic contributions to excitement rank - needed for pre-event calculation
+            # Dynamic contributions to excitement rank - calculated pre-event
             df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
             df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
                            (1 - df['per_diff_pre']))
+
+            if run == 'Live':
+                # Dynamic contributions to excitement rank - needed for live calculation
+                df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
+                df.loc[df['home_odds_pre'] > 0.5, 'upset'] = df['away_odds_live']
+                df.loc[df['home_odds_pre'] <= 0.5, 'upset'] = df['home_odds_live']
+                df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
+                                  (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) *
+                                 (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
 
         if league == 'womens-college-volleyball':
             tv_league = 'CVB'
@@ -370,12 +445,16 @@ def process_espn_events(df, sport, league):
             df = pd.merge(df, tv_data_sport[bcols + ['index']], how='left', on='index')
             df['Broadcast'] = df['broadcaster_1']
 
-        # Output - for use in live data plotting
-        df.to_csv(league + '_pre.csv')
-
         # Sort and simplify output for display
-        df = df.sort_values('Total', ascending=False)
-        show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+        if run == 'Pre-Event':
+            # Output - for use in live data plotting
+            df.to_csv(league + '_pre.csv')
+            show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+        else:
+            # Filter - only in-progress games
+            df = df.loc[df['status_description'] == 'In Progress']
+            show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+
         df = df[show_cols]
 
     else:
@@ -385,15 +464,29 @@ def process_espn_events(df, sport, league):
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
-if run == 'pre':
+col1, col2, col3 = st.columns([1, 2, 1])
+with col1:
+    mode = st.radio('Mode', ['Pre-Event', 'Live'])
+with col2:
+    enable_autorefresh = st.checkbox('Enable auto-refresh (Live mode only)', value=False)
+with col3:
+    if st.button('🔄 Refresh Data Now'):
+        fetch_odds_api.clear()
+        fetch_espn_events.clear()
+        st.rerun()
+
+if enable_autorefresh and mode == 'Live':
+    # Simple auto-reload by setting a query param with timestamp
+    st.experimental_set_query_params(_autorefresh=int(time.time()))
+    st.rerun()
+
+if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
-    sports = ['🏐 Volleyball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball']
-    lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'wnba']
     all_df = pd.DataFrame()
     for i, sport in enumerate(sports):
         print(sport)
         sp_df = fetch_espn_events(sport=sport, league=lgs[i])
-        sp_df = process_espn_events(sp_df, sport=sport, league=lgs[i])
+        sp_df = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
         all_df = pd.concat([all_df, sp_df])
 
     # Sort by pre-event ranking
@@ -411,234 +504,40 @@ if run == 'pre':
                  column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                    format='h:mm a',
                                                                                    timezone='US/Mountain')})
-# end
 
-if run == 'live':
-    vb_df = pd.read_csv('womens-college-volleyball-pre.csv')
-    vb_df['Date1'] = vb_df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y'))
-    vb_df['Time_ET'] = vb_df['Start Time (ET)'].apply(lambda x: pd.to_datetime(x).strftime('%I:%M %p') if pd.notna(x) else '0')
-    vb_df['index'] = (vb_df['Team_away'] + vb_df['Team_home'] +
-                          vb_df['Date1'] +
-                          vb_df['Time_ET'].apply(lambda x: str(int(x[:2])) if pd.notna(x) else '0'))
-    vb_df['Live'] = vb_df['Total']
+if mode == 'Live':
+    # Pull and process pre-event data and update with updated event and odds data
+    all_df = pd.DataFrame()
+    for i, sport in enumerate(sports):
+        print(sport)
+        pre_df = pd.read_csv(lgs[i] + '_pre.csv')
+        sp_df = fetch_espn_events(sport=sport, league=lgs[i])
+        if len(sp_df) > 0:
+            if lgs[i] == 'womens-college-volleyball':
+                live_sp_df = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
+            else:
+                pre_df = pre_df.rename(columns={'id_x': 'id'})
+                pre_df['id'] = pre_df['id'].astype(str)
+                live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre']], on='id',
+                                   suffixes=(None, '_pre'))
+                live_sp_df = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+            all_df = pd.concat([all_df, live_sp_df])
 
-    # Read in live event data from ESPN and merge
-    vb_events = fetch_espn_events(sport='volleyball', league='womens-college-volleyball')
-    vb_events['Start Time (ET)'] = vb_events['startDate'].apply(lambda x: pd.to_datetime(x, utc=True).astimezone(ZoneInfo('US/Eastern')))
-    vb_events['Date'] = vb_events['Start Time (ET)'].apply(lambda x: x.strftime('%m/%d/%Y'))
-    vb_events['Time_ET'] = vb_events['Start Time (ET)'].apply(lambda x: x.strftime('%I:%M %p'))
-    vb_events['index'] = (vb_events['away_team_abbrev'] + vb_events['home_team_abbrev'] +
-                           vb_events['Date'] +
-                           vb_events['Time_ET'].apply(lambda x: str(int(x[:2])) if pd.notna(x) else '0'))
+    if len(all_df) == 0:
+        st.write('No live games at this time')
+    else:
+        # Sort by pre-event ranking
+        all_df = all_df.sort_values('Live', ascending=False)
 
-    vb_df = pd.merge(vb_df, vb_events, how='left', on='index', suffixes=('_1', '_2'))
+        # Set colormap
+        colors = ['dimgray', 'darkgreen']
+        gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
-    # Format score and game clock
-    vb_df['Away Score'] = vb_df['away_team_score'].replace({'': np.nan})
-    vb_df['Home Score'] = vb_df['home_team_score'].replace({'': np.nan})
-    vb_df.loc[vb_df['Away Score'] > vb_df['Home Score'], 'Score'] = (
-            vb_df['Away Score'].astype('Int64').astype(str) + '-' +
-            vb_df['Home Score'].astype('Int64').astype(str) + ' ' + vb_df['away_team_abbrev'])
-    vb_df.loc[vb_df['Away Score'] < vb_df['Home Score'], 'Score'] = (
-            vb_df['Home Score'].astype('Int64').astype(str) + '-' +
-            vb_df['Away Score'].astype('Int64').astype(str) + ' ' + vb_df['home_team_abbrev'])
-    vb_df.loc[vb_df['Away Score'] == vb_df['Home Score'], 'Score'] = (
-            vb_df['Away Score'].astype('Int64').astype(str) + '-' + vb_df['Home Score'].astype('Int64').astype(str))
-    vb_df['Progress'] = vb_df['status_shortDetail']
-    vb_df['Date'] = vb_df['Date_1']
+        st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
+        st.title('Unified Sports — Pre-Event & Live Dashboard')
 
-    # Filter - only in-progress games
-    vb_df = vb_df.loc[vb_df['status_description'] == 'In Progress']
-
-    # Simplify for dashboard display
-    vb_df = vb_df.sort_values('Live', ascending=False)
-    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
-    vb_df = vb_df[show_cols]
-
-#======================================================================================================================#
-#  NCAA FOOTBALL DATA PARSING
-#======================================================================================================================#
-
-# Pre-event rankings
-if run == 'pre':
-    variable = ''
-
-
-elif run == 'live':
-    # Read in data - from pre-event cleaned dataset - and merge with updated odds data
-    startData = pd.read_csv('college-football_pre.csv')
-    fb_df = pd.merge(startData, odds_data, how='left', left_on='Team (Odds API)_away', right_on='away_team')
-    fb_df = fb_df.rename(columns={'h2h_home_avg': 'home_odds'})
-
-    # Convert American odds to fractional percentages
-    # fb_df.loc[fb_df['h2h_home_avg'] > 0, 'away_odds'] = 100 / (fb_df['h2h_home_avg'] + 100)
-    # fb_df.loc[fb_df['h2h_avg'] <= 0, 'away_odds'] = (-fb_df['h2h_avg'] / (-fb_df['h2h_avg'] + 100))
-    fb_df['away_odds'] = 1 - fb_df['home_odds']
-
-    # Format score and game clock
-    fb_df['Away Score'] = fb_df['Away Score'].replace({'': np.nan})
-    fb_df['Home Score'] = fb_df['Home Score'].replace({'': np.nan})
-    fb_df['Score'] = fb_df['Away Score'].astype('Int64').astype(str) + '-' + fb_df['Home Score'].astype(
-        'Int64').astype(str)
-    fb_df.loc[fb_df['Progress'].isnull(), 'Clock'] = ''
-    # fb_df['Clock'] = fb_df['Progress'] + ' ' + fb_df['Clock'].astype(str)
-
-    # Dynamic contributions to excitement rank - needed for live calculation
-    fb_df['per_diff'] = abs(fb_df['home_odds'] - fb_df['away_odds'])
-    fb_df.loc[fb_df['home_odds_pre'] > 0.5, 'upset'] = fb_df['away_odds']
-    fb_df.loc[fb_df['home_odds_pre'] <= 0.5, 'upset'] = fb_df['home_odds']
-    fb_df['game_per'] = fb_df['Progress'].map({'FINAL': 0, '1ST': 0.25, '2ND': 0.5, 'HALF': 0.5, '3RD': 0.75,
-                                                     '4TH': 1, 'OT': 1.25})
-    fb_df['Live'] = (fb_df['League Level Mult'] *
-                        (fb_df['rank_contrib_total'] * fb_df['rank_contrib_diff'] + fb_df['game_per'] *
-                         (1-fb_df['rank_contrib_total'] * fb_df['rank_contrib_diff']) + fb_df['bonus']) *
-                        (1 - fb_df['per_diff']) * (1 + (fb_df['upset'] - 0.5)))
-
-    # Simplify for dashboard display
-    fb_df = fb_df.sort_values('Live', ascending=False)
-    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
-    fb_df = fb_df[show_cols]
-
-#======================================================================================================================#
-#  MLB DATA PARSING
-#======================================================================================================================#
-if run == 'pre':
-    variable = ''
-
-if run == 'live':
-    # Read in data - from pre-event cleaned dataset
-    mlb_df = pd.read_csv('mlb_pre.csv')
-
-    # Pull MLB data from Odds API
-    odds_data_mlb = fetch_odds_api('baseball_mlb')
-
-    # Merge pre-event data with updated odds
-    mlb_df = pd.merge(mlb_df, odds_data_mlb[['id', 'h2h_away_avg']], how='left', on='id', suffixes = (None, '_live'))
-    mlb_df = mlb_df.rename(columns={'h2h_away_avg_live': 'away_odds'})
-    mlb_df['home_odds'] = 1 - mlb_df['away_odds']
-
-    # Read in live event data from ESPN and merge
-    mlb_events = fetch_espn_events(sport='baseball', league='mlb')
-    mlb_events['Start Time (ET)'] = mlb_events['startDate'].apply(lambda x: pd.to_datetime(x, utc=True).astimezone(ZoneInfo('US/Eastern')))
-    mlb_events['Date'] = mlb_events['Start Time (ET)'].apply(lambda x: x.strftime('%m/%d/%Y'))
-    mlb_events['Time_ET'] = mlb_events['Start Time (ET)'].apply(lambda x: x.strftime('%I:%M %p'))
-    mlb_events['index'] = (mlb_events['away_team_displayName'] + mlb_events['home_team_displayName'] +
-                           mlb_events['Date'] +
-                           mlb_events['Time_ET'].apply(lambda x: str(int(x[:2])) if pd.notna(x) else '0'))
-
-    mlb_df = pd.merge(mlb_df, mlb_events, how='left', on='index', suffixes=('_1', '_2'))
-
-    # Filter - only in-progress games
-    mlb_df = mlb_df.loc[mlb_df['status_description'] == 'In Progress']
-
-    # Format score and game clock
-    mlb_df['Away Score'] = mlb_df['away_team_score'].replace({'': np.nan})
-    mlb_df['Home Score'] = mlb_df['home_team_score'].replace({'': np.nan})
-    mlb_df.loc[mlb_df['Away Score'] > mlb_df['Home Score'], 'Score'] = (
-            mlb_df['Away Score'].astype('Int64').astype(str) + '-' +
-            mlb_df['Home Score'].astype('Int64').astype(str) + ' ' + mlb_df['away_team_abbrev'])
-    mlb_df.loc[mlb_df['Away Score'] < mlb_df['Home Score'], 'Score'] = (
-            mlb_df['Home Score'].astype('Int64').astype(str) + '-' +
-            mlb_df['Away Score'].astype('Int64').astype(str) + ' ' + mlb_df['home_team_abbrev'])
-    mlb_df.loc[mlb_df['Away Score'] == mlb_df['Home Score'], 'Score'] = (
-            mlb_df['Away Score'].astype('Int64').astype(str) + '-' + mlb_df['Home Score'].astype('Int64').astype(str))
-    mlb_df['Progress'] = mlb_df['status_shortDetail']
-
-    # Dynamic contributions to excitement rank - needed for live calculation
-    mlb_df['per_diff'] = abs(mlb_df['home_odds'] - mlb_df['away_odds'])
-    mlb_df.loc[mlb_df['h2h_home_avg'] > 0.5, 'upset'] = mlb_df['away_odds']
-    mlb_df.loc[mlb_df['h2h_home_avg'] <= 0.5, 'upset'] = mlb_df['home_odds']
-    mlb_df['game_per'] = mlb_df['period'].map({1.0: 0.33, 2.0: 0.33, 3.0: 0.33, 4.0: 0.67, 5.0: 0.67, 6.0: 0.67, 7.0: 1,
-                                               8.0: 1, 9.0: 1, 10.0: 1.33, 11.0: 1.33, 12.0: 1.33, 13.0: 1.5,
-                                               14.0: 1.5, 15.0: 1.5, 16.0: 1.67, 17.0: 1.67, 18.0: 1.67, 19.0: 1.8,
-                                               20.0: 1.8, 21.0: 1.8, 22.0: 1.9, 23.0: 1.9, 24.0: 1.9, 25.0: 2,
-                                               26.0: 2, 27.0: 2})
-    mlb_df['Live'] = (mlb_df['League Level Mult'] *
-                     (mlb_df['rank_contrib_total'] * mlb_df['rank_contrib_diff'] + mlb_df['game_per'] *
-                      (1 - mlb_df['rank_contrib_total'] * mlb_df['rank_contrib_diff']) + mlb_df['bonus']) *
-                     (1 - mlb_df['per_diff']) * (1 + (mlb_df['upset'] - 0.5)))
-
-    mlb_df = mlb_df.rename(columns=({'Date_2': 'Date'}))
-
-    # Simplify for dashboard display
-    mlb_df = mlb_df.sort_values('Live', ascending=False)
-    show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
-    mlb_df = mlb_df[show_cols]
-
-#======================================================================================================================#
-#  WNBA DATA PARSING
-#======================================================================================================================#
-if run == 'pre':
-    variable = ''
-
-#======================================================================================================================#
-#  MERGING SPORT DATA AND DASHBOARD DISPLAY
-#======================================================================================================================#
-
-
-# Filter out non-nationally televised games
-# wnba_df = wnba_df.loc[~wnba_df['Broadcast'].isnull()]
-
-# Filter out non-nationally televised games (except for Brewers games) for display
-# odds_data_mlb = odds_data_mlb.loc[(odds_data_mlb['Game'].str.contains('Brewers')) |
-#                                   (~odds_data_mlb['Broadcast'].isnull()) & (odds_data_mlb['Broadcast'] != 'MLB.tv')]
-
-col1, col2, col3 = st.columns([1, 2, 1])
-with col1:
-    mode = st.radio('Mode', ['Pre-Event', 'Live'])
-with col2:
-    enable_autorefresh = st.checkbox('Enable auto-refresh (Live mode only)', value=False)
-with col3:
-    if st.button('🔄 Refresh Data Now'):
-        fetch_odds_api.clear()
-        fetch_espn_events.clear()
-        # fetch_ncaa_for_dates.clear()
-        # fetch_ncaa_football.clear()
-        # fetch_smwatch_broadcasts.clear()
-        st.rerun()
-
-if enable_autorefresh and mode == 'Live':
-    # Simple auto-reload by setting a query param with timestamp
-    st.experimental_set_query_params(_autorefresh=int(time.time()))
-    st.rerun()
-
-
-# Concatenate volleyball and football games data and sort
-if run == 'pre':
-    variable = ''
-    #     games_df = pd.concat([fb_df, vb_week_df, odds_data_mlb, wnba_df])
-    #     print(games_df[['Game', 'Start Time (MT)']])
-    #     games_df = games_df.sort_values('Total', ascending=False)
-    #
-    #     # Create ability to show matches by day
-    #     games_df['Date'] = pd.to_datetime(games_df['Date'], format='mixed').dt.date
-    #     available_dates = sorted([d for d in games_df["Date"].dropna().unique()])
-    #     default_date = date.today()
-    #     if not available_dates:
-    #         st.warning("No dates found in the data.")
-    #     else:
-    #         default_date = min(max(datetime.now().date(), available_dates[0]), available_dates[-1])
-    #         selected_date = st.date_input(
-    #             "Select a date:",
-    #             value=default_date,
-    #             min_value=min(available_dates),
-    #             max_value=max(available_dates)
-    #         )
-    #
-    #         filtered_df = games_df[games_df["Date"] == selected_date]
-    #
-    #         if filtered_df.empty:
-    #             st.info(f"No matches scheduled for {selected_date}.")
-    #         else:
-
-if run == 'live':
-    games_df = pd.concat([vb_df, fb_df, mlb_df])
-    games_df['Date'] = pd.to_datetime(games_df['Date'], format='mixed').dt.date
-    games_df = games_df.loc[games_df['Date'] == datetime.today().date()]
-    games_df = games_df.sort_values('Live', ascending=False)
-
-    styled = games_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
-    st.dataframe(styled, width='stretch',
-                 column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-                                                                                   format='h:mm a',
-                                                                                   timezone='US/Mountain')})
+        styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+        st.dataframe(styled, width='stretch',
+                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+                                                                                       format='h:mm a',
+                                                                                       timezone='US/Mountain')})
