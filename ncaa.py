@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import time
 pd.set_option('future.no_silent_downcasting', True)
@@ -126,8 +127,8 @@ def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
     if not odds_json:
         return pd.DataFrame()
     # Check the usage quota
-    print('Remaining requests', r.headers['x-requests-remaining'])
-    print('Used requests', r.headers['x-requests-used'])
+    st.write('Remaining requests', r.headers['x-requests-remaining'])
+    st.write('Used requests', r.headers['x-requests-used'])
     df = flatten_odds(odds_json)
     away_prices = [col for col in df.columns if col[-10:] == 'away_price']
     if away_prices:
@@ -149,7 +150,7 @@ def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, day=None):
-    day = day or datetime.today().strftime('%Y%m%d')
+    day = day or datetime.now(ZoneInfo('US/Mountain')).strftime('%Y%m%d')
     sport_parse = sport[2:].lower()
     url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={day}'
     try:
@@ -285,11 +286,11 @@ def process_espn_events(df, sport, league, run):
                  20.0: 1.8, 21.0: 1.8, 22.0: 1.9, 23.0: 1.9, 24.0: 1.9, 25.0: 2,
                  26.0: 2, 27.0: 2})
         elif sport[2:] == 'Volleyball':
-            df['game_per'] = df['period'].map({1.0: 0.33, 2.0: 0.5, 3.0: 0.75, 4.0: 1, 5.0: 1.25})
+            df['game_per'] = df['period'].map({1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25})
         else:
             df['game_per'] = df['Progress'].map({
-                1.0: 0.25, 2.0: 0.5, 3.0: 0.75, 4.0: 1, 5.0: 1.25, 6.0: 1.5,
-                7.0: 1.75, 8.0: 2, 9.0: 2, 10.0: 2, 11.0: 2.25, 12.0: 2.25, 13.0: 2.5, 14.0: 2.5})
+                1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25, 6: 1.5,
+                7: 1.75, 8: 2, 9: 2, 10: 2, 11: 2.25, 12: 2.25, 13: 2.5, 14: 2.5})
 
 
         # Merge with multipliers data
