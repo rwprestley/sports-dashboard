@@ -6,6 +6,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import time
+
+from pandas import DataFrame
+
 pd.set_option('future.no_silent_downcasting', True)
 
 #======================================================================================================================#
@@ -54,7 +57,7 @@ def flatten(obj, parent_key='', sep='_'):
     return dict(items)
 
 @st.cache_data(ttl=15*60)
-def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
+def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
         st.warning('Odds API key not found in .streamlit/secrets.toml')
         return pd.DataFrame()
@@ -69,7 +72,7 @@ def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
     key = sport_key + '_' + league_key
     print(key)
 
-    def flatten_odds(api_data: list) -> pd.DataFrame:
+    def flatten_odds(api_data: list):
         rows = []
 
         for game in api_data:
@@ -126,9 +129,7 @@ def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
     odds_json = r.json()
     if not odds_json:
         return pd.DataFrame()
-    # Check the usage quota
-    st.write('Remaining requests', r.headers['x-requests-remaining'])
-    st.write('Used requests', r.headers['x-requests-used'])
+
     df = flatten_odds(odds_json)
     away_prices = [col for col in df.columns if col[-10:] == 'away_price']
     if away_prices:
@@ -146,7 +147,12 @@ def fetch_odds_api(sport: str, league: str) -> pd.DataFrame:
         lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
                    df['commence_time_ET'].apply(lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2]))))
     df.to_csv('odds_api_output_' + key + '.csv')
-    return df
+
+    # Format headers to note rate limit progress
+    r_remain = r.headers['x-requests-remaining']
+    r_used = r.headers['x-requests-used']
+
+    return df, r_remain, r_used
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, day=None):
@@ -206,6 +212,8 @@ def process_espn_events(df, sport, league, run):
     # Remove duplicates
     df = df.drop_duplicates(subset=['id'])
 
+    r_rem = []
+    r_use = []
     if len(df) > 0:
         # Clean top-25 ranking data
         df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
@@ -288,10 +296,9 @@ def process_espn_events(df, sport, league, run):
         elif sport[2:] == 'Volleyball':
             df['game_per'] = df['period'].map({1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25})
         else:
-            df['game_per'] = df['Progress'].map({
+            df['game_per'] = df['period'].map({
                 1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25, 6: 1.5,
                 7: 1.75, 8: 2, 9: 2, 10: 2, 11: 2.25, 12: 2.25, 13: 2.5, 14: 2.5})
-
 
         # Merge with multipliers data
         df['league_stage'] = df['league'] + '_' + df['stage']
@@ -345,45 +352,44 @@ def process_espn_events(df, sport, league, run):
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
 
             if run == 'Live':
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.2
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.15
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.05
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.25
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.75
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.1
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.67
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.45
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.2
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.15
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.05
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.25
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.75
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.1
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.67
+                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.45
 
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.2
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.15
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 0), 'upset'] = 0.75
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.25
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 0) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 1), 'upset'] = 0.67
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 1) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.1
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == 2) & (
-                        df['home_team_score'] == 2), 'upset'] = 0.45
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.2
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.15
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '0'), 'upset'] = 0.75
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.25
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.33
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '1'), 'upset'] = 0.67
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.1
+                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
+                        df['home_team_score'] == '2'), 'upset'] = 0.45
 
-                df['Live'] = df['Total']
                 df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
                                   (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) * 0.6 *
                               (1 + (df['upset'] - 0.5)))
@@ -395,7 +401,9 @@ def process_espn_events(df, sport, league, run):
                              suffixes=('_away2', '_home2'))
 
             # Pull odds data (from Odds API) and merge
-            odds = fetch_odds_api(sport=sport, league=lgs[i])
+            odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
+            r_rem.append(rem)
+            r_use.append(use)
             df = pd.merge(df, odds, how='left', on='index2')
             # if 'college' in league:
             #     df = pd.merge(df, odds, how='left', left_on='Team (Odds API)_away', right_on='away_team')
@@ -461,7 +469,7 @@ def process_espn_events(df, sport, league, run):
     else:
         df = pd.DataFrame()
 
-    return df
+    return df, r_rem, r_use
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
@@ -481,13 +489,14 @@ if enable_autorefresh and mode == 'Live':
     st.experimental_set_query_params(_autorefresh=int(time.time()))
     st.rerun()
 
+mode = 'Live'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
     for i, sport in enumerate(sports):
         print(sport)
         sp_df = fetch_espn_events(sport=sport, league=lgs[i])
-        sp_df = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
+        sp_df, remaining, used = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
         all_df = pd.concat([all_df, sp_df])
 
     # Sort by pre-event ranking
@@ -505,6 +514,9 @@ if mode == 'Pre-Event':
                  column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                    format='h:mm a',
                                                                                    timezone='US/Mountain')})
+    # Check the usage quota
+    st.write('Remaining requests', min(remaining))
+    st.write('Used requests', max(used))
 
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
@@ -515,13 +527,13 @@ if mode == 'Live':
         sp_df = fetch_espn_events(sport=sport, league=lgs[i])
         if len(sp_df) > 0:
             if lgs[i] == 'womens-college-volleyball':
-                live_sp_df = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
+                live_sp_df, remaining, used = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
             else:
                 pre_df = pre_df.rename(columns={'id_x': 'id'})
                 pre_df['id'] = pre_df['id'].astype(str)
                 live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre']], on='id',
                                    suffixes=(None, '_pre'))
-                live_sp_df = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+                live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
             all_df = pd.concat([all_df, live_sp_df])
 
     if len(all_df) == 0:
@@ -542,3 +554,7 @@ if mode == 'Live':
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain')})
+
+        # Check the usage quota
+        st.write('Remaining requests', min(remaining))
+        st.write('Used requests', max(used))
