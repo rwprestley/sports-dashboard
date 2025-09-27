@@ -491,7 +491,7 @@ if enable_autorefresh and mode == 'Live':
     st.experimental_set_query_params(_autorefresh=int(time.time()))
     st.rerun()
 
-mode = 'Pre-Event'
+# mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
