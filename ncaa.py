@@ -144,8 +144,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
     df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
     df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
-        lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                   df['commence_time_ET'].apply(lambda x: str(int(pd.to_datetime(x).round('h').strftime('%I:%M %p')[:2]))))
+        lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     df.to_csv('odds_api_output_' + key + '.csv')
 
     # Format headers to note rate limit progress
@@ -307,35 +306,24 @@ def process_espn_events(df, sport, league, run):
         df['league_stage'] = df['league'] + '_' + df['stage']
         df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
-        # Create index to merge broadcast data
+        # Create index to merge broadcast and odds data
         if league == 'mlb':
             df['index'] = (df['Team2_away'] + df['Team2_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                           df['startDate_ET'].apply(
-                               lambda x: str(int(x.strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = (df['Team_away'] + df['Team_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                           df['startDate_ET'].apply(
-                               lambda x: str(int(x.round('h').strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         elif 'college' in league:
             df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                           df['startDate_ET'].apply(
-                                  lambda x: str(int(x.strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                           df['startDate_ET'].apply(
-                               lambda x: str(int(x.round('h').strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) + df['startDate_ET'].apply(
                                     lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
             df['index2'] = (df['Team_away'] + df['Team_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                            df['startDate_ET'].apply(
-                                    lambda x: str(int(pd.to_datetime(x).round('h').strftime('%I:%M %p')[:2]))
-                                    if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
         if league == 'womens-college-volleyball':
             # Merge with Massey VB ranking data
@@ -412,6 +400,9 @@ def process_espn_events(df, sport, league, run):
             r_rem.append(rem)
             r_use.append(use)
             df = pd.merge(df, odds, how='left', on='index2')
+            df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
+            df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+
             # if 'college' in league:
             #     df = pd.merge(df, odds, how='left', left_on='Team (Odds API)_away', right_on='away_team')
             # else:
