@@ -145,7 +145,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
     df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
         lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
-                   df['commence_time_ET'].apply(lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2]))))
+                   df['commence_time_ET'].apply(lambda x: str(int(pd.to_datetime(x).round('h').strftime('%I:%M %p')[:2]))))
     df.to_csv('odds_api_output_' + key + '.csv')
 
     # Format headers to note rate limit progress
@@ -270,14 +270,17 @@ def process_espn_events(df, sport, league, run):
         # Format score and game clock
         df['Away Score'] = df['away_team_score'].replace({'': np.nan})
         df['Home Score'] = df['home_team_score'].replace({'': np.nan})
-        df.loc[df['Away Score'] > df['Home Score'], 'Score'] = (
-                df['Away Score'].astype('Int64').astype(str) + '-' +
-                df['Home Score'].astype('Int64').astype(str) + ' ' + df['away_team_abbrev'])
-        df.loc[df['Away Score'] < df['Home Score'], 'Score'] = (
-                df['Home Score'].astype('Int64').astype(str) + '-' +
-                df['Away Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
-        df.loc[df['Away Score'] == df['Home Score'], 'Score'] = (
-                df['Away Score'].astype('Int64').astype(str) + '-' + df['Home Score'].astype('Int64').astype(str))
+        df['Score'] = (df['away_team_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
+                       df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
+
+        # df.loc[df['Away Score'] > df['Home Score'], 'Score'] = (
+        #         df['Away Score'].astype('Int64').astype(str) + '-' +
+        #         df['Home Score'].astype('Int64').astype(str) + ' ' + df['away_team_abbrev'])
+        # df.loc[df['Away Score'] < df['Home Score'], 'Score'] = (
+        #         df['Home Score'].astype('Int64').astype(str) + '-' +
+        #         df['Away Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
+        # df.loc[df['Away Score'] == df['Home Score'], 'Score'] = (
+        #         df['Away Score'].astype('Int64').astype(str) + '-' + df['Home Score'].astype('Int64').astype(str))
 
         if (league == 'womens-college-volleyball') | (league == 'mlb'):
             df['Clock'] = ''
@@ -313,7 +316,7 @@ def process_espn_events(df, sport, league, run):
             df['index2'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
                            df['startDate_ET'].apply(
-                               lambda x: str(int(x.strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                               lambda x: str(int(x.round('h').strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
         elif 'college' in league:
             df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
@@ -322,13 +325,17 @@ def process_espn_events(df, sport, league, run):
             df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
                            df['startDate_ET'].apply(
-                               lambda x: str(int(x.strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                               lambda x: str(int(x.round('h').strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
 
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) + df['startDate_ET'].apply(
                                     lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
-            df['index2'] = df['index']
+            df['index2'] = (df['Team_away'] + df['Team_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) +
+                            df['startDate_ET'].apply(
+                                    lambda x: str(int(pd.to_datetime(x).round('h').strftime('%I:%M %p')[:2]))
+                                    if pd.notna(x) else '0'))
 
         if league == 'womens-college-volleyball':
             # Merge with Massey VB ranking data
@@ -462,7 +469,7 @@ def process_espn_events(df, sport, league, run):
         else:
             # Filter - only in-progress games
             df = df.loc[df['status_description'] == 'In Progress']
-            show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+            show_cols = ['Sport', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
 
         df = df[show_cols]
 
@@ -491,6 +498,7 @@ if enable_autorefresh and mode == 'Live':
     st.experimental_set_query_params(_autorefresh=int(time.time()))
     st.rerun()
 
+# mode = 'Live'
 # mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
@@ -504,6 +512,9 @@ if mode == 'Pre-Event':
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
 
+    # Format Total column
+    all_df['Total'] = all_df['Total'].round(2)
+
     # Set colormap
     colors = ['dimgray', 'darkgreen']
     gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
@@ -515,7 +526,9 @@ if mode == 'Pre-Event':
     st.dataframe(styled, width='stretch',
                  column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                    format='h:mm a',
-                                                                                   timezone='US/Mountain')})
+                                                                                   timezone='US/Mountain'),
+                                'Total': st.column_config.NumberColumn('Live', format='%.2f')})
+
     # Check the usage quota
     print(remaining)
     print(used)
@@ -559,7 +572,9 @@ if mode == 'Live':
         st.dataframe(styled, width='stretch',
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
-                                                                                       timezone='US/Mountain')})
+                                                                                       timezone='US/Mountain'),
+                                    'Total': st.column_config.NumberColumn('Total', format='%.2f'),
+                                    'Live': st.column_config.NumberColumn('Live', format='%.2f')})
 
         # Check the usage quota
         if len(remaining) > -1:
