@@ -491,7 +491,7 @@ if enable_autorefresh and mode == 'Live':
     st.experimental_set_query_params(_autorefresh=int(time.time()))
     st.rerun()
 
-mode = 'Live'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
@@ -517,8 +517,12 @@ if mode == 'Pre-Event':
                                                                                    format='h:mm a',
                                                                                    timezone='US/Mountain')})
     # Check the usage quota
-    st.write('Remaining requests', min(remaining))
-    st.write('Used requests', max(used))
+    print(remaining)
+    print(used)
+    if len(remaining) > -1:
+        st.write('Remaining requests', min(remaining))
+    if len(used) > -1:
+        st.write('Used requests', max(used))
 
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
@@ -558,5 +562,7 @@ if mode == 'Live':
                                                                                        timezone='US/Mountain')})
 
         # Check the usage quota
-        st.write('Remaining requests', min(remaining))
-        st.write('Used requests', max(used))
+        if len(remaining) > -1:
+            st.write('Remaining requests', min(remaining))
+        if len(used) > -1:
+            st.write('Used requests', max(used))
