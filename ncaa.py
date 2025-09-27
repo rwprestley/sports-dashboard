@@ -56,7 +56,7 @@ def flatten(obj, parent_key='', sep='_'):
         items.append((parent_key, obj))
     return dict(items)
 
-@st.cache_data(ttl=15*60)
+@st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
         st.warning('Odds API key not found in .streamlit/secrets.toml')
@@ -479,10 +479,12 @@ with col1:
 with col2:
     enable_autorefresh = st.checkbox('Enable auto-refresh (Live mode only)', value=False)
 with col3:
-    if st.button('🔄 Refresh Data Now'):
-        fetch_odds_api.clear()
+    if st.button('🔄 Refresh Game Data'):
         fetch_espn_events.clear()
         st.rerun()
+
+    if st.button('🔄 Refresh Odds Data'):
+        fetch_odds_api.clear()
 
 if enable_autorefresh and mode == 'Live':
     # Simple auto-reload by setting a query param with timestamp
