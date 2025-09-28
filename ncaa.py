@@ -537,13 +537,14 @@ if mode == 'Live':
     for i, sport in enumerate(sports):
         print(sport)
         pre_df = pd.read_csv(lgs[i] + '_pre.csv')
+        pre_df = pre_df.rename(columns={'id_x': 'id'})
+        pre_df['id'] = pre_df['id'].astype(str)
         sp_df = fetch_espn_events(sport=sport, league=lgs[i])
         if len(sp_df) > 0:
             if lgs[i] == 'womens-college-volleyball':
-                live_sp_df, remaining, used = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
+                live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
+                live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
             else:
-                pre_df = pre_df.rename(columns={'id_x': 'id'})
-                pre_df['id'] = pre_df['id'].astype(str)
                 live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']], on='id',
                                    suffixes=(None, '_pre'))
                 live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
