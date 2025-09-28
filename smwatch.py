@@ -177,7 +177,7 @@ df = df.join(df.pop('broadcasts').apply(pd.Series).rename(
     columns=lambda x: f"broadcaster_{x+1}"
 ))
 df['Date1'] = datetime.today().strftime('%m/%d/%Y')
-df['index'] = (df['team1_name'] + df['team2_name'] + df['Date1'] +
-                    df['time'].apply(lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2]))))
+df['sm_time'] = df['time'].apply(lambda x: pd.to_datetime(x)).dt.tz_localize('US/Eastern')
+df['index'] = (df['team1_name'] + df['team2_name'] + df['Date1'])
 print(df)
 df.to_csv('broadcast_data.csv')

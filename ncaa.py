@@ -320,8 +320,7 @@ def process_espn_events(df, sport, league, run):
 
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')) + df['startDate_ET'].apply(
-                                    lambda x: str(int(pd.to_datetime(x).strftime('%I:%M %p')[:2])) if pd.notna(x) else '0'))
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
@@ -341,7 +340,9 @@ def process_espn_events(df, sport, league, run):
             df['rank_contrib_total'] = df['Contribution_home3'] + df['Contribution_away3']
             df['rank_contrib_diff'] = 1 - abs(df['Contribution_home3'] - df['Contribution_away3'])
             df['bonus'] = df['like_dislike_vb_home'] + df['like_dislike_vb_away']
-            df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
+
+            if run == 'Pre-Event':
+                df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
 
             # Filter - only include matchups involving at least one Top 25 team
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
@@ -425,10 +426,12 @@ def process_espn_events(df, sport, league, run):
             else:
                 df['bonus'] = df['Bonus_home'] + df['Bonus_away']
 
-            # Dynamic contributions to excitement rank - calculated pre-event
-            df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
-            df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
-                           (1 - df['per_diff_pre']))
+
+            if run == 'Pre-Event':
+                # Dynamic contributions to excitement rank - calculated pre-event
+                df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
+                df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                               (1 - df['per_diff_pre']))
 
             if run == 'Live':
                 # Dynamic contributions to excitement rank - needed for live calculation
@@ -447,9 +450,12 @@ def process_espn_events(df, sport, league, run):
             tv_league = df['league'][0]
         # Merge with TV data to pull in broadcast data
         tv_data_sport = tv_data.loc[tv_data['league'] == tv_league]
+        tv_data_sport['sm_time'] = pd.to_datetime(tv_data_sport['sm_time'], errors='coerce')
         bcols = [col for col in tv_data_sport if col.startswith('broadcaster')]
         if len(tv_data_sport) > 0:
-            df = pd.merge(df, tv_data_sport[bcols + ['index']], how='left', on='index')
+            df = pd.merge(df, tv_data_sport[bcols + ['index', 'sm_time']], how='left', on='index')
+            df['time_diff2'] = (df['sm_time'] - df['startDate_ET']).abs()
+            df = df.sort_values('time_diff2').groupby('index').first().reset_index()
             df['Broadcast'] = df['broadcaster_1']
 
         # Sort and simplify output for display
@@ -490,7 +496,7 @@ if enable_autorefresh and mode == 'Live':
     st.rerun()
 
 # mode = 'Live'
-# mode = 'Pre-Event'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
@@ -502,9 +508,6 @@ if mode == 'Pre-Event':
 
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
-
-    # Format Total column
-    all_df['Total'] = all_df['Total'].round(2)
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
@@ -541,7 +544,7 @@ if mode == 'Live':
             else:
                 pre_df = pre_df.rename(columns={'id_x': 'id'})
                 pre_df['id'] = pre_df['id'].astype(str)
-                live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre']], on='id',
+                live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']], on='id',
                                    suffixes=(None, '_pre'))
                 live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
             all_df = pd.concat([all_df, live_sp_df])
