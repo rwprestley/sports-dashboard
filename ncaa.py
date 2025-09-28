@@ -170,36 +170,74 @@ def fetch_espn_events(sport, league, day=None):
             comp = event.get('competitions', [None])[0]
             if not comp:
                 continue
-            # extract teams - ESPN competitor ordering can vary; find by home/away
-            comps = comp.get('competitors', [])
-            home = None
-            away = None
-            for c in comps:
-                if c.get('homeAway') == 'home':
-                    home = c
-                elif c.get('homeAway') == 'away':
-                    away = c
-            def team_name(c):
-                return c.get('team', {}).get('displayName') if c else None
-            rows.append({
+
+            row = {
                 'id': event.get('id'),
+                'startDate': comp.get('startDate'),
                 'Sport': sport,
                 'league': league1,
                 'stage': comp.get('type', {}).get('abbreviation'),
-                'startDate': comp.get('startDate'),
-                'home_team_displayName': team_name(home),
-                'away_team_displayName': team_name(away),
-                'home_team_abbrev': home.get('team', {}).get('abbreviation'),
-                'away_team_abbrev': away.get('team', {}).get('abbreviation'),
-                'home_team_score': home.get('score') if home else None,
-                'away_team_score': away.get('score') if away else None,
-                'home_team_rank': home.get('curatedRank', {}).get('current'),
-                'away_team_rank': away.get('curatedRank', {}).get('current'),
                 'status_description': comp.get('status', {}).get('type', {}).get('description'),
                 'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
                 'period': comp.get('status', {}).get('period'),
                 'displayClock': comp.get('status', {}).get('displayClock')
-            })
+                }
+
+            for competitor in comp.get('competitors', []):
+                home_away = competitor.get('homeAway')
+                team_name = competitor.get('team', {}).get('displayName')
+                team_abbrev = competitor.get('team', {}).get('abbreviation')
+                team_rank = competitor.get('curatedRank', {}).get('current')
+                score = competitor.get('score')
+
+                row[f'{home_away}_team_displayName'] = team_name
+                row[f'{home_away}_team_abbrev'] = team_abbrev
+                row[f'{home_away}_team_rank'] = team_rank
+                row[f'{home_away}_team_score'] = score
+
+                linescores = competitor.get('linescores', [])
+                for ls in linescores:
+                    period = ls.get('period')
+                    val = ls.get('value')
+                    row[f'period{period}_{home_away}_score'] = val
+
+                rows.append(row)
+            #
+            #
+            #
+            #
+            # # extract teams - ESPN competitor ordering can vary; find by home/away
+            # comps = comp.get('competitors', [])
+            # home = None
+            # away = None
+            # for c in comps:
+            #     if c.get('homeAway') == 'home':
+            #         home = c
+            #     elif c.get('homeAway') == 'away':
+            #         away = c
+            # def team_name(c):
+            #     return c.get('team', {}).get('displayName') if c else None
+            #
+            # rows.append({
+            #     'id': event.get('id'),
+            #     'Sport': sport,
+            #     'league': league1,
+            #     'stage': comp.get('type', {}).get('abbreviation'),
+            #     'startDate': comp.get('startDate'),
+            #     'home_team_displayName': team_name(home),
+            #     'away_team_displayName': team_name(away),
+            #     'home_team_abbrev': home.get('team', {}).get('abbreviation'),
+            #     'away_team_abbrev': away.get('team', {}).get('abbreviation'),
+            #     'home_team_score': home.get('score') if home else None,
+            #     'away_team_score': away.get('score') if away else None,
+            #     'home_team_rank': home.get('curatedRank', {}).get('current'),
+            #     'away_team_rank': away.get('curatedRank', {}).get('current'),
+            #     'status_description': comp.get('status', {}).get('type', {}).get('description'),
+            #     'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
+            #     'status_'
+            #     'period': comp.get('status', {}).get('period'),
+            #     'displayClock': comp.get('status', {}).get('displayClock')
+            # })
         df = pd.DataFrame(rows)
         return df
 
@@ -333,6 +371,44 @@ def process_espn_events(df, sport, league, run):
             # Merge with rank contribution data
             df = pd.merge(df, contrib, how='left', left_on='Rank_away2', right_on='Rank')
             df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
+
+            # Include set scores in score output
+            df.loc[df['period'] == 5, 'Score2'] = (df['Score'] + ' (' +
+                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period3_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period4_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period4_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period5_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period5_home_score'].astype('Int64').astype(str) + ')')
+            df.loc[df['period'] == 4, 'Score2'] = (df['Score'] + ' (' +
+                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period3_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period4_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period4_home_score'].astype('Int64').astype(str) + ')')
+            df.loc[df['period'] == 3, 'Score2'] = (df['Score'] + ' (' +
+                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period3_home_score'].astype('Int64').astype(str) + ')')
+            df.loc[df['period'] == 2, 'Score2'] = (df['Score'] + ' (' +
+                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period2_home_score'].astype('Int64').astype(str) + ')')
+            df.loc[df['period'] == 1, 'Score2'] = (df['Score'] + ' (' +
+                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                   df['period1_home_score'].astype('Int64').astype(str) + ')')
+            df['Score'] = df['Score2']
 
             # Calculate excitement ranking
             df['Contribution_home3'] = df['Contribution_home3'] / 100.0
