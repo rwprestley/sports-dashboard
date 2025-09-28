@@ -541,7 +541,7 @@ def process_espn_events(df, sport, league, run):
             show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             # Filter - only in-progress games
-            df = df.loc[df['status_description'] == 'In Progress']
+            df = df.loc[(df['status_description'] != 'Scheduled') & (df['status_description'] != 'Final')]
             show_cols = ['Sport', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
 
         df = df[show_cols]
