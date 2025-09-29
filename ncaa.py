@@ -148,8 +148,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     df.to_csv('odds_api_output_' + key + '.csv')
 
     # Format headers to note rate limit progress
-    r_remain = r.headers['x-requests-remaining']
-    r_used = r.headers['x-requests-used']
+    r_remain = float(r.headers['x-requests-remaining'])
+    r_used = float(r.headers['x-requests-used'])
+
+    print(r_remain)
 
     return df, r_remain, r_used
 
@@ -249,8 +251,6 @@ def process_espn_events(df, sport, league, run):
     # Remove duplicates
     df = df.drop_duplicates(subset=['id'])
 
-    r_rem = []
-    r_use = []
     if len(df) > 0:
         # Clean top-25 ranking data
         df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
@@ -430,6 +430,9 @@ def process_espn_events(df, sport, league, run):
             # Filter - only include matchups involving at least one Top 25 team
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
 
+            rem = np.nan
+            use = np.nan
+
             if run == 'Live':
                 df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
                         df['home_team_score'] == '0'), 'upset'] = 0.2
@@ -481,8 +484,6 @@ def process_espn_events(df, sport, league, run):
 
             # Pull odds data (from Odds API) and merge
             odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
-            r_rem.append(rem)
-            r_use.append(use)
             df = pd.merge(df, odds, how='left', on='index2')
             df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
             df = df.sort_values('time_diff').groupby('index2').first().reset_index()
@@ -555,8 +556,10 @@ def process_espn_events(df, sport, league, run):
 
     else:
         df = pd.DataFrame()
+        rem = np.nan
+        use = np.nan
 
-    return df, r_rem, r_use
+    return df, rem, use
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
@@ -579,15 +582,19 @@ if enable_autorefresh and mode == 'Live':
     st.rerun()
 
 # mode = 'Live'
-# mode = 'Pre-Event'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
+    remaining = []
+    used = []
     for i, sport in enumerate(sports):
         print(sport)
         sp_df = fetch_espn_events(sport=sport, league=lgs[i])
-        sp_df, remaining, used = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
+        sp_df, rem_sp, used_sp = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
         all_df = pd.concat([all_df, sp_df])
+        remaining.append(rem_sp)
+        used.append(used_sp)
 
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
@@ -607,16 +614,14 @@ if mode == 'Pre-Event':
                                 'Total': st.column_config.NumberColumn('Live', format='%.2f')})
 
     # Check the usage quota
-    print(remaining)
-    print(used)
-    if len(remaining) > -1:
-        st.write('Remaining requests', min(remaining))
-    if len(used) > -1:
-        st.write('Used requests', max(used))
+    st.write('Remaining requests', str(min(remaining)))
+    st.write('Used requests', str(max(used)))
 
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
+    remaining = []
+    used = []
     for i, sport in enumerate(sports):
         print(sport)
         pre_df = pd.read_csv(lgs[i] + '_pre.csv')
@@ -626,12 +631,14 @@ if mode == 'Live':
         if len(sp_df) > 0:
             if lgs[i] == 'womens-college-volleyball':
                 live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
-                live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+                live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
             else:
                 live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']], on='id',
                                    suffixes=(None, '_pre'))
-                live_sp_df, remaining, used = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+                live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
             all_df = pd.concat([all_df, live_sp_df])
+            remaining.append(rem_sp)
+            used.append(used_sp)
 
     if len(all_df) == 0:
         st.write('No live games at this time')
@@ -655,7 +662,5 @@ if mode == 'Live':
                                     'Live': st.column_config.NumberColumn('Live', format='%.2f')})
 
         # Check the usage quota
-        if len(remaining) > -1:
-            st.write('Remaining requests', min(remaining))
-        if len(used) > -1:
-            st.write('Used requests', max(used))
+        st.write('Remaining requests', str(min(remaining)))
+        st.write('Used requests', str(max(used)))
