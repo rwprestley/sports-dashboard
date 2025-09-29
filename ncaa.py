@@ -373,41 +373,48 @@ def process_espn_events(df, sport, league, run):
             df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
 
             # Include set scores in score output
-            df.loc[df['period'] == 5, 'Score2'] = (df['Score'] + ' (' +
-                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period3_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period4_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period4_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period5_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period5_home_score'].astype('Int64').astype(str) + ')')
-            df.loc[df['period'] == 4, 'Score2'] = (df['Score'] + ' (' +
-                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period3_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period4_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period4_home_score'].astype('Int64').astype(str) + ')')
-            df.loc[df['period'] == 3, 'Score2'] = (df['Score'] + ' (' +
-                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period3_home_score'].astype('Int64').astype(str) + ')')
-            df.loc[df['period'] == 2, 'Score2'] = (df['Score'] + ' (' +
-                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                   df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period2_home_score'].astype('Int64').astype(str) + ')')
-            df.loc[df['period'] == 1, 'Score2'] = (df['Score'] + ' (' +
-                                                   df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                   df['period1_home_score'].astype('Int64').astype(str) + ')')
+            if 'period5_home_score' in df.columns:
+                df.loc[df['period'] == 5, 'Score2'] = (df['Score'] + ' (' +
+                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period3_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period4_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period4_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period5_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period5_home_score'].astype('Int64').astype(str) + ')')
+            elif 'period4_home_score' in df.columns:
+                df.loc[df['period'] == 4, 'Score2'] = (df['Score'] + ' (' +
+                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period3_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period4_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period4_home_score'].astype('Int64').astype(str) + ')')
+            elif 'period3_home_score' in df.columns:
+                df.loc[df['period'] == 3, 'Score2'] = (df['Score'] + ' (' +
+                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period3_home_score'].astype('Int64').astype(str) + ')')
+            elif 'period2_home_score' in df.columns:
+                df.loc[df['period'] == 2, 'Score2'] = (df['Score'] + ' (' +
+                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
+                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period2_home_score'].astype('Int64').astype(str) + ')')
+            elif 'period1_home_score' in df.columns:
+                df.loc[df['period'] == 1, 'Score2'] = (df['Score'] + ' (' +
+                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
+                                                       df['period1_home_score'].astype('Int64').astype(str) + ')')
+            else:
+                df.loc[df['period'] == 0, 'Score2'] = df['Score']
             df['Score'] = df['Score2']
 
             # Calculate excitement ranking

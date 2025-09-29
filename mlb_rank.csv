@@ -1,30 +1,30 @@
 Team,Team2,Abbrev,Rank,Bonus
 Milwaukee Brewers,Milwaukee Brewers,MIL,1,2
 New York Yankees,New York Yankees,NYY,2,-0.5
-Los Angeles Dodgers,Los Angeles Dodgers,LAD,3,-0.5
-Chicago Cubs,Chicago Cubs,CHC,4,0
+Chicago Cubs,Chicago Cubs,CHC,3,0
+Los Angeles Dodgers,Los Angeles Dodgers,LAD,4,-0.5
 Philadelphia Phillies,Philadelphia Phillies,PHI,5,0
 Boston Red Sox,Boston Red Sox,BOS,6,0
-Texas Rangers,Texas Rangers,TEX,7,0
-Detroit Tigers,Detroit Tigers,DET,8,0
-Seattle Mariners,Seattle Mariners,SEA,9,0
-Toronto Blue Jays,Toronto Blue Jays,TOR,10,0.25
-San Diego Padres,San Diego Padres,SD,11,0
+San Diego Padres,San Diego Padres,SD,7,0
+Texas Rangers,Texas Rangers,TEX,8,0
+Toronto Blue Jays,Toronto Blue Jays,TOR,9,0.25
+Seattle Mariners,Seattle Mariners,SEA,10,0
+Detroit Tigers,Detroit Tigers,DET,11,0
 New York Mets,New York Mets,NYM,12,-0.25
-Tampa Bay Rays,Tampa Bay Rays,TB,13,0
-Cincinnati Reds,Cincinnati Reds,CIN,14,0
-Arizona Diamondbacks,Arizona Diamondbacks,ARI,15,0
-Houston Astros,Houston Astros,HOU,16,0
-San Francisco Giants,San Francisco Giants,SF,17,0
-Kansas City Royals,Kansas City Royals,KC,18,0
+Cincinnati Reds,Cincinnati Reds,CIN,13,0
+Tampa Bay Rays,Tampa Bay Rays,TB,14,0
+Houston Astros,Houston Astros,HOU,15,0
+San Francisco Giants,San Francisco Giants,SF,16,0
+Kansas City Royals,Kansas City Royals,KC,17,0
+Arizona Diamondbacks,Arizona Diamondbacks,ARI,18,0
 Cleveland Guardians,Cleveland Guardians,CLE,19,0.25
 Atlanta Braves,Atlanta Braves,ATL,20,0
-St. Louis Cardinals,St. Louis Cardinals,STL,21,-0.25
-Pittsburgh Pirates,Pittsburgh Pirates,PIT,22,0
+Pittsburgh Pirates,Pittsburgh Pirates,PIT,21,0
+St. Louis Cardinals,St. Louis Cardinals,STL,22,-0.25
 Oakland Athletics,Athletics,ATH,23,0
 Miami Marlins,Miami Marlins,MIA,24,0
-Chicago White Sox,Chicago White Sox,CHW,25,0
-Minnesota Twins,Minnesota Twins,MIN,26,0
+Minnesota Twins,Minnesota Twins,MIN,25,0
+Chicago White Sox,Chicago White Sox,CHW,26,0
 Baltimore Orioles,Baltimore Orioles,BAL,27,0
 Los Angeles Angels,Los Angeles Angels,LAA,28,0
 Washington Nationals,Washington Nationals,WSH,29,0
