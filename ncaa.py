@@ -611,7 +611,7 @@ if mode == 'Pre-Event':
                  column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                    format='h:mm a',
                                                                                    timezone='US/Mountain'),
-                                'Total': st.column_config.NumberColumn('Live', format='%.2f')})
+                                'Total': st.column_config.NumberColumn('Total', format='%.2f')})
 
     # Check the usage quota
     remaining = [x for x in remaining if not np.isnan(x)]
@@ -666,5 +666,9 @@ if mode == 'Live':
                                     'Live': st.column_config.NumberColumn('Live', format='%.2f')})
 
         # Check the usage quota
-        st.write('Remaining requests', str(min(remaining)))
-        st.write('Used requests', str(max(used)))
+        remaining = [x for x in remaining if not np.isnan(x)]
+        used = [x for x in used if not np.isnan(x)]
+        if len(remaining) > 0:
+            st.write('Remaining requests', str(min(remaining)))
+        if len(used) > 0:
+            st.write('Used requests', str(max(used)))
