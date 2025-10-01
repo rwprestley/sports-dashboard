@@ -2,32 +2,32 @@ Team,Rank,Abbrev,Bonus
 Detroit Lions,1,DET,0
 Buffalo Bills,2,BUF,0.5
 Philadelphia Eagles,3,PHI,-0.5
-Green Bay Packers,4,GB,2
-Baltimore Ravens,5,BAL,0
-Los Angeles Chargers,6,LAC,0.5
-Kansas City Chiefs,7,KC,-0.5
-Washington Commanders,8,WSH,0
-Minnesota Vikings,9,MIN,0
-Los Angeles Rams,10,LAR,0
-Tampa Bay Buccaneers,11,TB,0
-Seattle Seahawks,12,SEA,0
-Indianapolis Colts,13,IND,0
-San Francisco 49ers,14,SF,0
-Denver Broncos,15,DEN,0
-Arizona Cardinals,16,ARI,0
-Pittsburgh Steelers,17,PIT,0
-Jacksonville Jaguars,18,JAX,0
-Chicago Bears,19,CHI,0
-Houston Texans,20,HOU,0
-Cincinnati Bengals,21,CIN,0
+Kansas City Chiefs,4,KC,-0.5
+Los Angeles Rams,5,LAR,0
+Green Bay Packers,6,GB,2
+Baltimore Ravens,7,BAL,0
+Los Angeles Chargers,8,LAC,0.5
+Denver Broncos,9,DEN,0
+Seattle Seahawks,10,SEA,0
+San Francisco 49ers,11,SF,0
+Minnesota Vikings,12,MIN,0
+Washington Commanders,13,WSH,0
+Tampa Bay Buccaneers,14,TB,0
+Pittsburgh Steelers,15,PIT,0
+Indianapolis Colts,16,IND,0
+Jacksonville Jaguars,17,JAX,0
+Houston Texans,18,HOU,0
+Arizona Cardinals,19,ARI,0
+Chicago Bears,20,CHI,0
+New England Patriots,21,NE,0
 Dallas Cowboys,22,DAL,-0.5
 Atlanta Falcons,23,ATL,0
-Carolina Panthers,24,CAR,0
+Cincinnati Bengals,24,CIN,0
 Las Vegas Raiders,25,LV,0
-New England Patriots,26,NE,0
-Cleveland Browns,27,CLE,0
+Carolina Panthers,26,CAR,0
+New York Giants,27,NYG,0
 Miami Dolphins,28,MIA,0
-New York Giants,29,NYG,0
+Cleveland Browns,29,CLE,0
 New York Jets,30,NYJ,0
 New Orleans Saints,31,NO,0
 Tennessee Titans,32,TEN,0
