@@ -1,12 +1,2 @@
-,Sport,Game,Date,Start Time (MT),Broadcast,Total
-0,🏐 Volleyball,BYU [19] @ Cincinnati,2025-10-01,2025-10-01 16:30:00-06:00,,1.5135003923308663
-1,🏐 Volleyball,Duke @ North Carolina [25],2025-10-01,2025-10-01 17:00:00-06:00,ACC Network,0.7136216505062861
-2,🏐 Volleyball,Houston @ Baylor [15],2025-10-01,2025-10-01 18:00:00-06:00,,1.625732036497718
-3,🏐 Volleyball,Kansas [18] @ TCU [12],2025-10-01,2025-10-01 17:30:00-06:00,,3.0306557062451156
-4,🏐 Volleyball,Minnesota [10] @ Michigan,2025-10-01,2025-10-01 17:30:00-06:00,BTN,2.02481605785922
-5,🏐 Volleyball,Texas A&M [9] @ South Carolina,2025-10-01,2025-10-01 17:00:00-06:00,SEC Network,1.0910128178546843
-6,🏐 Volleyball,Texas [2] @ Georgia,2025-10-01,2025-10-01 17:00:00-06:00,,1.132974279796011
-0,⚾ Baseball,Boston Red Sox @ New York Yankees,2025-10-01,2025-10-01 16:00:00-06:00,ESPN,9.237693442031208
-1,⚾ Baseball,Cincinnati Reds @ Los Angeles Dodgers,2025-10-01,2025-10-01 19:00:00-06:00,ESPN,5.861374206179371
-2,⚾ Baseball,Detroit Tigers @ Cleveland Guardians,2025-10-01,2025-10-01 11:00:00-06:00,ESPN,8.966541310180256
-3,⚾ Baseball,San Diego Padres @ Chicago Cubs,2025-10-01,2025-10-01 13:00:00-06:00,ABC,11.844421015407251
+,id,startDate,espn_broadcast,Sport,league,stage,status_description,status_shortDetail,period,displayClock,home_team_displayName,home_team_abbrev,home_team_rank,home_team_score,away_team_displayName,away_team_abbrev,away_team_rank,away_team_score,Team_away,Team (NCAA)_away,Team (Full)_away,Team (Odds API)_away,Team (Massey VB)_away,Rank_away,like_dislike_fb_away,like_dislike_vb_away,fcs_rank_away,fcs_away,Team_home,Team (NCAA)_home,Team (Full)_home,Team (Odds API)_home,Team (Massey VB)_home,Rank_home,like_dislike_fb_home,like_dislike_vb_home,fcs_rank_home,fcs_home
+0,401757275,2025-10-03T01:00Z,CBSSN,🏈 Football,NCAAF,STD,Scheduled,10/2 - 9:00 PM EDT,0,0:00,New Mexico State Aggies,NMSU,,0,Sam Houston Bearkats,SHSU,,0,SHSU,sam-houston-st,Sam Houston State,Sam Houston State Bearkats,Sam Houston St,133.0,0.0,0.0,,,NMSU,new-mexico-st,New Mexico State,New Mexico State Aggies,New Mexico St,110.0,0.0,0.0,,

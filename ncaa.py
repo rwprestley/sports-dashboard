@@ -176,6 +176,7 @@ def fetch_espn_events(sport, league, day=None):
             row = {
                 'id': event.get('id'),
                 'startDate': comp.get('startDate'),
+                'espn_broadcast': comp.get('broadcast'),
                 'Sport': sport,
                 'league': league1,
                 'stage': comp.get('type', {}).get('abbreviation'),
@@ -541,6 +542,8 @@ def process_espn_events(df, sport, league, run):
             df['time_diff2'] = (df['sm_time'] - df['startDate_ET']).abs()
             df = df.sort_values('time_diff2').groupby('index').first().reset_index()
             df['Broadcast'] = df['broadcaster_1']
+
+            df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
 
         # Sort and simplify output for display
         if run == 'Pre-Event':
