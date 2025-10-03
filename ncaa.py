@@ -205,42 +205,7 @@ def fetch_espn_events(sport, league, day=None):
                     row[f'period{period}_{home_away}_score'] = val
 
                 rows.append(row)
-            #
-            #
-            #
-            #
-            # # extract teams - ESPN competitor ordering can vary; find by home/away
-            # comps = comp.get('competitors', [])
-            # home = None
-            # away = None
-            # for c in comps:
-            #     if c.get('homeAway') == 'home':
-            #         home = c
-            #     elif c.get('homeAway') == 'away':
-            #         away = c
-            # def team_name(c):
-            #     return c.get('team', {}).get('displayName') if c else None
-            #
-            # rows.append({
-            #     'id': event.get('id'),
-            #     'Sport': sport,
-            #     'league': league1,
-            #     'stage': comp.get('type', {}).get('abbreviation'),
-            #     'startDate': comp.get('startDate'),
-            #     'home_team_displayName': team_name(home),
-            #     'away_team_displayName': team_name(away),
-            #     'home_team_abbrev': home.get('team', {}).get('abbreviation'),
-            #     'away_team_abbrev': away.get('team', {}).get('abbreviation'),
-            #     'home_team_score': home.get('score') if home else None,
-            #     'away_team_score': away.get('score') if away else None,
-            #     'home_team_rank': home.get('curatedRank', {}).get('current'),
-            #     'away_team_rank': away.get('curatedRank', {}).get('current'),
-            #     'status_description': comp.get('status', {}).get('type', {}).get('description'),
-            #     'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
-            #     'status_'
-            #     'period': comp.get('status', {}).get('period'),
-            #     'displayClock': comp.get('status', {}).get('displayClock')
-            # })
+
         df = pd.DataFrame(rows)
         return df
 
@@ -311,15 +276,6 @@ def process_espn_events(df, sport, league, run):
         df['Score'] = (df['away_team_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                        df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
 
-        # df.loc[df['Away Score'] > df['Home Score'], 'Score'] = (
-        #         df['Away Score'].astype('Int64').astype(str) + '-' +
-        #         df['Home Score'].astype('Int64').astype(str) + ' ' + df['away_team_abbrev'])
-        # df.loc[df['Away Score'] < df['Home Score'], 'Score'] = (
-        #         df['Home Score'].astype('Int64').astype(str) + '-' +
-        #         df['Away Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
-        # df.loc[df['Away Score'] == df['Home Score'], 'Score'] = (
-        #         df['Away Score'].astype('Int64').astype(str) + '-' + df['Home Score'].astype('Int64').astype(str))
-
         if (league == 'womens-college-volleyball') | (league == 'mlb'):
             df['Clock'] = ''
         else:
@@ -374,49 +330,25 @@ def process_espn_events(df, sport, league, run):
             df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
 
             # Include set scores in score output
-            if 'period5_home_score' in df.columns:
-                df.loc[df['period'] == 5, 'Score2'] = (df['Score'] + ' (' +
-                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period3_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period4_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period4_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period5_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period5_home_score'].astype('Int64').astype(str) + ')')
-            elif 'period4_home_score' in df.columns:
-                df.loc[df['period'] == 4, 'Score2'] = (df['Score'] + ' (' +
-                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period3_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period4_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period4_home_score'].astype('Int64').astype(str) + ')')
-            elif 'period3_home_score' in df.columns:
-                df.loc[df['period'] == 3, 'Score2'] = (df['Score'] + ' (' +
-                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period2_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period3_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period3_home_score'].astype('Int64').astype(str) + ')')
-            elif 'period2_home_score' in df.columns:
-                df.loc[df['period'] == 2, 'Score2'] = (df['Score'] + ' (' +
-                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period1_home_score'].astype('Int64').astype(str) + ' ' +
-                                                       df['period2_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period2_home_score'].astype('Int64').astype(str) + ')')
-            elif 'period1_home_score' in df.columns:
-                df.loc[df['period'] == 1, 'Score2'] = (df['Score'] + ' (' +
-                                                       df['period1_away_score'].astype('Int64').astype(str) + '-' +
-                                                       df['period1_home_score'].astype('Int64').astype(str) + ')')
-            else:
-                df.loc[df['period'] == 0, 'Score2'] = df['Score']
-            df['Score'] = df['Score2']
+            for p in range(1, 6):  # volleyball max sets = 5
+                for side in ["home", "away"]:
+                    col = f"period{p}_{side}_score"
+                    if col not in df.columns:
+                        df[col] = np.nan
+
+            def build_set_summary(row, max_sets=5):
+                sets = []
+                for p in range(1, max_sets + 1):
+                    a_col, h_col = f"period{p}_away_score", f"period{p}_home_score"
+                    if (
+                            a_col in row and h_col in row
+                            and pd.notna(row[a_col]) and pd.notna(row[h_col])
+                    ):
+                        sets.append(f"{int(row[a_col])}-{int(row[h_col])}")
+                return " ".join(sets) if sets else ""
+
+            df['set_summary'] = df.apply(build_set_summary, axis=1)
+            df['Score'] = df['Score'] + ' (' + df['set_summary'] + ')'
 
             # Calculate excitement ranking
             df['Contribution_home3'] = df['Contribution_home3'] / 100.0
