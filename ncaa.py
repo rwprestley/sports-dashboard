@@ -483,8 +483,25 @@ def process_espn_events(df, sport, league, run):
             df.to_csv(league + '_pre.csv')
             show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
-            # Filter - only in-progress games
-            df = df.loc[(df['status_description'] != 'Scheduled') & (df['status_description'] != 'Final')]
+            # --- Track new finals across refreshes ---
+            if "prev_final_ids" not in st.session_state:
+                st.session_state["prev_final_ids"] = set()
+
+            if league == 'womens-college-volleyball':
+                col = 'id'
+            else:
+                col = 'id_x'
+
+            # Identify current finals
+            current_final_ids = set(df.loc[df['status_description'] == 'Final', col])
+
+            # Determine which games just went final
+            newly_final_ids = current_final_ids - st.session_state['prev_final_ids']
+
+            # Create dataframes for live and newly final games and concatenate
+            df_live = df.loc[(df['status_description'] != 'Scheduled') & (df['status_description'] != 'Final')]
+            df_final = df.loc[df[col].isin(newly_final_ids)]
+            df = pd.concat([df_live, df_final])
             show_cols = ['Sport', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
 
         df = df[show_cols]
@@ -579,31 +596,49 @@ if mode == 'Live':
             remaining.append(rem_sp)
             used.append(used_sp)
 
-    if len(all_df) == 0:
-        st.write('No live games at this time')
-    else:
-        # Sort by pre-event ranking
-        all_df = all_df.sort_values('Live', ascending=False)
+    all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
+    all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
 
-        # Set colormap
-        colors = ['dimgray', 'darkgreen']
-        gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
+    # Set colormap
+    colors = ['dimgray', 'darkgreen']
+    gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
-        st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
-        st.title('Unified Sports — Pre-Event & Live Dashboard')
+    st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
+    st.title('Unified Sports — Pre-Event & Live Dashboard')
 
-        styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+    if not all_df_live.empty:
+        st.subheader('Live Games')
+
+        # Sort by live ranking
+        all_df_live = all_df_live.sort_values('Live', ascending=False)
+
+        styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
         st.dataframe(styled, width='stretch',
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain'),
                                     'Total': st.column_config.NumberColumn('Total', format='%.2f'),
                                     'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+    else:
+        st.write('No live games at this time')
 
-        # Check the usage quota
-        remaining = [x for x in remaining if not np.isnan(x)]
-        used = [x for x in used if not np.isnan(x)]
-        if len(remaining) > 0:
-            st.write('Remaining requests', str(min(remaining)))
-        if len(used) > 0:
-            st.write('Used requests', str(max(used)))
+    if not all_df_final.empty:
+        st.subheader('Recently Finished Games')
+        styled = all_df_final.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+        st.dataframe(styled, width='stretch',
+                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+                                                                                       format='h:mm a',
+                                                                                       timezone='US/Mountain'),
+                                    'Total': st.column_config.NumberColumn('Total', format='%.2f'),
+                                    'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+    else:
+        st.write('No recently concluded games at this time')
+
+
+    # Check the usage quota
+    remaining = [x for x in remaining if not np.isnan(x)]
+    used = [x for x in used if not np.isnan(x)]
+    if len(remaining) > 0:
+        st.write('Remaining requests', str(min(remaining)))
+    if len(used) > 0:
+        st.write('Used requests', str(max(used)))
