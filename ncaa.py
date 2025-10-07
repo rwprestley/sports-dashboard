@@ -14,8 +14,8 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball']
-lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'wnba']
+sports = ['🏐 Volleyball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
+lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'wnba', 'nhl']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -35,6 +35,7 @@ vb_ranks = pd.read_csv('volleyball_rankings.csv') # NCAA VB rankings
 mlb_rank = pd.read_csv('mlb_rank.csv') # MLB rankings
 wnba_rank = pd.read_csv('wnba_rank.csv') # WNBa rankings
 nfl_rank = pd.read_csv('nfl_rank.csv') # NFL rankings
+nhl_rank = pd.read_csv('nhl_rank.csv')
 tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
 
 #======================================================================================================================#
@@ -63,6 +64,8 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         return pd.DataFrame()
     if 'Football' in sport:
         sport_key = 'americanfootball'
+    elif 'Hockey' in sport:
+        sport_key = 'icehockey'
     else:
         sport_key = sport[2:].lower()
     if 'college' in league:
@@ -246,6 +249,11 @@ def process_espn_events(df, sport, league, run):
             df = pd.merge(df, nfl_rank, how='left', left_on='away_team_abbrev', right_on='Abbrev')
             df = pd.merge(df, nfl_rank, how='left', left_on='home_team_abbrev', right_on='Abbrev',
                                suffixes=('_away', '_home'))
+        if league == 'nhl':
+            # Merge with NHL mapping to get ranks
+            df = pd.merge(df, nhl_rank, how='left', left_on='away_team_abbrev', right_on='Abbrev')
+            df = pd.merge(df, nhl_rank, how='left', left_on='home_team_abbrev', right_on='Abbrev',
+                          suffixes=('_away', '_home'))
 
         # Clean up team and game names - add rankings in brackets
         if 'college' in league:
@@ -292,6 +300,8 @@ def process_espn_events(df, sport, league, run):
                  26.0: 2, 27.0: 2})
         elif sport[2:] == 'Volleyball':
             df['game_per'] = df['period'].map({1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25})
+        elif sport[2:] == 'Hockey':
+            df['game_per'] = df['period'].map({1: 0.33, 2: 0.67, 3: 1, 4: 1.33, 5: 1.5, 6: 1.75, 7: 1.88, 8: 2})
         else:
             df['game_per'] = df['period'].map({
                 1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25, 6: 1.5,
@@ -312,7 +322,6 @@ def process_espn_events(df, sport, league, run):
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))

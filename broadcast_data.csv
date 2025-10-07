@@ -1,18 +1,58 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,broadcaster_7,Date1,sm_time,index
-0,8:15 pm,NFL,,Monday Night Football,,,Kansas City Chiefs,,Jacksonville Jaguars,ABC,ESPN,ESPN2,NFL+,ESPN Unlimited,TSN3,TSN,10/06/2025,2025-10-06 20:15:00-04:00,Kansas City ChiefsJacksonville Jaguars10/06/2025
-1,6:08 pm,MLB,,National League Division Series,2.0,,Los Angeles Dodgers,,Philadelphia Phillies,TBS,truTV,HBO Max,SN,,,,10/06/2025,2025-10-06 18:08:00-04:00,Los Angeles DodgersPhiladelphia Phillies10/06/2025
-2,9:08 pm,MLB,,National League Division Series,2.0,,Chicago Cubs,,Milwaukee Brewers,TBS,truTV,HBO Max,SN,,,,10/06/2025,2025-10-06 21:08:00-04:00,Chicago CubsMilwaukee Brewers10/06/2025
-3,7:30 pm,NBA,,,,,Milwaukee Bucks,,Miami Heat,NBA League Pass,A FDSN WI,H FDSN SU,,,,,10/06/2025,2025-10-06 19:30:00-04:00,Milwaukee BucksMiami Heat10/06/2025
-4,8:00 pm,NBA,,,,,Atlanta Hawks,,Houston Rockets,NBA League Pass,A FDSN SE,H SCHN,,,,,10/06/2025,2025-10-06 20:00:00-04:00,Atlanta HawksHouston Rockets10/06/2025
-5,8:00 pm,NBA,,,,,Detroit Pistons,,Memphis Grizzlies,NBA League Pass,A FDSN DT,H FDSN SE,,,,,10/06/2025,2025-10-06 20:00:00-04:00,Detroit PistonsMemphis Grizzlies10/06/2025
-6,8:00 pm,NBA,,,,,Guangzhou Loong Lions,,San Antonio Spurs,NBA League Pass,H WOAI,,,,,,10/06/2025,2025-10-06 20:00:00-04:00,Guangzhou Loong LionsSan Antonio Spurs10/06/2025
-7,8:30 pm,NBA,,,,,Oklahoma City Thunder,,Dallas Mavericks,NBA TV,A FDSN OK,H KFAA,,,,,10/06/2025,2025-10-06 20:30:00-04:00,Oklahoma City ThunderDallas Mavericks10/06/2025
-8,10:00 pm,NBA,,,,,Denver Nuggets,,Toronto Raptors,NBA League Pass,H TSN,TSN,,,,,10/06/2025,2025-10-06 22:00:00-04:00,Denver NuggetsToronto Raptors10/06/2025
-9,7:00 am,ATP,Shanghai,1st Round,,,,,,Tennis Channel,,,,,,,10/06/2025,2025-10-06 07:00:00-04:00,
-10,7:00 am,WTA,Wuhan,1st Round,,,,,,Tennis Channel,,,,,,,10/06/2025,2025-10-06 07:00:00-04:00,
-11,11:00 pm,ATP,Shanghai,1st Round,,,,,,Tennis Channel,,,,,,,10/06/2025,2025-10-06 23:00:00-04:00,
-12,11:00 pm,WTA,Wuhan,1st Round,,,,,,Tennis Channel,,,,,,,10/06/2025,2025-10-06 23:00:00-04:00,
-13,6:00 pm,CVB,,,,,South Carolina State,,Coppin State,ESPN+,ESPN Select/Unlimited,,,,,,10/06/2025,2025-10-06 18:00:00-04:00,South Carolina StateCoppin State10/06/2025
-14,10:30 pm,NWSL,,,,,Kansas City Current,,Angel City FC,CBSSN,,,,,,,10/06/2025,2025-10-06 22:30:00-04:00,Kansas City CurrentAngel City FC10/06/2025
-15,6:00 pm,FHKY,,,,,Harvard,,Boston University,ESPN+,ESPN Select/Unlimited,,,,,,10/06/2025,2025-10-06 18:00:00-04:00,HarvardBoston University10/06/2025
-16,8:00 pm,WSOC,,,,,BYU,,Oklahoma State,ESPN+,ESPN Select/Unlimited,,,,,,10/06/2025,2025-10-06 20:00:00-04:00,BYUOklahoma State10/06/2025
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,Date1,sm_time,index
+0,4:08 pm,MLB,,American League Division Series,3.0,,Seattle Mariners,,Detroit Tigers,FS1,FOX One,FOX Deportes,10/07/2025,2025-10-07 16:08:00-04:00,Seattle MarinersDetroit Tigers10/07/2025
+1,8:08 pm,MLB,,American League Division Series,3.0,,Toronto Blue Jays,,New York Yankees,FS1,FOX One,Fox Deportes,10/07/2025,2025-10-07 20:08:00-04:00,Toronto Blue JaysNew York Yankees10/07/2025
+2,7:00 pm,NBA,,,,,Chicago Bulls,,Cleveland Cavaliers,Peacock,A CHSN,H FDSN OH,10/07/2025,2025-10-07 19:00:00-04:00,Chicago BullsCleveland Cavaliers10/07/2025
+3,8:00 pm,NBA,,,,,Indiana Pacers,,Minnesota Timberwolves,FDSN IN,H FDSN NO,,10/07/2025,2025-10-07 20:00:00-04:00,Indiana PacersMinnesota Timberwolves10/07/2025
+4,5:00 pm,NHL,,,,,Chicago Blackhawks,,Florida Panthers,ESPN,ESPN Unlimited,SN1,10/07/2025,2025-10-07 17:00:00-04:00,Chicago BlackhawksFlorida Panthers10/07/2025
+5,8:00 pm,NHL,,,,,Pittsburgh Penguins,,New York Rangers,ESPN,ESPN Unlimited,SN1,10/07/2025,2025-10-07 20:00:00-04:00,Pittsburgh PenguinsNew York Rangers10/07/2025
+6,10:30 pm,NHL,,,,,Colorado Avalanche,,Los Angeles Kings,ESPN,ESPN Unlimited,SN1,10/07/2025,2025-10-07 22:30:00-04:00,Colorado AvalancheLos Angeles Kings10/07/2025
+7,7:00 am,ATP,Shanghai,2nd Round,,,,,,Tennis Channel,,,10/07/2025,2025-10-07 07:00:00-04:00,
+8,7:00 am,WTA,Wuhan,2nd Round,,,,,,Tennis Channel,,,10/07/2025,2025-10-07 07:00:00-04:00,
+9,11:00 pm,ATP,Shanghai,2nd Round,,,,,,Tennis Channel,,,10/07/2025,2025-10-07 23:00:00-04:00,
+10,11:00 pm,WTA,Wuhan,2nd Round,,,,,,Tennis Channel,,,10/07/2025,2025-10-07 23:00:00-04:00,
+11,7:00 pm,SFBL,,,,,Oklahoma,,East Texas A&M,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,OklahomaEast Texas A&M10/07/2025
+12,5:00 pm,CVB,,,,,Loyola Chicago,,Saint Louis,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 17:00:00-04:00,Loyola ChicagoSaint Louis10/07/2025
+13,6:00 pm,CVB,,,,,Southern New Hampshire,,St. Michael's,FloCollege,,,10/07/2025,2025-10-07 18:00:00-04:00,Southern New HampshireSt. Michael's10/07/2025
+14,6:00 pm,CVB,,,,,Mercyhurst,,Saint Francis U,NEC Front Row,,,10/07/2025,2025-10-07 18:00:00-04:00,MercyhurstSaint Francis U10/07/2025
+15,6:00 pm,CVB,,,,,Bowling Green,,Toledo,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 18:00:00-04:00,Bowling GreenToledo10/07/2025
+16,6:00 pm,CVB,,,,,Buffalo,,Akron,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 18:00:00-04:00,BuffaloAkron10/07/2025
+17,6:00 pm,CVB,,,,,Eastern Michigan,,Central Michigan,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 18:00:00-04:00,Eastern MichiganCentral Michigan10/07/2025
+18,6:00 pm,CVB,,,,,Ohio,,Kent State,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 18:00:00-04:00,OhioKent State10/07/2025
+19,6:30 pm,CVB,,,,,Ball State,,Miami-OH,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 18:30:00-04:00,Ball StateMiami-OH10/07/2025
+20,7:00 pm,CVB,,,,,Holy Cross,,Marist,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Holy CrossMarist10/07/2025
+21,7:00 pm,CVB,,,,,SIU Edwardsville,,Lindenwood,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,SIU EdwardsvilleLindenwood10/07/2025
+22,7:00 pm,CVB,,,,,Tennessee State,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Tennessee StateMiddle Tennessee10/07/2025
+23,7:00 pm,CVB,,,,,Valparaiso,,UIC,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,ValparaisoUIC10/07/2025
+24,7:00 pm,CVB,,,,,Western Michigan,,Northern Illinois,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Western MichiganNorthern Illinois10/07/2025
+25,9:00 pm,CVB,,,,,UC Santa Barbara,,Cal Poly,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 21:00:00-04:00,UC Santa BarbaraCal Poly10/07/2025
+26,10:00 pm,CVB,,,,,Cal Lutheran,,Occidental,FloCollege,,,10/07/2025,2025-10-07 22:00:00-04:00,Cal LutheranOccidental10/07/2025
+27,10:00 pm,CVB,,,,,Caltech,,Redlands,FloCollege,,,10/07/2025,2025-10-07 22:00:00-04:00,CaltechRedlands10/07/2025
+28,10:00 pm,CVB,,,,,Claremont Mudd Scripps,,Chapman,FloCollege,,,10/07/2025,2025-10-07 22:00:00-04:00,Claremont Mudd ScrippsChapman10/07/2025
+29,10:00 pm,CVB,,,,,Pitzer,,Whittier,FloCollege,,,10/07/2025,2025-10-07 22:00:00-04:00,PitzerWhittier10/07/2025
+30,5:00 pm,FHKY,,,,,Bellarmine,,Louisville,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 17:00:00-04:00,BellarmineLouisville10/07/2025
+31,3:00 pm,MSOC,,,,,NJIT,,Villanova,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 15:00:00-04:00,NJITVillanova10/07/2025
+32,3:00 pm,MSOC,,,,,St. Bonaventure,,Robert Morris,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 15:00:00-04:00,St. BonaventureRobert Morris10/07/2025
+33,5:00 pm,MSOC,,,,,Charlotte,,Campbell,FloCollege,,,10/07/2025,2025-10-07 17:00:00-04:00,CharlotteCampbell10/07/2025
+34,5:00 pm,MSOC,,,,,North Florida,,Charleston,FloCollege,,,10/07/2025,2025-10-07 17:00:00-04:00,North FloridaCharleston10/07/2025
+35,5:00 pm,MSOC,,,,,Longwood,,Virginia Tech,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 17:00:00-04:00,LongwoodVirginia Tech10/07/2025
+36,6:00 pm,MSOC,,,,,Loyola Maryland,,Hofstra,FloCollege,,,10/07/2025,2025-10-07 18:00:00-04:00,Loyola MarylandHofstra10/07/2025
+37,6:00 pm,MSOC,,,,,Belmont,,Louisville,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 18:00:00-04:00,BelmontLouisville10/07/2025
+38,7:00 pm,MSOC,,,,19.0,Akron,,Cornell,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,AkronCornell10/07/2025
+39,7:00 pm,MSOC,,,,,Binghamton,,Bucknell,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,BinghamtonBucknell10/07/2025
+40,7:00 pm,MSOC,,,,,Bowling Green,,Cleveland State,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Bowling GreenCleveland State10/07/2025
+41,7:00 pm,MSOC,,,,14.0,Denver,,Georgetown,ESPNU,ESPN Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,DenverGeorgetown10/07/2025
+42,7:00 pm,MSOC,,,,,DePaul,,Bradley,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,DePaulBradley10/07/2025
+43,7:00 pm,MSOC,,,,9.0,Elon,,Duke,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,ElonDuke10/07/2025
+44,7:00 pm,MSOC,,,,,Florida International,,Seton Hall,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Florida InternationalSeton Hall10/07/2025
+45,7:00 pm,MSOC,,,,,Webb,,Wofford,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,WebbWofford10/07/2025
+46,7:00 pm,MSOC,,,,23.0,Green Bay,,Notre Dame,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,Green BayNotre Dame10/07/2025
+47,7:00 pm,MSOC,,,,,Pennsylvania,,Temple,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,PennsylvaniaTemple10/07/2025
+48,7:00 pm,MSOC,,,,,Stetson,,South Florida,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,StetsonSouth Florida10/07/2025
+49,7:00 pm,MSOC,,,,4.0,Vermont,,Harvard,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 19:00:00-04:00,VermontHarvard10/07/2025
+50,7:30 pm,MSOC,,,,,Evansville,,Northwestern,B1G+,,,10/07/2025,2025-10-07 19:30:00-04:00,EvansvilleNorthwestern10/07/2025
+51,8:00 pm,MSOC,,,,,Milwaukee,,Wisconsin,B1G+,,,10/07/2025,2025-10-07 20:00:00-04:00,MilwaukeeWisconsin10/07/2025
+52,8:00 pm,MSOC,,,,,Jacksonville,,UAB,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 20:00:00-04:00,JacksonvilleUAB10/07/2025
+53,8:00 pm,MSOC,,,,,North Carolina,,Lipscomb,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 20:00:00-04:00,North CarolinaLipscomb10/07/2025
+54,8:00 pm,MSOC,,,,,UIC,,Marquette,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 20:00:00-04:00,UICMarquette10/07/2025
+55,8:00 pm,MSOC,,,,,UT Rio Grande Valley,,SMU,ACCNX,ESPN Unlimited,,10/07/2025,2025-10-07 20:00:00-04:00,UT Rio Grande ValleySMU10/07/2025
+56,8:00 pm,WSOC,,,,,Cornell,,Lafayette,ESPN+,ESPN Select/Unlimited,,10/07/2025,2025-10-07 20:00:00-04:00,CornellLafayette10/07/2025
