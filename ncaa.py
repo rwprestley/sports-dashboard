@@ -6,6 +6,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import time
+import unicodedata
 
 from pandas import DataFrame
 
@@ -144,6 +145,11 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         df['h2h_away_avg'] = df[away_prices_per].mean(axis=1)
 
     # Format start times and create index for merging
+    def strip_accents(s):
+        return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+
+    df['away_team'] = df['away_team'].apply(lambda x: strip_accents(x))
+    df['home_team'] = df['home_team'].apply(lambda x: strip_accents(x))
     df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
     df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
     df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
@@ -153,8 +159,6 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     # Format headers to note rate limit progress
     r_remain = float(r.headers['x-requests-remaining'])
     r_used = float(r.headers['x-requests-used'])
-
-    print(r_remain)
 
     return df, r_remain, r_used
 
