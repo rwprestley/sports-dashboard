@@ -326,6 +326,11 @@ def process_espn_events(df, sport, league, run):
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        elif league == 'nhl':
+            df['index'] = (df['Team_away'] + df['Team_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
+                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
