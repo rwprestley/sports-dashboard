@@ -447,8 +447,9 @@ def process_espn_events(df, sport, league, run):
                 df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
                 df['home_odds_pre'] = 1 - df['away_odds_pre']
             else: # Live
-                df = df.rename(columns={'h2h_away_avg': 'away_odds_live'})
-                df['home_odds_live'] = 1 - df['away_odds_live']
+                if 'away_odds_live' in df.columns:
+                    df = df.rename(columns={'h2h_away_avg': 'away_odds_live'})
+                    df['home_odds_live'] = 1 - df['away_odds_live']
 
             # Static contributions to rank - calculate pre-event
             df['Contribution_home2'] = df['Contribution_home2'] / 100.0
@@ -469,13 +470,16 @@ def process_espn_events(df, sport, league, run):
                                (1 - df['per_diff_pre']))
 
             if run == 'Live':
-                # Dynamic contributions to excitement rank - needed for live calculation
-                df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
-                df.loc[df['home_odds_pre'] > 0.5, 'upset'] = df['away_odds_live']
-                df.loc[df['home_odds_pre'] <= 0.5, 'upset'] = df['home_odds_live']
-                df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
-                                  (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) *
-                                 (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
+                if 'away_odds_live' in df.columns:
+                    # Dynamic contributions to excitement rank - needed for live calculation
+                    df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
+                    df.loc[df['home_odds_pre'] > 0.5, 'upset'] = df['away_odds_live']
+                    df.loc[df['home_odds_pre'] <= 0.5, 'upset'] = df['home_odds_live']
+                    df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
+                                      (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) *
+                                     (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
+                else:
+                    df['Live'] = 0
 
         if league == 'womens-college-volleyball':
             tv_league = 'CVB'
@@ -551,7 +555,7 @@ if enable_autorefresh and mode == 'Live':
     st.experimental_set_query_params(_autorefresh=int(time.time()))
     st.rerun()
 
-# mode = 'Live'
+mode = 'Live'
 # mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
