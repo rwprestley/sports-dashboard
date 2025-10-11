@@ -447,7 +447,7 @@ def process_espn_events(df, sport, league, run):
                 df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
                 df['home_odds_pre'] = 1 - df['away_odds_pre']
             else: # Live
-                if 'away_odds_live' in df.columns:
+                if 'h2h_away_avg' in df.columns:
                     df = df.rename(columns={'h2h_away_avg': 'away_odds_live'})
                     df['home_odds_live'] = 1 - df['away_odds_live']
 
