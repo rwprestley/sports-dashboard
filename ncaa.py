@@ -487,6 +487,8 @@ def process_espn_events(df, sport, league, run):
             tv_league = 'CFB'
         else:
             tv_league = df['league'][0]
+
+        df['Broadcast'] = None
         # Merge with TV data to pull in broadcast data
         tv_data_sport = tv_data.loc[tv_data['league'] == tv_league]
         tv_data_sport['sm_time'] = pd.to_datetime(tv_data_sport['sm_time'], errors='coerce')
@@ -497,7 +499,7 @@ def process_espn_events(df, sport, league, run):
             df = df.sort_values('time_diff2').groupby('index').first().reset_index()
             df['Broadcast'] = df['broadcaster_1']
 
-            df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
+        df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
 
         # Sort and simplify output for display
         if run == 'Pre-Event':
@@ -556,7 +558,7 @@ if enable_autorefresh and mode == 'Live':
     st.rerun()
 
 # mode = 'Live'
-# mode = 'Pre-Event'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
