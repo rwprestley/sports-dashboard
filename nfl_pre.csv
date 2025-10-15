@@ -1,3 +1,33 @@
-,index,index2,id_x,startDate,espn_broadcast,Sport,league,stage,status_description,status_shortDetail,period,displayClock,home_team_displayName,home_team_abbrev,home_team_rank,home_team_score,away_team_displayName,away_team_abbrev,away_team_rank,away_team_score,Team_away,Rank_away,Abbrev_away,Bonus_away,Team_home,Rank_home,Abbrev_home,Bonus_home,Away,Home,Game,startDate_UTC,startDate_ET,Start Time (MT),Date,Away Score,Home Score,Score,Clock,Progress,game_per,league_stage,mult,Rank_away2,Contribution_away2,Rank_home2,Contribution_home2,id_y,sport_key,sport_title,commence_time,home_team,away_team,draftkings_home_price,draftkings_away_price,fanduel_home_price,fanduel_away_price,mybookieag_home_price,mybookieag_away_price,betus_home_price,betus_away_price,lowvig_home_price,lowvig_away_price,betonlineag_home_price,betonlineag_away_price,betrivers_home_price,betrivers_away_price,bovada_home_price,bovada_away_price,betmgm_home_price,betmgm_away_price,draftkings_away_price_per,fanduel_away_price_per,mybookieag_away_price_per,betus_away_price_per,lowvig_away_price_per,betonlineag_away_price_per,betrivers_away_price_per,bovada_away_price_per,betmgm_away_price_per,away_odds_pre,commence_time_UTC,commence_time_ET,time_diff,home_odds_pre,rank_contrib_total,rank_contrib_diff,bonus,per_diff_pre,Total,Broadcast,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,broadcaster_7,sm_time,time_diff2
-0,Buffalo BillsAtlanta Falcons10/13/2025,Buffalo BillsAtlanta Falcons10/13/2025,401772815,2025-10-13T23:15Z,ESPN,🏈 Football,NFL,STD,Scheduled,10/13 - 7:15 PM EDT,0,0:00,Atlanta Falcons,ATL,,0,Buffalo Bills,BUF,,0,Buffalo Bills,3,BUF,0.5,Atlanta Falcons,22,ATL,0.0,Buffalo Bills,Atlanta Falcons,Buffalo Bills @ Atlanta Falcons,2025-10-13 23:15:00+00:00,2025-10-13 19:15:00-04:00,2025-10-13 17:15:00-06:00,2025-10-13,0,0,BUF 0-0 ATL,0:00,10/13 - 7:15 PM EDT,,NFL_STD,6.0,3,0.9604,22,0.6542558123000001,33e0adf378d2856ffe5f8452e7d5512d,americanfootball_nfl,NFL,2025-10-13T23:15:00Z,Atlanta Falcons,Buffalo Bills,180,-218,172,-205,168,-210,170.0,-200.0,174.0,-200.0,174.0,-200.0,163,-205,180.0,-220.0,170,-210,0.6855345911949685,0.6721311475409836,0.6774193548387096,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6721311475409836,0.6875,0.6774193548387096,0.6746817328838173,2025-10-13 23:15:00+00:00,2025-10-13 19:15:00-04:00,0 days 00:00:00,0.3253182671161827,1.6146558123,0.6938558123,0.5,0.34936346576763455,4.698916518162617,ESPN,ESPN,NFL+,ESPN Unlimited,A WGRZ,H WUPA,TSN1,TSN,2025-10-13 19:15:00-04:00,0 days
-1,Chicago BearsWashington Commanders10/13/2025,Chicago BearsWashington Commanders10/13/2025,401772717,2025-10-14T00:15Z,ABC,🏈 Football,NFL,STD,Scheduled,10/13 - 8:15 PM EDT,0,0:00,Washington Commanders,WSH,,0,Chicago Bears,CHI,,0,Chicago Bears,21,CHI,0.0,Washington Commanders,7,WSH,0.0,Chicago Bears,Washington Commanders,Chicago Bears @ Washington Commanders,2025-10-14 00:15:00+00:00,2025-10-13 20:15:00-04:00,2025-10-13 18:15:00-06:00,2025-10-13,0,0,CHI 0-0 WSH,0:00,10/13 - 8:15 PM EDT,,NFL_STD,6.0,21,0.6676079718,7,0.8858423809,38366aa83a3eb6cef71a1134c4fceb2c,americanfootball_nfl,NFL,2025-10-14T00:16:00Z,Washington Commanders,Chicago Bears,-250,205,-260,215,-250,198,-245.0,205.0,-245.0,203.0,-245.0,203.0,-265,200,-260.0,215.0,-250,200,0.32786885245901637,0.31746031746031744,0.33557046979865773,0.32786885245901637,0.33003300330033003,0.33003300330033003,0.3333333333333333,0.31746031746031744,0.3333333333333333,0.3281068314338502,2025-10-14 00:16:00+00:00,2025-10-13 20:16:00-04:00,0 days 00:01:00,0.6718931685661498,1.5534503527,0.7817655909,0.0,0.34378633713229956,4.781569230291557,ABC,ABC,NFL+,ESPN Unlimited,TSN3,TSN,,,2025-10-13 20:15:00-04:00,0 days
+Team,Rank,Abbrev,Bonus
+Indianapolis Colts,1,IND,0
+Seattle Seahawks,2,SEA,0
+Detroit Lions,3,DET,0
+Houston Texans,4,HOU,0
+Denver Broncos,5,DEN,0
+Washington Commanders,6,WSH,0
+Kansas City Chiefs,7,KC,-0.5
+New England Patriots,8,NE,0
+Buffalo Bills,9,BUF,0.5
+Los Angeles Rams,10,LAR,0
+Green Bay Packers,11,GB,2
+Minnesota Vikings,12,MIN,0
+Jacksonville Jaguars,13,JAX,0
+Tampa Bay Buccaneers,14,TB,0
+Pittsburgh Steelers,15,PIT,0
+Arizona Cardinals,16,ARI,0
+Los Angeles Chargers,17,LAC,0.5
+Atlanta Falcons,18,ATL,0
+Philadelphia Eagles,19,PHI,-0.5
+San Francisco 49ers,20,SF,0
+Dallas Cowboys,21,DAL,-0.5
+Carolina Panthers,22,CAR,0
+Chicago Bears,23,CHI,0
+New York Giants,24,NYG,0
+Miami Dolphins,25,MIA,0
+Las Vegas Raiders,26,LV,0
+New York Jets,27,NYJ,0
+New Orleans Saints,28,NO,0
+Baltimore Ravens,29,BAL,0
+Cleveland Browns,30,CLE,0
+Tennessee Titans,31,TEN,0
+Cincinnati Bengals,32,CIN,0
