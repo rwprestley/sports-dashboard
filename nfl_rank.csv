@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
-Detroit Lions,1,DET,0
-Philadelphia Eagles,2,PHI,-0.5
-Buffalo Bills,3,BUF,0.5
-Kansas City Chiefs,4,KC,-0.5
-Green Bay Packers,5,GB,2
-Denver Broncos,6,DEN,0
-Washington Commanders,7,WSH,0
-Los Angeles Rams,8,LAR,0
-Indianapolis Colts,9,IND,0
-Houston Texans,10,HOU,0
-Tampa Bay Buccaneers,11,TB,0
-San Francisco 49ers,12,SF,0
-Seattle Seahawks,13,SEA,0
-Jacksonville Jaguars,14,JAX,0
-Minnesota Vikings,15,MIN,0
-Los Angeles Chargers,16,LAC,0.5
-Pittsburgh Steelers,17,PIT,0
-Baltimore Ravens,18,BAL,0
-New England Patriots,19,NE,0
-Dallas Cowboys,20,DAL,-0.5
-Chicago Bears,21,CHI,0
-Atlanta Falcons,22,ATL,0
-Arizona Cardinals,23,ARI,0
-Cincinnati Bengals,24,CIN,0
-Carolina Panthers,25,CAR,0
-Cleveland Browns,26,CLE,0
-Las Vegas Raiders,27,LV,0
-Miami Dolphins,28,MIA,0
-New York Giants,29,NYG,0
-New Orleans Saints,30,NO,0
+Indianapolis Colts,1,IND,0
+Seattle Seahawks,2,SEA,0
+Detroit Lions,3,DET,0
+Houston Texans,4,HOU,0
+Denver Broncos,5,DEN,0
+Washington Commanders,6,WSH,0
+Kansas City Chiefs,7,KC,-0.5
+New England Patriots,8,NE,0
+Buffalo Bills,9,BUF,0.5
+Los Angeles Rams,10,LAR,0
+Green Bay Packers,11,GB,2
+Minnesota Vikings,12,MIN,0
+Jacksonville Jaguars,13,JAX,0
+Tampa Bay Buccaneers,14,TB,0
+Pittsburgh Steelers,15,PIT,0
+Arizona Cardinals,16,ARI,0
+Los Angeles Chargers,17,LAC,0.5
+Atlanta Falcons,18,ATL,0
+Philadelphia Eagles,19,PHI,-0.5
+San Francisco 49ers,20,SF,0
+Dallas Cowboys,21,DAL,-0.5
+Carolina Panthers,22,CAR,0
+Chicago Bears,23,CHI,0
+New York Giants,24,NYG,0
+Miami Dolphins,25,MIA,0
+Las Vegas Raiders,26,LV,0
+New York Jets,27,NYJ,0
+New Orleans Saints,28,NO,0
+Baltimore Ravens,29,BAL,0
+Cleveland Browns,30,CLE,0
 Tennessee Titans,31,TEN,0
-New York Jets,32,NYJ,0
+Cincinnati Bengals,32,CIN,0

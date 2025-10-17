@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import time
 import unicodedata
+import os
 
 from pandas import DataFrame
 
@@ -604,21 +605,22 @@ if mode == 'Live':
     used = []
     for i, sport in enumerate(sports):
         print(sport)
-        pre_df = pd.read_csv(lgs[i] + '_pre.csv')
-        pre_df = pre_df.rename(columns={'id_x': 'id'})
-        pre_df['id'] = pre_df['id'].astype(str)
-        sp_df = fetch_espn_events(sport=sport, league=lgs[i])
-        if len(sp_df) > 0:
-            if lgs[i] == 'womens-college-volleyball':
-                live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
-                live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
-            else:
-                live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']], on='id',
-                                   suffixes=(None, '_pre'))
-                live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
-            all_df = pd.concat([all_df, live_sp_df])
-            remaining.append(rem_sp)
-            used.append(used_sp)
+        if lgs[i] + '_pre.csv' in os.listdir():
+            pre_df = pd.read_csv(lgs[i] + '_pre.csv')
+            pre_df = pre_df.rename(columns={'id_x': 'id'})
+            pre_df['id'] = pre_df['id'].astype(str)
+            sp_df = fetch_espn_events(sport=sport, league=lgs[i])
+            if len(sp_df) > 0:
+                if lgs[i] == 'womens-college-volleyball':
+                    live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
+                    live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+                else:
+                    live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']], on='id',
+                                       suffixes=(None, '_pre'))
+                    live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
+                all_df = pd.concat([all_df, live_sp_df])
+                remaining.append(rem_sp)
+                used.append(used_sp)
 
     all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
     all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
