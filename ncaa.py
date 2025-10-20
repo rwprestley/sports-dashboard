@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 import numpy as np
 import streamlit as st
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import time
@@ -164,62 +164,73 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     return df, r_remain, r_used
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
-def fetch_espn_events(sport, league, day=None):
-    day = day or datetime.now(ZoneInfo('US/Mountain')).strftime('%Y%m%d')
+def fetch_espn_events(sport, league):
+    # Dates to gather data from
+    today = datetime.now(ZoneInfo('US/Mountain'))
+    seven_days = today + timedelta(days=7)
+    dates = pd.date_range(today, seven_days, freq='d').strftime('%Y%m%d')
+
     sport_parse = sport[2:].lower()
-    url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={day}'
-    try:
-        r = requests.get(url, timeout=10)
-        r.raise_for_status()
-        events_json = r.json()
-        # Grab league name
-        league1 = events_json.get('leagues')[0].get('abbreviation')
 
-        rows = []
-        for event in events_json.get('events', []):
-            comp = event.get('competitions', [None])[0]
-            if not comp:
-                continue
+    all_df = pd.DataFrame()
+    for date in dates:
+        url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={date}'
+        print(url)
+        try:
+            r = requests.get(url, timeout=10)
+            r.raise_for_status()
+            events_json = r.json()
+            # Grab league name
+            league1 = events_json.get('leagues')[0].get('abbreviation')
 
-            row = {
-                'id': event.get('id'),
-                'startDate': comp.get('startDate'),
-                'espn_broadcast': comp.get('broadcast'),
-                'Sport': sport,
-                'league': league1,
-                'stage': comp.get('type', {}).get('abbreviation'),
-                'status_description': comp.get('status', {}).get('type', {}).get('description'),
-                'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
-                'period': comp.get('status', {}).get('period'),
-                'displayClock': comp.get('status', {}).get('displayClock')
-                }
+            rows = []
+            for event in events_json.get('events', []):
+                comp = event.get('competitions', [None])[0]
+                if not comp:
+                    continue
 
-            for competitor in comp.get('competitors', []):
-                home_away = competitor.get('homeAway')
-                team_name = competitor.get('team', {}).get('displayName')
-                team_abbrev = competitor.get('team', {}).get('abbreviation')
-                team_rank = competitor.get('curatedRank', {}).get('current')
-                score = competitor.get('score')
+                row = {
+                    'id': event.get('id'),
+                    'startDate': comp.get('startDate'),
+                    'espn_broadcast': comp.get('broadcast'),
+                    'Sport': sport,
+                    'league': league1,
+                    'stage': comp.get('type', {}).get('abbreviation'),
+                    'status_description': comp.get('status', {}).get('type', {}).get('description'),
+                    'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
+                    'period': comp.get('status', {}).get('period'),
+                    'displayClock': comp.get('status', {}).get('displayClock')
+                    }
 
-                row[f'{home_away}_team_displayName'] = team_name
-                row[f'{home_away}_team_abbrev'] = team_abbrev
-                row[f'{home_away}_team_rank'] = team_rank
-                row[f'{home_away}_team_score'] = score
+                for competitor in comp.get('competitors', []):
+                    home_away = competitor.get('homeAway')
+                    team_name = competitor.get('team', {}).get('displayName')
+                    team_abbrev = competitor.get('team', {}).get('abbreviation')
+                    team_rank = competitor.get('curatedRank', {}).get('current')
+                    score = competitor.get('score')
 
-                linescores = competitor.get('linescores', [])
-                for ls in linescores:
-                    period = ls.get('period')
-                    val = ls.get('value')
-                    row[f'period{period}_{home_away}_score'] = val
+                    row[f'{home_away}_team_displayName'] = team_name
+                    row[f'{home_away}_team_abbrev'] = team_abbrev
+                    row[f'{home_away}_team_rank'] = team_rank
+                    row[f'{home_away}_team_score'] = score
 
-                rows.append(row)
+                    linescores = competitor.get('linescores', [])
+                    for ls in linescores:
+                        period = ls.get('period')
+                        val = ls.get('value')
+                        row[f'period{period}_{home_away}_score'] = val
 
-        df = pd.DataFrame(rows)
-        return df
+                    rows.append(row)
 
-    except Exception as e:
-        st.write(f'Failed to fetch ESPN events: {e}')
-        return pd.DataFrame()
+            df = pd.DataFrame(rows)
+
+        except Exception as e:
+            st.write(f'Failed to fetch ESPN events: {e}')
+            df = pd.DataFrame()
+
+        all_df = pd.concat([all_df, df])
+
+    return all_df
 
 def process_espn_events(df, sport, league, run):
     # Remove duplicates
@@ -575,6 +586,10 @@ if mode == 'Pre-Event':
 
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
+
+    # Only include today's games
+    today = datetime.now(ZoneInfo('US/Mountain')).date()
+    all_df = all_df.loc[all_df['Date'] == today]
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
