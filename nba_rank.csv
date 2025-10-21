@@ -1,0 +1,31 @@
+Team,Abbrev,Rank,Bonus
+Atlanta Hawks,ATL,12,0
+Boston Celtics,BOS,14,-0.5
+New Orleans Pelicans,NO,26,0
+Chicago Bulls,CHI,24,0
+Cleveland Cavaliers,CLE,2,0
+Dallas Mavericks,DAL,19,0
+Denver Nuggets,DEN,3,0.25
+Detroit Pistons,DET,11,0
+Golden State Warriors,GS,9,0
+Houston Rockets,HOU,4,0
+Indiana Pacers,IND,15,0
+LA Clippers,LAC,7,0
+Los Angeles Lakers,LAL,10,-0.5
+Miami Heat,MIA,22,0
+Milwaukee Bucks,MIL,13,2
+Minnesota Timberwolves,MIN,6,0.25
+Brooklyn Nets,BKN,28,0
+New York Knicks,NY,5,0
+Orlando Magic,ORL,8,0
+Philadelphia 76ers,PHI,18,0
+Phoenix Suns,PHX,25,0
+Portland Trail Blazers,POR,23,0
+Sacramento Kings,SAC,20,0
+San Antonio Spurs,SA,17,0.25
+Oklahoma City Thunder,OKC,1,0
+Utah Jazz,UTAH,29,0
+Washington Wizards,WSH,30,0
+Toronto Raptors,TOR,21,0
+Memphis Grizzlies,MEM,16,0
+Charlotte Hornets,CHA,27,0

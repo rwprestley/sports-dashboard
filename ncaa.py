@@ -16,8 +16,8 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
-lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'wnba', 'nhl']
+sports = ['🏐 Volleyball', '🏀 Basketball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
+lgs = ['womens-college-volleyball', 'nba', 'nfl', 'college-football', 'mlb', 'wnba', 'nhl']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -38,6 +38,7 @@ mlb_rank = pd.read_csv('mlb_rank.csv') # MLB rankings
 wnba_rank = pd.read_csv('wnba_rank.csv') # WNBa rankings
 nfl_rank = pd.read_csv('nfl_rank.csv') # NFL rankings
 nhl_rank = pd.read_csv('nhl_rank.csv')
+nba_rank = pd.read_csv('nba_rank.csv')
 tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
 
 #======================================================================================================================#
@@ -269,6 +270,11 @@ def process_espn_events(df, sport, league, run):
             # Merge with NHL mapping to get ranks
             df = pd.merge(df, nhl_rank, how='left', left_on='away_team_abbrev', right_on='Abbrev')
             df = pd.merge(df, nhl_rank, how='left', left_on='home_team_abbrev', right_on='Abbrev',
+                          suffixes=('_away', '_home'))
+        if league == 'nba':
+            # Merge with NBA mapping to get ranks
+            df = pd.merge(df, nba_rank, how='left', left_on='away_team_abbrev', right_on='Abbrev')
+            df = pd.merge(df, nba_rank, how='left', left_on='home_team_abbrev', right_on='Abbrev',
                           suffixes=('_away', '_home'))
 
         # Clean up team and game names - add rankings in brackets
