@@ -632,9 +632,9 @@ if mode == 'Live':
             pre_df['id'] = pre_df['id'].astype(str)
             sp_df = fetch_espn_events(sport=sport, league=lgs[i])
 
-            # Only include today's games
-            today = datetime.now(ZoneInfo('US/Mountain')).date()
-            sp_df = sp_df.loc[sp_df['Date'] == today]
+            # # Only include today's games
+            # today = datetime.now(ZoneInfo('US/Mountain')).date()
+            # sp_df = sp_df.loc[sp_df['Date'] == today]
 
             if len(sp_df) > 0:
                 if lgs[i] == 'womens-college-volleyball':
