@@ -1,73 +1,127 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,Date1,sm_time,index
-0,7:30 pm,NBA,,,,,Houston Rockets,,Oklahoma City Thunder,NBC,Peacock,TSN,,10/21/2025,2025-10-21 19:30:00-04:00,Houston RocketsOklahoma City Thunder10/21/2025
-1,10:00 pm,NBA,,,,,Golden State Warriors,,Los Angeles Lakers,NBC,Peacock,SN,,10/21/2025,2025-10-21 22:00:00-04:00,Golden State WarriorsLos Angeles Lakers10/21/2025
-2,7:00 pm,NHL,,,,,Edmonton Oilers,,Ottawa Senators,NHL Power Play on ESPN+,A SNW,H RDS,TSN,10/21/2025,2025-10-21 19:00:00-04:00,Edmonton OilersOttawa Senators10/21/2025
-3,7:00 pm,NHL,,,,,New Jersey Devils,,Toronto Maple Leafs,NHL Power Play on ESPN+,A MSG,H TSN4,TSN,10/21/2025,2025-10-21 19:00:00-04:00,New Jersey DevilsToronto Maple Leafs10/21/2025
-4,7:00 pm,NHL,,,,,San Jose Sharks,,New York Islanders,NHL Power Play on ESPN+,A NBCSCA,H MSGSN,,10/21/2025,2025-10-21 19:00:00-04:00,San Jose SharksNew York Islanders10/21/2025
-5,7:00 pm,NHL,,,,,Seattle Kraken,,Washington Capitals,NHL Power Play on ESPN+,A KHN,H MNMT,,10/21/2025,2025-10-21 19:00:00-04:00,Seattle KrakenWashington Capitals10/21/2025
-6,7:00 pm,NHL,,,,,Vancouver Canucks,,Pittsburgh Penguins,NHL Power Play on ESPN+,A SNP,H SN,,10/21/2025,2025-10-21 19:00:00-04:00,Vancouver CanucksPittsburgh Penguins10/21/2025
-7,7:30 pm,NHL,,,,,Florida Panthers,,Boston Bruins,ESPN,ESPN Unlimited,SN360,,10/21/2025,2025-10-21 19:30:00-04:00,Florida PanthersBoston Bruins10/21/2025
-8,8:00 pm,NHL,,,,,Anaheim Ducks,,Nashville Predators,NHL Power Play on ESPN+,A KTTV,H FDSN SO,,10/21/2025,2025-10-21 20:00:00-04:00,Anaheim DucksNashville Predators10/21/2025
-9,8:00 pm,NHL,,,,,Columbus Blue Jackets,,Dallas Stars,NHL Power Play on ESPN+,A FDSN OH,H Victory+,,10/21/2025,2025-10-21 20:00:00-04:00,Columbus Blue JacketsDallas Stars10/21/2025
-10,8:00 pm,NHL,,,,,Los Angeles Kings,,St. Louis Blues,NHL Power Play on ESPN+,A FDSN W,H FDSN MW,,10/21/2025,2025-10-21 20:00:00-04:00,Los Angeles KingsSt. Louis Blues10/21/2025
-11,10:00 pm,NHL,,,,,Colorado Avalanche,,Utah Mammoth,ESPN,ESPN Unlimited,TVAS,,10/21/2025,2025-10-21 22:00:00-04:00,Colorado AvalancheUtah Mammoth10/21/2025
-12,7:00 pm,CFB,,,,,Kennesaw State,,FIU,ESPNU,ESPN Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,Kennesaw StateFIU10/21/2025
-13,7:30 pm,CFB,,,,,Western Kentucky,,Louisiana Tech,CBSSN,,,,10/21/2025,2025-10-21 19:30:00-04:00,Western KentuckyLouisiana Tech10/21/2025
-14,1:00 am,ATP,Basel,Early Rounds,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 01:00:00-04:00,
-15,1:00 am,ATP,Vienna,,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 01:00:00-04:00,
-16,1:00 am,WTA,Guangzhou,Early Rounds,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 01:00:00-04:00,
-17,6:00 am,ATP,Basel,Early Rounds,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 06:00:00-04:00,
-18,6:00 am,ATP,Vienna,,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 06:00:00-04:00,
-19,6:00 am,WTA,Tokyo,Early Rounds,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 06:00:00-04:00,
-20,6:00 am,WTA,Guangzhou,Early Rounds,,,,,,Tennis Channel,,,,10/21/2025,2025-10-21 06:00:00-04:00,
-21,5:00 pm,CVB,,,,,Duquesne,,Dayton,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 17:00:00-04:00,DuquesneDayton10/21/2025
-22,6:00 pm,CVB,,,,,Franklin Pierce,,Southern New Hampshire,FloCollege,,,,10/21/2025,2025-10-21 18:00:00-04:00,Franklin PierceSouthern New Hampshire10/21/2025
-23,6:00 pm,CVB,,,,,Kentucky State,,Thomas More,FloCollege,,,,10/21/2025,2025-10-21 18:00:00-04:00,Kentucky StateThomas More10/21/2025
-24,6:00 pm,CVB,,,,,Florida International,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,Florida InternationalFlorida Gulf Coast10/21/2025
-25,6:00 pm,CVB,,,,,New Haven,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,New HavenHoly Cross10/21/2025
-26,6:00 pm,CVB,,,,,North Carolina Central,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,North Carolina CentralGardner-Webb10/21/2025
-27,6:00 pm,CVB,,,,,Tennessee State,,Morehead State,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,Tennessee StateMorehead State10/21/2025
-28,6:00 pm,CVB,,,,,NJIT,,Coppin State,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,NJITCoppin State10/21/2025
-29,7:00 pm,CVB,,,,,UIC,,Valparaiso,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,UICValparaiso10/21/2025
-30,7:00 pm,CVB,,,,,Western Illinois,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,Western IllinoisEastern Illinois10/21/2025
-31,7:30 pm,CVB,,,,,New Orleans,,Houston Christian,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:30:00-04:00,New OrleansHouston Christian10/21/2025
-32,10:00 pm,CVB,,,,,Chapman,,Redlands,FloCollege,,,,10/21/2025,2025-10-21 22:00:00-04:00,ChapmanRedlands10/21/2025
-33,10:00 pm,CVB,,,,,Claremont Mudd Scripps,,Cal Lutheran,FloCollege,,,,10/21/2025,2025-10-21 22:00:00-04:00,Claremont Mudd ScrippsCal Lutheran10/21/2025
-34,10:00 pm,CVB,,,,,Pitzer,,Caltech,FloCollege,,,,10/21/2025,2025-10-21 22:00:00-04:00,PitzerCaltech10/21/2025
-35,10:00 pm,CVB,,,,,Whittier,,La Verne,FloCollege,,,,10/21/2025,2025-10-21 22:00:00-04:00,WhittierLa Verne10/21/2025
-36,12:45 pm,UEFA,,UEFA Champions League,,,Barcelona,,Olympiacos,Paramount+,UniMas,TUDN,ViX,10/21/2025,2025-10-21 12:45:00-04:00,BarcelonaOlympiacos10/21/2025
-37,12:45 pm,UEFA,,UEFA Champions League,,,Kairat,,Pafos,CBS Sports Golazo Network,Paramount+,ViX,,10/21/2025,2025-10-21 12:45:00-04:00,KairatPafos10/21/2025
-38,3:00 pm,UEFA,,UEFA Champions League,,,Arsenal,,Atletico Madrid,Paramount+,UniMas,TUDN,ViX,10/21/2025,2025-10-21 15:00:00-04:00,ArsenalAtletico Madrid10/21/2025
-39,3:00 pm,UEFA,,UEFA Champions League,,,Bayer Leverkusen,,Paris Saint-Germain,Paramount+,ViX,,,10/21/2025,2025-10-21 15:00:00-04:00,Bayer LeverkusenParis Saint-Germain10/21/2025
-40,3:00 pm,UEFA,,UEFA Champions League,,,Copenhagen,,Borussia Dortmund,Paramount+,ViX,,,10/21/2025,2025-10-21 15:00:00-04:00,CopenhagenBorussia Dortmund10/21/2025
-41,3:00 pm,UEFA,,UEFA Champions League,,,Newcastle United,,Benfica,CBSSN,Paramount+,ViX,,10/21/2025,2025-10-21 15:00:00-04:00,Newcastle UnitedBenfica10/21/2025
-42,3:00 pm,UEFA,,UEFA Champions League,,,PSV Eindhoven,,Napoli,CBS Sports Golazo Network,Paramount+,ViX,,10/21/2025,2025-10-21 15:00:00-04:00,PSV EindhovenNapoli10/21/2025
-43,3:00 pm,UEFA,,UEFA Champions League,,,Gilloise,,Inter Milan,Paramount+,ViX,,,10/21/2025,2025-10-21 15:00:00-04:00,GilloiseInter Milan10/21/2025
-44,3:00 pm,UEFA,,UEFA Champions League,,,Villarreal,,Manchester City,Paramount+,ViX,,,10/21/2025,2025-10-21 15:00:00-04:00,VillarrealManchester City10/21/2025
-45,3:00 pm,MSOC,,,,,UMBC,,George Washington,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 15:00:00-04:00,UMBCGeorge Washington10/21/2025
-46,3:00 pm,MSOC,,,,,VMI,,Villanova,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 15:00:00-04:00,VMIVillanova10/21/2025
-47,5:00 pm,MSOC,,,,,George Mason,,William & Mary,FloCollege,,,,10/21/2025,2025-10-21 17:00:00-04:00,George MasonWilliam & Mary10/21/2025
-48,5:00 pm,MSOC,,,,,UAlbany,,Northeastern,FloCollege,,,,10/21/2025,2025-10-21 17:00:00-04:00,UAlbanyNortheastern10/21/2025
-49,5:00 pm,MSOC,,,,,USC Upstate,,Campbell,FloCollege,,,,10/21/2025,2025-10-21 17:00:00-04:00,USC UpstateCampbell10/21/2025
-50,5:30 pm,MSOC,,,,2.0,Bryant,5.0,Princeton,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 17:30:00-04:00,BryantPrinceton10/21/2025
-51,6:00 pm,MSOC,,,,,Lafayette,,Drexel,FloCollege,,,,10/21/2025,2025-10-21 18:00:00-04:00,LafayetteDrexel10/21/2025
-52,6:00 pm,MSOC,,,,,St. John's,,Monmouth,FloCollege,,,,10/21/2025,2025-10-21 18:00:00-04:00,St. John'sMonmouth10/21/2025
-53,6:00 pm,MSOC,,,,,Duquesne,,Northern Kentucky,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,DuquesneNorthern Kentucky10/21/2025
-54,6:00 pm,MSOC,,,,,Furman,,UNC Asheville,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,FurmanUNC Asheville10/21/2025
-55,6:00 pm,MSOC,,,,,Seton Hall,,Lehigh,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,Seton HallLehigh10/21/2025
-56,6:00 pm,MSOC,,,,6.0,UNC Greensboro,,NC State,ACCNX,ESPN Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,UNC GreensboroNC State10/21/2025
-57,6:00 pm,MSOC,,,,,UNC Wilmington,,Clemson,ACCNX,ESPN Unlimited,,,10/21/2025,2025-10-21 18:00:00-04:00,UNC WilmingtonClemson10/21/2025
-58,7:00 pm,MSOC,,,,14.0,Wisconsin,,Indiana,BTN,FOX One,,,10/21/2025,2025-10-21 19:00:00-04:00,WisconsinIndiana10/21/2025
-59,7:00 pm,MSOC,,,,,Bucknell,,Saint Joseph's,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,BucknellSaint Joseph's10/21/2025
-60,7:00 pm,MSOC,,,,,Hofstra,,Fordham,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,HofstraFordham10/21/2025
-61,7:00 pm,MSOC,,,,,Longwood,,Navy,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,LongwoodNavy10/21/2025
-62,7:00 pm,MSOC,,,,,Presbyterian,,Davidson,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,PresbyterianDavidson10/21/2025
-63,7:00 pm,MSOC,,,,10.0,Queens (NC),,Duke,ACCNX,ESPN Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,Queens (NC)Duke10/21/2025
-64,7:00 pm,MSOC,,,,,Syracuse,,Cornell,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,SyracuseCornell10/21/2025
-65,7:00 pm,MSOC,,,,,Wofford,,Wake Forest,ACCNX,ESPN Unlimited,,,10/21/2025,2025-10-21 19:00:00-04:00,WoffordWake Forest10/21/2025
-66,7:30 pm,MSOC,,,,,Cleveland State,,Mercyhurst,NEC Front Row,,,,10/21/2025,2025-10-21 19:30:00-04:00,Cleveland StateMercyhurst10/21/2025
-67,8:00 pm,MSOC,,,,,Drake,,Missouri State,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 20:00:00-04:00,DrakeMissouri State10/21/2025
-68,8:00 pm,MSOC,,,,,Edgewood,,Marquette,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 20:00:00-04:00,EdgewoodMarquette10/21/2025
-69,8:00 pm,MSOC,,,,,Louisville,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 20:00:00-04:00,LouisvilleLipscomb10/21/2025
-70,6:30 pm,WSOC,,,,,Dartmouth,,Albany,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 18:30:00-04:00,DartmouthAlbany10/21/2025
-71,8:00 pm,WSOC,,,,,Lehigh,,Princeton,ESPN+,ESPN Select/Unlimited,,,10/21/2025,2025-10-21 20:00:00-04:00,LehighPrinceton10/21/2025
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
+0,8:15 pm,NFL,,Thursday Night Football,,,Minnesota Vikings,,Los Angeles Chargers,Prime Video,NFL+,A KMSP,H KTTV,TSN1,TSN,10/23/2025,2025-10-23 20:15:00-04:00,Minnesota VikingsLos Angeles Chargers10/23/2025
+1,7:30 pm,NBA,,,,,Oklahoma City Thunder,,Indiana Pacers,ESPN,ESPN Unlimited,A FDSN OK,H FDSN IN,SN,,10/23/2025,2025-10-23 19:30:00-04:00,Oklahoma City ThunderIndiana Pacers10/23/2025
+2,10:00 pm,NBA,,,,,Denver Nuggets,,Golden State Warriors,ESPN,ESPN Unlimited,H NBCSBA,SN,,,10/23/2025,2025-10-23 22:00:00-04:00,Denver NuggetsGolden State Warriors10/23/2025
+3,6:45 pm,NHL,,,,,Chicago Blackhawks,,Tampa Bay Lightning,ESPN+,ESPN Select/Unlimited,Disney+,Hulu,,,10/23/2025,2025-10-23 18:45:00-04:00,Chicago BlackhawksTampa Bay Lightning10/23/2025
+4,7:00 pm,NHL,,,,,Anaheim Ducks,,Boston Bruins,NHL Power Play on ESPN+,A KCOP,H NESN,,,,10/23/2025,2025-10-23 19:00:00-04:00,Anaheim DucksBoston Bruins10/23/2025
+5,7:00 pm,NHL,,,,,Detroit Red Wings,,New York Islanders,NHL Power Play on ESPN+,A FDSN DET,H MSGSN,,,,10/23/2025,2025-10-23 19:00:00-04:00,Detroit Red WingsNew York Islanders10/23/2025
+6,7:00 pm,NHL,,,,,Philadelphia Flyers,,Ottawa Senators,NHL Power Play on ESPN+,A NBCSP,H RDS2,TSN,,,10/23/2025,2025-10-23 19:00:00-04:00,Philadelphia FlyersOttawa Senators10/23/2025
+7,7:00 pm,NHL,,,,,Pittsburgh Penguins,,Florida Panthers,NHL Power Play on ESPN+,A SN,H SCRIPPS,SNE,,,10/23/2025,2025-10-23 19:00:00-04:00,Pittsburgh PenguinsFlorida Panthers10/23/2025
+8,7:00 pm,NHL,,,,,San Jose Sharks,,New York Rangers,NHL Power Play on ESPN+,A NBCSCA,H MSG,,,,10/23/2025,2025-10-23 19:00:00-04:00,San Jose SharksNew York Rangers10/23/2025
+9,8:00 pm,NHL,,,,,Seattle Kraken,,Winnipeg Jets,NHL Power Play on ESPN+,A KHN,H TSN3,TSN,,,10/23/2025,2025-10-23 20:00:00-04:00,Seattle KrakenWinnipeg Jets10/23/2025
+10,8:00 pm,NHL,,,,,Utah Mammoth,,St. Louis Blues,NHL Power Play on ESPN+,A Utah16,H FDSN MW,,,,10/23/2025,2025-10-23 20:00:00-04:00,Utah MammothSt. Louis Blues10/23/2025
+11,8:00 pm,NHL,,,,,Vancouver Canucks,,Nashville Predators,NHL Power Play on ESPN+,A SNP,H FDSN SO,,,,10/23/2025,2025-10-23 20:00:00-04:00,Vancouver CanucksNashville Predators10/23/2025
+12,9:00 pm,NHL,,,,,Carolina Hurricanes,,Colorado Avalanche,NHL Power Play on ESPN+,A FDSN SO,H ALT,,,,10/23/2025,2025-10-23 21:00:00-04:00,Carolina HurricanesColorado Avalanche10/23/2025
+13,9:00 pm,NHL,,,,,Los Angeles Kings,,Dallas Stars,ESPN+,ESPN Select/Unlimited,Disney+,Hulu,SN,,10/23/2025,2025-10-23 21:00:00-04:00,Los Angeles KingsDallas Stars10/23/2025
+14,9:00 pm,NHL,,,,,Montreal Canadiens,,Edmonton Oilers,NHL Power Play on ESPN+,A RDS,H SNW,TSN,,,10/23/2025,2025-10-23 21:00:00-04:00,Montreal CanadiensEdmonton Oilers10/23/2025
+15,7:30 pm,CFB,,,,,South Alabama,,Georgia State,ESPN2,ESPN Unlimited,,,,,10/23/2025,2025-10-23 19:30:00-04:00,South AlabamaGeorgia State10/23/2025
+16,6:00 am,ATP,Basel,Early Rounds,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 06:00:00-04:00,
+17,6:00 am,ATP,Vienna,,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 06:00:00-04:00,
+18,6:00 am,WTA,Tokyo,Early Rounds,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 06:00:00-04:00,
+19,6:00 am,WTA,Guangzhou,Early Rounds,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 06:00:00-04:00,
+20,9:30 pm,ATP,Basel,Quarterfinals,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 21:30:00-04:00,
+21,9:30 pm,ATP,Vienna,,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 21:30:00-04:00,
+22,9:30 pm,WTA,Tokyo,Quarterfinals,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 21:30:00-04:00,
+23,9:30 pm,WTA,Guangzhou,Quarterfinals,,,,,,Tennis Channel,,,,,,10/23/2025,2025-10-23 21:30:00-04:00,
+24,7:00 pm,MCBB,,,,,Bowling Green,,Michigan State,B1G+,,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Bowling GreenMichigan State10/23/2025
+25,6:00 pm,CVB,,,,,Towson,,Hampton,FloCollege,,,,,,10/23/2025,2025-10-23 18:00:00-04:00,TowsonHampton10/23/2025
+26,6:00 pm,CVB,,,,,Buffalo,,Eastern Michigan,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,BuffaloEastern Michigan10/23/2025
+27,6:00 pm,CVB,,,,,Central Michigan,,Kent State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,Central MichiganKent State10/23/2025
+28,6:00 pm,CVB,,,,,East Tennessee State,,Chattanooga,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,East Tennessee StateChattanooga10/23/2025
+29,6:00 pm,CVB,,,,,Southern Miss,,Old Dominion,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,Southern MissOld Dominion10/23/2025
+30,6:00 pm,CVB,,,,,Wofford,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,WoffordWestern Carolina10/23/2025
+31,6:00 pm,CVB,,,,,Howard,,Coppin State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,HowardCoppin State10/23/2025
+32,7:00 pm,CVB,,,,,Arkansas State,,Troy,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Arkansas StateTroy10/23/2025
+33,7:00 pm,CVB,,,,,California Baptist,,UT Arlington,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,California BaptistUT Arlington10/23/2025
+34,7:00 pm,CVB,,,,,UT Martin,,Tennessee Tech,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,UT MartinTennessee Tech10/23/2025
+35,7:30 pm,CVB,,,,,Arizona,,Iowa State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:30:00-04:00,ArizonaIowa State10/23/2025
+36,7:30 pm,CVB,,,,,Furman,,Samford,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:30:00-04:00,FurmanSamford10/23/2025
+37,7:30 pm,CVB,,,,,Lamar,,Northwestern State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:30:00-04:00,LamarNorthwestern State10/23/2025
+38,8:00 pm,CVB,,,,,UNLV,,Boise State,MW Network,,,,,,10/23/2025,2025-10-23 20:00:00-04:00,UNLVBoise State10/23/2025
+39,8:00 pm,CVB,,,,,Abilene Christian,,Utah Tech,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Abilene ChristianUtah Tech10/23/2025
+40,8:00 pm,CVB,,,,19.0,BYU,20.0,Baylor,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,BYUBaylor10/23/2025
+41,9:00 pm,CVB,,,,,Cal Poly,,UC Riverside,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Cal PolyUC Riverside10/23/2025
+42,9:00 pm,CVB,,,,,Hawai'i,,UC Irvine,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Hawai'iUC Irvine10/23/2025
+43,9:00 pm,CVB,,,,,Idaho State,,Montana,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Idaho StateMontana10/23/2025
+44,9:00 pm,CVB,,,,,Long Beach State,,Cal State Northridge,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Long Beach StateCal State Northridge10/23/2025
+45,9:00 pm,CVB,,,,,Oregon State,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Oregon StatePepperdine10/23/2025
+46,9:00 pm,CVB,,,,,Portland,,Pacific,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,PortlandPacific10/23/2025
+47,9:00 pm,CVB,,,,,UC Irvine,,Cal State Fullerton,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,UC IrvineCal State Fullerton10/23/2025
+48,9:00 pm,CVB,,,,,UC Santa Barbara,,UC Davis,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,UC Santa BarbaraUC Davis10/23/2025
+49,9:00 pm,CVB,,,,,Weber State,,Montana State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Weber StateMontana State10/23/2025
+50,9:15 pm,CVB,,,,,Gonzaga,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:15:00-04:00,GonzagaSanta Clara10/23/2025
+51,9:30 pm,CVB,,,,,Northern Colorado,,Northern Arizona,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:30:00-04:00,Northern ColoradoNorthern Arizona10/23/2025
+52,9:30 pm,CVB,,,,,Seattle U,,Saint Mary's,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:30:00-04:00,Seattle USaint Mary's10/23/2025
+53,9:30 pm,CVB,,,,,UC San Diego,,Cal State Bakersfield,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:30:00-04:00,UC San DiegoCal State Bakersfield10/23/2025
+54,10:00 pm,CVB,,,,,Eastern Washington,,Portland State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,Eastern WashingtonPortland State10/23/2025
+55,10:00 pm,CVB,,,,,Idaho,,Sacramento State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,IdahoSacramento State10/23/2025
+56,10:00 pm,CVB,,Big Ten In-Season Challenge,,25.0,Maryland,,USC,B1G+,,,,,,10/23/2025,2025-10-23 22:00:00-04:00,MarylandUSC10/23/2025
+57,10:00 pm,CVB,,,,25.0,Maryland,,USC,B1G+,,,,,,10/23/2025,2025-10-23 22:00:00-04:00,MarylandUSC10/23/2025
+58,10:00 pm,CVB,,,,,Occidental,,Chapman,FloCollege,,,,,,10/23/2025,2025-10-23 22:00:00-04:00,OccidentalChapman10/23/2025
+59,10:00 pm,CVB,,,,,San Diego State,,Utah State,MW Network,,,,,,10/23/2025,2025-10-23 22:00:00-04:00,San Diego StateUtah State10/23/2025
+60,8:30 pm,MHKY,,,,,Schoolcraft,,Purdue Northwest,FloHockey,,,,,,10/23/2025,2025-10-23 20:30:00-04:00,SchoolcraftPurdue Northwest10/23/2025
+61,7:00 pm,INTLSC,,,,,United States,,Portugal,TNT,truTV,HBO Max,Peacock,,,10/23/2025,2025-10-23 19:00:00-04:00,United StatesPortugal10/23/2025
+62,12:45 pm,UEFA,,UEFA Europa League,,,Aston Villa,,Go Ahead Eagles,CBSSN,Paramount+,ViX,,,,10/23/2025,2025-10-23 12:45:00-04:00,Aston VillaGo Ahead Eagles10/23/2025
+63,12:45 pm,UEFA,,UEFA Europa League,,,Basel,,Lyon,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,BaselLyon10/23/2025
+64,12:45 pm,UEFA,,UEFA Europa League,,,Belgrade,,FCSB,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,BelgradeFCSB10/23/2025
+65,12:45 pm,UEFA,,UEFA Europa League,,,Ferencvaros,,RB Salzburg,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,FerencvarosRB Salzburg10/23/2025
+66,12:45 pm,UEFA,,UEFA Europa League,,,Panathinaikos F.C.,,Feyenoord Rotterdam,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,Panathinaikos F.C.Feyenoord Rotterdam10/23/2025
+67,12:45 pm,UEFA,,UEFA Europa League,,,Rangers,,SK Brann,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,RangersSK Brann10/23/2025
+68,12:45 pm,UEFA,,UEFA Europa League,,,Real Betis,,Genk,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,Real BetisGenk10/23/2025
+69,12:45 pm,UEFA,,UEFA Europa League,,,Red Star Belgrade,,Braga,Paramount+,ViX,,,,,10/23/2025,2025-10-23 12:45:00-04:00,Red Star BelgradeBraga10/23/2025
+70,12:45 pm,UEFA,,UEFA Europa League,,,VfB Stuttgart,,Fenerbahce,Paramount+,ViX,TUDN,,,,10/23/2025,2025-10-23 12:45:00-04:00,VfB StuttgartFenerbahce10/23/2025
+71,3:00 pm,UEFA,,UEFA Europa League,,,Dinamo Zagreb,,Malmo,Paramount+,ViX,,,,,10/23/2025,2025-10-23 15:00:00-04:00,Dinamo ZagrebMalmo10/23/2025
+72,3:00 pm,UEFA,,UEFA Europa League,,,FC Midtjylland,,Maccabi Tel-Aviv,Paramount+,ViX,,,,,10/23/2025,2025-10-23 15:00:00-04:00,FC MidtjyllandMaccabi Tel-Aviv10/23/2025
+73,3:00 pm,UEFA,,UEFA Europa League,,,FC Utrecht,,SC Freiburg,Paramount+,DAZN,,,,,10/23/2025,2025-10-23 15:00:00-04:00,FC UtrechtSC Freiburg10/23/2025
+74,3:00 pm,UEFA,,UEFA Europa League,,,Ludogorets,,BSC Young Boys,Paramount+,ViX,,,,,10/23/2025,2025-10-23 15:00:00-04:00,LudogoretsBSC Young Boys10/23/2025
+75,3:00 pm,UEFA,,UEFA Europa League,,,Nice,,Celta Vigo,Paramount+,ViX,,,,,10/23/2025,2025-10-23 15:00:00-04:00,NiceCelta Vigo10/23/2025
+76,3:00 pm,UEFA,,UEFA Europa League,,,PAOK Thessaloniki,,Lille,Paramount+,DAZN,,,,,10/23/2025,2025-10-23 15:00:00-04:00,PAOK ThessalonikiLille10/23/2025
+77,3:00 pm,UEFA,,UEFA Europa League,,,Porto,,Nottingham Forest,Paramount+,ViX,,,,,10/23/2025,2025-10-23 15:00:00-04:00,PortoNottingham Forest10/23/2025
+78,3:00 pm,UEFA,,UEFA Europa League,,,Viktoria Plzen,,AS Roma,Paramount+,DAZN,,,,,10/23/2025,2025-10-23 15:00:00-04:00,Viktoria PlzenAS Roma10/23/2025
+79,3:00 pm,UEFA,,UEFA Europa League,,,SK Sturm Graz,,Celtic,Paramount+,DAZN,,,,,10/23/2025,2025-10-23 15:00:00-04:00,SK Sturm GrazCeltic10/23/2025
+80,7:00 pm,FHKY,,,,13.0,Michigan State,,Iowa,B1G+,,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Michigan StateIowa10/23/2025
+81,7:00 pm,MSOC,,,,,Le Moyne,,New Haven,NEC Front Row,,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Le MoyneNew Haven10/23/2025
+82,9:00 pm,MSOC,,,,,California Baptist,,Air Force,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,California BaptistAir Force10/23/2025
+83,10:00 pm,MSOC,,,,,Utah Tech,,Grand Canyon,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,Utah TechGrand Canyon10/23/2025
+84,1:00 pm,WSOC,,,,,Delaware State University,,Mercyhurst,NEC Front Row,,,,,,10/23/2025,2025-10-23 13:00:00-04:00,Delaware State UniversityMercyhurst10/23/2025
+85,1:00 pm,WSOC,,,,,Saint Louis,,Fordham,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 13:00:00-04:00,Saint LouisFordham10/23/2025
+86,3:00 pm,WSOC,,,,,OH,,Ohio,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 15:00:00-04:00,OHOhio10/23/2025
+87,3:00 pm,WSOC,,,,,Evansville,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 15:00:00-04:00,EvansvilleNorthern Iowa10/23/2025
+88,4:00 pm,WSOC,,,,,Chicago State,,New Haven,NEC Front Row,,,,,,10/23/2025,2025-10-23 16:00:00-04:00,Chicago StateNew Haven10/23/2025
+89,5:00 pm,WSOC,,,,,Drake,,Illinois State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 17:00:00-04:00,DrakeIllinois State10/23/2025
+90,6:00 pm,WSOC,,,,,Le Moyne,,Central Connecticut,NEC Front Row,,,,,,10/23/2025,2025-10-23 18:00:00-04:00,Le MoyneCentral Connecticut10/23/2025
+91,6:00 pm,WSOC,,,,,Bowling Green,,Buffalo,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,Bowling GreenBuffalo10/23/2025
+92,6:00 pm,WSOC,,,,7.0,Florida State,3.0,Virginia,ACCN,ESPN Unlimited,,,,,10/23/2025,2025-10-23 18:00:00-04:00,Florida StateVirginia10/23/2025
+93,6:30 pm,WSOC,,,,,Western Michigan,,Akron,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 18:30:00-04:00,Western MichiganAkron10/23/2025
+94,7:00 pm,WSOC,,,,10.0,Baylor,,UCF,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,BaylorUCF10/23/2025
+95,7:00 pm,WSOC,,,,,Duquesne,,St. Bonaventure,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,DuquesneSt. Bonaventure10/23/2025
+96,7:00 pm,WSOC,,,,,East Carolina,,Rice,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,East CarolinaRice10/23/2025
+97,7:00 pm,WSOC,,,,,Florida Atlantic,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Florida AtlanticCharlotte10/23/2025
+98,7:00 pm,WSOC,,,,,George Mason,,Dayton,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,George MasonDayton10/23/2025
+99,7:00 pm,WSOC,,,,,George Washington,,Davidson,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,George WashingtonDavidson10/23/2025
+100,7:00 pm,WSOC,,,,,Indiana State,,Southern Illinois,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Indiana StateSouthern Illinois10/23/2025
+101,7:00 pm,WSOC,,,,24.0,Iowa State,,West Virginia,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Iowa StateWest Virginia10/23/2025
+102,7:00 pm,WSOC,,,,,Murray State,,UIC,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Murray StateUIC10/23/2025
+103,7:00 pm,WSOC,,,,,North Texas,,South Florida,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,North TexasSouth Florida10/23/2025
+104,7:00 pm,WSOC,,,,,Oklahoma State,,Cincinnati,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,Oklahoma StateCincinnati10/23/2025
+105,7:00 pm,WSOC,,,,,Richmond,,Saint Joseph's,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 19:00:00-04:00,RichmondSaint Joseph's10/23/2025
+106,8:00 pm,WSOC,,,,,Belmont,,Valparaiso,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,BelmontValparaiso10/23/2025
+107,8:00 pm,WSOC,,,,,Houston Christian,,SE Louisiana,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Houston ChristianSE Louisiana10/23/2025
+108,8:00 pm,WSOC,,,,,Kansas State,,Houston,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Kansas StateHouston10/23/2025
+109,8:00 pm,WSOC,,,,6.0,Memphis,,UTSA,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,MemphisUTSA10/23/2025
+110,8:00 pm,WSOC,,,,,Northwestern State,,Lamar,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Northwestern StateLamar10/23/2025
+111,8:00 pm,WSOC,,,,1.0,Notre Dame,,Virginia Tech,ACCN,ESPN Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Notre DameVirginia Tech10/23/2025
+112,8:00 pm,WSOC,,,,,Rhode Island,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Rhode IslandLoyola Chicago10/23/2025
+113,8:00 pm,WSOC,,,,,Southern Utah,,Utah Valley,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Southern UtahUtah Valley10/23/2025
+114,8:00 pm,WSOC,,,,,Stephen F. Austin,,Incarnate Word,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Stephen F. AustinIncarnate Word10/23/2025
+115,8:00 pm,WSOC,,,,,Temple,,UAB,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,TempleUAB10/23/2025
+116,8:00 pm,WSOC,,,,,Corpus Christi,,McNeese,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,Corpus ChristiMcNeese10/23/2025
+117,8:00 pm,WSOC,,,,,UT Rio Grande Valley,,East Texas A&M,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 20:00:00-04:00,UT Rio Grande ValleyEast Texas A&M10/23/2025
+118,9:00 pm,WSOC,,,,,Arizona State,,Utah,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Arizona StateUtah10/23/2025
+119,9:00 pm,WSOC,,,,,Kansas,,BYU,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,KansasBYU10/23/2025
+120,9:00 pm,WSOC,,,,12.0,Texas Tech,22.0,Colorado,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,Texas TechColorado10/23/2025
+121,9:00 pm,WSOC,,,,,UC Irvine,,Cal State Fullerton,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,UC IrvineCal State Fullerton10/23/2025
+122,9:00 pm,WSOC,,,,,UC San Diego,,Long Beach State,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 21:00:00-04:00,UC San DiegoLong Beach State10/23/2025
+123,10:00 pm,WSOC,,,,,Cal State Northridge,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,Cal State NorthridgeUC Santa Barbara10/23/2025
+124,10:00 pm,WSOC,,,,14.0,TCU,,Arizona,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,TCUArizona10/23/2025
+125,10:00 pm,WSOC,,,,,Utah Tech,,California Baptist,ESPN+,ESPN Select/Unlimited,,,,,10/23/2025,2025-10-23 22:00:00-04:00,Utah TechCalifornia Baptist10/23/2025

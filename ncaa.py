@@ -576,7 +576,7 @@ if enable_autorefresh and mode == 'Live':
     st.rerun()
 
 # mode = 'Live'
-# mode = 'Pre-Event'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
@@ -631,6 +631,11 @@ if mode == 'Live':
             pre_df = pre_df.rename(columns={'id_x': 'id'})
             pre_df['id'] = pre_df['id'].astype(str)
             sp_df = fetch_espn_events(sport=sport, league=lgs[i])
+
+            # Only include today's games
+            today = datetime.now(ZoneInfo('US/Mountain')).date()
+            sp_df = sp_df.loc[sp_df['Date'] == today]
+
             if len(sp_df) > 0:
                 if lgs[i] == 'womens-college-volleyball':
                     live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
