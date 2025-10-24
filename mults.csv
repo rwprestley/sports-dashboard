@@ -1,4 +1,5 @@
 league,stage,league_stage,mult
+MLB,FINAL,MLB_FINAL,9
 MLB,SEMI,MLB_SEMI,8
 MLB,STD,MLB_STD,4
 NBA,SEMI,NBA_SEMI,8
