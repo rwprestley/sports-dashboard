@@ -16,8 +16,8 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏀 Basketball', '🏈 Football', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
-lgs = ['womens-college-volleyball', 'nba', 'nfl', 'college-football', 'mlb', 'wnba', 'nhl']
+sports = ['🏐 Volleyball', '🏈 Football', '🏀 Basketball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
+lgs = ['womens-college-volleyball', 'college-football', 'nba', 'nfl', 'mlb', 'wnba', 'nhl']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -579,7 +579,7 @@ if enable_autorefresh and mode == 'Live':
     st.rerun()
 
 # mode = 'Live'
-# mode = 'Pre-Event'
+mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
