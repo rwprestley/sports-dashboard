@@ -625,7 +625,6 @@ if mode == 'Pre-Event':
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
-    all_df_final = pd.DataFrame()
     remaining = []
     used = []
     for i, sport in enumerate(sports):
@@ -640,14 +639,13 @@ if mode == 'Live':
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
                 sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
-                sp_df_final = sp_df.loc[sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
 
                 if len(sp_df_live) > 0:
                     if lgs[i] == 'womens-college-volleyball':
-                        live_df = pd.merge(sp_df_live, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
+                        live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
                         live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
                     else:
-                        live_df = pd.merge(sp_df_live, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']],
+                        live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']],
                                            on='id',
                                            suffixes=(None, '_pre'))
                         live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
@@ -655,10 +653,9 @@ if mode == 'Live':
                     remaining.append(rem_sp)
                     used.append(used_sp)
 
-            else:
-                sp_df_final = pd.DataFrame()
-
-            all_df_final = pd.concat([all_df_final, sp_df_final])
+    # Filter live games and those that have finished
+    all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
+    all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
@@ -667,13 +664,13 @@ if mode == 'Live':
     st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
     st.title('Unified Sports — Pre-Event & Live Dashboard')
 
-    if not all_df.empty:
+    if not all_df_live.empty:
         st.subheader('Live Games')
 
         # Sort by live ranking
-        all_df = all_df.sort_values('Live', ascending=False)
+        all_df_live = all_df_live.sort_values('Live', ascending=False)
 
-        styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+        styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
         st.dataframe(styled, width='stretch',
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
