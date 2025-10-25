@@ -625,6 +625,7 @@ if mode == 'Pre-Event':
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
+    all_df_final = pd.DataFrame()
     remaining = []
     used = []
     for i, sport in enumerate(sports):
@@ -657,6 +658,8 @@ if mode == 'Live':
             else:
                 sp_df_final = pd.DataFrame()
 
+            all_df_final = pd.concat([all_df_final, sp_df_final])
+
     # Set colormap
     colors = ['dimgray', 'darkgreen']
     gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
@@ -680,9 +683,9 @@ if mode == 'Live':
     else:
         st.write('No live games at this time')
 
-    if not sp_df_final.empty:
+    if not all_df_final.empty:
         st.subheader('Recently Finished Games')
-        styled = sp_df_final.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+        styled = all_df_final.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
         st.dataframe(styled, width='stretch',
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
