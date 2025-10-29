@@ -18,6 +18,8 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 sports = ['🏐 Volleyball', '🏈 Football', '🏀 Basketball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
 lgs = ['womens-college-volleyball', 'college-football', 'nba', 'nfl', 'mlb', 'wnba', 'nhl']
+non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
+                    'NFL+', 'BTN+', 'Flosports', 'CBSSN', 'NHL Power Play on ESPN+', 'NEC Front Row', 'NHL Network']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -560,11 +562,21 @@ def process_espn_events(df, sport, league, run):
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
-col1, col2, col3 = st.columns([1, 2, 1])
+col1, col2, col3 = st.columns([1, 1, 1])
 with col1:
     mode = st.radio('Mode', ['Pre-Event', 'Live'])
 with col2:
-    enable_autorefresh = st.checkbox('Enable auto-refresh (Live mode only)', value=False)
+    if 'filter_nonnational' not in st.session_state:
+        st.session_state['filter_nonnational'] = False
+
+    button_label = (
+        "🎥 Show Only Accessible Games ✅"
+        if st.session_state["filter_nonnational"]
+        else "🎥 Show Only Accessible Games"
+    )
+
+    if st.button(button_label):
+        st.session_state["filter_nonnational"] = not st.session_state["filter_nonnational"]
 with col3:
     if st.button('🔄 Refresh Game Data'):
         fetch_espn_events.clear()
@@ -573,13 +585,8 @@ with col3:
     if st.button('🔄 Refresh Odds Data'):
         fetch_odds_api.clear()
 
-if enable_autorefresh and mode == 'Live':
-    # Simple auto-reload by setting a query param with timestamp
-    st.experimental_set_query_params(_autorefresh=int(time.time()))
-    st.rerun()
-
 # mode = 'Live'
-mode = 'Pre-Event'
+# mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
@@ -606,6 +613,10 @@ if mode == 'Pre-Event':
 
     st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
     st.title('Unified Sports — Pre-Event & Live Dashboard')
+
+    if st.session_state['filter_nonnational']:
+        all_df = all_df[~all_df["Broadcast"].isin(non_nat_networks)]
+        st.info("🎬 Showing only nationally broadcast games.")
 
     styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
     st.dataframe(styled, width='stretch',
@@ -663,6 +674,10 @@ if mode == 'Live':
 
     st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
     st.title('Unified Sports — Pre-Event & Live Dashboard')
+
+    if st.session_state['filter_nonnational']:
+        all_df = all_df[~all_df["Broadcast"].isin(non_nat_networks)]
+        st.info("🎬 Showing only accessible games.")
 
     if not all_df_live.empty:
         st.subheader('Live Games')
