@@ -664,6 +664,10 @@ if mode == 'Live':
                     remaining.append(rem_sp)
                     used.append(used_sp)
 
+    if st.session_state['filter_nonnational']:
+        all_df = all_df[~all_df["Broadcast"].isin(non_nat_networks)]
+        st.info("🎬 Showing only accessible games.")
+
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
     all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
@@ -674,10 +678,6 @@ if mode == 'Live':
 
     st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
     st.title('Unified Sports — Pre-Event & Live Dashboard')
-
-    if st.session_state['filter_nonnational']:
-        all_df = all_df[~all_df["Broadcast"].isin(non_nat_networks)]
-        st.info("🎬 Showing only accessible games.")
 
     if not all_df_live.empty:
         st.subheader('Live Games')
