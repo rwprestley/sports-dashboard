@@ -5,7 +5,7 @@ import streamlit as st
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
-import time
+import pytz
 import unicodedata
 import os
 
@@ -672,9 +672,11 @@ if mode == 'Live':
             if 'id_x' in pre_df.columns:
                 pre_df = pre_df.rename(columns={'id_x': 'id'})
             pre_df['id'] = pre_df['id'].astype(str)
-            today_utc = pd.Timestamp.utcnow().normalize()
-            pre_df['Date'] = pd.to_datetime(pre_df['Date'])
-            pre_df_date = pre_df.loc[pre_df['Date'] == pd.Timestamp.today().normalize()]
+
+            mountain = pytz.timezone('US/Mountain')
+            pre_df['Date'] = pd.to_datetime(pre_df['Date'], utc=True).dt.tz_convert(mountain).dt.date
+            today_mountain = datetime.now(mountain).date()
+            pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
             print(pre_df)
             print(pre_df['Date'])
             print(pre_df_date)
