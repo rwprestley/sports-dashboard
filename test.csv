@@ -1,15 +1,107 @@
-,Sport,Game,Broadcast,Score,Progress,Total,Live
-1,🏐 Volleyball,Illinois @ Minnesota [20],BTN,ILL 0-2 MINN (24-26 12-25 10-18),3rd Set,2.4322306908761164,1.9986878683567944
-3,🏐 Volleyball,TCU [13] @ Arizona State [6],ESPNU,TCU 0-0 ASU (10-23),1st Set,3.436855108710948,2.1662850459854344
-4,🏐 Volleyball,UCF @ BYU [17],ESPN+,UCF 2-0 BYU (27-25 25-21 7-10),3rd Set,1.32774855504254,2.664921423450793
-0,🏈 Football,FIU @ Missouri State,CBSSN,FIU 7-14 MOST,0:56 - 2nd,1.242527915521758,2.6269022494270584
-1,🏈 Football,Jacksonville State @ Middle Tennessee,ESPN2,JVST 7-6 MTSU,Halftime,0.9606803604100904,1.9927259392798244
-0,🏀 Basketball,Atlanta Hawks @ Brooklyn Nets,NBA League Pass,ATL 94-83 BKN,49.7 - 3rd,1.4690176776480597,0.33623184627875313
-1,🏀 Basketball,Cleveland Cavaliers @ Boston Celtics,ESPN,CLE 102-116 BOS,3:35 - 4th,2.5874763348456638,0.4529533427371921
-3,🏀 Basketball,Indiana Pacers @ Dallas Mavericks,NBA League Pass,IND 46-35 DAL,7:25 - 2nd,2.6078075933727067,3.0271750655763556
-6,🏀 Basketball,New Orleans Pelicans @ Denver Nuggets,NBA League Pass,NO 19-22 DEN,3:44 - 1st,1.035250594388466,0.8791259851554625
-7,🏀 Basketball,Orlando Magic @ Detroit Pistons,NBA League Pass,ORL 103-122 DET,6:46 - 4th,3.757646969332726,1.140246539792387
-8,🏀 Basketball,Portland Trail Blazers @ Utah Jazz,NBA League Pass,POR 13-15 UTAH,6:12 - 1st,2.8114559576642177,2.678965008275478
-9,🏀 Basketball,Sacramento Kings @ Chicago Bulls,NBA League Pass,SAC 70-77 CHI,8:01 - 3rd,2.7704988484404223,1.434883710675425
-0,⚾ Baseball,Toronto Blue Jays @ Los Angeles Dodgers,FOX,TOR 3-1 LAD,Bot 4th,10.639910766207873,6.258520577638649
-0,🏒 Hockey,Toronto Maple Leafs @ Columbus Blue Jackets,NHL Network,TOR 1-5 CBJ,End of 2nd,3.047301513267376,0.23202924757831314
+,id,startDate,espn_broadcast,Sport,league,stage,status_description,status_shortDetail,period,displayClock,home_team_displayName,home_team_abbrev,home_team_rank,home_team_score,away_team_displayName,away_team_abbrev,away_team_rank,away_team_score
+0,401809993,2025-10-30T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 7:00 PM EDT,0,0.0,Charlotte Hornets,CHA,,0,Orlando Magic,ORL,,0
+1,401809993,2025-10-30T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 7:00 PM EDT,0,0.0,Charlotte Hornets,CHA,,0,Orlando Magic,ORL,,0
+2,401809994,2025-10-31T00:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:00 PM EDT,0,0.0,Milwaukee Bucks,MIL,,0,Golden State Warriors,GS,,0
+3,401809994,2025-10-31T00:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:00 PM EDT,0,0.0,Milwaukee Bucks,MIL,,0,Golden State Warriors,GS,,0
+4,401809995,2025-10-31T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:00 PM EDT,0,0.0,Oklahoma City Thunder,OKC,,0,Washington Wizards,WSH,,0
+5,401809995,2025-10-31T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:00 PM EDT,0,0.0,Oklahoma City Thunder,OKC,,0,Washington Wizards,WSH,,0
+6,401809996,2025-10-31T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:30 PM EDT,0,0.0,San Antonio Spurs,SA,,0,Miami Heat,MIA,,0
+7,401809996,2025-10-31T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/30 - 8:30 PM EDT,0,0.0,San Antonio Spurs,SA,,0,Miami Heat,MIA,,0
+0,401809502,2025-10-31T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:00 PM EDT,0,0.0,Indiana Pacers,IND,,0,Atlanta Hawks,ATL,,0
+1,401809502,2025-10-31T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:00 PM EDT,0,0.0,Indiana Pacers,IND,,0,Atlanta Hawks,ATL,,0
+2,401809503,2025-10-31T23:00Z,Prime Video,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:00 PM EDT,0,0.0,Philadelphia 76ers,PHI,,0,Boston Celtics,BOS,,0
+3,401809503,2025-10-31T23:00Z,Prime Video,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:00 PM EDT,0,0.0,Philadelphia 76ers,PHI,,0,Boston Celtics,BOS,,0
+4,401809504,2025-10-31T23:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:30 PM EDT,0,0.0,Cleveland Cavaliers,CLE,,0,Toronto Raptors,TOR,,0
+5,401809504,2025-10-31T23:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 7:30 PM EDT,0,0.0,Cleveland Cavaliers,CLE,,0,Toronto Raptors,TOR,,0
+6,401809505,2025-11-01T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 8:00 PM EDT,0,0.0,Chicago Bulls,CHI,,0,New York Knicks,NY,,0
+7,401809505,2025-11-01T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 8:00 PM EDT,0,0.0,Chicago Bulls,CHI,,0,New York Knicks,NY,,0
+8,401809506,2025-11-01T01:30Z,Prime Video,🏀 Basketball,NBA,STD,Scheduled,10/31 - 9:30 PM EDT,0,0.0,Memphis Grizzlies,MEM,,0,Los Angeles Lakers,LAL,,0
+9,401809506,2025-11-01T01:30Z,Prime Video,🏀 Basketball,NBA,STD,Scheduled,10/31 - 9:30 PM EDT,0,0.0,Memphis Grizzlies,MEM,,0,Los Angeles Lakers,LAL,,0
+10,401809507,2025-11-01T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:00 PM EDT,0,0.0,Phoenix Suns,PHX,,0,Utah Jazz,UTAH,,0
+11,401809507,2025-11-01T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:00 PM EDT,0,0.0,Phoenix Suns,PHX,,0,Utah Jazz,UTAH,,0
+12,401809508,2025-11-01T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:00 PM EDT,0,0.0,Portland Trail Blazers,POR,,0,Denver Nuggets,DEN,,0
+13,401809508,2025-11-01T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:00 PM EDT,0,0.0,Portland Trail Blazers,POR,,0,Denver Nuggets,DEN,,0
+14,401809509,2025-11-01T02:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:30 PM EDT,0,0.0,LA Clippers,LAC,,0,New Orleans Pelicans,NO,,0
+15,401809509,2025-11-01T02:30Z,,🏀 Basketball,NBA,STD,Scheduled,10/31 - 10:30 PM EDT,0,0.0,LA Clippers,LAC,,0,New Orleans Pelicans,NO,,0
+0,401809997,2025-11-01T21:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 5:00 PM EDT,0,0.0,Milwaukee Bucks,MIL,,0,Sacramento Kings,SAC,,0
+1,401809997,2025-11-01T21:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 5:00 PM EDT,0,0.0,Milwaukee Bucks,MIL,,0,Sacramento Kings,SAC,,0
+2,401809998,2025-11-01T22:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 6:00 PM EDT,0,0.0,Charlotte Hornets,CHA,,0,Minnesota Timberwolves,MIN,,0
+3,401809998,2025-11-01T22:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 6:00 PM EDT,0,0.0,Charlotte Hornets,CHA,,0,Minnesota Timberwolves,MIN,,0
+4,401809999,2025-11-01T23:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/1 - 7:00 PM EDT,0,0.0,Indiana Pacers,IND,,0,Golden State Warriors,GS,,0
+5,401809999,2025-11-01T23:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/1 - 7:00 PM EDT,0,0.0,Indiana Pacers,IND,,0,Golden State Warriors,GS,,0
+6,401810000,2025-11-01T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 7:00 PM EDT,0,0.0,Washington Wizards,WSH,,0,Orlando Magic,ORL,,0
+7,401810000,2025-11-01T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 7:00 PM EDT,0,0.0,Washington Wizards,WSH,,0,Orlando Magic,ORL,,0
+8,401810001,2025-11-02T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 8:00 PM EDT,0,0.0,Boston Celtics,BOS,,0,Houston Rockets,HOU,,0
+9,401810001,2025-11-02T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/1 - 8:00 PM EDT,0,0.0,Boston Celtics,BOS,,0,Houston Rockets,HOU,,0
+10,401810002,2025-11-02T02:00Z,Peacock,🏀 Basketball,NBA,STD,Scheduled,11/1 - 10:00 PM EDT,0,0.0,Detroit Pistons,DET,,0,Dallas Mavericks,DAL,,0
+11,401810002,2025-11-02T02:00Z,Peacock,🏀 Basketball,NBA,STD,Scheduled,11/1 - 10:00 PM EDT,0,0.0,Detroit Pistons,DET,,0,Dallas Mavericks,DAL,,0
+0,401810003,2025-11-02T20:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 3:30 PM EST,0,0.0,Oklahoma City Thunder,OKC,,0,New Orleans Pelicans,NO,,0
+1,401810003,2025-11-02T20:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 3:30 PM EST,0,0.0,Oklahoma City Thunder,OKC,,0,New Orleans Pelicans,NO,,0
+2,401810004,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Brooklyn Nets,BKN,,0,Philadelphia 76ers,PHI,,0
+3,401810004,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Brooklyn Nets,BKN,,0,Philadelphia 76ers,PHI,,0
+4,401810005,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Charlotte Hornets,CHA,,0,Utah Jazz,UTAH,,0
+5,401810005,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Charlotte Hornets,CHA,,0,Utah Jazz,UTAH,,0
+6,401810006,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Cleveland Cavaliers,CLE,,0,Atlanta Hawks,ATL,,0
+7,401810006,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Cleveland Cavaliers,CLE,,0,Atlanta Hawks,ATL,,0
+8,401810007,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Toronto Raptors,TOR,,0,Memphis Grizzlies,MEM,,0
+9,401810007,2025-11-02T23:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 6:00 PM EST,0,0.0,Toronto Raptors,TOR,,0,Memphis Grizzlies,MEM,,0
+10,401810008,2025-11-03T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 7:00 PM EST,0,0.0,New York Knicks,NY,,0,Chicago Bulls,CHI,,0
+11,401810008,2025-11-03T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 7:00 PM EST,0,0.0,New York Knicks,NY,,0,Chicago Bulls,CHI,,0
+12,401810009,2025-11-03T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 8:00 PM EST,0,0.0,Phoenix Suns,PHX,,0,San Antonio Spurs,SA,,0
+13,401810009,2025-11-03T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 8:00 PM EST,0,0.0,Phoenix Suns,PHX,,0,San Antonio Spurs,SA,,0
+14,401810010,2025-11-03T02:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 9:30 PM EST,0,0.0,Los Angeles Lakers,LAL,,0,Miami Heat,MIA,,0
+15,401810010,2025-11-03T02:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/2 - 9:30 PM EST,0,0.0,Los Angeles Lakers,LAL,,0,Miami Heat,MIA,,0
+0,401810011,2025-11-04T00:00Z,Peacock,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:00 PM EST,0,0.0,Brooklyn Nets,BKN,,0,Minnesota Timberwolves,MIN,,0
+1,401810011,2025-11-04T00:00Z,Peacock,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:00 PM EST,0,0.0,Brooklyn Nets,BKN,,0,Minnesota Timberwolves,MIN,,0
+2,401810012,2025-11-04T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:00 PM EST,0,0.0,Indiana Pacers,IND,,0,Milwaukee Bucks,MIL,,0
+3,401810012,2025-11-04T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:00 PM EST,0,0.0,Indiana Pacers,IND,,0,Milwaukee Bucks,MIL,,0
+4,401810013,2025-11-04T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:30 PM EST,0,0.0,Boston Celtics,BOS,,0,Utah Jazz,UTAH,,0
+5,401810013,2025-11-04T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:30 PM EST,0,0.0,Boston Celtics,BOS,,0,Utah Jazz,UTAH,,0
+6,401810014,2025-11-04T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:30 PM EST,0,0.0,New York Knicks,NY,,0,Washington Wizards,WSH,,0
+7,401810014,2025-11-04T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 7:30 PM EST,0,0.0,New York Knicks,NY,,0,Washington Wizards,WSH,,0
+8,401810015,2025-11-04T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 8:00 PM EST,0,0.0,Houston Rockets,HOU,,0,Dallas Mavericks,DAL,,0
+9,401810015,2025-11-04T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 8:00 PM EST,0,0.0,Houston Rockets,HOU,,0,Dallas Mavericks,DAL,,0
+10,401810016,2025-11-04T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 8:00 PM EST,0,0.0,Memphis Grizzlies,MEM,,0,Detroit Pistons,DET,,0
+11,401810016,2025-11-04T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 8:00 PM EST,0,0.0,Memphis Grizzlies,MEM,,0,Detroit Pistons,DET,,0
+12,401810017,2025-11-04T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 9:00 PM EST,0,0.0,Denver Nuggets,DEN,,0,Sacramento Kings,SAC,,0
+13,401810017,2025-11-04T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 9:00 PM EST,0,0.0,Denver Nuggets,DEN,,0,Sacramento Kings,SAC,,0
+14,401810018,2025-11-04T03:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/3 - 10:00 PM EST,0,0.0,Portland Trail Blazers,POR,,0,Los Angeles Lakers,LAL,,0
+15,401810018,2025-11-04T03:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/3 - 10:00 PM EST,0,0.0,Portland Trail Blazers,POR,,0,Los Angeles Lakers,LAL,,0
+16,401810019,2025-11-04T03:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 10:30 PM EST,0,0.0,LA Clippers,LAC,,0,Miami Heat,MIA,,0
+17,401810019,2025-11-04T03:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/3 - 10:30 PM EST,0,0.0,LA Clippers,LAC,,0,Miami Heat,MIA,,0
+0,401810020,2025-11-05T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 7:30 PM EST,0,0.0,Toronto Raptors,TOR,,0,Milwaukee Bucks,MIL,,0
+1,401810020,2025-11-05T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 7:30 PM EST,0,0.0,Toronto Raptors,TOR,,0,Milwaukee Bucks,MIL,,0
+2,401810021,2025-11-05T01:00Z,NBC/Peacock,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,Atlanta Hawks,ATL,,0,Orlando Magic,ORL,,0
+3,401810021,2025-11-05T01:00Z,NBC/Peacock,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,Atlanta Hawks,ATL,,0,Orlando Magic,ORL,,0
+4,401810022,2025-11-05T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,Chicago Bulls,CHI,,0,Philadelphia 76ers,PHI,,0
+5,401810022,2025-11-05T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,Chicago Bulls,CHI,,0,Philadelphia 76ers,PHI,,0
+6,401810023,2025-11-05T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,New Orleans Pelicans,NO,,0,Charlotte Hornets,CHA,,0
+7,401810023,2025-11-05T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 8:00 PM EST,0,0.0,New Orleans Pelicans,NO,,0,Charlotte Hornets,CHA,,0
+8,401810024,2025-11-05T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 10:00 PM EST,0,0.0,Golden State Warriors,GS,,0,Phoenix Suns,PHX,,0
+9,401810024,2025-11-05T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/4 - 10:00 PM EST,0,0.0,Golden State Warriors,GS,,0,Phoenix Suns,PHX,,0
+10,401810025,2025-11-05T04:00Z,NBC/Peacock,🏀 Basketball,NBA,STD,Scheduled,11/4 - 11:00 PM EST,0,0.0,LA Clippers,LAC,,0,Oklahoma City Thunder,OKC,,0
+11,401810025,2025-11-05T04:00Z,NBC/Peacock,🏀 Basketball,NBA,STD,Scheduled,11/4 - 11:00 PM EST,0,0.0,LA Clippers,LAC,,0,Oklahoma City Thunder,OKC,,0
+0,401810026,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Cleveland Cavaliers,CLE,,0,Philadelphia 76ers,PHI,,0
+1,401810026,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Cleveland Cavaliers,CLE,,0,Philadelphia 76ers,PHI,,0
+2,401810027,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Detroit Pistons,DET,,0,Utah Jazz,UTAH,,0
+3,401810027,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Detroit Pistons,DET,,0,Utah Jazz,UTAH,,0
+4,401810028,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Indiana Pacers,IND,,0,Brooklyn Nets,BKN,,0
+5,401810028,2025-11-06T00:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:00 PM EST,0,0.0,Indiana Pacers,IND,,0,Brooklyn Nets,BKN,,0
+6,401810029,2025-11-06T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:30 PM EST,0,0.0,Boston Celtics,BOS,,0,Washington Wizards,WSH,,0
+7,401810029,2025-11-06T00:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:30 PM EST,0,0.0,Boston Celtics,BOS,,0,Washington Wizards,WSH,,0
+8,401810030,2025-11-06T00:30Z,ESPN,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:30 PM EST,0,0.0,New York Knicks,NY,,0,Minnesota Timberwolves,MIN,,0
+9,401810030,2025-11-06T00:30Z,ESPN,🏀 Basketball,NBA,STD,Scheduled,11/5 - 7:30 PM EST,0,0.0,New York Knicks,NY,,0,Minnesota Timberwolves,MIN,,0
+10,401810031,2025-11-06T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 8:00 PM EST,0,0.0,Memphis Grizzlies,MEM,,0,Houston Rockets,HOU,,0
+11,401810031,2025-11-06T01:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 8:00 PM EST,0,0.0,Memphis Grizzlies,MEM,,0,Houston Rockets,HOU,,0
+12,401810032,2025-11-06T01:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 8:30 PM EST,0,0.0,Dallas Mavericks,DAL,,0,New Orleans Pelicans,NO,,0
+13,401810032,2025-11-06T01:30Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 8:30 PM EST,0,0.0,Dallas Mavericks,DAL,,0,New Orleans Pelicans,NO,,0
+14,401810033,2025-11-06T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 9:00 PM EST,0,0.0,Denver Nuggets,DEN,,0,Miami Heat,MIA,,0
+15,401810033,2025-11-06T02:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 9:00 PM EST,0,0.0,Denver Nuggets,DEN,,0,Miami Heat,MIA,,0
+16,401810034,2025-11-06T03:00Z,ESPN,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Los Angeles Lakers,LAL,,0,San Antonio Spurs,SA,,0
+17,401810034,2025-11-06T03:00Z,ESPN,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Los Angeles Lakers,LAL,,0,San Antonio Spurs,SA,,0
+18,401810035,2025-11-06T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Portland Trail Blazers,POR,,0,Oklahoma City Thunder,OKC,,0
+19,401810035,2025-11-06T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Portland Trail Blazers,POR,,0,Oklahoma City Thunder,OKC,,0
+20,401810036,2025-11-06T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Sacramento Kings,SAC,,0,Golden State Warriors,GS,,0
+21,401810036,2025-11-06T03:00Z,,🏀 Basketball,NBA,STD,Scheduled,11/5 - 10:00 PM EST,0,0.0,Sacramento Kings,SAC,,0,Golden State Warriors,GS,,0
+0,401810037,2025-11-07T02:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/6 - 9:00 PM EST,0,0.0,Phoenix Suns,PHX,,0,LA Clippers,LAC,,0
+1,401810037,2025-11-07T02:00Z,NBA TV,🏀 Basketball,NBA,STD,Scheduled,11/6 - 9:00 PM EST,0,0.0,Phoenix Suns,PHX,,0,LA Clippers,LAC,,0
