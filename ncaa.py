@@ -78,7 +78,6 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     else:
         league_key = league
     key = sport_key + '_' + league_key
-    print(key)
 
     def flatten_odds(api_data: list):
         rows = []
@@ -122,49 +121,65 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
 
         return pd.DataFrame(rows)
 
-    url = f'https://api.the-odds-api.com/v4/sports/{key}/odds'
-    params = {
-        'api_key': API_KEY,
-        'regions': REGIONS,
-        'markets': MARKETS,
-        'oddsFormat': ODDS_FORMAT,
-        'dateFormat': DATE_FORMAT,
-    }
-    r = requests.get(url, params=params, timeout=15)
-    if r.status_code != 200:
-        st.write(f'Odds API request failed: {r.status_code} {r.text}')
-        return pd.DataFrame()
-    odds_json = r.json()
-    if not odds_json:
-        return pd.DataFrame()
+    try:
+        url = f'https://api.the-odds-api.com/v4/sports/{key}/odds'
+        params = {
+            'api_key': API_KEY,
+            'regions': REGIONS,
+            'markets': MARKETS,
+            'oddsFormat': ODDS_FORMAT,
+            'dateFormat': DATE_FORMAT,
+        }
+        r = requests.get(url, params=params, timeout=15)
+        r.raise_for_status()
+        odds_json = r.json()
 
-    df = flatten_odds(odds_json)
-    away_prices = [col for col in df.columns if col[-10:] == 'away_price']
-    if away_prices:
-        for col in away_prices:
-            df.loc[df[col] > 0, col + '_per'] = 100 / (df[col] + 100)
-            df.loc[df[col] <= 0, col + '_per'] = (-df[col] / (-df[col] + 100))
+        df = flatten_odds(odds_json)
+        away_prices = [col for col in df.columns if col[-10:] == 'away_price']
+        if away_prices:
+            for col in away_prices:
+                df.loc[df[col] > 0, col + '_per'] = 100 / (df[col] + 100)
+                df.loc[df[col] <= 0, col + '_per'] = (-df[col] / (-df[col] + 100))
 
-        away_prices_per = [col + '_per' for col in away_prices]
-        df['h2h_away_avg'] = df[away_prices_per].mean(axis=1)
+            away_prices_per = [col + '_per' for col in away_prices]
+            df['h2h_away_avg'] = df[away_prices_per].mean(axis=1)
 
-    # Format start times and create index for merging
-    def strip_accents(s):
-        return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+        # Format start times and create index for merging
+        def strip_accents(s):
+            return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
-    df['away_team'] = df['away_team'].apply(lambda x: strip_accents(x))
-    df['home_team'] = df['home_team'].apply(lambda x: strip_accents(x))
-    df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
-    df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
-    df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
-        lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-    df.to_csv('odds_api_output_' + key + '.csv')
+        df['away_team'] = df['away_team'].apply(lambda x: strip_accents(x))
+        df['home_team'] = df['home_team'].apply(lambda x: strip_accents(x))
+        df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
+        df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
+        df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
+            lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        df.to_csv('odds_api_output_' + key + '.csv')
 
-    # Format headers to note rate limit progress
-    r_remain = float(r.headers['x-requests-remaining'])
-    r_used = float(r.headers['x-requests-used'])
+        # Format headers to note rate limit progress
+        r_remain = float(r.headers['x-requests-remaining'])
+        r_used = float(r.headers['x-requests-used'])
 
-    return df, r_remain, r_used
+        return df, r_remain, r_used
+
+    except requests.exceptions.HTTPError as e:
+        # if r.status_code == 402:
+        #     st.warning('Odds API limit reached')
+        # else:
+        #     st.error(f'Error fetching odds: {e}')
+        odds_json = pd.DataFrame()
+        r_remain = 0
+        r_used = 500
+        return odds_json, r_remain, r_used
+
+    except Exception as e:
+        # st.error(f'Unexpected error: {e}')
+        odds_json = pd.DataFrame()
+        r_remain = np.nan
+        r_used = np.nan
+        return odds_json, r_remain, r_used
+
+
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
@@ -458,9 +473,15 @@ def process_espn_events(df, sport, league, run):
 
             # Pull odds data (from Odds API) and merge
             odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
-            df = pd.merge(df, odds, how='left', on='index2')
-            df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
-            df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+            if not odds.empty:
+                df = pd.merge(df, odds, how='left', on='index2')
+                df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
+                df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+            else:
+                df = df.copy()
+                df['h2h_home_avg'] = np.nan
+                df['h2h_away_avg'] = np.nan
+                df['h2h_diff'] = np.nan
 
             # if 'college' in league:
             #     df = pd.merge(df, odds, how='left', left_on='Team (Odds API)_away', right_on='away_team')
@@ -536,8 +557,10 @@ def process_espn_events(df, sport, league, run):
 
             if league == 'womens-college-volleyball':
                 col = 'id'
-            else:
+            elif 'id_x' in df.columns:
                 col = 'id_x'
+            else:
+                col = 'id'
 
             # Identify current finals
             current_final_ids = set(df.loc[df['status_description'] == 'Final', col])
@@ -642,7 +665,8 @@ if mode == 'Live':
         print(sport)
         if lgs[i] + '_pre.csv' in os.listdir():
             pre_df = pd.read_csv(lgs[i] + '_pre.csv')
-            pre_df = pre_df.rename(columns={'id_x': 'id'})
+            if 'id_x' in pre_df.columns:
+                pre_df = pre_df.rename(columns={'id_x': 'id'})
             pre_df['id'] = pre_df['id'].astype(str)
             pre_df['Date'] = pd.to_datetime(pre_df['Date'])
             pre_df_date = pre_df.loc[pre_df['Date'] == pd.Timestamp.today().normalize()]

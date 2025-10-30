@@ -1,3 +1,15 @@
-,id,startDate,espn_broadcast,Sport,league,stage,status_description,status_shortDetail,period,displayClock,home_team_displayName,home_team_abbrev,home_team_rank,home_team_score,period1_home_score,away_team_displayName,away_team_abbrev,away_team_rank,away_team_score,period1_away_score
-0,401802517,2025-10-29T23:30Z,NHL Net,🏒 Hockey,NHL,STD,In Progress,0:50 - 1st,1,0:50,Columbus Blue Jackets,CBJ,99,2,2.0,Toronto Maple Leafs,TOR,99,0,0.0
-1,401802517,2025-10-29T23:30Z,NHL Net,🏒 Hockey,NHL,STD,In Progress,0:50 - 1st,1,0:50,Columbus Blue Jackets,CBJ,99,2,2.0,Toronto Maple Leafs,TOR,99,0,0.0
+,Sport,Game,Broadcast,Score,Progress,Total,Live
+1,🏐 Volleyball,Illinois @ Minnesota [20],BTN,ILL 0-2 MINN (24-26 12-25 10-18),3rd Set,2.4322306908761164,1.9986878683567944
+3,🏐 Volleyball,TCU [13] @ Arizona State [6],ESPNU,TCU 0-0 ASU (10-23),1st Set,3.436855108710948,2.1662850459854344
+4,🏐 Volleyball,UCF @ BYU [17],ESPN+,UCF 2-0 BYU (27-25 25-21 7-10),3rd Set,1.32774855504254,2.664921423450793
+0,🏈 Football,FIU @ Missouri State,CBSSN,FIU 7-14 MOST,0:56 - 2nd,1.242527915521758,2.6269022494270584
+1,🏈 Football,Jacksonville State @ Middle Tennessee,ESPN2,JVST 7-6 MTSU,Halftime,0.9606803604100904,1.9927259392798244
+0,🏀 Basketball,Atlanta Hawks @ Brooklyn Nets,NBA League Pass,ATL 94-83 BKN,49.7 - 3rd,1.4690176776480597,0.33623184627875313
+1,🏀 Basketball,Cleveland Cavaliers @ Boston Celtics,ESPN,CLE 102-116 BOS,3:35 - 4th,2.5874763348456638,0.4529533427371921
+3,🏀 Basketball,Indiana Pacers @ Dallas Mavericks,NBA League Pass,IND 46-35 DAL,7:25 - 2nd,2.6078075933727067,3.0271750655763556
+6,🏀 Basketball,New Orleans Pelicans @ Denver Nuggets,NBA League Pass,NO 19-22 DEN,3:44 - 1st,1.035250594388466,0.8791259851554625
+7,🏀 Basketball,Orlando Magic @ Detroit Pistons,NBA League Pass,ORL 103-122 DET,6:46 - 4th,3.757646969332726,1.140246539792387
+8,🏀 Basketball,Portland Trail Blazers @ Utah Jazz,NBA League Pass,POR 13-15 UTAH,6:12 - 1st,2.8114559576642177,2.678965008275478
+9,🏀 Basketball,Sacramento Kings @ Chicago Bulls,NBA League Pass,SAC 70-77 CHI,8:01 - 3rd,2.7704988484404223,1.434883710675425
+0,⚾ Baseball,Toronto Blue Jays @ Los Angeles Dodgers,FOX,TOR 3-1 LAD,Bot 4th,10.639910766207873,6.258520577638649
+0,🏒 Hockey,Toronto Maple Leafs @ Columbus Blue Jackets,NHL Network,TOR 1-5 CBJ,End of 2nd,3.047301513267376,0.23202924757831314
