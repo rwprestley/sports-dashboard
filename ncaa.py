@@ -609,7 +609,7 @@ with col3:
     if st.button('🔄 Refresh Odds Data'):
         fetch_odds_api.clear()
 
-# mode = 'Live'
+mode = 'Live'
 # mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
@@ -657,15 +657,12 @@ if mode == 'Pre-Event':
     if len(used) > 0:
         st.write('Used requests', str(max(used)))
 
-if st.button("🧹 Clear Cache Completely"):
-    fetch_espn_events.clear()
-    fetch_odds_api.clear()
-    st.cache_data.clear()
-    st.session_state.clear()
-    st.success("Cache cleared — please rerun.")
-    st.stop()
-
 if mode == 'Live':
+    import platform, datetime
+
+    print("Env check:", platform.node())
+    print("Timestamp now:", datetime.datetime.now())
+    print("Working directory files:", os.listdir())
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
     remaining = []
