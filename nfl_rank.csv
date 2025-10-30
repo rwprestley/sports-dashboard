@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
 Indianapolis Colts,1,IND,0
-Detroit Lions,2,DET,0
-Kansas City Chiefs,3,KC,-0.5
-Los Angeles Rams,4,LAR,0
-Seattle Seahawks,5,SEA,0
-New England Patriots,6,NE,0
-Houston Texans,7,HOU,0
+Kansas City Chiefs,2,KC,-0.5
+New England Patriots,3,NE,0
+Detroit Lions,4,DET,0
+Buffalo Bills,5,BUF,0.5
+Los Angeles Rams,6,LAR,0
+Seattle Seahawks,7,SEA,0
 Denver Broncos,8,DEN,0
-Green Bay Packers,9,GB,2
-Buffalo Bills,10,BUF,0.5
-Minnesota Vikings,11,MIN,0
-Dallas Cowboys,12,DAL,-0.5
-Pittsburgh Steelers,13,PIT,0
-Washington Commanders,14,WSH,0
-San Francisco 49ers,15,SF,0
-Philadelphia Eagles,16,PHI,-0.5
-Tampa Bay Buccaneers,17,TB,0
-Arizona Cardinals,18,ARI,0
-Chicago Bears,19,CHI,0
-Carolina Panthers,20,CAR,0
-Jacksonville Jaguars,21,JAX,0
+Houston Texans,9,HOU,0
+Green Bay Packers,10,GB,2
+Philadelphia Eagles,11,PHI,-0.5
+Tampa Bay Buccaneers,12,TB,0
+Los Angeles Chargers,13,LAC,0.5
+Pittsburgh Steelers,14,PIT,0
+Arizona Cardinals,15,ARI,0
+San Francisco 49ers,16,SF,0
+Dallas Cowboys,17,DAL,-0.5
+Minnesota Vikings,18,MIN,0
+Jacksonville Jaguars,19,JAX,0
+Washington Commanders,20,WSH,0
+Chicago Bears,21,CHI,0
 Atlanta Falcons,22,ATL,0
-Los Angeles Chargers,23,LAC,0.5
-New York Giants,24,NYG,0
-Cleveland Browns,25,CLE,0
-Baltimore Ravens,26,BAL,0
+Baltimore Ravens,23,BAL,0
+Carolina Panthers,24,CAR,0
+Miami Dolphins,25,MIA,0
+New York Giants,26,NYG,0
 New York Jets,27,NYJ,0
-New Orleans Saints,28,NO,0
-Miami Dolphins,29,MIA,0
-Las Vegas Raiders,30,LV,0
-Cincinnati Bengals,31,CIN,0
+Cleveland Browns,28,CLE,0
+Las Vegas Raiders,29,LV,0
+Cincinnati Bengals,30,CIN,0
+New Orleans Saints,31,NO,0
 Tennessee Titans,32,TEN,0
