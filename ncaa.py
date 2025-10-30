@@ -657,6 +657,14 @@ if mode == 'Pre-Event':
     if len(used) > 0:
         st.write('Used requests', str(max(used)))
 
+if st.button("🧹 Clear Cache Completely"):
+    fetch_espn_events.clear()
+    fetch_odds_api.clear()
+    st.cache_data.clear()
+    st.session_state.clear()
+    st.success("Cache cleared — please rerun.")
+    st.stop()
+
 if mode == 'Live':
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
