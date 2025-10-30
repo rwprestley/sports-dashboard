@@ -658,10 +658,10 @@ if mode == 'Pre-Event':
         st.write('Used requests', str(max(used)))
 
 if mode == 'Live':
-    import platform, datetime
+    import platform
 
     print("Env check:", platform.node())
-    print("Timestamp now:", datetime.datetime.now())
+    print("Timestamp now:", datetime.now())
     print("Working directory files:", os.listdir())
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
