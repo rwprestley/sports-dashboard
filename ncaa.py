@@ -675,11 +675,11 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
-                # Always ensure DataFrame integrity
-                if sp_df.empty or "status_shortDetail" not in sp_df.columns:
-                    print(f"⚠️ No valid ESPN data for {sport}. Skipping.")
-                    continue
-                sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
+                if 'status_shortDetail' in sp_df.columns:
+                    sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
+                else:
+                    print(f'Missing status_shortDetail for {sport}, skipping filter')
+                    sp_df_live = sp_df
 
                 if len(sp_df_live) > 0:
                     if lgs[i] == 'womens-college-volleyball':
