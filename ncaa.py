@@ -183,6 +183,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
+    print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
     # Dates to gather data from
     today = datetime.now(ZoneInfo('US/Mountain'))
     if mode == 'Pre-Event':
@@ -673,6 +674,9 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+                print(f"{sport}: {sp_df.shape} rows, columns: {list(sp_df.columns)}")
+                if not sp_df.empty:
+                    print(sp_df.head(3))
                 # Always ensure DataFrame integrity
                 if sp_df.empty or "status_shortDetail" not in sp_df.columns:
                     print(f"⚠️ No valid ESPN data for {sport}. Skipping.")
