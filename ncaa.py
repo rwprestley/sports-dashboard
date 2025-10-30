@@ -674,8 +674,9 @@ if mode == 'Live':
             if 'id_x' in pre_df.columns:
                 pre_df = pre_df.rename(columns={'id_x': 'id'})
             pre_df['id'] = pre_df['id'].astype(str)
-            pre_df['Date'] = pd.to_datetime(pre_df['Date'])
-            pre_df_date = pre_df.loc[pre_df['Date'] == pd.Timestamp.today().normalize()]
+            today_utc = pd.Timestamp.utcnow().normalize()
+            pre_df['Date_utc'] = pd.to_datetime(pre_df['Date'], utc=True).dt.normalize()
+            pre_df_date = pre_df.loc[pre_df['Date_utc'] == today_utc]
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
