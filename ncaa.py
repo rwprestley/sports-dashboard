@@ -673,9 +673,9 @@ if mode == 'Live':
                 pre_df = pre_df.rename(columns={'id_x': 'id'})
             pre_df['id'] = pre_df['id'].astype(str)
             today_utc = pd.Timestamp.utcnow().normalize()
-            pre_df['Date_utc'] = pd.to_datetime(pre_df['Date'], utc=True).dt.normalize()
+            pre_df['Date'] = pd.to_datetime(pre_df['Date'])
+            pre_df_date = pre_df.loc[pre_df['Date'] == pd.Timestamp.today().normalize()]
             print(pre_df)
-            pre_df_date = pre_df.loc[pre_df['Date_utc'] == today_utc]
             print(pre_df_date)
 
             if len(pre_df_date) > 0:
