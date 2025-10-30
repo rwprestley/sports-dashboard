@@ -675,6 +675,16 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+
+                print("✅ ESPN rows received:", sp_df.shape[0], "for", sport)
+
+                if sp_df.shape[0] == 0:
+                    print("🚨 ESPN returned ZERO rows for", sport)
+                else:
+                    print("Columns:", sp_df.columns.tolist())
+                    print("Status counts:", sp_df['status_shortDetail'].value_counts().to_dict())
+                    print("Sample teams:", sp_df[['home_team', 'away_team']].head(3).to_dict('records'))
+
                 if 'status_shortDetail' in sp_df.columns:
                     sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
                 else:
