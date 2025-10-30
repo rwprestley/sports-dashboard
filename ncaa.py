@@ -219,7 +219,7 @@ def fetch_espn_events(sport, league, mode):
                     'league': league1,
                     'stage': comp.get('type', {}).get('abbreviation'),
                     'status_description': comp.get('status', {}).get('type', {}).get('description'),
-                    'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail'),
+                    'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail', ""),
                     'period': comp.get('status', {}).get('period'),
                     'displayClock': comp.get('status', {}).get('displayClock')
                     }
@@ -658,11 +658,6 @@ if mode == 'Pre-Event':
         st.write('Used requests', str(max(used)))
 
 if mode == 'Live':
-    import platform
-
-    print("Env check:", platform.node())
-    print("Timestamp now:", datetime.now())
-    print("Working directory files:", os.listdir())
     # Pull and process pre-event data and update with updated event and odds data
     all_df = pd.DataFrame()
     remaining = []
@@ -680,9 +675,6 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
-                print(f"{sport}: {sp_df.shape} rows, columns: {list(sp_df.columns)}")
-                if not sp_df.empty:
-                    print(sp_df.head(3))
                 # Always ensure DataFrame integrity
                 if sp_df.empty or "status_shortDetail" not in sp_df.columns:
                     print(f"⚠️ No valid ESPN data for {sport}. Skipping.")
