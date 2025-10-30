@@ -609,7 +609,7 @@ with col3:
     if st.button('🔄 Refresh Odds Data'):
         fetch_odds_api.clear()
 
-mode = 'Live'
+# mode = 'Live'
 # mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
