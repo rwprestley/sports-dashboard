@@ -679,6 +679,7 @@ if mode == 'Live':
             pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
             print(pre_df)
             print(pre_df['Date'])
+            print(today_mountain)
             print(pre_df_date)
 
             if len(pre_df_date) > 0:
