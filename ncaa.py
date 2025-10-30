@@ -674,7 +674,7 @@ if mode == 'Live':
             pre_df['id'] = pre_df['id'].astype(str)
 
             mountain = pytz.timezone('US/Mountain')
-            pre_df['Date'] = pd.to_datetime(pre_df['Date'], utc=True).dt.tz_convert(mountain).dt.date
+            pre_df['Date'] = pd.to_datetime(pre_df['startDate_UTC'], utc=True).dt.tz_convert(mountain).dt.date
             today_mountain = datetime.now(mountain).date()
             pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
             print(pre_df)
