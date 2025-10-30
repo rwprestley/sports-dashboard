@@ -692,7 +692,6 @@ if mode == 'Live':
                 else:
                     print("Columns:", sp_df.columns.tolist())
                     print("Status counts:", sp_df['status_shortDetail'].value_counts().to_dict())
-                    print("Sample teams:", sp_df[['home_team', 'away_team']].head(3).to_dict('records'))
 
                 if 'status_shortDetail' in sp_df.columns:
                     sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
