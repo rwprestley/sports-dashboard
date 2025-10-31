@@ -640,7 +640,7 @@ if mode == 'Pre-Event':
     st.title('Unified Sports — Pre-Event & Live Dashboard')
 
     if st.session_state['filter_nonnational']:
-        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) |
+        all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
                         (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only nationally broadcast games.")
 
@@ -712,7 +712,7 @@ if mode == 'Live':
                     used.append(used_sp)
 
     if st.session_state['filter_nonnational']:
-        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) |
+        all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
                         (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only accessible games.")
 
