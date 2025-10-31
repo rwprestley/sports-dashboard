@@ -20,7 +20,7 @@ sports = ['🏐 Volleyball', '🏈 Football', '🏀 Basketball', '🏈 Football'
 lgs = ['womens-college-volleyball', 'college-football', 'nba', 'nfl', 'mlb', 'wnba', 'nhl']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'NHL Network', 'NBA TV', 'ESPN+/Hulu']
+                    'NHL Network', 'NBA TV', 'ESPN+/Hulu', 'ACC Extra']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -640,7 +640,8 @@ if mode == 'Pre-Event':
     st.title('Unified Sports — Pre-Event & Live Dashboard')
 
     if st.session_state['filter_nonnational']:
-        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) | (all_df['Broadcast'].isna())]
+        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) |
+                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only nationally broadcast games.")
 
     styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
@@ -711,7 +712,8 @@ if mode == 'Live':
                     used.append(used_sp)
 
     if st.session_state['filter_nonnational']:
-        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) | (all_df['Broadcast'].isna())]
+        all_df = all_df[~(all_df["Broadcast"].isin(non_nat_networks)) |
+                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only accessible games.")
 
     # Filter live games and those that have finished
