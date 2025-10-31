@@ -641,7 +641,7 @@ if mode == 'Pre-Event':
 
     if st.session_state['filter_nonnational']:
         all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
-                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '') | (all_df['Broadcast'].isblank())]
+                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only nationally broadcast games.")
 
     styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
@@ -713,7 +713,7 @@ if mode == 'Live':
 
     if st.session_state['filter_nonnational']:
         all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
-                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '') | (all_df['Broadcast'].isblank())]
+                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
         st.info("🎬 Showing only accessible games.")
 
     # Filter live games and those that have finished
