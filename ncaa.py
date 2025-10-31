@@ -19,8 +19,8 @@ pd.set_option('future.no_silent_downcasting', True)
 sports = ['🏐 Volleyball', '🏈 Football', '🏀 Basketball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
 lgs = ['womens-college-volleyball', 'college-football', 'nba', 'nfl', 'mlb', 'wnba', 'nhl']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
-                    'NFL+', 'BTN+', 'Flosports', 'CBSSN', 'NHL Power Play on ESPN+', 'NEC Front Row', 'NHL Network',
-                    'NBA TV', 'ESPN+/Hulu']
+                    'NFL+', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NHL Power Play on ESPN+', 'NEC Front Row',
+                    'NHL Network', 'NBA TV', 'ESPN+/Hulu']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
