@@ -16,11 +16,13 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏈 Football', '🏀 Basketball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏒 Hockey']
-lgs = ['womens-college-volleyball', 'college-football', 'nba', 'nfl', 'mlb', 'wnba', 'nhl']
+sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball', '🏒 Hockey']
+lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba', 'nhl']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
-                    'NFL+', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'NHL Network', 'NBA TV', 'ESPN+/Hulu', 'ACC Extra']
+                    'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
+                    'ESPN+/Hulu', 'ACC Extra', 'MW Network']
+non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
+                       'NHL Network', 'NBA TV', 'MW Network']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -180,8 +182,6 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         r_used = np.nan
         return odds_json, r_remain, r_used
 
-
-
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
     print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
@@ -255,7 +255,7 @@ def fetch_espn_events(sport, league, mode):
 
     return all_df
 
-def process_espn_events(df, sport, league, run):
+def process_espn_events(df, sport, league, run, run_odds=True):
     # Remove duplicates
     df = df.drop_duplicates(subset=['id'])
 
@@ -473,17 +473,20 @@ def process_espn_events(df, sport, league, run):
             df = pd.merge(df, contrib, how='left', left_on='Rank_home', right_on='Rank',
                              suffixes=('_away2', '_home2'))
 
-            # Pull odds data (from Odds API) and merge
-            odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
-            if not odds.empty:
-                df = pd.merge(df, odds, how='left', on='index2')
-                df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
-                df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+            if run_odds is True:
+                # Pull odds data (from Odds API) and merge
+                odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
+                if not odds.empty:
+                    df = pd.merge(df, odds, how='left', on='index2')
+                    df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
+                    df = df.sort_values('time_diff').groupby('index2').first().reset_index()
             else:
                 df = df.copy()
                 df['h2h_home_avg'] = np.nan
                 df['h2h_away_avg'] = np.nan
                 df['h2h_diff'] = np.nan
+                rem = np.nan
+                use = np.nan
 
             # if 'college' in league:
             #     df = pd.merge(df, odds, how='left', left_on='Team (Odds API)_away', right_on='away_team')
@@ -587,28 +590,24 @@ def process_espn_events(df, sport, league, run):
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
+if 'filter_nonnational' not in st.session_state:
+    st.session_state['filter_nonnational'] = False
+if 'filter_unavailable' not in st.session_state:
+    st.session_state['filter_unavailable'] = False
+
 col1, col2, col3 = st.columns([1, 1, 1])
 with col1:
     mode = st.radio('Mode', ['Pre-Event', 'Live'])
 with col2:
-    if 'filter_nonnational' not in st.session_state:
-        st.session_state['filter_nonnational'] = False
+    filter_unavailable = st.checkbox('🚫 Show Only Accessible Games', value=st.session_state.get('filter_unavailable'))
+    st.session_state['filter_unavailable'] = filter_unavailable
 
-    button_label = (
-        "🎥 Show Only Accessible Games ✅"
-        if st.session_state["filter_nonnational"]
-        else "🎥 Show Only Accessible Games"
-    )
-
-    if st.button(button_label):
-        st.session_state["filter_nonnational"] = not st.session_state["filter_nonnational"]
+    filter_nonnational = st.checkbox('🎥 Show Only National Games', value=st.session_state.get('filter_nonnational'))
+    st.session_state['filter_nonnational'] = filter_nonnational
 with col3:
     if st.button('🔄 Refresh Game Data'):
         fetch_espn_events.clear()
         st.rerun()
-
-    if st.button('🔄 Refresh Odds Data'):
-        fetch_odds_api.clear()
 
 # mode = 'Live'
 # mode = 'Pre-Event'
@@ -639,10 +638,15 @@ if mode == 'Pre-Event':
     st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
     st.title('Unified Sports — Pre-Event & Live Dashboard')
 
+    if st.session_state['filter_unavailable']:
+        all_df = all_df[(~all_df["Broadcast"].isin(non_access_networks)) &
+                        (~all_df['Broadcast'].isna()) &
+                        (all_df['Broadcast'] != '')]
+
     if st.session_state['filter_nonnational']:
-        all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
-                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
-        st.info("🎬 Showing only nationally broadcast games.")
+        all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) &
+                        (~all_df['Broadcast'].isna()) &
+                        (all_df['Broadcast'] != '')]
 
     styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
     st.dataframe(styled, width='stretch',
@@ -664,8 +668,10 @@ if mode == 'Live':
     all_df = pd.DataFrame()
     remaining = []
     used = []
+    live_sports = []
+    live_lgs = []
+
     for i, sport in enumerate(sports):
-        print(sport)
         if lgs[i] + '_pre.csv' in os.listdir():
             pre_df = pd.read_csv(lgs[i] + '_pre.csv')
             if 'id_x' in pre_df.columns:
@@ -676,45 +682,122 @@ if mode == 'Live':
             pre_df['Date'] = pd.to_datetime(pre_df['startDate_UTC'], utc=True).dt.tz_convert(mountain).dt.date
             today_mountain = datetime.now(mountain).date()
             pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
-            print(pre_df)
-            print(pre_df['Date'])
-            print(today_mountain)
-            print(pre_df_date)
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
 
-                print("✅ ESPN rows received:", sp_df.shape[0], "for", sport)
-
-                if sp_df.shape[0] == 0:
-                    print("🚨 ESPN returned ZERO rows for", sport)
-                else:
-                    print("Columns:", sp_df.columns.tolist())
-                    print("Status counts:", sp_df['status_shortDetail'].value_counts().to_dict())
-
                 if 'status_shortDetail' in sp_df.columns:
-                    sp_df_live = sp_df.loc[~sp_df['status_shortDetail'].str.contains('final', case=False, na=False)]
+                    sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
+                                           (~sp_df['status_description'].str.contains('scheduled', case=False, na=False))]
                 else:
                     print(f'Missing status_shortDetail for {sport}, skipping filter')
                     sp_df_live = sp_df
 
-                if len(sp_df_live) > 0:
-                    if lgs[i] == 'womens-college-volleyball':
-                        live_df = pd.merge(sp_df, pre_df[['id', 'Total']], on='id', suffixes=(None, '_pre'))
-                        live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
-                    else:
-                        live_df = pd.merge(sp_df, pre_df[['id', 'home_odds_pre', 'away_odds_pre', 'Total']],
-                                           on='id',
-                                           suffixes=(None, '_pre'))
-                        live_sp_df, rem_sp, used_sp = process_espn_events(live_df, sport=sport, league=lgs[i], run=mode)
-                    all_df = pd.concat([all_df, live_sp_df])
+                # Determine if we should attempt to pull odds
+                # 1. Must have a live game today (len(sp_df_live) > 0)
+                # 2. Must not be Volleyball
+                should_run_odds = len(sp_df_live) > 0 and lgs[i] != 'womens-college-volleyball'
+
+                if should_run_odds:
+                    live_sports.append(sport)
+                    live_lgs.append(lgs[i])
+
+                # Setup base data for merge
+                if lgs[i] == 'womens-college-volleyball':
+                    merge_cols = ['id', 'Total']
+                else:
+                    merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
+
+                live_df = pd.merge(sp_df, pre_df[merge_cols], on='id', suffixes=(None, '_pre'))
+
+                # Call processing function, setting run_odds based on whether the sport has live games
+                # Only call Odds API if 'should_run_odds' is True
+                live_sp_df, rem_sp, used_sp = process_espn_events(
+                    live_df,
+                    sport=sport,
+                    league=lgs[i],
+                    run=mode,
+                    run_odds=should_run_odds  # <--- Crucial to limit API calls during auto-refresh
+                )
+
+                all_df = pd.concat([all_df, live_sp_df])
+
+                # Only record usage if odds were actually requested
+                if should_run_odds:
                     remaining.append(rem_sp)
                     used.append(used_sp)
+                else:
+                    remaining.append(np.nan)
+                    used.append(np.nan)
 
-    if st.session_state['filter_nonnational']:
-        all_df = all_df[(~all_df["Broadcast"].isin(non_nat_networks)) |
-                        (all_df['Broadcast'].isna()) | (all_df['Broadcast'] == '')]
-        st.info("🎬 Showing only accessible games.")
+    # ---------------------------
+    # Refresh Live Odds Control
+    # ---------------------------
+    # Determine the set of sports that are live and use odds (i.e., not Volleyball)
+    live_sports_odds = [s for s, lg in zip(sports, lgs) if (s != '🏐 Volleyball') and (lg in live_lgs)]
+
+    with col3:
+        # --- Logic to find accessible live leagues ---
+        # 1. Start with the current live games DataFrame that has all necessary columns
+        #    (all_df includes both live and recently finished games)
+        # 2. Filter it down to only non-Volleyball and non-final games
+        df_for_refresh_check = all_df.loc[
+            (all_df['Sport'] != '🏐 Volleyball') &
+            (~all_df['Progress'].str.contains('final', case=False, na=False))
+            ].copy()
+
+        # 3. Apply the accessibility filters *if they are active*
+        if st.session_state['filter_unavailable']:
+            df_for_refresh_check = df_for_refresh_check[
+                (~df_for_refresh_check["Broadcast"].isin(non_access_networks)) &
+                (~df_for_refresh_check['Broadcast'].isna()) &
+                (df_for_refresh_check['Broadcast'] != '')
+                ]
+
+        if st.session_state['filter_nonnational']:
+            df_for_refresh_check = df_for_refresh_check[
+                (~df_for_refresh_check["Broadcast"].isin(non_nat_networks)) &
+                (~df_for_refresh_check['Broadcast'].isna()) &
+                (df_for_refresh_check['Broadcast'] != '')
+                ]
+
+        # 4. Identify the unique sports/leagues that remain (Live AND Accessible)
+        accessible_live_sports_odds = df_for_refresh_check['Sport'].unique().tolist()
+        # --------------------------------------------
+        # Use a radio button to select the scope of the odds refresh
+        refresh_scope = st.radio(
+            "Odds Refresh Scope",
+            ('Live & Accessible Sports', 'All Sports (Today)'),
+            index=0,  # Default to the more efficient 'Live Sports'
+            key='odds_refresh_scope'
+        )
+
+        if st.button('🔄 Refresh Odds'):
+            if refresh_scope == 'Live & Accessible Sports':
+                # Only clear and fetch odds for sports currently identified as having live events
+                sports_to_refresh = accessible_live_sports_odds
+            else:  # 'All Sports (Today)'
+                # Clear and fetch odds for all defined sports (excluding Volleyball as it doesn't use the Odds API)
+                sports_to_refresh = [s for s in sports if s != '🏐 Volleyball']
+
+            # Use the original index (i) and league (lgs[i]) from the main list
+            # to match the cached function signature fetch_odds_api(sport, league)
+            if sports_to_refresh:
+                for sport_to_refresh in sports_to_refresh:
+                    i = sports.index(sport_to_refresh)
+                    league_to_refresh = lgs[i]
+
+                    print(f"Refreshing odds for: {sport_to_refresh} ({league_to_refresh})")
+
+                    # 1. Clear the cache for the specific sport/league combination
+                    fetch_odds_api.clear(sport_to_refresh, league_to_refresh)
+
+                    # 2. Refetch the fresh data
+                    _ = fetch_odds_api(sport_to_refresh, league_to_refresh)
+
+                st.rerun()
+            else:
+                st.info("No games meet the 'Live & Accessible' criteria for an odds refresh.")
 
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
@@ -729,6 +812,16 @@ if mode == 'Live':
 
     if not all_df_live.empty:
         st.subheader('Live Games')
+
+        if st.session_state['filter_unavailable']:
+            all_df_live = all_df_live[(~all_df_live["Broadcast"].isin(non_access_networks)) &
+                            (~all_df_live['Broadcast'].isna()) &
+                            (all_df_live['Broadcast'] != '')]
+
+        if st.session_state['filter_nonnational']:
+            all_df_live = all_df_live[(~all_df_live["Broadcast"].isin(non_nat_networks)) &
+                            (~all_df_live['Broadcast'].isna()) &
+                            (all_df_live['Broadcast'] != '')]
 
         # Sort by live ranking
         all_df_live = all_df_live.sort_values('Live', ascending=False)
