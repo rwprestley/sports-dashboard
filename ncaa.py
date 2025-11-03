@@ -16,8 +16,10 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball', '🏒 Hockey']
-lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba', 'nhl']
+sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
+          '🏒 Hockey', '🏀 Basketball', '🏀 Basketball']
+lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
+       'nhl', 'mens-college-basketball', 'womens-college-basketball']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network']
@@ -76,8 +78,13 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         sport_key = 'icehockey'
     else:
         sport_key = sport[2:].lower()
-    if 'college' in league:
+
+    if league == 'college-football':
         league_key = 'ncaaf'
+    elif league == 'mens-college-basketball':
+        league_key = 'ncaab'
+    elif league == 'womens-college-basketball':
+        league_key = 'wncaab'
     else:
         league_key = league
     key = sport_key + '_' + league_key
@@ -469,9 +476,22 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         else:
             # Merge with rank contributions data
-            df = pd.merge(df, contrib, how='left', left_on='Rank_away', right_on='Rank')
-            df = pd.merge(df, contrib, how='left', left_on='Rank_home', right_on='Rank',
-                             suffixes=('_away2', '_home2'))
+            if league == 'mens-college-basketball':
+                df = pd.merge(df, contrib, how='left', left_on='mbb_rank_away', right_on='Rank')
+                df = pd.merge(df, contrib, how='left', left_on='mbb_rank_home', right_on='Rank',
+                              suffixes=('_away2', '_home2'))
+            elif league == 'womens-college-basketball':
+                df = pd.merge(df, contrib, how='left', left_on='wbb_rank_away', right_on='Rank')
+                df = pd.merge(df, contrib, how='left', left_on='wbb_rank_home', right_on='Rank',
+                              suffixes=('_away2', '_home2'))
+            else:
+                df = pd.merge(df, contrib, how='left', left_on='Rank_away', right_on='Rank')
+                df = pd.merge(df, contrib, how='left', left_on='Rank_home', right_on='Rank',
+                                 suffixes=('_away2', '_home2'))
+
+            if 'college-basketball' in league:
+                # Filter - only include matchups involving at least one Top 25 team
+                df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
 
             if run_odds is True:
                 # Pull odds data (from Odds API) and merge
@@ -508,6 +528,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
             if league == 'college-football':
                 df['bonus'] = df['like_dislike_fb_home'] + df['like_dislike_fb_away']
+            elif league == 'mens-college-basketball':
+                df['bonus'] = df['like_dislike_mbb_home'] + df['like_dislike_mbb_away']
+            elif league == 'womens-college-basketball':
+                df['bonus'] = df['like_dislike_wbb_home'] + df['like_dislike_wbb_away']
             else:
                 df['bonus'] = df['Bonus_home'] + df['Bonus_away']
 
@@ -534,6 +558,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             tv_league = 'CVB'
         elif league == 'college-football':
             tv_league = 'CFB'
+        elif league == 'mens-college-basketball':
+            tv_league = 'MCBB'
+        elif league == 'womens-college-basketball':
+            tv_league = 'WCBB'
         else:
             tv_league = df['league'][0]
 
