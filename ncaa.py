@@ -578,11 +578,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
 
+        df['League'] = df['league']
+
         # Sort and simplify output for display
         if run == 'Pre-Event':
             # Output - for use in live data plotting
             df.to_csv(league + '_pre.csv')
-            show_cols = ['Sport', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+            show_cols = ['Sport', 'League', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             # --- Track new finals across refreshes ---
             if "prev_final_ids" not in st.session_state:
@@ -605,7 +607,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df_live = df.loc[(df['status_description'] != 'Scheduled') & (df['status_description'] != 'Final')]
             df_final = df.loc[df[col].isin(newly_final_ids)]
             df = pd.concat([df_live, df_final])
-            show_cols = ['Sport', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+            show_cols = ['Sport', 'League', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
 
         df = df[show_cols]
 
