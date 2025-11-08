@@ -517,8 +517,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             # else:
             #     df = pd.merge(df, odds, how='left', left_on='Team_away', right_on='away_team')
             if run == 'Pre-Event':
-                df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
-                df['home_odds_pre'] = 1 - df['away_odds_pre']
+                if 'h2h_away_avg' in df.columns:
+                    df = df.rename(columns={'h2h_away_avg': 'away_odds_pre'})
+                    df['home_odds_pre'] = 1 - df['away_odds_pre']
+                else:
+                    df['away_odds_pre'] = np.nan
+                    df['home_odds_pre'] = np.nan
+
             else: # Live
                 if 'h2h_away_avg' in df.columns:
                     df = df.rename(columns={'h2h_away_avg': 'away_odds_live'})

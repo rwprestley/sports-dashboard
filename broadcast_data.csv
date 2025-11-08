@@ -1,208 +1,472 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
-0,8:15 pm,NFL,,Thursday Night Football,,,Las Vegas Raiders,,Denver Broncos,Prime Video,NFL+,A KTNV,H KMGH,TSN1,TSN,11/06/2025,2025-11-06 20:15:00-05:00,Las Vegas RaidersDenver Broncos11/06/2025
-1,9:00 pm,NBA,,,,,Los Angeles Clippers,,Phoenix Suns,NBA TV,A FDSN SC,H KTVK,NBA TV Canada,,,11/06/2025,2025-11-06 21:00:00-05:00,Los Angeles ClippersPhoenix Suns11/06/2025
-2,7:00 pm,NHL,,,,,Minnesota Wild,,Carolina Hurricanes,NHL Power Play on ESPN+,A FDSN NO,H FDSN SO,,,,11/06/2025,2025-11-06 19:00:00-05:00,Minnesota WildCarolina Hurricanes11/06/2025
-3,7:00 pm,NHL,,,,,Montreal Canadiens,,New Jersey Devils,NHL Power Play on ESPN+,A RDS,H MSGSN,TSN,,,11/06/2025,2025-11-06 19:00:00-05:00,Montreal CanadiensNew Jersey Devils11/06/2025
-4,7:00 pm,NHL,,,,,Ottawa Senators,,Boston Bruins,NHL Power Play on ESPN+,A RDS2,H NESN,TSN,,,11/06/2025,2025-11-06 19:00:00-05:00,Ottawa SenatorsBoston Bruins11/06/2025
-5,7:00 pm,NHL,,,,,St. Louis Blues,,Buffalo Sabres,NHL Power Play on ESPN+,A FDSN MW,H MSG,,,,11/06/2025,2025-11-06 19:00:00-05:00,St. Louis BluesBuffalo Sabres11/06/2025
-6,7:30 pm,NHL,,,,,Washington Capitals,,Pittsburgh Penguins,ESPN+,ESPN Select/Unlimited,Hulu,Disney+,SN,,11/06/2025,2025-11-06 19:30:00-05:00,Washington CapitalsPittsburgh Penguins11/06/2025
-7,8:00 pm,NHL,,,,,Anaheim Ducks,,Dallas Stars,NHL Power Play on ESPN+,A KCOP,H KDFW,,,,11/06/2025,2025-11-06 20:00:00-05:00,Anaheim DucksDallas Stars11/06/2025
-8,8:00 pm,NHL,,,,,Philadelphia Flyers,,Nashville Predators,NHL Power Play on ESPN+,A NBCSP,H FDSN SO,,,,11/06/2025,2025-11-06 20:00:00-05:00,Philadelphia FlyersNashville Predators11/06/2025
-9,10:00 pm,NHL,,,,,Florida Panthers,,Los Angeles Kings,ESPN+,ESPN Select/Unlimited,Hulu,Disney+,,,11/06/2025,2025-11-06 22:00:00-05:00,Florida PanthersLos Angeles Kings11/06/2025
-10,10:00 pm,NHL,,,,,Tampa Bay Lightning,,Vegas Golden Knights,NHL Power Play on ESPN+,A The Spot,H SCRIPPS,SN360,,,11/06/2025,2025-11-06 22:00:00-05:00,Tampa Bay LightningVegas Golden Knights11/06/2025
-11,7:30 pm,CFB,,,,,Georgia Southern,,Appalachian State,ESPN2,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Georgia SouthernAppalachian State11/06/2025
-12,7:30 pm,CFB,,,,,UTSA,,South Florida,ESPN,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,UTSASouth Florida11/06/2025
-13,11:30 am,MCBB,,,,,Penn State Abington,,Loyola Maryland,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:30:00-05:00,Penn State AbingtonLoyola Maryland11/06/2025
-14,2:00 pm,MCBB,,,,,Whittier,,Cal State Bakersfield,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,WhittierCal State Bakersfield11/06/2025
-15,6:00 pm,MCBB,,,,,Curry College,,New Hampshire,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Curry CollegeNew Hampshire11/06/2025
-16,6:30 pm,MCBB,,,,,LIU,,IU Indy,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,LIUIU Indy11/06/2025
-17,6:30 pm,MCBB,,,,,Long Island University,,IUPUI,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,Long Island UniversityIUPUI11/06/2025
-18,7:00 pm,MCBB,,,,,Allegheny College,,Canisius,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Allegheny CollegeCanisius11/06/2025
-19,7:00 pm,MCBB,,,,,Campbell,,West Virginia,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,CampbellWest Virginia11/06/2025
-20,7:00 pm,MCBB,,,,,Illinois State,,Ohio,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Illinois StateOhio11/06/2025
-21,7:00 pm,MCBB,,,,11.0,Jackson State,,Louisville,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Jackson StateLouisville11/06/2025
-22,7:00 pm,MCBB,,,,,Northwood,,Western Michigan,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,NorthwoodWestern Michigan11/06/2025
-23,7:00 pm,MCBB,,,,,Randolph,,Old Dominion,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,RandolphOld Dominion11/06/2025
-24,7:00 pm,MCBB,,,,,University of D.C.,,Howard,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,University of D.C.Howard11/06/2025
-25,7:00 pm,MCBB,,,,,Valley Forge,,Lehigh,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Valley ForgeLehigh11/06/2025
-26,7:00 pm,MCBB,,,,,Bethany College,,Bowling Green,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Bethany CollegeBowling Green11/06/2025
-27,7:00 pm,MCBB,,,,,Capital University,,Cleveland State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Capital UniversityCleveland State11/06/2025
-28,7:00 pm,MCBB,,,,,Central Connecticut,,Quinnipiac,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Central ConnecticutQuinnipiac11/06/2025
-29,7:00 pm,MCBB,,,,,Illinois Tech,,Indiana State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Illinois TechIndiana State11/06/2025
-30,7:00 pm,MCBB,,,,,Atlantic Christian,,Hampton,FloHoops,,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Atlantic ChristianHampton11/06/2025
-31,7:00 pm,MCBB,,,,,Toccoa Falls,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Toccoa FallsCharleston Southern11/06/2025
-32,7:00 pm,MCBB,,,,,University of Health Sciences & Pharm,,Lindenwood,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,University of Health Sciences & PharmLindenwood11/06/2025
-33,7:00 pm,MCBB,,,,,Cookman,,Miami,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,CookmanMiami11/06/2025
-34,7:00 pm,MCBB,,,,,Le Moyne College,,Xavier,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Le Moyne CollegeXavier11/06/2025
-35,7:00 pm,MCBB,,,,,The Citadel,,Boston College,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,The CitadelBoston College11/06/2025
-36,7:00 pm,MCBB,,,,,University of Valley Forge,,Lehigh,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,University of Valley ForgeLehigh11/06/2025
-37,7:30 pm,MCBB,,,,,Robert Morris,,Drake,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Robert MorrisDrake11/06/2025
-38,7:30 pm,MCBB,,,,,Trinity College of Florida,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Trinity College of FloridaJacksonville11/06/2025
-39,8:00 pm,MCBB,,,,,Dakota State,,South Dakota State,Midco Sports Plus,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Dakota StateSouth Dakota State11/06/2025
-40,8:00 pm,MCBB,,,,16.0,Grambling,,Iowa State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,GramblingIowa State11/06/2025
-41,8:00 pm,MCBB,,,,20.0,Merrimack,,Auburn,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,MerrimackAuburn11/06/2025
-42,8:00 pm,MCBB,,,,3.0,North Florida,,Florida,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,North FloridaFlorida11/06/2025
-43,8:00 pm,MCBB,,,,,Northwestern State,,North Texas,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Northwestern StateNorth Texas11/06/2025
-44,8:00 pm,MCBB,,,,,Omaha,,Abilene Christian,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,OmahaAbilene Christian11/06/2025
-45,8:00 pm,MCBB,,,,,Corpus Christi,,SMU,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Corpus ChristiSMU11/06/2025
-46,8:00 pm,MCBB,,,,,Texas Southern,,Texas A&M,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Texas SouthernTexas A&M11/06/2025
-47,8:00 pm,MCBB,,,,,UC Riverside,,North Dakota,Midco Sports,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,UC RiversideNorth Dakota11/06/2025
-48,8:00 pm,MCBB,,,,,Alcorn State,,South Alabama,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Alcorn StateSouth Alabama11/06/2025
-49,8:00 pm,MCBB,,,,,Cal State Northridge,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Cal State NorthridgeNorthern Iowa11/06/2025
-50,8:00 pm,MCBB,,,,,Chicago State,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Chicago StateSaint Louis11/06/2025
-51,8:00 pm,MCBB,,,,,Midway,,Eastern Kentucky,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,MidwayEastern Kentucky11/06/2025
-52,8:00 pm,MCBB,,,,,Tougaloo,,Southern Miss,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,TougalooSouthern Miss11/06/2025
-53,8:00 pm,MCBB,,,,,PA,,TCU,TNT,HBO Max,truTV,,,,11/06/2025,2025-11-06 20:00:00-05:00,PATCU11/06/2025
-54,8:00 pm,MCBB,,,,,CC,,SMU,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,CCSMU11/06/2025
-55,9:00 pm,MCBB,,,,,Mercyhurst,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,MercyhurstLoyola Chicago11/06/2025
-56,10:00 pm,MCBB,,,,,Wright State,,California,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 22:00:00-05:00,Wright StateCalifornia11/06/2025
-57,10:00 pm,MCBB,,,,,Denver,,Washington,BTN,FOX One,,,,,11/06/2025,2025-11-06 22:00:00-05:00,DenverWashington11/06/2025
-58,10:30 pm,MCBB,,,,,Arkansas Pine Bluff,,Portland,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 22:30:00-05:00,Arkansas Pine BluffPortland11/06/2025
-59,10:00 am,WCBB,,,,,Radford,,Georgia Tech,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 10:00:00-05:00,RadfordGeorgia Tech11/06/2025
-60,11:00 am,WCBB,,,,,Cookman,,Miami,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,CookmanMiami11/06/2025
-61,11:00 am,WCBB,,,,,Lincoln (PA),,Coppin State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,Lincoln (PA)Coppin State11/06/2025
-62,12:00 pm,WCBB,,,,,Fisk,,North Alabama,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 12:00:00-05:00,FiskNorth Alabama11/06/2025
-63,12:00 pm,WCBB,,,,,Evansville,,Southeast Missouri,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 12:00:00-05:00,EvansvilleSoutheast Missouri11/06/2025
-64,1:00 pm,WCBB,,,,,Mississippi Valley State,,Troy,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 13:00:00-05:00,Mississippi Valley StateTroy11/06/2025
-65,1:00 pm,WCBB,,,,,New Hampshire,,Boston College,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 13:00:00-05:00,New HampshireBoston College11/06/2025
-66,2:00 pm,WCBB,,,,,Nevada,,Sacramento State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,NevadaSacramento State11/06/2025
-67,2:30 pm,WCBB,,,,3.0,UC Santa Barbara,,UCLA,B1G+,,,,,,11/06/2025,2025-11-06 14:30:00-05:00,UC Santa BarbaraUCLA11/06/2025
-68,3:00 pm,WCBB,,,,,Sewanee,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 15:00:00-05:00,SewaneeLipscomb11/06/2025
-69,5:00 pm,WCBB,,,,17.0,North Carolina A&T,,TCU,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,North Carolina A&TTCU11/06/2025
-70,5:00 pm,WCBB,,,,,Middle Tennessee,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,Middle TennesseeSaint Louis11/06/2025
-71,5:30 pm,WCBB,,,,,Florida Tech,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:30:00-05:00,Florida TechJacksonville11/06/2025
-72,6:00 pm,WCBB,,,,,Bloomsburg,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,BloomsburgBinghamton11/06/2025
-73,6:00 pm,WCBB,,,,,Chattanooga,,Florida,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,ChattanoogaFlorida11/06/2025
-74,6:00 pm,WCBB,,,,,Georgia Southern,,Florida State,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Georgia SouthernFlorida State11/06/2025
-75,6:00 pm,WCBB,,,,,Presbyterian,,Wake Forest,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,PresbyterianWake Forest11/06/2025
-76,6:00 pm,WCBB,,,,,Virginia Lynchburg,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Virginia LynchburgWestern Carolina11/06/2025
-77,6:00 pm,WCBB,,,,,Green Bay,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Green BayLoyola Chicago11/06/2025
-78,6:00 pm,WCBB,,,,,Lafayette,,Rider,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,LafayetteRider11/06/2025
-79,6:00 pm,WCBB,,,,,Northern Kentucky,,Marshall,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Northern KentuckyMarshall11/06/2025
-80,6:00 pm,WCBB,,,,,Slippery Rock,,Duquesne,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Slippery RockDuquesne11/06/2025
-81,6:00 pm,WCBB,,,,10.0,UMBC,,Maryland,B1G+,,,,,,11/06/2025,2025-11-06 18:00:00-05:00,UMBCMaryland11/06/2025
-82,6:30 pm,WCBB,,,,,Furman,,Georgia,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,FurmanGeorgia11/06/2025
-83,6:30 pm,WCBB,,,,24.0,Monmouth,,Kentucky,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,MonmouthKentucky11/06/2025
-84,6:30 pm,WCBB,,,,,Warner,,Stetson,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,WarnerStetson11/06/2025
-85,6:30 pm,WCBB,,,,,Campbell,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,CampbellCharlotte11/06/2025
-86,6:30 pm,WCBB,,,,,Warren Wilson,,UNC Asheville,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:30:00-05:00,Warren WilsonUNC Asheville11/06/2025
-87,7:00 pm,WCBB,,,,11.0,Elon,,North Carolina,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,ElonNorth Carolina11/06/2025
-88,7:00 pm,WCBB,,,,,Erskine,,South Carolina Upstate,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,ErskineSouth Carolina Upstate11/06/2025
-89,7:00 pm,WCBB,,,,,Mars Hill,,Queens,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Mars HillQueens11/06/2025
-90,7:00 pm,WCBB,,,,,McNeese,,Alabama,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,McNeeseAlabama11/06/2025
-91,7:00 pm,WCBB,,,,,Mercyhurst,,Dayton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,MercyhurstDayton11/06/2025
-92,7:00 pm,WCBB,,,,,Stonehill,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,StonehillGeorgetown11/06/2025
-93,7:00 pm,WCBB,,,,,UTSA,,Texas Tech,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,UTSATexas Tech11/06/2025
-94,7:00 pm,WCBB,,,,,Bloomsburg,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,BloomsburgBinghamton11/06/2025
-95,7:00 pm,WCBB,,,,,Clemson,,Mercer,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,ClemsonMercer11/06/2025
-96,7:00 pm,WCBB,,,,,George Mason,,James Madison,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,George MasonJames Madison11/06/2025
-97,7:00 pm,WCBB,,,,,La Salle,,Loyola Maryland,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,La SalleLoyola Maryland11/06/2025
-98,7:00 pm,WCBB,,,,,Mars Hill,,Queens,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Mars HillQueens11/06/2025
-99,7:00 pm,WCBB,,,,,Northwestern State,,Wichita State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Northwestern StateWichita State11/06/2025
-100,7:00 pm,WCBB,,,,,William & Mary,,Davidson,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,William & MaryDavidson11/06/2025
-101,7:00 pm,WCBB,,,,,Eastern Illinois,,Purdue,B1G+,,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Eastern IllinoisPurdue11/06/2025
-102,7:00 pm,WCBB,,,,,Quinnipiac,,Rutgers,B1G+,,,,,,11/06/2025,2025-11-06 19:00:00-05:00,QuinnipiacRutgers11/06/2025
-103,7:00 pm,WCBB,,,,,Stonehill College,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Stonehill CollegeGeorgetown11/06/2025
-104,7:30 pm,WCBB,,,,,Missouri,,Tulane,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,MissouriTulane11/06/2025
-105,7:30 pm,WCBB,,,,22.0,Langston,,Oklahoma State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,LangstonOklahoma State11/06/2025
-106,8:00 pm,WCBB,,,,,New Mexico,,Colorado,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,New MexicoColorado11/06/2025
-107,8:00 pm,WCBB,,,,5.0,SE Louisiana,,LSU,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,SE LouisianaLSU11/06/2025
-108,8:00 pm,WCBB,,,,,UC Riverside,,Arizona,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,UC RiversideArizona11/06/2025
-109,10:00 pm,WCBB,,,,,Santa Clara,,Stanford,ACCNX,ESPN Unlimited,,,,,11/06/2025,2025-11-06 22:00:00-05:00,Santa ClaraStanford11/06/2025
-110,12:00 pm,CVB,,,,,Appalachian State,,Marshall,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 12:00:00-05:00,Appalachian StateMarshall11/06/2025
-111,6:00 pm,CVB,,,,,Ball State,,Eastern Michigan,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Ball StateEastern Michigan11/06/2025
-112,6:00 pm,CVB,,,,,Cleveland State,,Youngstown State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Cleveland StateYoungstown State11/06/2025
-113,6:00 pm,CVB,,,,,Houston,,UCF,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,HoustonUCF11/06/2025
-114,6:00 pm,CVB,,,,,Little Rock,,Western Illinois,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Little RockWestern Illinois11/06/2025
-115,6:00 pm,CVB,,,,,Edwardsville,,Morehead State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,EdwardsvilleMorehead State11/06/2025
-116,6:00 pm,CVB,,,,,Wofford,,Furman,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,WoffordFurman11/06/2025
-117,7:00 pm,CVB,,,,20.0,Colorado,13.0,Kansas,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,ColoradoKansas11/06/2025
-118,7:00 pm,CVB,,,,2.0,Kentucky,,Missouri,SECN+,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,KentuckyMissouri11/06/2025
-119,7:00 pm,CVB,,,,,Loyola Marymount,,Portland,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Loyola MarymountPortland11/06/2025
-120,7:00 pm,CVB,,,,,New Mexico State,,Jacksonville State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,New Mexico StateJacksonville State11/06/2025
-121,7:00 pm,CVB,,,,,UL Monroe,,Louisiana,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,UL MonroeLouisiana11/06/2025
-122,7:00 pm,CVB,,,,,Utah Valley,,Tarleton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Utah ValleyTarleton11/06/2025
-123,7:30 pm,CVB,,,,,Chattanooga,,Samford,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,ChattanoogaSamford11/06/2025
-124,7:30 pm,CVB,,,,,Cincinnati,,Kansas State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,CincinnatiKansas State11/06/2025
-125,7:30 pm,CVB,,,,,East Texas A&M,,Northwestern State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,East Texas A&MNorthwestern State11/06/2025
-126,7:30 pm,CVB,,,,,Houston Christian,,Texas A&M-Corpus Christi,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Houston ChristianTexas A&M-Corpus Christi11/06/2025
-127,7:30 pm,CVB,,,,,Incarnate Word,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Incarnate WordUT Rio Grande Valley11/06/2025
-128,7:30 pm,CVB,,,,,Lamar,,SE Louisiana,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,LamarSE Louisiana11/06/2025
-129,7:30 pm,CVB,,,,,Stephen F. Austin,,New Orleans,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,Stephen F. AustinNew Orleans11/06/2025
-130,8:00 pm,CVB,,,,,Colorado State,,Utah State,MW Network,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Colorado StateUtah State11/06/2025
-131,8:00 pm,CVB,,,,1.0,Illinois,,Nebraska,FS1,FOX One,,,,,11/06/2025,2025-11-06 20:00:00-05:00,IllinoisNebraska11/06/2025
-132,8:00 pm,CVB,,,,,San Diego State,,Grand Canyon,MW Network,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,San Diego StateGrand Canyon11/06/2025
-133,8:00 pm,CVB,,,,,San Jose State,,Air Force,MW Network,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,San Jose StateAir Force11/06/2025
-134,8:00 pm,CVB,,,,,Wyoming,,Boise State,MW Network,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,WyomingBoise State11/06/2025
-135,8:30 pm,CVB,,,,,UNLV,,New Mexico,MW Network,,,,,,11/06/2025,2025-11-06 20:30:00-05:00,UNLVNew Mexico11/06/2025
-136,9:00 pm,CVB,,,,,Idaho State,,Eastern Washington,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Idaho StateEastern Washington11/06/2025
-137,9:00 pm,CVB,,,,,Pepperdine,,Gonzaga,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,PepperdineGonzaga11/06/2025
-138,9:00 pm,CVB,,,,,Santa Clara,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Santa ClaraSan Francisco11/06/2025
-139,9:00 pm,CVB,,,,,Seattle U,,Pacific,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Seattle UPacific11/06/2025
-140,9:00 pm,CVB,,,,,Southern Utah,,California Baptist,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Southern UtahCalifornia Baptist11/06/2025
-141,9:00 pm,CVB,,,,,Weber State,,Idaho,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Weber StateIdaho11/06/2025
-142,9:00 pm,CVB,,,,,Fresno State,,Nevada,MW Network,,,,,,11/06/2025,2025-11-06 21:00:00-05:00,Fresno StateNevada11/06/2025
-143,9:30 pm,CVB,,,,,Oregon State,,Saint Mary's,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 21:30:00-05:00,Oregon StateSaint Mary's11/06/2025
-144,10:00 pm,CVB,,,,,Northern Arizona,,Sacramento State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 22:00:00-05:00,Northern ArizonaSacramento State11/06/2025
-145,10:00 pm,CVB,,,,,Northern Colorado,,Portland State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 22:00:00-05:00,Northern ColoradoPortland State11/06/2025
-146,10:00 pm,CVB,,,,17.0,Northwestern,,USC,B1G+,,,,,,11/06/2025,2025-11-06 22:00:00-05:00,NorthwesternUSC11/06/2025
-147,10:00 pm,CVB,,,,,UCLA,,Oregon,FS1,FOX One,,,,,11/06/2025,2025-11-06 22:00:00-05:00,UCLAOregon11/06/2025
-148,7:00 am,ATP,Athens,Quarterfinals,,,,,,Tennis Channel,,,,,,11/06/2025,2025-11-06 07:00:00-05:00,
-149,7:00 am,ATP,Metz,Quarterfinals,,,,,,Tennis Channel,,,,,,11/06/2025,2025-11-06 07:00:00-05:00,
-150,7:00 pm,MHKY,,Club Hockey,,,Jamestown,,Liberty,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,JamestownLiberty11/06/2025
-151,7:00 pm,MHKY,,,,6.0,Maine,13.0,Massachusetts,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,MaineMassachusetts11/06/2025
-152,8:30 pm,MHKY,,,,,Calvin,,Purdue Northwest,FloHockey,,,,,,11/06/2025,2025-11-06 20:30:00-05:00,CalvinPurdue Northwest11/06/2025
-153,7:00 pm,WRES,,,,,Bellarmine,,Iowa,B1G+,,,,,,11/06/2025,2025-11-06 19:00:00-05:00,BellarmineIowa11/06/2025
-154,11:00 am,FHKY,,Patriot League Field Hockey Tournament,,,Boston University,,American,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,Boston UniversityAmerican11/06/2025
-155,11:00 am,FHKY,,Atlantic 10 Field Hockey Tournament,,,Davidson,,Richmond,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,DavidsonRichmond11/06/2025
-156,11:00 am,FHKY,,NEC Field Hockey Tournament,,,Rider,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,RiderFairfield11/06/2025
-157,11:00 am,FHKY,,Big Ten Field Hockey Tournament,,18.0,Rutgers,21.0,Michigan,B1G+,,,,,,11/06/2025,2025-11-06 11:00:00-05:00,RutgersMichigan11/06/2025
-158,11:00 am,FHKY,,ACC Field Hockey Tournament,,8.0,Duke,1.0,North Carolina,ACC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 11:00:00-05:00,DukeNorth Carolina11/06/2025
-159,11:30 am,FHKY,,MAC Field Hockey Tournament,,17.0,James Madison,,Miami-OH,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 11:30:00-05:00,James MadisonMiami-OH11/06/2025
-160,1:30 pm,FHKY,,ACC Field Hockey Tournament,,10.0,Syracuse,4.0,Virginia,ACC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 13:30:00-05:00,SyracuseVirginia11/06/2025
-161,2:00 pm,FHKY,,Patriot League Field Hockey Tournament,,,Bucknell,,Lafayette,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,BucknellLafayette11/06/2025
-162,2:00 pm,FHKY,,Big Ten Field Hockey Tournament,,19.0,Ohio State,,Maryland,B1G+,,,,,,11/06/2025,2025-11-06 14:00:00-05:00,Ohio StateMaryland11/06/2025
-163,2:00 pm,FHKY,,Atlantic 10 Field Hockey Tournament,,,Saint Joseph's,,VCU,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,Saint Joseph'sVCU11/06/2025
-164,2:00 pm,FHKY,,NEC Field Hockey Tournament,,,Wagner,,Saint Francis-PA,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,WagnerSaint Francis-PA11/06/2025
-165,2:30 pm,FHKY,,MAC Field Hockey Tournament,,25.0,Appalachian State,16.0,Massachusetts,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:30:00-05:00,Appalachian StateMassachusetts11/06/2025
-166,5:00 pm,FHKY,,Big Ten Field Hockey Tournament,,12.0,Indiana,,Iowa,B1G+,,,,,,11/06/2025,2025-11-06 17:00:00-05:00,IndianaIowa11/06/2025
-167,1:00 pm,MSOC,,,,,Fairleigh Dickinson,,Mercyhurst,NEC Front Row,,,,,,11/06/2025,2025-11-06 13:00:00-05:00,Fairleigh DickinsonMercyhurst11/06/2025
-168,3:00 pm,MSOC,,,,,William Penn,,Wisconsin,B1G+,,,,,,11/06/2025,2025-11-06 15:00:00-05:00,William PennWisconsin11/06/2025
-169,3:00 pm,MSOC,,,,,Le Moyne,,Central Connecticut,NEC Front Row,,,,,,11/06/2025,2025-11-06 15:00:00-05:00,Le MoyneCentral Connecticut11/06/2025
-170,8:00 pm,MSOC,,,,,New Haven,,Chicago State,NEC Front Row,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,New HavenChicago State11/06/2025
-171,8:00 pm,Men's college basketball,,,,,Saint Francis (IL),,St. Edward's,FloHoops,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,Saint Francis (IL)St. Edward's11/06/2025
-172,8:00 pm,NCAA Men's Basketball,,,,,St. Edward's,,Saint Francis,FloHoops,,,,,,11/06/2025,2025-11-06 20:00:00-05:00,St. Edward'sSaint Francis11/06/2025
-173,1:00 pm,WSOC,,MAAC Women's Soccer Tournament,,,Canisius,,Quinnipiac,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 13:00:00-05:00,CanisiusQuinnipiac11/06/2025
-174,2:00 pm,WSOC,,MVC Women's Soccer Tournament,,,Chicago,,Murray State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,ChicagoMurray State11/06/2025
-175,2:00 pm,WSOC,,Horizon League Women's Soccer Tournament,,,Oakland,,Milwaukee,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 14:00:00-05:00,OaklandMilwaukee11/06/2025
-176,3:30 pm,WSOC,,Ivy League Women's Soccer Tournament,,,Dartmouth,,Columbia,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 15:30:00-05:00,DartmouthColumbia11/06/2025
-177,4:00 pm,WSOC,,Big South Women's Soccer Tournament,,,High Point,,Radford,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 16:00:00-05:00,High PointRadford11/06/2025
-178,4:00 pm,WSOC,,MVC Women's Soccer Tournament,,,Illinois State,,Drake,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 16:00:00-05:00,Illinois StateDrake11/06/2025
-179,4:00 pm,WSOC,,American Women's Soccer Tournament,,,South Florida,,Rice,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 16:00:00-05:00,South FloridaRice11/06/2025
-180,4:00 pm,WSOC,,Big Ten Women's Soccer Tournament,,24.0,Wisconsin,16.0,Washington,BTN,FOX One,,,,,11/06/2025,2025-11-06 16:00:00-05:00,WisconsinWashington11/06/2025
-181,4:30 pm,WSOC,,SEC Women's Soccer Tournament,,,Mississippi State,,LSU,SEC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 16:30:00-05:00,Mississippi StateLSU11/06/2025
-182,4:30 pm,WSOC,,SEC Women's Soccer Tournament,,,Mississippi State,,LSU,SEC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 16:30:00-05:00,Mississippi StateLSU11/06/2025
-183,5:00 pm,WSOC,,OVC Women's Soccer Championship,,,Southern Indiana,,Tennessee Tech,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,Southern IndianaTennessee Tech11/06/2025
-184,5:00 pm,WSOC,,Horizon League Women's Soccer Tournament,,,Green Bay,,Northern Kentucky,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,Green BayNorthern Kentucky11/06/2025
-185,5:00 pm,WSOC,,Southland Women's Soccer Tournament,,,Houston Christian,,Northwestern State,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,Houston ChristianNorthwestern State11/06/2025
-186,5:00 pm,WSOC,,America East Women's Soccer Tournament,,,Maine,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,MaineBinghamton11/06/2025
-187,5:00 pm,WSOC,,OVC Women's Soccer Tournament,,,Southern Indiana,,Tennessee Tech,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,Southern IndianaTennessee Tech11/06/2025
-188,5:00 pm,WSOC,,Big East Women's Soccer Tournament,,18.0,UConn,,Xavier,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 17:00:00-05:00,UConnXavier11/06/2025
-189,5:30 pm,WSOC,,ACC Women's Soccer Tournament,,10.0,Duke,1.0,Notre Dame,ACC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 17:30:00-05:00,DukeNotre Dame11/06/2025
-190,6:00 pm,WSOC,,America East Women's Soccer Tournament,,,Bryant,,Vermont,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,BryantVermont11/06/2025
-191,6:00 pm,WSOC,,Patriot League Women's Soccer Tournament,,,Lafayette,,Boston University,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,LafayetteBoston University11/06/2025
-192,6:00 pm,WSOC,,Patriot League Women's Soccer Tournament,,,Army,,Colgate,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,ArmyColgate11/06/2025
-193,6:00 pm,WSOC,,MAAC Women's Soccer Tournament,,,Sacred Heart,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 18:00:00-05:00,Sacred HeartFairfield11/06/2025
-194,7:00 pm,WSOC,,Ivy League Women's Soccer Tournament,,,Brown,,Princeton,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,BrownPrinceton11/06/2025
-195,7:00 pm,WSOC,,Big West Women's Soccer Tournament,,,Cal State Fullerton,,Cal Poly,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,Cal State FullertonCal Poly11/06/2025
-196,7:00 pm,WSOC,,SEC Women's Soccer Tournament,,17.0,Georgia,8.0,Vanderbilt,SEC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,GeorgiaVanderbilt11/06/2025
-197,7:00 pm,WSOC,,Big South Women's Soccer Tournament,,,Longwood,,SC Upstate,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,LongwoodSC Upstate11/06/2025
-198,7:00 pm,WSOC,,American Women's Soccer Tournament,,3.0,UTSA,,Memphis,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,UTSAMemphis11/06/2025
-199,7:00 pm,WSOC,,SEC Women's Soccer Tournament,,17.0,Georgia,8.0,Vanderbilt,SEC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 19:00:00-05:00,GeorgiaVanderbilt11/06/2025
-200,7:00 pm,WSOC,,Big Ten Women's Soccer Tournament,,20.0,UCLA,9.0,Michigan State,BTN,FOX One,,,,,11/06/2025,2025-11-06 19:00:00-05:00,UCLAMichigan State11/06/2025
-201,7:30 pm,WSOC,,Big East Women's Soccer Tournament,,12.0,Creighton,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 19:30:00-05:00,CreightonGeorgetown11/06/2025
-202,8:00 pm,WSOC,,OVC Women's Soccer Championship,,,Lindenwood,,Little Rock,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,LindenwoodLittle Rock11/06/2025
-203,8:00 pm,WSOC,,ACC Women's Soccer Tournament,,7.0,Virginia,2.0,Stanford,ACC Network,ESPN Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,VirginiaStanford11/06/2025
-204,8:00 pm,WSOC,,Southland Women's Soccer Tournament,,,Lamar,,Stephen F. Austin,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,LamarStephen F. Austin11/06/2025
-205,8:00 pm,WSOC,,OVC Women's Soccer Tournament,,,Lindenwood,,Little Rock,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 20:00:00-05:00,LindenwoodLittle Rock11/06/2025
-206,10:00 pm,WSOC,,Big West Women's Soccer Tournament,,,UC Santa Barbara,,Cal State Northridge,ESPN+,ESPN Select/Unlimited,,,,,11/06/2025,2025-11-06 22:00:00-05:00,UC Santa BarbaraCal State Northridge11/06/2025
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,Date1,sm_time,index
+0,12:00 pm,CFB,,FCS,,,Furman,,Chattanooga,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,FurmanChattanooga11/08/2025
+1,12:00 pm,CFB,,,,5.0,Georgia,,Mississippi State,SEC Network,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,GeorgiaMississippi State11/08/2025
+2,12:00 pm,CFB,,FCS,,,Holy Cross,,Lehigh,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Holy CrossLehigh11/08/2025
+3,12:00 pm,CFB,,,,,James Madison,,Marshall,ESPN2,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,James MadisonMarshall11/08/2025
+4,12:00 pm,CFB,,D-II,,,Lawrence Tech,,Indiana Wesleyan,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Lawrence TechIndiana Wesleyan11/08/2025
+5,12:00 pm,CFB,,,,,SMU,,Boston College,ACC Network,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,SMUBoston College11/08/2025
+6,12:00 pm,CFB,,FCS,,,Stonehill,,Central Connecticut,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,StonehillCentral Connecticut11/08/2025
+7,12:00 pm,CFB,,FCS,,,Virginia Lynchburg,,Sacred Heart,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Virginia LynchburgSacred Heart11/08/2025
+8,12:00 pm,CFB,,FCS,,,Wagner,,Robert Morris,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,WagnerRobert Morris11/08/2025
+9,12:00 pm,CFB,,FCS,,,Yale,,Brown,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,YaleBrown11/08/2025
+10,12:00 pm,CFB,,,,7.0,BYU,8.0,Texas Tech,ABC,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,BYUTexas Tech11/08/2025
+11,12:00 pm,CFB,,,,,Colorado,,West Virginia,TNT,HBO Max,,,,11/08/2025,2025-11-08 12:00:00-05:00,ColoradoWest Virginia11/08/2025
+12,12:00 pm,CFB,,,,5.0,Georgia,,Mississippi State,ESPN,SEC Network,ESPN Unlimited,,,11/08/2025,2025-11-08 12:00:00-05:00,GeorgiaMississippi State11/08/2025
+13,12:00 pm,CFB,,,,2.0,Indiana,,Penn State,FOX,FOX One,,,,11/08/2025,2025-11-08 12:00:00-05:00,IndianaPenn State11/08/2025
+14,12:00 pm,CFB,,,,,Mercyhurst,,Saint Francis U,NEC Front Row,,,,,11/08/2025,2025-11-08 12:00:00-05:00,MercyhurstSaint Francis U11/08/2025
+15,12:00 pm,CFB,,,,,Southern Miss,,Arkansas State,ESPNU,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Southern MissArkansas State11/08/2025
+16,12:00 pm,CFB,,,,,Stonehill,,Central Connecticut,NEC Front Row,,,,,11/08/2025,2025-11-08 12:00:00-05:00,StonehillCentral Connecticut11/08/2025
+17,12:00 pm,CFB,,,,,Temple,,Army,CBSSN,,,,,11/08/2025,2025-11-08 12:00:00-05:00,TempleArmy11/08/2025
+18,12:30 pm,CFB,,FCS,,,Colgate,,Lafayette,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:30:00-05:00,ColgateLafayette11/08/2025
+19,1:00 pm,CFB,,,,,Bucknell,,Fordham,ESPN+,ESPN Select/Unlimited,H SNY,,,11/08/2025,2025-11-08 13:00:00-05:00,BucknellFordham11/08/2025
+20,1:00 pm,CFB,,,,,Bowling Green,,Eastern Michigan,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Bowling GreenEastern Michigan11/08/2025
+21,1:00 pm,CFB,,FCS,,,Bucknell,,Fordham,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,BucknellFordham11/08/2025
+22,1:00 pm,CFB,,FCS,,,Butler,,Morehead State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,ButlerMorehead State11/08/2025
+23,1:00 pm,CFB,,FCS,,,Cornell,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,CornellPennsylvania11/08/2025
+24,1:00 pm,CFB,,,,,Missouri State,,Liberty,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Missouri StateLiberty11/08/2025
+25,1:00 pm,CFB,,FCS,,,Presbyterian,,Davidson,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,PresbyterianDavidson11/08/2025
+26,1:00 pm,CFB,,FCS,,,Princeton,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,PrincetonDartmouth11/08/2025
+27,1:00 pm,CFB,,FCS,,,Richmond,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,RichmondGeorgetown11/08/2025
+28,1:00 pm,CFB,,FCS,,,San Diego,,Valparaiso,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,San DiegoValparaiso11/08/2025
+29,1:00 pm,CFB,,FCS,,,MN,,Drake,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,MNDrake11/08/2025
+30,1:00 pm,CFB,,FCS,,,Stetson,,Marist,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,StetsonMarist11/08/2025
+31,1:00 pm,CFB,,FCS,,,Tennessee Tech,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Tennessee TechEastern Illinois11/08/2025
+32,1:00 pm,CFB,,FCS,,,Cornell,,Penn,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,CornellPenn11/08/2025
+33,1:00 pm,CFB,,FCS,,,Illinois State,,Indiana State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Illinois StateIndiana State11/08/2025
+34,1:00 pm,CFB,,,,1.0,Ohio State,,Purdue,BTN,FOX One,,,,11/08/2025,2025-11-08 13:00:00-05:00,Ohio StatePurdue11/08/2025
+35,1:00 pm,CFB,,,,6.0,The Citadel,,Ole Miss,SECN+,ESPN Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,The CitadelOle Miss11/08/2025
+36,1:30 pm,CFB,,FCS,,,Howard,,South Carolina State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:30:00-05:00,HowardSouth Carolina State11/08/2025
+37,1:30 pm,CFB,,FCS,,,Southeast Missouri State,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:30:00-05:00,Southeast Missouri StateGardner-Webb11/08/2025
+38,1:30 pm,CFB,,FCS,,,Wofford,,VMI,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:30:00-05:00,WoffordVMI11/08/2025
+39,2:00 pm,CFB,,D-II,,,Minnesota State,,Augustana,Midco Sports Two,NSIC Network,,,,11/08/2025,2025-11-08 14:00:00-05:00,Minnesota StateAugustana11/08/2025
+40,2:00 pm,CFB,,D-II,,,Albany State,,Fort Valley State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Albany StateFort Valley State11/08/2025
+41,2:00 pm,CFB,,FCS,,,Incarnate Word,,Northwestern State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Incarnate WordNorthwestern State11/08/2025
+42,2:00 pm,CFB,,FCS,,,Lindenwood,,Western Illinois,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,LindenwoodWestern Illinois11/08/2025
+43,2:00 pm,CFB,,FCS,,,Murray State,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Murray StateNorthern Iowa11/08/2025
+44,2:00 pm,CFB,,FCS,,,Norfolk State,,North Carolina Central,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Norfolk StateNorth Carolina Central11/08/2025
+45,2:00 pm,CFB,,FCS,,,North Dakota State,,North Dakota,ESPN+,ESPN Select/Unlimited,Midco Sports,A WDAY,,11/08/2025,2025-11-08 14:00:00-05:00,North Dakota StateNorth Dakota11/08/2025
+46,2:00 pm,CFB,,FCS,,,Southern Illinois,,Youngstown State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Southern IllinoisYoungstown State11/08/2025
+47,2:00 pm,CFB,,FCS,,,Tennessee State,,UT Martin,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Tennessee StateUT Martin11/08/2025
+48,2:00 pm,CFB,,,,,UAB,,Rice,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,UABRice11/08/2025
+49,2:30 pm,CFB,,FCS,,,Mercer,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:30:00-05:00,MercerWestern Carolina11/08/2025
+50,2:30 pm,CFB,,,,,Maryland,,Rutgers,FS1,FOX One,,,,11/08/2025,2025-11-08 14:30:00-05:00,MarylandRutgers11/08/2025
+51,3:00 pm,CFB,,,,,Charlotte,,East Carolina,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,CharlotteEast Carolina11/08/2025
+52,3:00 pm,CFB,,FCS,,,Eastern Washington,,Montana,ESPN+,ESPN Select/Unlimited,A SWX,H MTN,,11/08/2025,2025-11-08 15:00:00-05:00,Eastern WashingtonMontana11/08/2025
+53,3:00 pm,CFB,,,,,Florida International,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Florida InternationalMiddle Tennessee11/08/2025
+54,3:00 pm,CFB,,,,,Jacksonville State,,UTEP,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Jacksonville StateUTEP11/08/2025
+55,3:00 pm,CFB,,,,,Louisiana Tech,,Delaware,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Louisiana TechDelaware11/08/2025
+56,3:00 pm,CFB,,FCS,,,Southern Utah,,Eastern Kentucky,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Southern UtahEastern Kentucky11/08/2025
+57,3:00 pm,CFB,,FCS,,,Stephen F. Austin,,Houston Christian,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Stephen F. AustinHouston Christian11/08/2025
+58,3:00 pm,CFB,,,,,Tulsa,,Florida Atlantic,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,TulsaFlorida Atlantic11/08/2025
+59,3:00 pm,CFB,,D-II,,,Tuskegee,,Miles College,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,TuskegeeMiles College11/08/2025
+60,3:00 pm,CFB,,FCS,,,Utah Tech,,Abilene Christian,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Utah TechAbilene Christian11/08/2025
+61,3:00 pm,CFB,,FCS,,,Weber State,,Montana State,ESPN+,ESPN Select/Unlimited,MTN,,,11/08/2025,2025-11-08 15:00:00-05:00,Weber StateMontana State11/08/2025
+62,3:00 pm,CFB,,FCS,,,Cookman,,Grambling State,SWAC TV,,,,,11/08/2025,2025-11-08 15:00:00-05:00,CookmanGrambling State11/08/2025
+63,3:00 pm,CFB,,,,,Florida A&M,,Arkansas-Pine Bluff,HBCU GO,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Florida A&MArkansas-Pine Bluff11/08/2025
+64,3:00 pm,CFB,,FCS,,,Florida A&M,,Arkansas-Pine Bluff,SWAC TV,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Florida A&MArkansas-Pine Bluff11/08/2025
+65,3:00 pm,CFB,,FCS,,,Jackson State,,Mississippi Valley State,SWAC TV,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Jackson StateMississippi Valley State11/08/2025
+66,3:00 pm,CFB,,FCS,,,Prairie View A&M,,Alabama A&M,SWAC TV,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Prairie View A&MAlabama A&M11/08/2025
+67,3:00 pm,CFB,,FCS,,,Texas Southern,,Alabama State,SWAC TV,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Texas SouthernAlabama State11/08/2025
+68,3:30 pm,CFB,,FCS,,,East Tennessee State,,Samford,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:30:00-05:00,East Tennessee StateSamford11/08/2025
+69,3:30 pm,CFB,,,,,Kansas,,Arizona,ESPN2,ESPN Unlimited,,,,11/08/2025,2025-11-08 15:30:00-05:00,KansasArizona11/08/2025
+70,3:30 pm,CFB,,,,,Duke,,UConn,CBSSN,,,,,11/08/2025,2025-11-08 15:30:00-05:00,DukeUConn11/08/2025
+71,3:30 pm,CFB,,,,,Iowa State,,TCU,FOX,FOX One,,,,11/08/2025,2025-11-08 15:30:00-05:00,Iowa StateTCU11/08/2025
+72,3:30 pm,CFB,,,,,Merrimack,,New Haven,NEC Front Row,,,,,11/08/2025,2025-11-08 15:30:00-05:00,MerrimackNew Haven11/08/2025
+73,3:30 pm,CFB,,,,9.0,Oregon,20.0,Iowa,CBS,Paramount+,,,,11/08/2025,2025-11-08 15:30:00-05:00,OregonIowa11/08/2025
+74,3:30 pm,CFB,,,,18.0,Syracuse,,Miami,ESPN,ACC Network,ESPN Unlimited,,,11/08/2025,2025-11-08 15:30:00-05:00,SyracuseMiami11/08/2025
+75,3:30 pm,CFB,,,,3.0,Texas A&M,22.0,Missouri,ABC,ESPN Unlimited,,,,11/08/2025,2025-11-08 15:30:00-05:00,Texas A&MMissouri11/08/2025
+76,4:00 pm,CFB,,,,16.0,Auburn,,Vanderbilt,SEC Network,ESPN Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,AuburnVanderbilt11/08/2025
+77,4:00 pm,CFB,,FCS,,,Central Arkansas,,Austin Peay,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Central ArkansasAustin Peay11/08/2025
+78,4:00 pm,CFB,,,,,Georgia State,,Coastal Carolina,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Georgia StateCoastal Carolina11/08/2025
+79,4:00 pm,CFB,,,,,Kennesaw State,,New Mexico State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Kennesaw StateNew Mexico State11/08/2025
+80,4:00 pm,CFB,,FCS,,,SE Louisiana,,Lamar,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,SE LouisianaLamar11/08/2025
+81,4:00 pm,CFB,,FCS,,,South Dakota State,,South Dakota,ESPNU,ESPN Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,South Dakota StateSouth Dakota11/08/2025
+82,4:00 pm,CFB,,FCS,,,Southern,,Alcorn State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,SouthernAlcorn State11/08/2025
+83,4:00 pm,CFB,,FCS,,,West Georgia,,North Alabama,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,West GeorgiaNorth Alabama11/08/2025
+84,4:00 pm,CFB,,,,,Kennesaw State,,NM State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Kennesaw StateNM State11/08/2025
+85,4:00 pm,CFB,,FCS,,,Southern,,Alcorn State,SWAC TV,,,,,11/08/2025,2025-11-08 16:00:00-05:00,SouthernAlcorn State11/08/2025
+86,4:30 pm,CFB,,,,,Stanford,,North Carolina,CW,,,,,11/08/2025,2025-11-08 16:30:00-05:00,StanfordNorth Carolina11/08/2025
+87,4:30 pm,CFB,,,,23.0,Washington,,Wisconsin,BTN,FOX One,,,,11/08/2025,2025-11-08 16:30:00-05:00,WashingtonWisconsin11/08/2025
+88,5:00 pm,CFB,,FCS,,,McNeese,,East Texas A&M,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,McNeeseEast Texas A&M11/08/2025
+89,5:00 pm,CFB,,,,,Texas State,,Louisiana,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Texas StateLouisiana11/08/2025
+90,5:00 pm,CFB,,FCS,,,Sacramento State,,Portland State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Sacramento StatePortland State11/08/2025
+91,6:00 pm,CFB,,FCS,,,Cal Poly,,Idaho State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Cal PolyIdaho State11/08/2025
+92,6:00 pm,CFB,,FCS,,,Nicholls,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,NichollsUT Rio Grande Valley11/08/2025
+93,6:00 pm,CFB,,FCS,,,Northern Colorado,,Northern Arizona,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Northern ColoradoNorthern Arizona11/08/2025
+94,6:00 pm,CFB,,,,,Air Force,,San Jose State,FS1,FOX One,,,,11/08/2025,2025-11-08 18:00:00-05:00,Air ForceSan Jose State11/08/2025
+95,7:00 pm,CFB,,FCS,,,UC Davis,,Idaho,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,UC DavisIdaho11/08/2025
+96,7:00 pm,CFB,,,,15.0,California,,Louisville,ESPN2,ESPN Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,CaliforniaLouisville11/08/2025
+97,7:00 pm,CFB,,,,14.0,Wake Forest,,Virginia,ESPN,ESPN Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Wake ForestVirginia11/08/2025
+98,7:30 pm,CFB,,,,10.0,Navy,,Notre Dame,NBC,Peacock,,,,11/08/2025,2025-11-08 19:30:00-05:00,NavyNotre Dame11/08/2025
+99,7:30 pm,CFB,,,,,Florida,,Kentucky,SEC Network,ESPN Unlimited,,,,11/08/2025,2025-11-08 19:30:00-05:00,FloridaKentucky11/08/2025
+100,7:30 pm,CFB,,,,,Florida State,,Clemson,ACC Network,ESPN Unlimited,,,,11/08/2025,2025-11-08 19:30:00-05:00,Florida StateClemson11/08/2025
+101,7:30 pm,CFB,,,,4.0,LSU,,Alabama,ABC,ESPNU,ESPN Unlimited,,,11/08/2025,2025-11-08 19:30:00-05:00,LSUAlabama11/08/2025
+102,7:30 pm,CFB,,,,,Nevada,,Utah State,CBSSN,,,,,11/08/2025,2025-11-08 19:30:00-05:00,NevadaUtah State11/08/2025
+103,9:00 pm,CFB,,,,,Nebraska,,UCLA,FOX,FOX One,,,,11/08/2025,2025-11-08 21:00:00-05:00,NebraskaUCLA11/08/2025
+104,9:30 pm,CFB,,,,,UNLV,,Colorado State,FS1,FOX One,,,,11/08/2025,2025-11-08 21:30:00-05:00,UNLVColorado State11/08/2025
+105,10:00 pm,CFB,,,,,Sam Houston,,Oregon State,CW,,,,,11/08/2025,2025-11-08 22:00:00-05:00,Sam HoustonOregon State11/08/2025
+106,11:00 pm,CFB,,,,,San Diego State,,Hawaii,MW Network,H Spectrum,,,,11/08/2025,2025-11-08 23:00:00-05:00,San Diego StateHawaii11/08/2025
+107,7:00 pm,NBA,,,,,Dallas Mavericks,,Washington Wizards,NBA League Pass,A KFAA,H MNMT,,,11/08/2025,2025-11-08 19:00:00-05:00,Dallas MavericksWashington Wizards11/08/2025
+108,7:30 pm,NBA,,,,,Toronto Raptors,,Philadelphia 76ers,NBA League Pass,A TSN,H NBCSP,TSN,,11/08/2025,2025-11-08 19:30:00-05:00,Toronto RaptorsPhiladelphia 76ers11/08/2025
+109,8:00 pm,NBA,,,,,Chicago Bulls,,Cleveland Cavaliers,NBA League Pass,A CHSN,H FDSN OH,,,11/08/2025,2025-11-08 20:00:00-05:00,Chicago BullsCleveland Cavaliers11/08/2025
+110,8:00 pm,NBA,,,,,Los Angeles Lakers,,Atlanta Hawks,NBA TV,A SPECSN,H FDSN SE,NBA TV Canada,,11/08/2025,2025-11-08 20:00:00-05:00,Los Angeles LakersAtlanta Hawks11/08/2025
+111,8:00 pm,NBA,,,,,New Orleans Pelicans,,San Antonio Spurs,NBA League Pass,A GCSEN,H FDSN SW,,,11/08/2025,2025-11-08 20:00:00-05:00,New Orleans PelicansSan Antonio Spurs11/08/2025
+112,8:00 pm,NBA,,,,,Portland Trail Blazers,,Miami Heat,NBA League Pass,A KUNP,H FDSN SU,,,11/08/2025,2025-11-08 20:00:00-05:00,Portland Trail BlazersMiami Heat11/08/2025
+113,9:00 pm,NBA,,,,,Indiana Pacers,,Denver Nuggets,NBA League Pass,A FDSN IN,H ALT,TSN+,TSN,11/08/2025,2025-11-08 21:00:00-05:00,Indiana PacersDenver Nuggets11/08/2025
+114,10:30 pm,NBA,,,,,Phoenix Suns,,Los Angeles Clippers,ESPN,ESPN Unlimited,A KTVK,H FDSN SC,NBA TV Canada,11/08/2025,2025-11-08 22:30:00-05:00,Phoenix SunsLos Angeles Clippers11/08/2025
+115,12:30 pm,NHL,,,,,Pittsburgh Penguins,,New Jersey Devils,NHL Power Play on ESPN+,A SN,H MSGSN,SN,,11/08/2025,2025-11-08 12:30:00-05:00,Pittsburgh PenguinsNew Jersey Devils11/08/2025
+116,1:00 pm,NHL,,,,,Ottawa Senators,,Philadelphia Flyers,NHL Power Play on ESPN+,A RDS2,H NBCSP,TSN,,11/08/2025,2025-11-08 13:00:00-05:00,Ottawa SenatorsPhiladelphia Flyers11/08/2025
+117,3:30 pm,NHL,,,,,Dallas Stars,,Nashville Predators,NHL Power Play on ESPN+,A Victory+,H FDSN SO,SN,,11/08/2025,2025-11-08 15:30:00-05:00,Dallas StarsNashville Predators11/08/2025
+118,7:00 pm,NHL,,,,,Boston Bruins,,Toronto Maple Leafs,NHL Power Play on ESPN+,A NESN,CBC,,,11/08/2025,2025-11-08 19:00:00-05:00,Boston BruinsToronto Maple Leafs11/08/2025
+119,7:00 pm,NHL,,,,,Buffalo Sabres,,Carolina Hurricanes,NHL Power Play on ESPN+,A MSG,H FDSN SO,,,11/08/2025,2025-11-08 19:00:00-05:00,Buffalo SabresCarolina Hurricanes11/08/2025
+120,7:00 pm,NHL,,,,,New York Islanders,,New York Rangers,NHL Power Play on ESPN+,A MSGSN,H MSG,,,11/08/2025,2025-11-08 19:00:00-05:00,New York IslandersNew York Rangers11/08/2025
+121,7:00 pm,NHL,,,,,Seattle Kraken,,St. Louis Blues,NHL Power Play on ESPN+,A KHN,H FDSN MW,,,11/08/2025,2025-11-08 19:00:00-05:00,Seattle KrakenSt. Louis Blues11/08/2025
+122,7:00 pm,NHL,,,,,Utah Mammoth,,Montreal Canadiens,NHL Power Play on ESPN+,A Utah16,CITY,,,11/08/2025,2025-11-08 19:00:00-05:00,Utah MammothMontreal Canadiens11/08/2025
+123,7:00 pm,NHL,,,,,Washington Capitals,,Tampa Bay Lightning,NHL Power Play on ESPN+,A MNMT2,H The Spot,,,11/08/2025,2025-11-08 19:00:00-05:00,Washington CapitalsTampa Bay Lightning11/08/2025
+124,10:00 pm,NHL,,,,,Anaheim Ducks,,Vegas Golden Knights,NHL Power Play on ESPN+,A KCOP,H SCRIPPS,,,11/08/2025,2025-11-08 22:00:00-05:00,Anaheim DucksVegas Golden Knights11/08/2025
+125,10:00 pm,NHL,,,,,Colorado Avalanche,,Edmonton Oilers,NHL Power Play on ESPN+,A ALT2,CBC,,,11/08/2025,2025-11-08 22:00:00-05:00,Colorado AvalancheEdmonton Oilers11/08/2025
+126,10:00 pm,NHL,,,,,Columbus Blue Jackets,,Vancouver Canucks,NHL Power Play on ESPN+,A FDSN OH,CITY,,,11/08/2025,2025-11-08 22:00:00-05:00,Columbus Blue JacketsVancouver Canucks11/08/2025
+127,10:00 pm,NHL,,,,,Florida Panthers,,San Jose Sharks,NHL Power Play on ESPN+,A SCRIPPS,H NBCSCA,,,11/08/2025,2025-11-08 22:00:00-05:00,Florida PanthersSan Jose Sharks11/08/2025
+128,12:00 pm,MCBB,,,,,Princeton,,Akron,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,PrincetonAkron11/08/2025
+129,12:00 pm,MCBB,,,,,Southern Virginia,,South Carolina Upstate,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Southern VirginiaSouth Carolina Upstate11/08/2025
+130,12:00 pm,MCBB,,,,15.0,Alabama,5.0,St. John's,FS1,FOX One,,,,11/08/2025,2025-11-08 12:00:00-05:00,AlabamaSt. John's11/08/2025
+131,12:00 pm,MCBB,,,,,Alcorn State,,Minnesota,Peacock,,,,,11/08/2025,2025-11-08 12:00:00-05:00,Alcorn StateMinnesota11/08/2025
+132,1:00 pm,MCBB,,,,,Delaware State,,Syracuse,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Delaware StateSyracuse11/08/2025
+133,1:00 pm,MCBB,,,,,Drexel,,Saint Joseph's,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,DrexelSaint Joseph's11/08/2025
+134,1:00 pm,MCBB,,,,,Florida International,,Nebraska,BTN or B1G+,,,,,11/08/2025,2025-11-08 13:00:00-05:00,Florida InternationalNebraska11/08/2025
+135,1:00 pm,MCBB,,,,,Penn State,,New Haven,NEC Front Row,,,,,11/08/2025,2025-11-08 13:00:00-05:00,Penn StateNew Haven11/08/2025
+136,1:30 pm,MCBB,,Basketball Hall of Fame Tip-Off,,,South Florida,,George Washington,Peacock,,,,,11/08/2025,2025-11-08 13:30:00-05:00,South FloridaGeorge Washington11/08/2025
+137,1:30 pm,MCBB,,,,6.0,Western Carolina,,Duke,CW,,,,,11/08/2025,2025-11-08 13:30:00-05:00,Western CarolinaDuke11/08/2025
+138,2:00 pm,MCBB,,,,,Fairfield,,NJIT,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,FairfieldNJIT11/08/2025
+139,2:00 pm,MCBB,,,,,UMBC,,Dayton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,UMBCDayton11/08/2025
+140,2:00 pm,MCBB,,,,,Champion Christian,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Champion ChristianCentral Arkansas11/08/2025
+141,2:00 pm,MCBB,,,,,Fairleigh Dickinson,,Saint Peter's,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Fairleigh DickinsonSaint Peter's11/08/2025
+142,2:00 pm,MCBB,,,,,Marshall,,Toledo,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,MarshallToledo11/08/2025
+143,2:00 pm,MCBB,,,,,Niagara,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,NiagaraBinghamton11/08/2025
+144,2:00 pm,MCBB,,,,,Delaware State,,Syracuse,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Delaware StateSyracuse11/08/2025
+145,2:00 pm,MCBB,,,,,Milwaukee,,Wofford,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,MilwaukeeWofford11/08/2025
+146,2:00 pm,MCBB,,,,,Texas State,,Tulane,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Texas StateTulane11/08/2025
+147,3:00 pm,MCBB,,,,,New Kensington,,Mercyhurst,NEC Front Row,,,,,11/08/2025,2025-11-08 15:00:00-05:00,New KensingtonMercyhurst11/08/2025
+148,3:00 pm,MCBB,,,,,Eastern Washington,,Colorado,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Eastern WashingtonColorado11/08/2025
+149,3:00 pm,MCBB,,,,,Lafayette,,Texas,SECN+,ESPN Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,LafayetteTexas11/08/2025
+150,3:00 pm,MCBB,,,,18.0,Northern Kentucky,,Tennessee,SECN+,ESPN Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Northern KentuckyTennessee11/08/2025
+151,3:00 pm,MCBB,,,,,San Francisco,,Memphis,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,San FranciscoMemphis11/08/2025
+152,3:00 pm,MCBB,,,,,UNC Asheville,,Georgia Southern,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,UNC AshevilleGeorgia Southern11/08/2025
+153,3:00 pm,MCBB,,,,2.0,Towson,,Houston,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,TowsonHouston11/08/2025
+154,3:30 pm,MCBB,,,,,Monmouth,,La Salle,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:30:00-05:00,MonmouthLa Salle11/08/2025
+155,4:00 pm,MCBB,,Basketball Hall of Fame Tip-Off,,,Providence,,Virginia Tech,Peacock,,,,,11/08/2025,2025-11-08 16:00:00-05:00,ProvidenceVirginia Tech11/08/2025
+156,4:00 pm,MCBB,,,,,William & Mary,,Norfolk State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,William & MaryNorfolk State11/08/2025
+157,4:00 pm,MCBB,,,,,Elon,,UNC Greensboro,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,ElonUNC Greensboro11/08/2025
+158,4:00 pm,MCBB,,,,,Montana,,Stanford,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,MontanaStanford11/08/2025
+159,4:00 pm,MCBB,,,,,New Orleans,,New Orleans,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,New OrleansNew Orleans11/08/2025
+160,4:00 pm,MCBB,,,,,Vanderbilt,,UCF,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,VanderbiltUCF11/08/2025
+161,4:00 pm,MCBB,,,,,Canisius,,St. Bonaventure,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,CanisiusSt. Bonaventure11/08/2025
+162,4:00 pm,MCBB,,,,,San Jose State,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,San Jose StateUC Santa Barbara11/08/2025
+163,4:00 pm,MCBB,,,,,Spring Hill,,South Alabama,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Spring HillSouth Alabama11/08/2025
+164,4:00 pm,MCBB,,,,,Austin Peay,,Air Force,MW Network,,,,,11/08/2025,2025-11-08 16:00:00-05:00,Austin PeayAir Force11/08/2025
+165,4:00 pm,MCBB,,,,,Cal State Fullerton,,Wyoming,MW Network,,,,,11/08/2025,2025-11-08 16:00:00-05:00,Cal State FullertonWyoming11/08/2025
+166,4:00 pm,MCBB,,,,,Providence,,Virginia Tech,,,,,,11/08/2025,2025-11-08 16:00:00-05:00,ProvidenceVirginia Tech11/08/2025
+167,4:00 pm,MCBB,,,,,UT Arlington,,New Mexico,MW Network,,,,,11/08/2025,2025-11-08 16:00:00-05:00,UT ArlingtonNew Mexico11/08/2025
+168,4:00 pm,MCBB,,,,,Utah Valley,,Boise State,MW Network,,,,,11/08/2025,2025-11-08 16:00:00-05:00,Utah ValleyBoise State11/08/2025
+169,5:00 pm,MCBB,,,,,Averett,,High Point,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,AverettHigh Point11/08/2025
+170,5:00 pm,MCBB,,,,,Maine,,Stony Brook,SNY,,,,,11/08/2025,2025-11-08 17:00:00-05:00,MaineStony Brook11/08/2025
+171,5:00 pm,MCBB,,,,,IU Indy,,Butler,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,IU IndyButler11/08/2025
+172,5:00 pm,MCBB,,,,,Long Beach State,,Fresno State,MW Network,,,,,11/08/2025,2025-11-08 17:00:00-05:00,Long Beach StateFresno State11/08/2025
+173,6:00 pm,MCBB,,,,,Florida Atlantic,,Charleston,The Field of 68 on YouTube,,,,,11/08/2025,2025-11-08 18:00:00-05:00,Florida AtlanticCharleston11/08/2025
+174,6:00 pm,MCBB,,,,,Albany,,UMass,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,AlbanyUMass11/08/2025
+175,6:00 pm,MCBB,,,,,East Carolina,,Richmond,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,East CarolinaRichmond11/08/2025
+176,6:00 pm,MCBB,,,,,East Tennessee State,,Presbyterian,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,East Tennessee StatePresbyterian11/08/2025
+177,7:00 pm,MCBB,,,,,Queens (NC),,Villanova,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Queens (NC)Villanova11/08/2025
+178,7:00 pm,MCBB,,,,,Corpus Christi,,Tarleton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Corpus ChristiTarleton11/08/2025
+179,7:00 pm,MCBB,,,,,Weber State,,Utah,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Weber StateUtah11/08/2025
+180,7:00 pm,MCBB,,,,,Houston Christian,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Houston ChristianUC San Diego11/08/2025
+181,7:00 pm,MCBB,,,,14.0,Arkansas,22.0,Michigan State,FOX,FOX One,,,,11/08/2025,2025-11-08 19:00:00-05:00,ArkansasMichigan State11/08/2025
+182,7:00 pm,MCBB,,,,,Prairie View A&M,,Wichita State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Prairie View A&MWichita State11/08/2025
+183,7:00 pm,MCBB,,,,,Queens,,Villanova,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,QueensVillanova11/08/2025
+184,7:30 pm,MCBB,,,,,Webster,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:30:00-05:00,WebsterMiddle Tennessee11/08/2025
+185,8:00 pm,MCBB,,,,,John Brown,,Oral Roberts,Midco Sports Plus,,,,,11/08/2025,2025-11-08 20:00:00-05:00,John BrownOral Roberts11/08/2025
+186,8:00 pm,MCBB,,,,,Bellarmine,,Kansas State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,BellarmineKansas State11/08/2025
+187,8:00 pm,MCBB,,,,,Northwestern Oklahoma State,,Missouri State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,Northwestern Oklahoma StateMissouri State11/08/2025
+188,8:00 pm,MCBB,,,,,Central Michigan,,Bradley,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,Central MichiganBradley11/08/2025
+189,8:00 pm,MCBB,,,,,Tennessee State,,Belmont,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,Tennessee StateBelmont11/08/2025
+190,8:00 pm,MCBB,,,,,Army,,St. Thomas-MN,KPSP-FOX9 (taped),,,,,11/08/2025,2025-11-08 20:00:00-05:00,ArmySt. Thomas-MN11/08/2025
+191,8:00 pm,MCBB,,,,,Northwestern Okla.,,Missouri State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,Northwestern Okla.Missouri State11/08/2025
+192,8:30 pm,MCBB,,,,,UT Rio Grande Valley,,Southern Utah,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:30:00-05:00,UT Rio Grande ValleySouthern Utah11/08/2025
+193,9:00 pm,MCBB,,,,,Arkansas Pine Bluff,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 21:00:00-05:00,Arkansas Pine BluffLoyola Marymount11/08/2025
+194,9:00 pm,MCBB,,,,,Chattanooga,,UNLV,MW Network,,,,,11/08/2025,2025-11-08 21:00:00-05:00,ChattanoogaUNLV11/08/2025
+195,9:00 pm,MCBB,,,,8.0,Holy Cross,,BYU,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 21:00:00-05:00,Holy CrossBYU11/08/2025
+196,10:00 pm,MCBB,,,,,Houston Christian,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Houston ChristianUC San Diego11/08/2025
+197,10:00 pm,MCBB,,,,,Cal Poly,,Seattle U,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Cal PolySeattle U11/08/2025
+198,10:00 pm,MCBB,,,,,Pacific,,Nevada,MW Network,,,,,11/08/2025,2025-11-08 22:00:00-05:00,PacificNevada11/08/2025
+199,10:30 pm,MCBB,,Bad Boy Mowers Series,,21.0,Oklahoma,,Gonzaga,ESPN2,ESPN Unlimited,,,,11/08/2025,2025-11-08 22:30:00-05:00,OklahomaGonzaga11/08/2025
+200,12:00 pm,WCBB,,,,,Saint Francis (PA),,La Salle,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Saint Francis (PA)La Salle11/08/2025
+201,12:00 pm,WCBB,,,,,Saint Anselm,,Vermont,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Saint AnselmVermont11/08/2025
+202,12:00 pm,WCBB,,,,,Western Kentucky,,Longwood,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Western KentuckyLongwood11/08/2025
+203,12:00 pm,WCBB,,,,,Wofford,,High Point,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,WoffordHigh Point11/08/2025
+204,1:00 pm,WCBB,,,,,Mount St. Mary's,,Pittsburgh,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Mount St. Mary'sPittsburgh11/08/2025
+205,1:00 pm,WCBB,,,,,Valparaiso,,Detroit Mercy,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,ValparaisoDetroit Mercy11/08/2025
+206,2:00 pm,WCBB,,,,,Wisconsin,,Marquette,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,WisconsinMarquette11/08/2025
+207,2:00 pm,WCBB,,,,,Florida A&M,,Howard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Florida A&MHoward11/08/2025
+208,2:00 pm,WCBB,,,,,Webb,,West Georgia,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,WebbWest Georgia11/08/2025
+209,2:00 pm,WCBB,,,,,Newberry,,Winthrop,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,NewberryWinthrop11/08/2025
+210,2:00 pm,WCBB,,,,,Siena,,UMass,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,SienaUMass11/08/2025
+211,2:00 pm,WCBB,,,,,Alabama State,,Auburn,SECN+,ESPN Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Alabama StateAuburn11/08/2025
+212,3:00 pm,WCBB,,,,,Army,,St. Thomas-MN,Midco Sports Plus,,,,,11/08/2025,2025-11-08 15:00:00-05:00,ArmySt. Thomas-MN11/08/2025
+213,3:00 pm,WCBB,,,,,William Jewell,,UM Kansas City,Midco Sports Plus,,,,,11/08/2025,2025-11-08 15:00:00-05:00,William JewellUM Kansas City11/08/2025
+214,3:00 pm,WCBB,,,,,South Alabama,,UAB,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,South AlabamaUAB11/08/2025
+215,3:00 pm,WCBB,,,,,Texarkana,,Stephen F. Austin,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,TexarkanaStephen F. Austin11/08/2025
+216,3:00 pm,WCBB,,,,,Wisconsin,,Marquette,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,WisconsinMarquette11/08/2025
+217,4:00 pm,WCBB,,,,,California Baptist,,Pacific,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,California BaptistPacific11/08/2025
+218,4:00 pm,WCBB,,,,,Emory & Henry,,Radford,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Emory & HenryRadford11/08/2025
+219,4:00 pm,WCBB,,,,,San Jose State,,BYU,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,San Jose StateBYU11/08/2025
+220,4:00 pm,WCBB,,,,,Lamar,,Northern Colorado,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,LamarNorthern Colorado11/08/2025
+221,4:00 pm,WCBB,,,,,Northern Arizona,,Utah Tech,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Northern ArizonaUtah Tech11/08/2025
+222,4:00 pm,WCBB,,,,,Washington State,,Southern Utah,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Washington StateSouthern Utah11/08/2025
+223,4:00 pm,WCBB,,,,,Eastern Washington,,Arizona State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Eastern WashingtonArizona State11/08/2025
+224,5:00 pm,WCBB,,,,,Kansas State,,SMU,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Kansas StateSMU11/08/2025
+225,5:00 pm,WCBB,,,,,San Diego,,Cal State Northridge,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,San DiegoCal State Northridge11/08/2025
+226,5:00 pm,WCBB,,,,,Westminster,,Weber State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,WestminsterWeber State11/08/2025
+227,5:00 pm,WCBB,,,,,Westmont College,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Westmont CollegePepperdine11/08/2025
+228,6:00 pm,WCBB,,,,,CSU San Marcos,,San Diego State,MW Network,,,,,11/08/2025,2025-11-08 18:00:00-05:00,CSU San MarcosSan Diego State11/08/2025
+229,6:00 pm,WCBB,,,,,Delaware State,,American University,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Delaware StateAmerican University11/08/2025
+230,6:00 pm,WCBB,,,,,Kansas State,,SMU,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Kansas StateSMU11/08/2025
+231,6:00 pm,WCBB,,,,,Montana,,Oregon,B1G+,,,,,11/08/2025,2025-11-08 18:00:00-05:00,MontanaOregon11/08/2025
+232,6:00 pm,WCBB,,,,,Samford,,Nebraska,B1G+,,,,,11/08/2025,2025-11-08 18:00:00-05:00,SamfordNebraska11/08/2025
+233,7:00 pm,WCBB,,,,,Davidson,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,DavidsonFlorida Gulf Coast11/08/2025
+234,7:00 pm,WCBB,,,,,Lehigh,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,LehighFairfield11/08/2025
+235,7:00 pm,WCBB,,,,,Florida Atlantic,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Florida AtlanticKennesaw State11/08/2025
+236,8:00 pm,WCBB,,,,,Idaho State,,Grand Canyon,MW Network,,,,,11/08/2025,2025-11-08 20:00:00-05:00,Idaho StateGrand Canyon11/08/2025
+237,8:00 pm,WCBB,,,,,UTSA,,Houston,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,UTSAHouston11/08/2025
+238,9:00 pm,WCBB,,,,,Nicholls,,UTEP,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 21:00:00-05:00,NichollsUTEP11/08/2025
+239,12:00 am,CVB,,,,,Cal State Northridge,,Hawai'i,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 00:00:00-05:00,Cal State NorthridgeHawai'i11/08/2025
+240,12:00 pm,CVB,,,,,Northwestern State,,East Texas A&M,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Northwestern StateEast Texas A&M11/08/2025
+241,1:00 pm,CVB,,,,,Canisius,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,CanisiusFairfield11/08/2025
+242,1:00 pm,CVB,,,,,Delaware,,Western Kentucky,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,DelawareWestern Kentucky11/08/2025
+243,1:00 pm,CVB,,,,,Houston Christian,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Houston ChristianUT Rio Grande Valley11/08/2025
+244,1:00 pm,CVB,,,,24.0,Iowa State,,UCF,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Iowa StateUCF11/08/2025
+245,1:00 pm,CVB,,,,14.0,Miami,,Florida State,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,MiamiFlorida State11/08/2025
+246,1:00 pm,CVB,,,,,Middle Tennessee,,Florida International,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Middle TennesseeFlorida International11/08/2025
+247,1:00 pm,CVB,,,,,Stephen F. Austin,,SE Louisiana,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Stephen F. AustinSE Louisiana11/08/2025
+248,1:00 pm,CVB,,,,,UTEP,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,UTEPKennesaw State11/08/2025
+249,1:00 pm,CVB,,,,,Mercyhurst,,Le Moyne,NEC Front Row,,,,,11/08/2025,2025-11-08 13:00:00-05:00,MercyhurstLe Moyne11/08/2025
+250,1:00 pm,CVB,,,,,North Carolina A&T,,Stony Brook,FloCollege,,,,,11/08/2025,2025-11-08 13:00:00-05:00,North Carolina A&TStony Brook11/08/2025
+251,1:00 pm,CVB,,,,,Ohio State,,Maryland,B1G+,,,,,11/08/2025,2025-11-08 13:00:00-05:00,Ohio StateMaryland11/08/2025
+252,2:00 pm,CVB,,,,,Abilene Christian,,Tarleton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Abilene ChristianTarleton11/08/2025
+253,2:00 pm,CVB,,,,,Arkansas State,,South Alabama,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Arkansas StateSouth Alabama11/08/2025
+254,2:00 pm,CVB,,,,,Buffalo,,Toledo,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,BuffaloToledo11/08/2025
+255,2:00 pm,CVB,,,,13.0,Cincinnati,,Kansas,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,CincinnatiKansas11/08/2025
+256,2:00 pm,CVB,,,,20.0,Colorado,,Kansas State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,ColoradoKansas State11/08/2025
+257,2:00 pm,CVB,,,,,Webb,,UNC Asheville,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,WebbUNC Asheville11/08/2025
+258,2:00 pm,CVB,,,,,George Washington,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,George WashingtonSaint Louis11/08/2025
+259,2:00 pm,CVB,,,,,Georgia Southern,,Georgia State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Georgia SouthernGeorgia State11/08/2025
+260,2:00 pm,CVB,,,,,Incarnate Word,,Texas A&M-Corpus Christi,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Incarnate WordTexas A&M-Corpus Christi11/08/2025
+261,2:00 pm,CVB,,,,,James Madison,,Old Dominion,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,James MadisonOld Dominion11/08/2025
+262,2:00 pm,CVB,,,,,Liberty,,Missouri State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,LibertyMissouri State11/08/2025
+263,2:00 pm,CVB,,,,,Louisiana Tech,,Sam Houston,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Louisiana TechSam Houston11/08/2025
+264,2:00 pm,CVB,,,,,Loyola Maryland,,Navy,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Loyola MarylandNavy11/08/2025
+265,2:00 pm,CVB,,,,,McNeese,,Nicholls,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,McNeeseNicholls11/08/2025
+266,2:00 pm,CVB,,,,,Northern Kentucky,,Oakland,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Northern KentuckyOakland11/08/2025
+267,2:00 pm,CVB,,,,,Radford,,Presbyterian,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,RadfordPresbyterian11/08/2025
+268,2:00 pm,CVB,,,,,Rhode Island,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Rhode IslandLoyola Chicago11/08/2025
+269,2:00 pm,CVB,,,,,Siena,,Iona,ESPN+,ESPN Select/Unlimited,ESPN,,,11/08/2025,2025-11-08 14:00:00-05:00,SienaIona11/08/2025
+270,2:00 pm,CVB,,,,,Utah Valley,,UT Arlington,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Utah ValleyUT Arlington11/08/2025
+271,2:00 pm,CVB,,,,,VCU,,Dayton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,VCUDayton11/08/2025
+272,2:00 pm,CVB,,,,,Wright State,,Purdue Fort Wayne,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Wright StatePurdue Fort Wayne11/08/2025
+273,2:00 pm,CVB,,,,,Charleston,,William & Mary,FloCollege,,,,,11/08/2025,2025-11-08 14:00:00-05:00,CharlestonWilliam & Mary11/08/2025
+274,2:00 pm,CVB,,,,,Colorado State,,Boise State,MW Network,,,,,11/08/2025,2025-11-08 14:00:00-05:00,Colorado StateBoise State11/08/2025
+275,2:00 pm,CVB,,,,,Saint Francis U,,Chicago State,NEC Front Row,,,,,11/08/2025,2025-11-08 14:00:00-05:00,Saint Francis UChicago State11/08/2025
+276,2:00 pm,CVB,,,,,San Diego State,,New Mexico,MW Network,,,,,11/08/2025,2025-11-08 14:00:00-05:00,San Diego StateNew Mexico11/08/2025
+277,2:00 pm,CVB,,,,,Wyoming,,Utah State,MW Network,,,,,11/08/2025,2025-11-08 14:00:00-05:00,WyomingUtah State11/08/2025
+278,3:00 pm,CVB,,,,,Colgate,,Bucknell,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,ColgateBucknell11/08/2025
+279,3:00 pm,CVB,,,,,Fordham,,George Mason,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,FordhamGeorge Mason11/08/2025
+280,3:00 pm,CVB,,,,,High Point,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,High PointCharleston Southern11/08/2025
+281,3:00 pm,CVB,,,,,Idaho State,,Idaho,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Idaho StateIdaho11/08/2025
+282,3:00 pm,CVB,,,,,IU Indy,,Green Bay,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,IU IndyGreen Bay11/08/2025
+283,3:00 pm,CVB,,,,,Lindenwood,,Southeast Missouri State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,LindenwoodSoutheast Missouri State11/08/2025
+284,3:00 pm,CVB,,,,,Saint Mary's,,San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Saint Mary'sSan Diego11/08/2025
+285,3:00 pm,CVB,,,,,Saint Peter's,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Saint Peter'sMerrimack11/08/2025
+286,3:00 pm,CVB,,,,,Southern Miss,,Troy,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Southern MissTroy11/08/2025
+287,3:00 pm,CVB,,,,,Xavier,,UConn,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,XavierUConn11/08/2025
+288,3:00 pm,CVB,,,,,Fresno State,,Air Force,MW Network,,,,,11/08/2025,2025-11-08 15:00:00-05:00,Fresno StateAir Force11/08/2025
+289,3:00 pm,CVB,,,,,San Jose State,,Nevada,MW Network,,,,,11/08/2025,2025-11-08 15:00:00-05:00,San Jose StateNevada11/08/2025
+290,3:00 pm,CVB,,,,,Towson,,Hofstra,FloCollege,,,,,11/08/2025,2025-11-08 15:00:00-05:00,TowsonHofstra11/08/2025
+291,3:00 pm,CVB,,,,,UNLV,,Grand Canyon,MW Network,,,,,11/08/2025,2025-11-08 15:00:00-05:00,UNLVGrand Canyon11/08/2025
+292,3:30 pm,CVB,,,,1.0,Nebraska,22.0,Minnesota,NBC,Peacock,,,,11/08/2025,2025-11-08 15:30:00-05:00,NebraskaMinnesota11/08/2025
+293,4:00 pm,CVB,,,,,Coastal Carolina,,Texas State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Coastal CarolinaTexas State11/08/2025
+294,4:00 pm,CVB,,,,,Davidson,,Duquesne,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,DavidsonDuquesne11/08/2025
+295,4:00 pm,CVB,,,,,Gonzaga,,Portland,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,GonzagaPortland11/08/2025
+296,4:00 pm,CVB,,,,,OH,,Central Michigan,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,OHCentral Michigan11/08/2025
+297,4:00 pm,CVB,,,,,Northern Colorado,,Sacramento State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Northern ColoradoSacramento State11/08/2025
+298,4:00 pm,CVB,,,,,Pacific,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,PacificSanta Clara11/08/2025
+299,4:00 pm,CVB,,,,,Pepperdine,,Washington State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,PepperdineWashington State11/08/2025
+300,4:00 pm,CVB,,,,,San Francisco,,Seattle U,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,San FranciscoSeattle U11/08/2025
+301,4:00 pm,CVB,,,,,UNC Greensboro,,The Citadel,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,UNC GreensboroThe Citadel11/08/2025
+302,4:00 pm,CVB,,,,,Utah Tech,,California Baptist,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Utah TechCalifornia Baptist11/08/2025
+303,4:00 pm,CVB,,,,,Winthrop,,South Carolina Upstate,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,WinthropSouth Carolina Upstate11/08/2025
+304,5:00 pm,CVB,,,,,Ohio,,Northern Illinois,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,OhioNorthern Illinois11/08/2025
+305,5:00 pm,CVB,,,,,Queens (NC),,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Queens (NC)Jacksonville11/08/2025
+306,5:00 pm,CVB,,,,,UC Davis,,Cal State Fullerton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,UC DavisCal State Fullerton11/08/2025
+307,5:00 pm,CVB,,,,,Weber State,,Eastern Washington,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Weber StateEastern Washington11/08/2025
+308,5:00 pm,CVB,,,,,Yale,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,YaleDartmouth11/08/2025
+309,5:00 pm,CVB,,,,,New Haven,,Central Connecticut,NEC Front Row,,,,,11/08/2025,2025-11-08 17:00:00-05:00,New HavenCentral Connecticut11/08/2025
+310,6:00 pm,CVB,,,,,Akron,,Bowling Green,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,AkronBowling Green11/08/2025
+311,6:00 pm,CVB,,,,,Army,,Lafayette,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,ArmyLafayette11/08/2025
+312,6:00 pm,CVB,,,,,Belmont,,Southern Illinois,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,BelmontSouthern Illinois11/08/2025
+313,6:00 pm,CVB,,,,,Brown,,Harvard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,BrownHarvard11/08/2025
+314,6:00 pm,CVB,,,,,East Tennessee State,,Furman,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,East Tennessee StateFurman11/08/2025
+315,6:00 pm,CVB,,,,,Evansville,,Bradley,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,EvansvilleBradley11/08/2025
+316,6:00 pm,CVB,,,,,Indiana State,,Illinois State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Indiana StateIllinois State11/08/2025
+317,6:00 pm,CVB,,,,,Niagara,,Sacred Heart,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,NiagaraSacred Heart11/08/2025
+318,6:00 pm,CVB,,,,,Pennsylvania,,Columbia,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,PennsylvaniaColumbia11/08/2025
+319,6:00 pm,CVB,,,,,Princeton,,Cornell,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,PrincetonCornell11/08/2025
+320,6:00 pm,CVB,,,,,UIC,,Drake,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,UICDrake11/08/2025
+321,6:00 pm,CVB,,,,,Valparaiso,,Murray State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,ValparaisoMurray State11/08/2025
+322,6:00 pm,CVB,,,,,West Georgia,,North Florida,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,West GeorgiaNorth Florida11/08/2025
+323,6:00 pm,CVB,,,,,Wofford,,Mercer,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,WoffordMercer11/08/2025
+324,7:00 pm,CVB,,,,,Central Arkansas,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Central ArkansasLipscomb11/08/2025
+325,7:00 pm,CVB,,,,,North Dakota State,,South Dakota,Midco Sports,,,,,11/08/2025,2025-11-08 19:00:00-05:00,North Dakota StateSouth Dakota11/08/2025
+326,7:00 pm,CVB,,,,,Cal Lutheran,,Pomona-Pitzer,FloCollege,,,,,11/08/2025,2025-11-08 19:00:00-05:00,Cal LutheranPomona-Pitzer11/08/2025
+327,7:00 pm,CVB,,,,9.0,Iowa,,Purdue,B1G+,,,,,11/08/2025,2025-11-08 19:00:00-05:00,IowaPurdue11/08/2025
+328,7:00 pm,CVB,,,,,La Verne,,Chapman,FloCollege,,,,,11/08/2025,2025-11-08 19:00:00-05:00,La VerneChapman11/08/2025
+329,7:00 pm,CVB,,,,,Redlands,,Occidental,FloCollege,,,,,11/08/2025,2025-11-08 19:00:00-05:00,RedlandsOccidental11/08/2025
+330,7:00 pm,CVB,,,,,UNC Wilmington,,Elon,FloCollege,,,,,11/08/2025,2025-11-08 19:00:00-05:00,UNC WilmingtonElon11/08/2025
+331,8:00 pm,CVB,,,,,North Alabama,,Austin Peay,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,North AlabamaAustin Peay11/08/2025
+332,8:00 pm,CVB,,,,,UC Riverside,,UC Irvine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,UC RiversideUC Irvine11/08/2025
+333,8:00 pm,CVB,,,,,UC San Diego,,Cal Poly,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,UC San DiegoCal Poly11/08/2025
+334,9:00 pm,CVB,,,,,Caltech,,Whittier,FloCollege,,,,,11/08/2025,2025-11-08 21:00:00-05:00,CaltechWhittier11/08/2025
+335,10:00 pm,CVB,,,,5.0,Duke,,Stanford,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,DukeStanford11/08/2025
+336,10:00 pm,CVB,,,,,Long Beach State,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Long Beach StateUC Santa Barbara11/08/2025
+337,10:00 pm,CVB,,,,,Northern Arizona,,Portland State,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Northern ArizonaPortland State11/08/2025
+338,10:00 pm,CVB,,,,,Northwestern,,UCLA,B1G+,,,,,11/08/2025,2025-11-08 22:00:00-05:00,NorthwesternUCLA11/08/2025
+339,8:00 am,ATP,Athens,Final,,,,,,Tennis Channel,,,,,11/08/2025,2025-11-08 08:00:00-05:00,
+340,2:00 pm,MHKY,,,,,Niagara,,Holy Cross,FloHockey,,,,,11/08/2025,2025-11-08 14:00:00-05:00,NiagaraHoly Cross11/08/2025
+341,3:45 pm,MHKY,,,,3.0,Penn State,1.0,Michigan State,B1G+,,,,,11/08/2025,2025-11-08 15:45:00-05:00,Penn StateMichigan State11/08/2025
+342,4:00 pm,MHKY,,,,,Clarkson,,Rensselaer,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,ClarksonRensselaer11/08/2025
+343,5:00 pm,MHKY,,,,,Air Force,,Sacred Heart,FloHockey,,,,,11/08/2025,2025-11-08 17:00:00-05:00,Air ForceSacred Heart11/08/2025
+344,5:00 pm,MHKY,,,,,Kent State,,Ohio,FloHockey,,,,,11/08/2025,2025-11-08 17:00:00-05:00,Kent StateOhio11/08/2025
+345,5:05 pm,MHKY,,,,,Mercyhurst,,RIT,FloHockey,,,,,11/08/2025,2025-11-08 17:05:00-05:00,MercyhurstRIT11/08/2025
+346,6:00 pm,MHKY,,,,12.0,Boston University,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Boston UniversityMerrimack11/08/2025
+347,6:00 pm,MHKY,,,,9.0,Denver,4.0,Western Michigan,NCHC.tv,,,,,11/08/2025,2025-11-08 18:00:00-05:00,DenverWestern Michigan11/08/2025
+348,7:00 pm,MHKY,,,,18.0,Boston College,,Vermont,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Boston CollegeVermont11/08/2025
+349,7:00 pm,MHKY,,,,,Colgate,,Harvard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,ColgateHarvard11/08/2025
+350,7:00 pm,MHKY,,,,17.0,Cornell,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,CornellDartmouth11/08/2025
+351,7:00 pm,MHKY,,,,,Princeton,,Yale,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,PrincetonYale11/08/2025
+352,7:00 pm,MHKY,,,,5.0,Quinnipiac,,Brown,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,QuinnipiacBrown11/08/2025
+353,7:00 pm,MHKY,,,,14.0,Stonehill,,Northeastern,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,StonehillNortheastern11/08/2025
+354,7:00 pm,MHKY,,,,11.0,UConn,15.0,Providence,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,UConnProvidence11/08/2025
+355,7:00 pm,MHKY,,,,20.0,Colorado College,,Arizona State,NCHC.tv,,,,,11/08/2025,2025-11-08 19:00:00-05:00,Colorado CollegeArizona State11/08/2025
+356,7:00 pm,MHKY,,,,,Long Island,,Robert Morris,FloHockey,,,,,11/08/2025,2025-11-08 19:00:00-05:00,Long IslandRobert Morris11/08/2025
+357,7:00 pm,MHKY,,,,,St. Lawrence,,Union,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,St. LawrenceUnion11/08/2025
+358,7:00 pm,MHKY,,,,,UMass Lowell,,New Hampshire,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,UMass LowellNew Hampshire11/08/2025
+359,7:07 pm,MHKY,,,,,St. Cloud State,,Minnesota Duluth,NCHC.tv,,,,,11/08/2025,2025-11-08 19:07:00-05:00,St. Cloud StateMinnesota Duluth11/08/2025
+360,8:00 pm,MHKY,,,,10.0,Wisconsin,2.0,Michigan,BTN,FOX One,,,,11/08/2025,2025-11-08 20:00:00-05:00,WisconsinMichigan11/08/2025
+361,8:00 pm,MHKY,,,,,Grand Valley,,Davenport,FloHockey,,,,,11/08/2025,2025-11-08 20:00:00-05:00,Grand ValleyDavenport11/08/2025
+362,8:00 pm,MHKY,,,,8.0,North Dakota,,Omaha,NCHC.tv,,,,,11/08/2025,2025-11-08 20:00:00-05:00,North DakotaOmaha11/08/2025
+363,8:00 pm,MHKY,,,,,Notre Dame,,Minnesota,B1G+,,,,,11/08/2025,2025-11-08 20:00:00-05:00,Notre DameMinnesota11/08/2025
+364,11:07 pm,MHKY,,,,,Simon Fraser,,Alaska,FloHockey,,,,,11/08/2025,2025-11-08 23:07:00-05:00,Simon FraserAlaska11/08/2025
+365,1:30 pm,WHKY,,,,9.0,Vermont,,Northeastern,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:30:00-05:00,VermontNortheastern11/08/2025
+366,2:00 pm,WHKY,,,,,Franklin Pierce,,Long Island,FloHockey,,,,,11/08/2025,2025-11-08 14:00:00-05:00,Franklin PierceLong Island11/08/2025
+367,2:00 pm,WHKY,,,,,New Hampshire,,Providence,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,New HampshireProvidence11/08/2025
+368,2:00 pm,WHKY,,,,,Syracuse,,Lindenwood,FloHockey,,,,,11/08/2025,2025-11-08 14:00:00-05:00,SyracuseLindenwood11/08/2025
+369,3:00 pm,WHKY,,,,8.0,Boston College,,UConn,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Boston CollegeUConn11/08/2025
+370,3:00 pm,WHKY,,,,10.0,Clarkson,7.0,Quinnipiac,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,ClarksonQuinnipiac11/08/2025
+371,3:00 pm,WHKY,,,,,Dartmouth,,Harvard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,DartmouthHarvard11/08/2025
+372,3:00 pm,WHKY,,,,12.0,RIT,,Colgate,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,RITColgate11/08/2025
+373,3:00 pm,WHKY,,,,,St. Lawrence,,Princeton,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,St. LawrencePrinceton11/08/2025
+374,3:00 pm,WHKY,,,,15.0,Delaware,,Brown,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,DelawareBrown11/08/2025
+375,3:00 pm,WHKY,,,,,Mercyhurst,,Robert Morris,FloHockey,,,,,11/08/2025,2025-11-08 15:00:00-05:00,MercyhurstRobert Morris11/08/2025
+376,3:00 pm,WHKY,,,,,Rensselaer,,Union,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,RensselaerUnion11/08/2025
+377,3:00 pm,WHKY,,,,14.0,MN,,Bemidji State,B1G+,,,,,11/08/2025,2025-11-08 15:00:00-05:00,MNBemidji State11/08/2025
+378,3:30 pm,WHKY,,,,,Boston University,,Maine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:30:00-05:00,Boston UniversityMaine11/08/2025
+379,4:00 pm,WHKY,,,,,Boston University,,Maine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Boston UniversityMaine11/08/2025
+380,7:00 pm,WHKY,,,,,Merrimack,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,MerrimackHoly Cross11/08/2025
+381,8:30 pm,WHKY,,,,,Pittsburgh,,Davenport,FloHockey,,,,,11/08/2025,2025-11-08 20:30:00-05:00,PittsburghDavenport11/08/2025
+382,9:00 am,WRES,,,,,Williams College,,George Mason,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:00:00-05:00,Williams CollegeGeorge Mason11/08/2025
+383,12:00 pm,WRES,,,,,West Virginia,,American University,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,West VirginiaAmerican University11/08/2025
+384,4:00 pm,WRES,,,,,Pittsburgh,,Buffalo,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,PittsburghBuffalo11/08/2025
+385,5:00 pm,WRES,,,,,Morgan State,,Ohio,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,Morgan StateOhio11/08/2025
+386,6:00 pm,WRES,,,,,Northern Colorado,,NC State,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,Northern ColoradoNC State11/08/2025
+387,7:00 pm,WRES,,,,,Rider,,Illinois,B1G+,,,,,11/08/2025,2025-11-08 19:00:00-05:00,RiderIllinois11/08/2025
+388,7:30 am,EPL,,,,,Tottenham Hotspur,,Manchester United,Peacock,,,,,11/08/2025,2025-11-08 07:30:00-05:00,Tottenham HotspurManchester United11/08/2025
+389,10:00 am,EPL,,,,,Everton,,Fulham,USA Network,Universo,,,,11/08/2025,2025-11-08 10:00:00-05:00,EvertonFulham11/08/2025
+390,10:00 am,EPL,,,,,West Ham United,,Burnley,Peacock,,,,,11/08/2025,2025-11-08 10:00:00-05:00,West Ham UnitedBurnley11/08/2025
+391,12:30 pm,EPL,,,,,Sunderland,,Arsenal,NBC,Peacock,Universo,,,11/08/2025,2025-11-08 12:30:00-05:00,SunderlandArsenal11/08/2025
+392,3:00 pm,EPL,,,,,Chelsea,,Wolverhampton Wanderers,NBC,Peacock,Universo,,,11/08/2025,2025-11-08 15:00:00-05:00,ChelseaWolverhampton Wanderers11/08/2025
+393,4:00 pm,MLS,,Western Conference First Round,,,Seattle Sounders FC,,Minnesota United FC,Apple TV,,,,,11/08/2025,2025-11-08 16:00:00-05:00,Seattle Sounders FCMinnesota United FC11/08/2025
+394,6:00 pm,MLS,,Eastern Conference First Round,,,Columbus Crew,,FC Cincinnati,Apple TV,,,,,11/08/2025,2025-11-08 18:00:00-05:00,Columbus CrewFC Cincinnati11/08/2025
+395,8:00 pm,MLS,,Eastern Conference First Round,,,Nasvhille SC,,Inter Miami CF,Apple TV,,,,,11/08/2025,2025-11-08 20:00:00-05:00,Nasvhille SCInter Miami CF11/08/2025
+396,12:00 pm,NWSL,,NWSL Playoffs,,,Washington Spirit,,Racing Louisville FC,CBS,Paramount+,,,,11/08/2025,2025-11-08 12:00:00-05:00,Washington SpiritRacing Louisville FC11/08/2025
+397,6:55 am,INTLSC,,,,,Arsenal,,Chelsea,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 06:55:00-05:00,ArsenalChelsea11/08/2025
+398,6:55 am,INTLSC,,,,,Manchester United,,Aston Villa,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 06:55:00-05:00,Manchester UnitedAston Villa11/08/2025
+399,3:00 pm,CFL,,Eastern Final,,,Montreal Alouettes,,Hamilton Tiger-Cats,CFL+,TSN,,,,11/08/2025,2025-11-08 15:00:00-05:00,Montreal AlouettesHamilton Tiger-Cats11/08/2025
+400,6:30 pm,CFL,,Western Final,,,BC Lions,,Saskatchewan Roughriders,CFL+,TSN,,,,11/08/2025,2025-11-08 18:30:00-05:00,BC LionsSaskatchewan Roughriders11/08/2025
+401,10:30 am,SWIM,,,,,Ohio State and Virginia Tech,,NC State,ACCNX,ESPN Unlimited,,,,11/08/2025,2025-11-08 10:30:00-05:00,Ohio State and Virginia TechNC State11/08/2025
+402,12:00 pm,SWIM,,,,,Columbia,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,ColumbiaPennsylvania11/08/2025
+403,1:00 pm,SWIM,,,,,Marist,,Colgate,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,MaristColgate11/08/2025
+404,12:00 pm,HORSE,,NCAA Equestrian,,,South Carolina,,Auburn,SECN+,ESPN Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,South CarolinaAuburn11/08/2025
+405,11:00 am,LIGUE1,,,,,Marseille,,Brest,beIN Sports,,,,,11/08/2025,2025-11-08 11:00:00-05:00,MarseilleBrest11/08/2025
+406,1:00 pm,LIGUE1,,,,,Le Havre,,Nantes,beIN Sports,,,,,11/08/2025,2025-11-08 13:00:00-05:00,Le HavreNantes11/08/2025
+407,3:05 pm,LIGUE1,,,,,AS Monaco,,Lens,beIN Sports,,,,,11/08/2025,2025-11-08 15:05:00-05:00,AS MonacoLens11/08/2025
+408,6:00 pm,INTLHKY,,Women's International Exhibition,,,Canada,,United States,NHL Network,TSN5,TSN,,,11/08/2025,2025-11-08 18:00:00-05:00,CanadaUnited States11/08/2025
+409,9:30 am,DFB,,,,,Bayer Leverkusen,,1. FC Heidenheim,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:30:00-05:00,Bayer Leverkusen1. FC Heidenheim11/08/2025
+410,9:30 am,DFB,,,,,Hamburger SV,,Borussia Dortmund,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:30:00-05:00,Hamburger SVBorussia Dortmund11/08/2025
+411,9:30 am,DFB,,,,,TSG Hoffenheim,,RB Leipzig,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:30:00-05:00,TSG HoffenheimRB Leipzig11/08/2025
+412,9:30 am,DFB,,,,,Union Berlin,,Bayern Munich,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:30:00-05:00,Union BerlinBayern Munich11/08/2025
+413,12:30 pm,DFB,,,,,Gladbach,,FC Cologne,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:30:00-05:00,GladbachFC Cologne11/08/2025
+414,12:00 pm,FHKY,,MAC Field Hockey Tournament,,16.0,Massachusetts,17.0,Miami-OH,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,MassachusettsMiami-OH11/08/2025
+415,12:00 pm,FHKY,,Atlantic 10 Field Hockey Tournament,,,Saint Joseph's,,Richmond,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,Saint Joseph'sRichmond11/08/2025
+416,12:00 pm,FHKY,,NEC Field Hockey Tournament,,,Wagner,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,WagnerFairfield11/08/2025
+417,1:00 pm,FHKY,,Patriot League Field Hockey Tournament,,,Boston University,,Lafayette,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,Boston UniversityLafayette11/08/2025
+418,8:00 am,LALIGA,,,,,Girona,,Alaves,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,11/08/2025,2025-11-08 08:00:00-05:00,GironaAlaves11/08/2025
+419,10:15 am,LALIGA,,,,,Sevilla,,Osasuna,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,11/08/2025,2025-11-08 10:15:00-05:00,SevillaOsasuna11/08/2025
+420,12:30 pm,LALIGA,,,,,Atletico Madrid,,Levante UD,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,11/08/2025,2025-11-08 12:30:00-05:00,Atletico MadridLevante UD11/08/2025
+421,3:00 pm,LALIGA,,,,,Espanyol,,Villarreal,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,11/08/2025,2025-11-08 15:00:00-05:00,EspanyolVillarreal11/08/2025
+422,6:00 pm,LIGAMX,,,,,Tigres UANL,,Atletico San Luis,Universo,Peacock,FOX Deportes,,,11/08/2025,2025-11-08 18:00:00-05:00,Tigres UANLAtletico San Luis11/08/2025
+423,6:05 pm,LIGAMX,,,,,Chivas de Guadalajara,,Monterrey,Telemundo,Peacock,,,,11/08/2025,2025-11-08 18:05:00-05:00,Chivas de GuadalajaraMonterrey11/08/2025
+424,8:00 pm,LIGAMX,,,,,Leon,,Puebla,ViX,,,,,11/08/2025,2025-11-08 20:00:00-05:00,LeonPuebla11/08/2025
+425,8:00 pm,LIGAMX,,,,,Toluca,,Club America,Univision,TUDN,Paramount+,ViX,CBS Sports Golazo Network,11/08/2025,2025-11-08 20:00:00-05:00,TolucaClub America11/08/2025
+426,10:00 pm,LIGAMX,,,,,Cruz Azul,,UNAM,Univision,TUDN,Paramount+,ViX,CBS Sports Golazo Network,11/08/2025,2025-11-08 22:00:00-05:00,Cruz AzulUNAM11/08/2025
+427,1:00 pm,MSOC,,Patriot League Men's Soccer Tournament,,,Bucknell,,Boston University,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,BucknellBoston University11/08/2025
+428,1:00 pm,MSOC,,,,,Harvard,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 13:00:00-05:00,HarvardDartmouth11/08/2025
+429,3:00 pm,MSOC,,America East Men's Soccer Tournament,,,UMBC,,New Hampshire,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,UMBCNew Hampshire11/08/2025
+430,5:00 pm,MSOC,,,,3.0,Princeton,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 17:00:00-05:00,PrincetonPennsylvania11/08/2025
+431,6:00 pm,MSOC,,,,,Brown,,Yale,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,BrownYale11/08/2025
+432,6:00 pm,MSOC,,,,23.0,Cornell,,Columbia,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,CornellColumbia11/08/2025
+433,7:00 pm,MSOC,,Atlantic-10 Men's Soccer Tournament,,,George Mason,,Davidson,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,George MasonDavidson11/08/2025
+434,7:00 pm,MSOC,,Patriot League Men's Soccer Tournament,,,Lafayette,,Army,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,LafayetteArmy11/08/2025
+435,7:00 pm,MSOC,,ASUN Men's Soccer Tournament,,,Lipscomb,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,LipscombJacksonville11/08/2025
+436,7:00 pm,MSOC,,Atlantic-10 Men's Soccer Tournament,,,Saint Joseph's,,Fordham,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,Saint Joseph'sFordham11/08/2025
+437,7:00 pm,MSOC,,ASUN Men's Soccer Tournament,,,Jacksonville,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,JacksonvilleLipscomb11/08/2025
+438,7:00 pm,MSOC,,ASUN Men's Soccer Tournament,,,Stetson,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,StetsonCentral Arkansas11/08/2025
+439,7:00 pm,MSOC,,America East Men's Soccer Tournament,,,UMass Lowell,,Albany,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,UMass LowellAlbany11/08/2025
+440,9:00 pm,MSOC,,Big West Men's Soccer Tournament,,,Cal Poly,,UC Irvine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 21:00:00-05:00,Cal PolyUC Irvine11/08/2025
+441,10:00 pm,MSOC,,Big West Men's Soccer Tournament,,,UC Davis,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,UC DavisUC Santa Barbara11/08/2025
+442,10:00 pm,MSOC,,,,9.0,Gonzaga,,San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,GonzagaSan Diego11/08/2025
+443,10:00 pm,MSOC,,,,13.0,Oregon State,,Pacific,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Oregon StatePacific11/08/2025
+444,10:00 pm,MSOC,,,,,Saint Mary's,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Saint Mary'sSan Francisco11/08/2025
+445,10:00 pm,MSOC,,,,,Santa Clara,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Santa ClaraLoyola Marymount11/08/2025
+446,10:00 pm,MSOC,,,,8.0,Seattle U,,Portland,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 22:00:00-05:00,Seattle UPortland11/08/2025
+447,9:00 am,SERIEA,,,,,Como,,Cagliari,Paramount+,DAZN,FOX Deportes,,,11/08/2025,2025-11-08 09:00:00-05:00,ComoCagliari11/08/2025
+448,9:00 am,SERIEA,,,,,Lecce,,Hellas Verona,Paramount+,DAZN,,,,11/08/2025,2025-11-08 09:00:00-05:00,LecceHellas Verona11/08/2025
+449,12:00 pm,SERIEA,,,,,Juventus,,Torino,Paramount+,DAZN,CBS Sports Golazo Network,FOX Deportes,,11/08/2025,2025-11-08 12:00:00-05:00,JuventusTorino11/08/2025
+450,2:45 pm,SERIEA,,,,,Parma,,AC Milan,Paramount+,DAZN,,,,11/08/2025,2025-11-08 14:45:00-05:00,ParmaAC Milan11/08/2025
+451,9:00 am,WPOLO,,NCAA Men,,,Long Island University,,Harvard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 09:00:00-05:00,Long Island UniversityHarvard11/08/2025
+452,10:30 am,WPOLO,,,,,Mount St. Mary's,,Wagner,NEC Front Row,,,,,11/08/2025,2025-11-08 10:30:00-05:00,Mount St. Mary'sWagner11/08/2025
+453,12:00 pm,WPOLO,,NCAA Men,,,Princeton,,Brown,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 12:00:00-05:00,PrincetonBrown11/08/2025
+454,3:00 pm,WPOLO,,NCAA Men,,,Biola,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,BiolaUC San Diego11/08/2025
+455,3:00 pm,WPOLO,,NCAA Men,,,Loyola Marymount,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Loyola MarymountPepperdine11/08/2025
+456,3:00 pm,WPOLO,,NCAA Men,,,San Jose State,,California Baptist,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,San Jose StateCalifornia Baptist11/08/2025
+457,3:00 pm,WPOLO,,NCAA Men,,,Santa Clara,,Air Force,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 15:00:00-05:00,Santa ClaraAir Force11/08/2025
+458,4:00 pm,WPOLO,,,,,Bucknell,,Wagner,NEC Front Row,,,,,11/08/2025,2025-11-08 16:00:00-05:00,BucknellWagner11/08/2025
+459,7:00 pm,WPOLO,,NCAA Men,,,Iona,,Harvard,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 19:00:00-05:00,IonaHarvard11/08/2025
+460,2:00 pm,WSOC,,Horizon League Women's Soccer Tournament,,,Green Bay,,Milwaukee,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 14:00:00-05:00,Green BayMilwaukee11/08/2025
+461,4:00 pm,WSOC,,,,,Oregon State,,Gonzaga,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Oregon StateGonzaga11/08/2025
+462,4:00 pm,WSOC,,,,,Pepperdine,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,PepperdineSan Francisco11/08/2025
+463,4:00 pm,WSOC,,,,,Portland,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,PortlandLoyola Marymount11/08/2025
+464,4:00 pm,WSOC,,,,,Santa Clara,,Saint Mary's,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Santa ClaraSaint Mary's11/08/2025
+465,4:00 pm,WSOC,,,,,Seattle U,,San Diego,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Seattle USan Diego11/08/2025
+466,4:00 pm,WSOC,,,,,Washington State,,Pacific,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 16:00:00-05:00,Washington StatePacific11/08/2025
+467,6:00 pm,WSOC,,WAC Women's Soccer Tournament,,,California Baptist,,Utah Valley,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 18:00:00-05:00,California BaptistUtah Valley11/08/2025
+468,8:00 pm,WSOC,,Big 12 Women's Soccer Tournament,,,BYU,,Kansas,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,BYUKansas11/08/2025
+469,8:00 pm,WSOC,,Sun Belt Women's Soccer Tournament,,,Texas State,,UL-Monroe,ESPN+,ESPN Select/Unlimited,,,,11/08/2025,2025-11-08 20:00:00-05:00,Texas StateUL-Monroe11/08/2025
+470,9:00 pm,WSOC,,Mountain West Women's Soccer Tournament,,,Utah State,,Boise State,MW Network,,,,,11/08/2025,2025-11-08 21:00:00-05:00,Utah StateBoise State11/08/2025
