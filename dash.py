@@ -962,13 +962,14 @@ if mode == 'Live':
         # Sort by live ranking
         all_df_live = all_df_live.sort_values('Live', ascending=False)
 
-        styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
-        st.dataframe(styled, width='stretch',
-                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-                                                                                       format='h:mm a',
-                                                                                       timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.2f'),
-                                    'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+        # styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+        # st.dataframe(styled, width='stretch',
+        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+        #                                                                                format='h:mm a',
+        #                                                                                timezone='US/Mountain'),
+        #                             'Total': st.column_config.NumberColumn('Total', format='%.2f'),
+        #                             'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+        st.dataframe(all_df_live, use_container_width=True)
     else:
         st.write('No live games at this time')
 
