@@ -1,5 +1,5 @@
 import sys
-sys.modules['matplotlib'] = None
+sys.modules['requests'] = None
 
 import requests
 import pandas as pd
