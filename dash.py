@@ -808,22 +808,27 @@ if mode == 'Live':
             # Perform a small safe merge (keeps memory smaller)
             live_df = safe_merge_small(sp_df, pre_df, on="id", right_cols=merge_cols[1:])
 
-            # process_espn_events may be the heaviest function; guard it
-            try:
-                live_sp_df, rem_sp, used_sp = process_espn_events(
-                    live_df,
-                    sport=sport,
-                    league=league_key,
-                    run=mode,
-                    run_odds=should_run_odds
-                )
-            except Exception as e:
-                print(f"process_espn_events failed for {sport}: {e}")
-                # fallback: add sp_df with minimal fields so app doesn't crash
-                fallback = sp_df[["id", "home_team", "away_team"]].copy()
-                fallback["Sport"] = sport
-                live_sp_df = fallback
-                rem_sp, used_sp = np.nan, np.nan
+            # # process_espn_events may be the heaviest function; guard it
+            # try:
+            #     live_sp_df, rem_sp, used_sp = process_espn_events(
+            #         live_df,
+            #         sport=sport,
+            #         league=league_key,
+            #         run=mode,
+            #         run_odds=should_run_odds
+            #     )
+            # except Exception as e:
+            #     print(f"process_espn_events failed for {sport}: {e}")
+            #     # fallback: add sp_df with minimal fields so app doesn't crash
+            #     fallback = sp_df[["id", "home_team", "away_team"]].copy()
+            #     fallback["Sport"] = sport
+            #     live_sp_df = fallback
+            #     rem_sp, used_sp = np.nan, np.nan
+
+            fallback = sp_df[["id", "home_team", "away_team"]].copy()
+            fallback["Sport"] = sport
+            live_sp_df = fallback
+            rem_sp, used_sp = np.nan, np.nan
 
             # ensure small, drop columns we don't need
             if not live_sp_df.empty:
