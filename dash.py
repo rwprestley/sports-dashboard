@@ -1,3 +1,6 @@
+import sys
+sys.modules['matplotlib'] = None
+
 import requests
 import pandas as pd
 import numpy as np
