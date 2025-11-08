@@ -7,7 +7,13 @@ from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import pytz
 import unicodedata
+import gc
 import os
+# Limit OpenMP/BLAS threads to avoid C-level thread explosion
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 
 from pandas import DataFrame
 
@@ -707,71 +713,153 @@ if mode == 'Pre-Event':
         st.write('Used requests', str(max(used)))
 
 if mode == 'Live':
-    # Pull and process pre-event data and update with updated event and odds data
-    all_df = pd.DataFrame()
+    # Helper: small safe merge - only the columns we need
+    def safe_merge_small(left_df, right_df, on="id", right_cols=None):
+        if right_cols is None:
+            right_cols = []
+        # guard
+        if right_df is None or right_df.empty:
+            return left_df.copy()
+        # pick only necessary cols to reduce memory
+        small_right = right_df[[on] + right_cols].copy()
+        # ensure id dtype consistent
+        small_right[on] = small_right[on].astype(str)
+        left_df[on] = left_df[on].astype(str)
+        merged = left_df.merge(small_right, on=on, how="left", suffixes=("", "_pre"))
+        return merged
+
+
+    # Start Live processing
+    all_df = []
     remaining = []
     used = []
     live_sports = []
     live_lgs = []
 
+    mountain = pytz.timezone('US/Mountain')
+    today_mountain = datetime.now(mountain).date()
+
     for i, sport in enumerate(sports):
-        if lgs[i] + '_pre.csv' in os.listdir():
-            pre_df = pd.read_csv(lgs[i] + '_pre.csv')
-            if 'id_x' in pre_df.columns:
-                pre_df = pre_df.rename(columns={'id_x': 'id'})
-            pre_df['id'] = pre_df['id'].astype(str)
+        try:
+            league_key = lgs[i]
+            pre_path = f"{league_key}_pre.csv"
+            if pre_path not in os.listdir():
+                # no baseline file; skip safely
+                print(f"Skipping {sport} - no pre-event baseline found ({pre_path})")
+                continue
 
-            mountain = pytz.timezone('US/Mountain')
-            pre_df['Date'] = pd.to_datetime(pre_df['startDate_UTC'], utc=True).dt.tz_convert(mountain).dt.date
-            today_mountain = datetime.now(mountain).date()
-            pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
+            pre_df = pd.read_csv(pre_path)
+            if pre_df.empty:
+                print(f"Skipping {sport} - pre_df empty from {pre_path}")
+                continue
 
-            if len(pre_df_date) > 0:
-                sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+            # Normalize id and date (only columns we need)
+            if "id_x" in pre_df.columns:
+                pre_df = pre_df.rename(columns={"id_x": "id"})
+            pre_df["id"] = pre_df["id"].astype(str)
 
-                if 'status_shortDetail' in sp_df.columns:
-                    sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
-                                           (~sp_df['status_description'].str.contains('scheduled', case=False, na=False))]
-                else:
-                    print(f'Missing status_shortDetail for {sport}, skipping filter')
-                    sp_df_live = sp_df
+            if "startDate_UTC" not in pre_df.columns:
+                print(f"Skipping {sport} - pre_df missing startDate_UTC")
+                continue
 
-                # Determine if we should attempt to pull odds
-                # 1. Must have a live game today (len(sp_df_live) > 0)
-                # 2. Must not be Volleyball
-                should_run_odds = len(sp_df_live) > 0 and lgs[i] != 'womens-college-volleyball'
+            pre_df["Date"] = pd.to_datetime(pre_df["startDate_UTC"], utc=True).dt.tz_convert(mountain).dt.date
+            pre_df_date = pre_df.loc[pre_df["Date"] == today_mountain]
+            if pre_df_date.empty:
+                # nothing today for this sport baseline
+                continue
 
-                if should_run_odds:
-                    live_sports.append(sport)
-                    live_lgs.append(lgs[i])
+            # Fetch ESPN events (cached function)
+            sp_df = fetch_espn_events(sport=sport, league=league_key, mode=mode)
+            if sp_df is None or sp_df.empty:
+                print(f"No ESPN rows for {sport}")
+                continue
 
-                # Setup base data for merge
-                if lgs[i] == 'womens-college-volleyball':
-                    merge_cols = ['id', 'Total']
-                else:
-                    merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
+            # Ensure expected columns exist and are strings to avoid .str issues
+            for col in ["status_description", "Progress"]:
+                if col not in sp_df.columns:
+                    sp_df[col] = ""
 
-                live_df = pd.merge(sp_df, pre_df[merge_cols], on='id', suffixes=(None, '_pre'))
+            # Filter non-final / non-scheduled events as live candidates
+            try:
+                sp_df_live = sp_df.loc[
+                    (~sp_df["status_description"].str.contains("final", case=False, na=False)) &
+                    (~sp_df["status_description"].str.contains("scheduled", case=False, na=False))
+                    ].copy()
+            except Exception:
+                sp_df["status_description"] = sp_df["status_description"].fillna("").astype(str)
+                sp_df_live = sp_df.loc[
+                    (~sp_df["status_description"].str.contains("final", case=False, na=False)) &
+                    (~sp_df["status_description"].str.contains("scheduled", case=False, na=False))
+                    ].copy()
 
-                # Call processing function, setting run_odds based on whether the sport has live games
-                # Only call Odds API if 'should_run_odds' is True
+            should_run_odds = (not sp_df_live.empty) and (league_key != "womens-college-volleyball")
+            if should_run_odds:
+                live_sports.append(sport)
+                live_lgs.append(league_key)
+
+            # Prepare minimal merge columns from pre_df to keep memory low
+            if league_key == "womens-college-volleyball":
+                merge_cols = ["id", "Total"]
+            else:
+                # only include pre-odds columns if present
+                right_cols = [c for c in ["home_odds_pre", "away_odds_pre", "Total"] if c in pre_df.columns]
+                merge_cols = ["id"] + right_cols
+
+            # Perform a small safe merge (keeps memory smaller)
+            live_df = safe_merge_small(sp_df, pre_df, on="id", right_cols=merge_cols[1:])
+
+            # process_espn_events may be the heaviest function; guard it
+            try:
                 live_sp_df, rem_sp, used_sp = process_espn_events(
                     live_df,
                     sport=sport,
-                    league=lgs[i],
+                    league=league_key,
                     run=mode,
-                    run_odds=should_run_odds  # <--- Crucial to limit API calls during auto-refresh
+                    run_odds=should_run_odds
                 )
+            except Exception as e:
+                print(f"process_espn_events failed for {sport}: {e}")
+                # fallback: add sp_df with minimal fields so app doesn't crash
+                fallback = sp_df[["id", "home_team", "away_team"]].copy()
+                fallback["Sport"] = sport
+                live_sp_df = fallback
+                rem_sp, used_sp = np.nan, np.nan
 
-                all_df = pd.concat([all_df, live_sp_df])
+            # ensure small, drop columns we don't need
+            if not live_sp_df.empty:
+                # keep an explicit subset of columns you display downstream to reduce memory:
+                display_cols = [c for c in
+                                ["id", "Sport", "Start Time (MT)", "Broadcast", "Live", "Total", "Home", "Away"] if
+                                c in live_sp_df.columns]
+                live_sp_df = live_sp_df[display_cols].copy()
 
-                # Only record usage if odds were actually requested
-                if should_run_odds:
-                    remaining.append(rem_sp)
-                    used.append(used_sp)
-                else:
-                    remaining.append(np.nan)
-                    used.append(np.nan)
+            all_df.append(live_sp_df)
+
+            # record remaining/used or NaN
+            if should_run_odds:
+                remaining.append(rem_sp)
+                used.append(used_sp)
+            else:
+                remaining.append(np.nan)
+                used.append(np.nan)
+
+            # cleanup per-loop to free memory
+            del sp_df, sp_df_live, live_df, live_sp_df, pre_df_date
+            gc.collect()
+
+        except Exception as e:
+            # Catch ANY exception and continue with other sports
+            print(f"Unexpected error for sport {sport}: {e}")
+            gc.collect()
+            continue
+
+    # combine all small frames safely
+    if all_df:
+        all_df = pd.concat(all_df, ignore_index=True, sort=False)
+    else:
+        all_df = pd.DataFrame()
+
+    # Now use all_df for the rest of the UI logic
 
     # ---------------------------
     # Refresh Live Odds Control
