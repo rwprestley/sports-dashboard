@@ -1,5 +1,5 @@
 import sys
-sys.modules['requests'] = None
+sys.modules['pandas'] = None
 
 import requests
 import pandas as pd
