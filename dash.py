@@ -659,7 +659,7 @@ with col3:
         st.rerun()
 
 # mode = 'Live'
-mode = 'Pre-Event'
+# mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
