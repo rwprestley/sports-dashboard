@@ -1,33 +1,33 @@
 Team,Team (Odds API),Rank,Abbrev,Bonus
 Colorado Avalanche,Colorado Avalanche,1,COL,0.25
 Carolina Hurricanes,Carolina Hurricanes,2,CAR,0
-Anaheim Ducks,Anaheim Ducks,3,ANA,0
-Chicago Blackhawks,Chicago Blackhawks,4,CHI,0
-New Jersey Devils,New Jersey Devils,5,NJ,0
-Pittsburgh Penguins,Pittsburgh Penguins,6,PIT,0
-Winnipeg Jets,Winnipeg Jets,7,WPG,0
-Dallas Stars,Dallas Stars,8,DAL,0
-Philadelphia Flyers,Philadelphia Flyers,9,PHI,0
-Washington Capitals,Washington Capitals,10,WSH,0
-Utah Mammoth,Utah Mammoth,11,UTA,0
-New York Islanders,New York Islanders,12,NYI,0
-New York Rangers,New York Rangers,13,NYR,0
-Vegas Golden Knights,Vegas Golden Knights,14,VGK,0
+Dallas Stars,Dallas Stars,3,DAL,0
+Winnipeg Jets,Winnipeg Jets,4,WPG,0
+Washington Capitals,Washington Capitals,5,WSH,0
+Anaheim Ducks,Anaheim Ducks,6,ANA,0
+Vegas Golden Knights,Vegas Golden Knights,7,VGK,0
+Chicago Blackhawks,Chicago Blackhawks,8,CHI,0
+Pittsburgh Penguins,Pittsburgh Penguins,9,PIT,0
+New York Islanders,New York Islanders,10,NYI,0
+New Jersey Devils,New Jersey Devils,11,NJ,0
+Tampa Bay Lightning,Tampa Bay Lightning,12,TB,0
+Minnesota Wild,Minnesota Wild,13,MIN,0
+Philadelphia Flyers,Philadelphia Flyers,14,PHI,0
 Boston Bruins,Boston Bruins,15,BOS,0
-Tampa Bay Lightning,Tampa Bay Lightning,16,TB,0
-Ottawa Senators,Ottawa Senators,17,OTT,0
-Columbus Blue Jackets,Columbus Blue Jackets,18,CBJ,0
-Montreal Canadiens,Montreal Canadiens,19,MTL,0
-Los Angeles Kings,Los Angeles Kings,20,LA,0
-Detroit Red Wings,Detroit Red Wings,21,DET,0
-Florida Panthers,Florida Panthers,22,FLA,0
-Seattle Kraken,Seattle Kraken,23,SEA,0.25
+Ottawa Senators,Ottawa Senators,16,OTT,0
+Florida Panthers,Florida Panthers,17,FLA,0
+Seattle Kraken,Seattle Kraken,18,SEA,0.25
+Columbus Blue Jackets,Columbus Blue Jackets,19,CBJ,0
+Utah Mammoth,Utah Mammoth,20,UTA,0
+New York Rangers,New York Rangers,21,NYR,0
+Los Angeles Kings,Los Angeles Kings,22,LA,0
+Detroit Red Wings,Detroit Red Wings,23,DET,0
 San Jose Sharks,San Jose Sharks,24,SJ,0.25
 Toronto Maple Leafs,Toronto Maple Leafs,25,TOR,0
-Minnesota Wild,Minnesota Wild,26,MIN,0
-Edmonton Oilers,Edmonton Oilers,27,EDM,0
+Montreal Canadiens,Montreal Canadiens,26,MTL,0
+Buffalo Sabres,Buffalo Sabres,27,BUF,0
 Vancouver Canucks,Vancouver Canucks,28,VAN,0.25
-Buffalo Sabres,Buffalo Sabres,29,BUF,0
-Nashville Predators,Nashville Predators,30,NSH,0
-Calgary Flames,Calgary Flames,31,CGY,0
+Edmonton Oilers,Edmonton Oilers,29,EDM,0
+Calgary Flames,Calgary Flames,30,CGY,0
+Nashville Predators,Nashville Predators,31,NSH,0
 St. Louis Blues,St Louis Blues,32,STL,1
