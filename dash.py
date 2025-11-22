@@ -210,7 +210,10 @@ def fetch_espn_events(sport, league, mode):
 
     all_df = pd.DataFrame()
     for date in dates:
-        url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={date}'
+        if league == 'mens-college-basketball':
+            url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={date}&groups=50'
+        else:
+            url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={date}'
         print(url)
         try:
             r = requests.get(url, timeout=10)
@@ -338,6 +341,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # Format score and game clock
         df['Away Score'] = df['away_team_score'].replace({'': np.nan})
         df['Home Score'] = df['home_team_score'].replace({'': np.nan})
+        df['Total Score'] = df['Away Score'].astype('Int64') + df['Home Score'].astype('Int64')
         df['Score'] = (df['away_team_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                        df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
 
@@ -439,8 +443,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if run == 'Pre-Event':
                 df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
 
-            # Filter - only include matchups involving at least one Top 25 team
-            df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
+            # Filter - only include matchups involving at least one Top 25 team or PSU
+            df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25) |
+                        (df['home_team_abbrev'] == 'PSU') | (df['away_team_abbrev'] == 'PSU')]
 
             rem = np.nan
             use = np.nan
@@ -504,8 +509,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                                  suffixes=('_away2', '_home2'))
 
             if 'college-basketball' in league:
-                # Filter - only include matchups involving at least one Top 25 team
-                df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25)]
+                # Filter - only include matchups involving at least one Top 25 team or PSU
+                df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25) |
+                            (df['home_team_abbrev'] == 'PSU') | (df['away_team_abbrev'] == 'PSU')]
 
             if run_odds is True:
                 # Pull odds data (from Odds API) and merge
@@ -562,14 +568,24 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                                (1 - df['per_diff_pre']))
 
             if run == 'Live':
+                # Calculate total game score component of excitement index
+                if league == 'college-football':
+                    df['score_mult'] = df['Total Score'] / 50
+                else:
+                    df['score_mult'] = 0
+
                 if 'away_odds_live' in df.columns:
                     # Dynamic contributions to excitement rank - needed for live calculation
                     df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
                     df.loc[df['home_odds_pre'] > 0.5, 'upset'] = df['away_odds_live']
                     df.loc[df['home_odds_pre'] <= 0.5, 'upset'] = df['home_odds_live']
-                    df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
-                                      (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) *
-                                     (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
+                    df['Live'] = (df['mult'] *
+                                  (df['rank_contrib_total'] * df['rank_contrib_diff'] +
+                                   df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
+                                   df['bonus'] +
+                                   df['score_mult']
+                                   ) *
+                                  (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
                 else:
                     df['Live'] = 0
 
