@@ -168,9 +168,8 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         df['home_team'] = df['home_team'].apply(lambda x: strip_accents(x))
         df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
         df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
-        df["team_pair_odds"] = df.apply(lambda r: "___".join(sorted([r["away_team"], r["home_team"]])), axis=1)
-        df['index2'] = (df['team_pair'] + '__' +
-                        df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
+            lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df.to_csv('odds_api_output_' + key + '.csv')
 
         # Format headers to note rate limit progress
@@ -377,46 +376,31 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         if league == 'mlb':
             df['index'] = (df['Team2_away'] + df['Team2_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-            df["team_pair_espn"] = df.apply(
-                lambda r: "___".join(sorted([
-                    str(r["Team_away"]) if pd.notna(r['Team_away']) else "",
-                    str(r["Team_home"]) if pd.notna(r['Team_home']) else ""])), axis=1)
+            df['index2'] = (df['Team_away'] + df['Team_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         elif 'college' in league:
             df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             if 'basketball' in league:
-                df["team_pair_espn"] = df.apply(
-                    lambda r: "___".join(sorted([
-                        str(r["Team (Odds API BB)_away"]) if pd.notna(r['Team (Odds API BB)_away']) else "",
-                        str(r["Team (Odds API BB)_home"]) if pd.notna(r['Team (Odds API BB)_home']) else ""])), axis=1)
+                df['index2'] = (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
+                                df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             else:
-                df["team_pair_espn"] = df.apply(
-                    lambda r: "___".join(sorted([
-                        str(r["Team (Odds API)_away"]) if pd.notna(r['Team (Odds API)_away']) else "",
-                        str(r["Team (Odds API)_home"]) if pd.notna(r['Team (Odds API)_home']) else ""])), axis=1)
+                df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         elif league == 'nhl':
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-            df["team_pair_espn"] = df.apply(
-                lambda r: "___".join(sorted([
-                    str(r["Team (Odds API)_away"]) if pd.notna(r['Team (Odds API)_away']) else "",
-                    str(r["Team (Odds API)_home"]) if pd.notna(r['Team (Odds API)_home']) else ""])), axis=1)
+            df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
+                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         elif league == 'nba':
             df['index'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-            df["team_pair_espn"] = df.apply(
-                lambda r: "___".join(sorted([
-                    str(r["Team (Odds API)_away"]) if pd.notna(r['Team (Odds API)_away']) else "",
-                    str(r["Team (Odds API)_home"]) if pd.notna(r['Team (Odds API)_home']) else ""])), axis=1)
+            df['index2'] = df['index']
         else:
             df['index'] = (df['Team_away'] + df['Team_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-            df["team_pair_espn"] = df.apply(
-                lambda r: "___".join(sorted([
-                    str(r["Team_away"]) if pd.notna(r['Team_away']) else "",
-                    str(r["Team_home"]) if pd.notna(r['Team_home']) else ""])), axis=1)
-
-        df['index2'] = df['team_pair_espn'] + '__' + df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y'))
+            df['index2'] = (df['Team_away'] + df['Team_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
         if league == 'womens-college-volleyball':
             # Merge with Massey VB ranking data
@@ -530,13 +514,6 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                             (df['home_team_abbrev'] == 'PSU') | (df['away_team_abbrev'] == 'PSU')]
 
             if run_odds is True:
-                # st.write("DEBUG — Pre-event rows today:", len(pre_df_date))
-                # st.write("DEBUG — columns in pre_df:", pre_df.columns.tolist())
-                # st.write("DEBUG — any totals present:",
-                #          pre_df["Total"].notna().sum() if "Total" in pre_df else "NO Total column")
-                # st.write("DEBUG — match keys example:", pre_df["index2"].head())
-                # st.write("DEBUG — ESPN keys example:", df["index2"].head())
-
                 # Pull odds data (from Odds API) and merge
                 odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
                 if not odds.empty:
