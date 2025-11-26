@@ -76,8 +76,8 @@ def flatten(obj, parent_key='', sep='_'):
 
 # A flexible function that accepts the row object AND the names of the columns to sort
 def sort_specific_teams(row, col1_name, col2_name):
-    team_a = row[col1_name]
-    team_b = row[col2_name]
+    team_a = str(row[col1_name] if pd.notna(row[col1_name]) else "")
+    team_b = str(row[col2_name] if pd.notna(row[col2_name]) else "")
     # Place both team names in a list and sort them
     sorted_teams_list = sorted([team_a, team_b])
     # Join the sorted names with a separator
