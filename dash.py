@@ -534,8 +534,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 st.write("DEBUG — columns in pre_df:", pre_df.columns.tolist())
                 st.write("DEBUG — any totals present:",
                          pre_df["Total"].notna().sum() if "Total" in pre_df else "NO Total column")
-                st.write("DEBUG — match keys example:", pre_df["match_key"].head())
-                st.write("DEBUG — ESPN keys example:", sp_df["match_key"].head())
+                st.write("DEBUG — match keys example:", pre_df["index2"].head())
+                st.write("DEBUG — ESPN keys example:", sp_df["index2"].head())
 
                 # Pull odds data (from Odds API) and merge
                 odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
