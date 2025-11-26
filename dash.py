@@ -400,7 +400,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if 'basketball' in league:
                 df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
                                                                         'Team (Odds API BB)_away',
-                                                                        'Team (Odds API BB)_Home'), axis=1) +
+                                                                        'Team (Odds API BB)_home'), axis=1) +
                                 df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
                     # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
                     #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
