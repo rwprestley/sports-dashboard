@@ -73,6 +73,16 @@ def flatten(obj, parent_key='', sep='_'):
         items.append((parent_key, obj))
     return dict(items)
 
+
+# A flexible function that accepts the row object AND the names of the columns to sort
+def sort_specific_teams(row, col1_name, col2_name):
+    team_a = row[col1_name]
+    team_b = row[col2_name]
+    # Place both team names in a list and sort them
+    sorted_teams_list = sorted([team_a, team_b])
+    # Join the sorted names with a separator
+    return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
+
 @st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
@@ -168,8 +178,14 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         df['home_team'] = df['home_team'].apply(lambda x: strip_accents(x))
         df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
         df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
-        df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
-            lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        if 'basketball' in league:
+            df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                     'away_team',
+                                                                     'home_team'), axis=1) +
+                            df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        else:
+            df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
+                lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df.to_csv('odds_api_output_' + key + '.csv')
 
         # Format headers to note rate limit progress
@@ -372,7 +388,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['league_stage'] = df['league'] + '_' + df['stage']
         df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
-        # Create index to merge broadcast and odds data
+        # Create indices to merge broadcast and odds data
         if league == 'mlb':
             df['index'] = (df['Team2_away'] + df['Team2_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
@@ -382,8 +398,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             if 'basketball' in league:
-                df['index2'] = (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
+                df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                        'Team (Odds API BB)_away',
+                                                                        'Team (Odds API BB)_Home'), axis=1) +
                                 df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                    # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
+                    #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             else:
                 df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
