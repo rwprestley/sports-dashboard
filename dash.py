@@ -53,6 +53,7 @@ nfl_rank = pd.read_csv('nfl_rank.csv') # NFL rankings
 nhl_rank = pd.read_csv('nhl_rank.csv')
 nba_rank = pd.read_csv('nba_rank.csv')
 tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
+ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
 
 #======================================================================================================================#
 #  FUNCTIONS
@@ -432,6 +433,54 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df = pd.merge(df, contrib, how='left', left_on='Rank_away2', right_on='Rank')
             df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
 
+            # Merge with historic win percentage data
+            ncaavb_winprob['score_index'] = (ncaavb_winprob['home_sets_won'].astype(int).astype(str) + '_' +
+                                             ncaavb_winprob['away_sets_won'].astype(int).astype(str) +  '_' +
+                                             ncaavb_winprob['home_score'].astype(int).astype(str) + '_' +
+                                             ncaavb_winprob['away_score'].astype(int).astype(str))
+            df['home_team_points'] = df.apply(lambda r: r.get(f"period{r['period']}_home_score", 0), axis=1)
+            df['away_team_points'] = df.apply(lambda r: r.get(f"period{r['period']}_away_score", 0), axis=1)
+            df['home_team_score'] = df['home_team_score'].astype(int)
+            df['away_team_score'] = df['away_team_score'].astype(int)
+
+            def fix_nan_set_transition(row):
+                # CASE: Set beginning incorrectly reported as 0-0 OR NaN-NaN, or period ahead of score
+                bad_zero = (row['home_team_points'] == 0 and row['away_team_points'] == 0)
+                bad_nan = (pd.isna(row['home_team_points']) and pd.isna(row['away_team_points']))
+                bad_period = ('End' in row['Progress'])
+
+                if bad_zero or bad_nan or bad_period:
+                    prev_set = row['period'] - 1
+
+                    if bad_zero or bad_nan:
+                        # Pull the previous set’s scores
+                        ph = row.get(f"period{prev_set}_home_score", 0)
+                        pa = row.get(f"period{prev_set}_away_score", 0)
+
+                        # Replace current period scores with previous set final scores (if applicable)
+                        row['home_team_points'] = ph
+                        row['away_team_points'] = pa
+                    else:
+                        ph = row['home_team_points']
+                        pa = row['away_team_points']
+
+                    # Roll back set counts based on winner
+                    if ph > pa:
+                        row['home_team_score'] -= 1
+                    else:
+                        row['away_team_score'] -= 1
+
+                return row
+
+            df = df.apply(fix_nan_set_transition, axis=1)
+
+            df['score_index'] = (df['home_team_score'].astype(int).astype(str) + '_' +
+                                 df['away_team_score'].astype(int).astype(str) + '_' +
+                                 df['home_team_points'].astype(int).astype(str) + '_' +
+                                 df['away_team_points'].astype(int).astype(str))
+
+            df = pd.merge(df, ncaavb_winprob[['score_index', 'home_win_prob']], how='left', on='score_index')
+
             # Include set scores in score output
             for p in range(1, 6):  # volleyball max sets = 5
                 for side in ["home", "away"]:
@@ -471,47 +520,18 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             use = np.nan
 
             if run == 'Live':
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.2
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.15
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.05
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.25
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.75
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.1
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.67
-                df.loc[(df['Rank_away2'] < df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.45
-
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.2
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.15
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '0'), 'upset'] = 0.75
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.25
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '0') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.33
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '1'), 'upset'] = 0.67
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '1') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.1
-                df.loc[(df['Rank_away2'] > df['Rank_home2']) & (df['away_team_score'] == '2') & (
-                        df['home_team_score'] == '2'), 'upset'] = 0.45
-
-                df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
-                                  (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus']) * 0.6 *
-                              (1 + (df['upset'] - 0.5)))
+                # Dynamic contributions to excitement rank - needed for live calculation
+                df['score_mult'] = 0
+                df['away_win_prob'] = 1 - df['home_win_prob']
+                df['per_diff_live'] = abs(df['home_win_prob'] - df['away_win_prob'])
+                df.loc[df['Rank_away2'] > df['Rank_home2'], 'upset'] = df['away_win_prob']
+                df.loc[df['Rank_away2'] < df['Rank_home2'], 'upset'] = df['home_win_prob']
+                df['Live'] = (df['mult'] *
+                              (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] *
+                               (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
+                               df['bonus'] + df['score_mult']) *
+                              ((1 - df['per_diff_live']) * df['game_per']) *
+                              ((1 + (df['upset'] - 0.5)) * df['game_per']))
 
         else:
             # Merge with rank contributions data
