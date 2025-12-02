@@ -28,9 +28,9 @@ lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wn
        'nhl', 'mens-college-basketball', 'womens-college-basketball']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'ESPN+/Hulu', 'ACC Extra', 'MW Network']
+                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops']
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
-                       'NHL Network', 'NHLN', 'NBA TV', 'MW Network']
+                       'NHL Network', 'NHLN', 'NBA TV', 'MW Network', 'Flo Hoops']
 
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
@@ -715,7 +715,7 @@ with col3:
         st.rerun()
 
 # mode = 'Live'
-mode = 'Pre-Event'
+# mode = 'Pre-Event'
 if mode == 'Pre-Event':
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
