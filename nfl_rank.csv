@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
-Indianapolis Colts,1,IND,0
-Seattle Seahawks,2,SEA,0
-Los Angeles Rams,3,LAR,0
-New England Patriots,4,NE,0
-Detroit Lions,5,DET,0
-Kansas City Chiefs,6,KC,-0.5
-Denver Broncos,7,DEN,0
-Houston Texans,8,HOU,0
-Buffalo Bills,9,BUF,0.5
-Green Bay Packers,10,GB,2
-Philadelphia Eagles,11,PHI,-0.5
-Pittsburgh Steelers,12,PIT,0
-Jacksonville Jaguars,13,JAX,0
-San Francisco 49ers,14,SF,0
-Los Angeles Chargers,15,LAC,0.5
-Dallas Cowboys,16,DAL,-0.5
-Tampa Bay Buccaneers,17,TB,0
-Baltimore Ravens,18,BAL,0
-Chicago Bears,19,CHI,0
-Minnesota Vikings,20,MIN,0
+Seattle Seahawks,1,SEA,0
+Los Angeles Rams,2,LAR,0
+New England Patriots,3,NE,0
+Indianapolis Colts,4,IND,0
+Buffalo Bills,5,BUF,0.5
+Detroit Lions,6,DET,0
+Kansas City Chiefs,7,KC,-0.5
+Green Bay Packers,8,GB,2
+Denver Broncos,9,DEN,0
+Houston Texans,10,HOU,0
+Jacksonville Jaguars,11,JAX,0
+San Francisco 49ers,12,SF,0
+Los Angeles Chargers,13,LAC,0.5
+Philadelphia Eagles,14,PHI,-0.5
+Dallas Cowboys,15,DAL,-0.5
+Chicago Bears,16,CHI,0
+Baltimore Ravens,17,BAL,0
+Pittsburgh Steelers,18,PIT,0
+Tampa Bay Buccaneers,19,TB,0
+Atlanta Falcons,20,ATL,0
 Arizona Cardinals,21,ARI,0
-Carolina Panthers,22,CAR,0
-Miami Dolphins,23,MIA,0
-Atlanta Falcons,24,ATL,0
-New York Jets,25,NYJ,0
-Washington Commanders,26,WSH,0
-New York Giants,27,NYG,0
-Cleveland Browns,28,CLE,0
-New Orleans Saints,29,NO,0
-Las Vegas Raiders,30,LV,0
-Cincinnati Bengals,31,CIN,0
+Miami Dolphins,22,MIA,0
+Carolina Panthers,23,CAR,0
+Minnesota Vikings,24,MIN,0
+Washington Commanders,25,WSH,0
+New York Jets,26,NYJ,0
+Cleveland Browns,27,CLE,0
+New York Giants,28,NYG,0
+Cincinnati Bengals,29,CIN,0
+New Orleans Saints,30,NO,0
+Las Vegas Raiders,31,LV,0
 Tennessee Titans,32,TEN,0

@@ -1,69 +1,108 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,broadcaster_7,Date1,sm_time,index
-0,8:15 pm,NFL,,Monday Night Football,,,New York Giants,,New England Patriots,ESPN,NFL+,ESPN Unlimited,A WWOR,H WCVB,TSN1,TSN,12/01/2025,2025-12-01 20:15:00-05:00,New York GiantsNew England Patriots12/01/2025
-1,7:00 pm,NBA,,,,,Atlanta Hawks,,Detroit Pistons,NBA League Pass,A FDSN SE,H FDSN DT,SN,,,,12/01/2025,2025-12-01 19:00:00-05:00,Atlanta HawksDetroit Pistons12/01/2025
-2,7:00 pm,NBA,,,,,Cleveland Cavaliers,,Indiana Pacers,NBA League Pass,A FDSN OH,H FDSN IN,TSN,,,,12/01/2025,2025-12-01 19:00:00-05:00,Cleveland CavaliersIndiana Pacers12/01/2025
-3,7:00 pm,NBA,,,,,Milwaukee Bucks,,Washington Wizards,NBA League Pass,A FDSN WI,H MNMT,NBA TV Canada,,,,12/01/2025,2025-12-01 19:00:00-05:00,Milwaukee BucksWashington Wizards12/01/2025
-4,7:30 pm,NBA,,,,,Charlotte Hornets,,Brooklyn Nets,NBA League Pass,A FDSN SE,H YES,,,,,12/01/2025,2025-12-01 19:30:00-05:00,Charlotte HornetsBrooklyn Nets12/01/2025
-5,7:30 pm,NBA,,,,,Chicago Bulls,,Orlando Magic,Peacock,NBCSN,H FDSN FL,,,,,12/01/2025,2025-12-01 19:30:00-05:00,Chicago BullsOrlando Magic12/01/2025
-6,7:30 pm,NBA,,,,,Los Angeles Clippers,,Miami Heat,NBA League Pass,A FDSN SC,H FDSN SU,SN+,,,,12/01/2025,2025-12-01 19:30:00-05:00,Los Angeles ClippersMiami Heat12/01/2025
-7,9:00 pm,NBA,,,,,Dallas Mavericks,,Denver Nuggets,NBA League Pass,A KFAA,H ALT,SN,,,,12/01/2025,2025-12-01 21:00:00-05:00,Dallas MavericksDenver Nuggets12/01/2025
-8,9:00 pm,NBA,,,,,Houston Rockets,,Utah Jazz,NBA League Pass,A SCHN,H KJZZ,,,,,12/01/2025,2025-12-01 21:00:00-05:00,Houston RocketsUtah Jazz12/01/2025
-9,10:00 pm,NBA,,,,,Phoenix Suns,,Los Angeles Lakers,Peacock,NBCSN,H SPECSN,TSN,,,,12/01/2025,2025-12-01 22:00:00-05:00,Phoenix SunsLos Angeles Lakers12/01/2025
-10,7:00 pm,NHL,,,,,Columbus Blue Jackets,,New Jersey Devils,NHL Power Play on ESPN+,A FDSN OH,H MSGSN,,,,,12/01/2025,2025-12-01 19:00:00-05:00,Columbus Blue JacketsNew Jersey Devils12/01/2025
-11,7:00 pm,NHL,,,,,Pittsburgh Penguins,,Philadelphia Flyers,NHL Network,A SN,H NBCSP,TVAS,,,,12/01/2025,2025-12-01 19:00:00-05:00,Pittsburgh PenguinsPhiladelphia Flyers12/01/2025
-12,7:30 pm,NHL,,,,,Winnipeg Jets,,Buffalo Sabres,NHL Power Play on ESPN+,H MSG,Prime Video,,,,,12/01/2025,2025-12-01 19:30:00-05:00,Winnipeg JetsBuffalo Sabres12/01/2025
-13,8:00 pm,NHL,,,,,Anaheim Ducks,,St. Louis Blues,NHL Power Play on ESPN+,A KCOP,H FDSN MW,,,,,12/01/2025,2025-12-01 20:00:00-05:00,Anaheim DucksSt. Louis Blues12/01/2025
-14,10:00 pm,NHL,,,,,Utah Mammoth,,San Jose Sharks,NHL Power Play on ESPN+,A Utah16,H NBCSCA,,,,,12/01/2025,2025-12-01 22:00:00-05:00,Utah MammothSan Jose Sharks12/01/2025
-15,12:00 pm,MCBB,,,,,South Carolina State,,Chicago State,NEC Front Row,,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,South Carolina StateChicago State12/01/2025
-16,6:30 pm,MCBB,,,,,Central State,,Toledo,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:30:00-05:00,Central StateToledo12/01/2025
-17,6:30 pm,MCBB,,,,,Temple,,Villanova,FS1,FOX One,,,,,,12/01/2025,2025-12-01 18:30:00-05:00,TempleVillanova12/01/2025
-18,7:00 pm,MCBB,,,,,The Apprentice School,,Hampton,FloHoops,,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,The Apprentice SchoolHampton12/01/2025
-19,7:00 pm,MCBB,,,,,Tarleton,,Cincinnati,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,TarletonCincinnati12/01/2025
-20,7:00 pm,MCBB,,,,,Iona,,Delaware,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,IonaDelaware12/01/2025
-21,7:00 pm,MCBB,,,,,North Alabama,,Jacksonville State,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,North AlabamaJacksonville State12/01/2025
-22,7:00 pm,MCBB,,,,,Saint Francis,,Xavier,truTV,HBO Max,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,Saint FrancisXavier12/01/2025
-23,7:00 pm,MCBB,,,,,West Georgia,,Troy,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,West GeorgiaTroy12/01/2025
-24,7:30 pm,MCBB,,,,,McNeese,,Incarnate Word,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:30:00-05:00,McNeeseIncarnate Word12/01/2025
-25,7:30 pm,MCBB,,,,,UAB,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:30:00-05:00,UABMiddle Tennessee12/01/2025
-26,8:00 pm,MCBB,,,,,Blackburn College,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 20:00:00-05:00,Blackburn CollegeEastern Illinois12/01/2025
-27,8:00 pm,MCBB,,,,,Blackburn,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 20:00:00-05:00,BlackburnEastern Illinois12/01/2025
-28,8:00 pm,MCBB,,,,,Bowling Green,,Kansas State,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 20:00:00-05:00,Bowling GreenKansas State12/01/2025
-29,8:00 pm,MCBB,,,,,Coe,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 20:00:00-05:00,CoeNorthern Iowa12/01/2025
-30,8:30 pm,MCBB,,,,,West Coast Baptist,,Southern Utah,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 20:30:00-05:00,West Coast BaptistSouthern Utah12/01/2025
-31,9:00 pm,MCBB,,,,,California Baptist,,Colorado,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 21:00:00-05:00,California BaptistColorado12/01/2025
-32,9:00 pm,MCBB,,,,,California Baptist University,,Colorado,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 21:00:00-05:00,California Baptist UniversityColorado12/01/2025
-33,9:00 pm,MCBB,,,,,New Mexico Highlands,,New Mexico,MW Network,,,,,,,12/01/2025,2025-12-01 21:00:00-05:00,New Mexico HighlandsNew Mexico12/01/2025
-34,10:00 pm,MCBB,,,,,Portland,,Stanford,ACCNX,ESPN Unlimited,,,,,,12/01/2025,2025-12-01 22:00:00-05:00,PortlandStanford12/01/2025
-35,12:00 pm,WCBB,,,,,Kennesaw State,,Alabama,SECN+,ESPN Unlimited,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,Kennesaw StateAlabama12/01/2025
-36,12:00 pm,WCBB,,,,,Louisiana Christian,,Nicholls,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,Louisiana ChristianNicholls12/01/2025
-37,6:00 pm,WCBB,,,,,Allen University,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,Allen UniversityCharleston Southern12/01/2025
-38,6:00 pm,WCBB,,,,,Central Connecticut,,Pittsburgh,ACCNX,ESPN Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,Central ConnecticutPittsburgh12/01/2025
-39,6:00 pm,WCBB,,,,,Shaw University,,Norfolk State,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,Shaw UniversityNorfolk State12/01/2025
-40,6:00 pm,WCBB,,,,,Albany,,Bucknell,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,AlbanyBucknell12/01/2025
-41,6:00 pm,WCBB,,,,,Allen,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,AllenCharleston Southern12/01/2025
-42,6:00 pm,WCBB,,,,,Boston University,,Maine,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,Boston UniversityMaine12/01/2025
-43,6:00 pm,WCBB,,,,,Central Connecticut State,,Pittsburgh,ACCNX,ESPN Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,Central Connecticut StatePittsburgh12/01/2025
-44,6:00 pm,WCBB,,,,,Shaw,,Norfolk State,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:00:00-05:00,ShawNorfolk State12/01/2025
-45,6:30 pm,WCBB,,,,,NJCU,,Stony Brook,FloHoops,,,,,,,12/01/2025,2025-12-01 18:30:00-05:00,NJCUStony Brook12/01/2025
-46,6:30 pm,WCBB,,,,,Hendrix,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:30:00-05:00,HendrixCentral Arkansas12/01/2025
-47,6:30 pm,WCBB,,,,,Delaware State,,Old Dominion,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 18:30:00-05:00,Delaware StateOld Dominion12/01/2025
-48,7:00 pm,WCBB,,,,,Wise,,High Point,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,WiseHigh Point12/01/2025
-49,7:00 pm,WCBB,,,,,Appalachian State,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,Appalachian StateGardner-Webb12/01/2025
-50,7:00 pm,WCBB,,,,,Pine Bluff,,North Alabama,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,Pine BluffNorth Alabama12/01/2025
-51,7:00 pm,WCBB,,,,,Montgomery,,Alabama State,SWAC TV,,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,MontgomeryAlabama State12/01/2025
-52,7:00 pm,WCBB,,,,,Lipscomb,,Tennessee Tech,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,LipscombTennessee Tech12/01/2025
-53,7:00 pm,WCBB,,,,,UVA Wise,,High Point,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,UVA WiseHigh Point12/01/2025
-54,7:00 pm,WCBB,,,,21.0,Villanova,,West Virginia,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:00:00-05:00,VillanovaWest Virginia12/01/2025
-55,7:30 pm,WCBB,,,,,Hendrix,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 19:30:00-05:00,HendrixCentral Arkansas12/01/2025
-56,7:30 pm,WCBB,,,,,Southern Miss,,SMU,ACCNX,ESPN Unlimited,,,,,,12/01/2025,2025-12-01 19:30:00-05:00,Southern MissSMU12/01/2025
-57,8:00 pm,WCBB,,,,,Samford,,Minnesota,B1G+,,,,,,,12/01/2025,2025-12-01 20:00:00-05:00,SamfordMinnesota12/01/2025
-58,9:00 pm,WCBB,,,,22.0,San Jose State,,Washington,B1G+,,,,,,,12/01/2025,2025-12-01 21:00:00-05:00,San Jose StateWashington12/01/2025
-59,12:00 pm,MISC,,IHF Women's Handball World Cup,,,Czechia,,Cuba,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,CzechiaCuba12/01/2025
-60,12:00 pm,MISC,,IHF Women's Handball World Cup,,,Japan,,Croatia,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,JapanCroatia12/01/2025
-61,12:00 pm,MISC,,IHF Women's Handball World Cup,,,South Korea,,Kazakhstan,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 12:00:00-05:00,South KoreaKazakhstan12/01/2025
-62,2:30 pm,MISC,,IHF Women's Handball World Cup,,,Denmark,,Romania,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 14:30:00-05:00,DenmarkRomania12/01/2025
-63,2:30 pm,MISC,,IHF Women's Handball World Cup,,,Norway,,Angola,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 14:30:00-05:00,NorwayAngola12/01/2025
-64,2:30 pm,MISC,,IHF Women's Handball World Cup,,,Sweden,,Brazil,ESPN+,ESPN Select/Unlimited,,,,,,12/01/2025,2025-12-01 14:30:00-05:00,SwedenBrazil12/01/2025
-65,7:00 pm,INTLSC,,,,,United States,,Italy,TBS,HBO Max,Peacock,,,,,12/01/2025,2025-12-01 19:00:00-05:00,United StatesItaly12/01/2025
-66,3:00 pm,LALIGA,,,,,Rayo Vallecano,,Valencia,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,,,12/01/2025,2025-12-01 15:00:00-05:00,Rayo VallecanoValencia12/01/2025
-67,2:45 pm,SERIEA,,,,,Bologna,,Cremonese,Paramount+,DAZN,,,,,,12/01/2025,2025-12-01 14:45:00-05:00,BolognaCremonese12/01/2025
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
+0,7:00 pm,NBA,,,,,Washington Wizards,,Philadelphia 76ers,NBA League Pass,A MNMT,H NBCSP,,,,12/02/2025,2025-12-02 19:00:00-05:00,Washington WizardsPhiladelphia 76ers12/02/2025
+1,7:30 pm,NBA,,,,,Portland Trail Blazers,,Toronto Raptors,NBA League Pass,A KATU,H TSN,TSN,,,12/02/2025,2025-12-02 19:30:00-05:00,Portland Trail BlazersToronto Raptors12/02/2025
+2,8:00 pm,NBA,,,,,Memphis Grizzlies,,San Antonio Spurs,NBA League Pass,A FDSN SE,H FDSN SW,NBA TV Canada,,,12/02/2025,2025-12-02 20:00:00-05:00,Memphis GrizzliesSan Antonio Spurs12/02/2025
+3,8:00 pm,NBA,,,,,Minnesota Timberwolves,,New Orleans Pelicans,NBA League Pass,A FDSN NOX,H GCSEN,,,,12/02/2025,2025-12-02 20:00:00-05:00,Minnesota TimberwolvesNew Orleans Pelicans12/02/2025
+4,8:00 pm,NBA,,,,,New York Knicks,,Boston Celtics,NBC,Peacock,A MSG,,,,12/02/2025,2025-12-02 20:00:00-05:00,New York KnicksBoston Celtics12/02/2025
+5,11:00 pm,NBA,,,,,Oklahoma City Thunder,,Golden State Warriors,NBC,Peacock,A FDSN OK,H NBCSBA,TSN,,12/02/2025,2025-12-02 23:00:00-05:00,Oklahoma City ThunderGolden State Warriors12/02/2025
+6,7:00 pm,NHL,,,,,Boston Bruins,,Detroit Red Wings,NHL Power Play on ESPN+,A NESN,H FDSN DET,SNE,,,12/02/2025,2025-12-02 19:00:00-05:00,Boston BruinsDetroit Red Wings12/02/2025
+7,7:00 pm,NHL,,,,,Dallas Stars,,New York Rangers,NHL Power Play on ESPN+,A Victory+,H MSG 2,,,,12/02/2025,2025-12-02 19:00:00-05:00,Dallas StarsNew York Rangers12/02/2025
+8,7:00 pm,NHL,,,,,Ottawa Senators,,Montreal Canadiens,NHL Power Play on ESPN+,A TSN5,H RDS,TSN,,,12/02/2025,2025-12-02 19:00:00-05:00,Ottawa SenatorsMontreal Canadiens12/02/2025
+9,7:00 pm,NHL,,,,,Tampa Bay Lightning,,New York Islanders,NHL Power Play on ESPN+,A The Spot,H MSGSN,,,,12/02/2025,2025-12-02 19:00:00-05:00,Tampa Bay LightningNew York Islanders12/02/2025
+10,7:30 pm,NHL,,,,,Toronto Maple Leafs,,Florida Panthers,ESPN+,ESPN Select/Unlimited,Hulu,A TSN4,TVAS,TSN,12/02/2025,2025-12-02 19:30:00-05:00,Toronto Maple LeafsFlorida Panthers12/02/2025
+11,8:00 pm,NHL,,,,,Calgary Flames,,Nashville Predators,NHL Power Play on ESPN+,A SNW,H FDSN SO,,,,12/02/2025,2025-12-02 20:00:00-05:00,Calgary FlamesNashville Predators12/02/2025
+12,9:00 pm,NHL,,,,,Minnesota Wild,,Edmonton Oilers,NHL Power Play on ESPN+,A FDSN NO,SN1,,,,12/02/2025,2025-12-02 21:00:00-05:00,Minnesota WildEdmonton Oilers12/02/2025
+13,9:00 pm,NHL,,,,,Vancouver Canucks,,Colorado Avalanche,NHL Power Play on ESPN+,A SNP,H ALT,,,,12/02/2025,2025-12-02 21:00:00-05:00,Vancouver CanucksColorado Avalanche12/02/2025
+14,10:00 pm,NHL,,,,,Chicago Blackhawks,,Vegas Golden Knights,ESPN+,ESPN Select/Unlimited,Hulu,SNE,,,12/02/2025,2025-12-02 22:00:00-05:00,Chicago BlackhawksVegas Golden Knights12/02/2025
+15,10:30 pm,NHL,,,,,Washington Capitals,,Los Angeles Kings,NHL Power Play on ESPN+,A MNMT,H FDSN W,,,,12/02/2025,2025-12-02 22:30:00-05:00,Washington CapitalsLos Angeles Kings12/02/2025
+16,11:00 am,MCBB,,,,,George Washington,,Army,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 11:00:00-05:00,George WashingtonArmy12/02/2025
+17,11:00 am,MCBB,,,,,Lynchburg,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 11:00:00-05:00,LynchburgWestern Carolina12/02/2025
+18,12:00 pm,MCBB,,,,,Charleston Southern,,UT Martin,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 12:00:00-05:00,Charleston SouthernUT Martin12/02/2025
+19,6:00 pm,MCBB,,,,,Lehigh,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:00:00-05:00,LehighBinghamton12/02/2025
+20,6:00 pm,MCBB,,,,,Stonehill,,Bryant,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:00:00-05:00,StonehillBryant12/02/2025
+21,6:00 pm,MCBB,,,,,Campbell,,Penn State,BTN,FOX One,,,,,12/02/2025,2025-12-02 18:00:00-05:00,CampbellPenn State12/02/2025
+22,7:00 pm,MCBB,,,,,Brown,,Rhode Island,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,BrownRhode Island12/02/2025
+23,7:00 pm,MCBB,,,,,Cornell,,George Mason,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,CornellGeorge Mason12/02/2025
+24,7:00 pm,MCBB,,,,,East Tennessee State,,Dayton,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,East Tennessee StateDayton12/02/2025
+25,7:00 pm,MCBB,,,,,Eureka,,Indiana State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,EurekaIndiana State12/02/2025
+26,7:00 pm,MCBB,,,,,Fairleigh Dickinson,,Providence,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Fairleigh DickinsonProvidence12/02/2025
+27,7:00 pm,MCBB,,,,,Florida A&M,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Florida A&MJacksonville12/02/2025
+28,7:00 pm,MCBB,,,,,Indiana University East,,Miami-OH,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Indiana University EastMiami-OH12/02/2025
+29,7:00 pm,MCBB,,,,,North Carolina A&T,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,North Carolina A&TCharlotte12/02/2025
+30,7:00 pm,MCBB,,,,,SIU Edwardsville,,North Florida,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,SIU EdwardsvilleNorth Florida12/02/2025
+31,7:00 pm,MCBB,,,,,SUNY Maritime,,Yale,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,SUNY MaritimeYale12/02/2025
+32,7:00 pm,MCBB,,,,,UNC Greensboro,,UNC Asheville,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,UNC GreensboroUNC Asheville12/02/2025
+33,7:00 pm,MCBB,,,,,William & Mary,,Duquesne,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,William & MaryDuquesne12/02/2025
+34,7:00 pm,MCBB,,,,,Eastern Michigan,,Butler,truTV,HBO Max,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Eastern MichiganButler12/02/2025
+35,7:00 pm,MCBB,,,,,Georgia State,,Mercer,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Georgia StateMercer12/02/2025
+36,7:00 pm,MCBB,,,,7.0,Iowa,,Michigan State,Peacock,NBCSN,,,,,12/02/2025,2025-12-02 19:00:00-05:00,IowaMichigan State12/02/2025
+37,7:00 pm,MCBB,,,,,Jackson State,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Jackson StateKennesaw State12/02/2025
+38,7:00 pm,MCBB,,ACC-SEC Challenge,,,Oklahoma,,Wake Forest,ACC Network,ESPN Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,OklahomaWake Forest12/02/2025
+39,7:00 pm,MCBB,,ACC-SEC Challenge,,13.0,Tennessee,,Syracuse,ESPN2,ESPN Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,TennesseeSyracuse12/02/2025
+40,7:00 pm,MCBB,,ACC-SEC Challenge,,,Texas A&M,,Pittsburgh,ESPNU,ESPN Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Texas A&MPittsburgh12/02/2025
+41,7:00 pm,MCBB,,ACC-SEC Challenge,,,Virginia Tech,,South Carolina,SEC Network,ESPN Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Virginia TechSouth Carolina12/02/2025
+42,7:30 pm,MCBB,,,,,Winthrop,,Long Island University,NEC Front Row,,,,,,12/02/2025,2025-12-02 19:30:00-05:00,WinthropLong Island University12/02/2025
+43,7:30 pm,MCBB,,,,,Saint Mary's of the Woods,,Southeast Missouri State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,Saint Mary's of the WoodsSoutheast Missouri State12/02/2025
+44,7:30 pm,MCBB,,,,,Western Illinois,,Drake,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,Western IllinoisDrake12/02/2025
+45,7:30 pm,MCBB,,ACC-SEC Challenge,,15.0,Florida,4.0,Duke,ESPN,ESPN Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,FloridaDuke12/02/2025
+46,7:30 pm,MCBB,,,,,Grambling State,,Tulane,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,Grambling StateTulane12/02/2025
+47,7:30 pm,MCBB,,,,,Mount Marty,,Wichita State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,Mount MartyWichita State12/02/2025
+48,8:00 pm,MCBB,,,,,Central Michigan,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Central MichiganLoyola Chicago12/02/2025
+49,8:00 pm,MCBB,,,,,Lindenwood,,Northern Illinois,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,LindenwoodNorthern Illinois12/02/2025
+50,8:00 pm,MCBB,,,,,Morehead State,,Murray State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Morehead StateMurray State12/02/2025
+51,8:00 pm,MCBB,,,,,UT Arlington,,Arkansas State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,UT ArlingtonArkansas State12/02/2025
+52,8:00 pm,MCBB,,,,,Washington State,,Bradley,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Washington StateBradley12/02/2025
+53,8:00 pm,MCBB,,,,,Houston Christian,,North Texas,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Houston ChristianNorth Texas12/02/2025
+54,8:00 pm,MCBB,,,,,Manhattan Christian,,Tulsa,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Manhattan ChristianTulsa12/02/2025
+55,8:00 pm,MCBB,,,,1.0,Purdue,,Rutgers,FS1,FOX One,,,,,12/02/2025,2025-12-02 20:00:00-05:00,PurdueRutgers12/02/2025
+56,8:00 pm,MCBB,,,,,Sacramento State,,Baylor,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Sacramento StateBaylor12/02/2025
+57,8:00 pm,MCBB,,,,,Sam Houston,,Oklahoma State,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,Sam HoustonOklahoma State12/02/2025
+58,8:00 pm,MCBB,,,,,Valparaiso,,Marquette,ESPN,ESPN Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,ValparaisoMarquette12/02/2025
+59,8:00 pm,MCBB,,,,,Wagner,,Maryland,BTN,FOX One,,,,,12/02/2025,2025-12-02 20:00:00-05:00,WagnerMaryland12/02/2025
+60,9:00 pm,MCBB,,,,,Abilene Christian,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,Abilene ChristianPepperdine12/02/2025
+61,9:00 pm,MCBB,,ACC-SEC Challenge,,,Georgia,,Florida State,ACC Network,ESPN Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,GeorgiaFlorida State12/02/2025
+62,9:00 pm,MCBB,,ACC-SEC Challenge,,,Miami,,Ole Miss,SEC Network,ESPN Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,MiamiOle Miss12/02/2025
+63,9:00 pm,MCBB,,ACC-SEC Challenge,,,Missouri,,Notre Dame,ESPNU,ESPN Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,MissouriNotre Dame12/02/2025
+64,9:00 pm,MCBB,,,,,Nicholls,,Creighton,truTV,HBO Max,,,,,12/02/2025,2025-12-02 21:00:00-05:00,NichollsCreighton12/02/2025
+65,9:00 pm,MCBB,,,,,Stetson,,Grand Canyon,MW Network,,,,,,12/02/2025,2025-12-02 21:00:00-05:00,StetsonGrand Canyon12/02/2025
+66,9:00 pm,MCBB,,,,5.0,UConn,21.0,Kansas,ESPN2,ESPN Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,UConnKansas12/02/2025
+67,9:30 pm,MCBB,,ACC-SEC Challenge,,16.0,North Carolina,18.0,Kentucky,ESPN,ESPN Unlimited,,,,,12/02/2025,2025-12-02 21:30:00-05:00,North CarolinaKentucky12/02/2025
+68,10:00 pm,MCBB,,,,,Saint Louis,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 22:00:00-05:00,Saint LouisLoyola Marymount12/02/2025
+69,10:00 pm,MCBB,,,,,UC San Diego,,Nevada,MW Network,,,,,,12/02/2025,2025-12-02 22:00:00-05:00,UC San DiegoNevada12/02/2025
+70,10:00 pm,MCBB,,,,24.0,USC,,Oregon,FS1,FOX One,,,,,12/02/2025,2025-12-02 22:00:00-05:00,USCOregon12/02/2025
+71,10:00 pm,MCBB,,,,,Utah,,California,ACCNX,ESPN Unlimited,,,,,12/02/2025,2025-12-02 22:00:00-05:00,UtahCalifornia12/02/2025
+72,11:00 am,WCBB,,,,,Columbia College,,UNC Greensboro,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 11:00:00-05:00,Columbia CollegeUNC Greensboro12/02/2025
+73,12:00 pm,WCBB,,,,,East Texas A&M,,Louisiana,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 12:00:00-05:00,East Texas A&MLouisiana12/02/2025
+74,12:00 pm,WCBB,,,,,McMurry,,Abilene Christian,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 12:00:00-05:00,McMurryAbilene Christian12/02/2025
+75,2:00 pm,WCBB,,,,,Evergreen State,,Seattle U,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 14:00:00-05:00,Evergreen StateSeattle U12/02/2025
+76,5:00 pm,WCBB,,,,,Rider,,Long Island University,NEC Front Row,,,,,,12/02/2025,2025-12-02 17:00:00-05:00,RiderLong Island University12/02/2025
+77,5:00 pm,WCBB,,,,1.0,UConn,,South Florida,ESPN2,ESPN Unlimited,,,,,12/02/2025,2025-12-02 17:00:00-05:00,UConnSouth Florida12/02/2025
+78,6:00 pm,WCBB,,,,,Merrimack,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:00:00-05:00,MerrimackDartmouth12/02/2025
+79,6:00 pm,WCBB,,,,,New Haven,,Siena,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:00:00-05:00,New HavenSiena12/02/2025
+80,6:30 pm,WCBB,,,,,North Carolina A&T,,North Carolina Central,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:30:00-05:00,North Carolina A&TNorth Carolina Central12/02/2025
+81,7:00 pm,WCBB,,,,,Seton Hall,,Princeton,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Seton HallPrinceton12/02/2025
+82,7:00 pm,WCBB,,,,,Morgan State,,Toledo,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Morgan StateToledo12/02/2025
+83,7:00 pm,WCBB,,,,,Bellarmine,,Illinois,B1G+,,,,,,12/02/2025,2025-12-02 19:00:00-05:00,BellarmineIllinois12/02/2025
+84,7:00 pm,WCBB,,,,,Seton Hall,,Princeton,,,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Seton HallPrinceton12/02/2025
+85,7:30 pm,WCBB,,,,,UT Rio Grande Valley,,Lamar,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:30:00-05:00,UT Rio Grande ValleyLamar12/02/2025
+86,8:00 pm,WCBB,,,,,UT Arlington,,Little Rock,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,UT ArlingtonLittle Rock12/02/2025
+87,9:00 pm,WCBB,,,,,Charleston,,Colorado,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,CharlestonColorado12/02/2025
+88,9:00 pm,WCBB,,,,,McNeese,,Utah Tech,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,McNeeseUtah Tech12/02/2025
+89,9:00 pm,WCBB,,,,,College of Charleston,,Colorado,,,,,,,12/02/2025,2025-12-02 21:00:00-05:00,College of CharlestonColorado12/02/2025
+90,10:00 pm,WCBB,,,,18.0,Saint Mary's (CA),,USC,B1G+,,,,,,12/02/2025,2025-12-02 22:00:00-05:00,Saint Mary's (CA)USC12/02/2025
+91,9:30 am,MISC,,IHF Women's Handball World Cup,,,Spain,,Serbia,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 09:30:00-05:00,SpainSerbia12/02/2025
+92,12:00 pm,MISC,,IHF Women's Handball World Cup,,,Argentina,,Egypt,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 12:00:00-05:00,ArgentinaEgypt12/02/2025
+93,12:00 pm,MISC,,IHF Women's Handball World Cup,,,Iceland,,Montenegro,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 12:00:00-05:00,IcelandMontenegro12/02/2025
+94,2:30 pm,MISC,,IHF Women's Handball World Cup,,,Netherlands,,Austria,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 14:30:00-05:00,NetherlandsAustria12/02/2025
+95,7:30 pm,MHKY,,,,,Franklin Pierce,,Post University,Post University Athletics on YouTube,,,,,,12/02/2025,2025-12-02 19:30:00-05:00,Franklin PiercePost University12/02/2025
+96,11:00 am,WHKY,,,,,Sacred Heart,,Post University,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 11:00:00-05:00,Sacred HeartPost University12/02/2025
+97,6:00 pm,WHKY,,,,7.0,New Hampshire,,Northeastern,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 18:00:00-05:00,New HampshireNortheastern12/02/2025
+98,7:00 pm,WHKY,,,,,Boston University,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 19:00:00-05:00,Boston UniversityHoly Cross12/02/2025
+99,2:30 pm,EPL,,,,,AFC Bournemouth,,Everton,Peacock,,,,,,12/02/2025,2025-12-02 14:30:00-05:00,AFC BournemouthEverton12/02/2025
+100,2:30 pm,EPL,,,,,Fulham,,Manchester City,USA Network,Universo,,,,,12/02/2025,2025-12-02 14:30:00-05:00,FulhamManchester City12/02/2025
+101,3:15 pm,EPL,,,,,Newcastle United,,Tottenham Hotspur,Peacock,NBCSN,,,,,12/02/2025,2025-12-02 15:15:00-05:00,Newcastle UnitedTottenham Hotspur12/02/2025
+102,3:00 pm,LALIGA,,,,,Barcelona,,Atletico Madrid,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,,12/02/2025,2025-12-02 15:00:00-05:00,BarcelonaAtletico Madrid12/02/2025
+103,8:00 pm,NBAG,,,,,South Bay Lakers,,Salt Lake City Stars,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 20:00:00-05:00,South Bay LakersSalt Lake City Stars12/02/2025
+104,9:00 pm,NBAG,,,,,San Diego Clippers,,Rip City Remix,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,San Diego ClippersRip City Remix12/02/2025
+105,9:00 pm,NBAG,,,,,Santa Cruz Warriors,,Valley Suns,ESPN+,ESPN Select/Unlimited,,,,,12/02/2025,2025-12-02 21:00:00-05:00,Santa Cruz WarriorsValley Suns12/02/2025
+106,7:00 pm,PWHL,,,,,Minnesota Frost,,Ottawa Charge,PWHL on YouTube,FDSN,A FDSN NO,Prime Video,,,12/02/2025,2025-12-02 19:00:00-05:00,Minnesota FrostOttawa Charge12/02/2025
