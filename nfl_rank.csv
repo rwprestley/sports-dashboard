@@ -2,32 +2,32 @@ Team,Rank,Abbrev,Bonus
 Seattle Seahawks,1,SEA,0
 Los Angeles Rams,2,LAR,0
 New England Patriots,3,NE,0
-Indianapolis Colts,4,IND,0
-Buffalo Bills,5,BUF,0.5
-Detroit Lions,6,DET,0
-Kansas City Chiefs,7,KC,-0.5
-Green Bay Packers,8,GB,2
-Denver Broncos,9,DEN,0
-Houston Texans,10,HOU,0
-Jacksonville Jaguars,11,JAX,0
-San Francisco 49ers,12,SF,0
+Jacksonville Jaguars,4,JAX,0
+Houston Texans,5,HOU,0
+Buffalo Bills,6,BUF,0.5
+Detroit Lions,7,DET,0
+San Francisco 49ers,8,SF,0
+Indianapolis Colts,9,IND,0
+Denver Broncos,10,DEN,0
+Green Bay Packers,11,GB,2
+Philadelphia Eagles,12,PHI,-0.5
 Los Angeles Chargers,13,LAC,0.5
-Philadelphia Eagles,14,PHI,-0.5
-Dallas Cowboys,15,DAL,-0.5
-Chicago Bears,16,CHI,0
+Kansas City Chiefs,14,KC,-0.5
+Chicago Bears,15,CHI,0
+Pittsburgh Steelers,16,PIT,0
 Baltimore Ravens,17,BAL,0
-Pittsburgh Steelers,18,PIT,0
-Tampa Bay Buccaneers,19,TB,0
-Atlanta Falcons,20,ATL,0
-Arizona Cardinals,21,ARI,0
+Minnesota Vikings,18,MIN,0
+Dallas Cowboys,19,DAL,-0.5
+Tampa Bay Buccaneers,20,TB,0
+Carolina Panthers,21,CAR,0
 Miami Dolphins,22,MIA,0
-Carolina Panthers,23,CAR,0
-Minnesota Vikings,24,MIN,0
-Washington Commanders,25,WSH,0
-New York Jets,26,NYJ,0
-Cleveland Browns,27,CLE,0
+Atlanta Falcons,23,ATL,0
+New Orleans Saints,24,NO,0
+Arizona Cardinals,25,ARI,0
+Washington Commanders,26,WSH,0
+Cincinnati Bengals,27,CIN,0
 New York Giants,28,NYG,0
-Cincinnati Bengals,29,CIN,0
-New Orleans Saints,30,NO,0
-Las Vegas Raiders,31,LV,0
-Tennessee Titans,32,TEN,0
+Cleveland Browns,29,CLE,0
+New York Jets,30,NYJ,0
+Tennessee Titans,31,TEN,0
+Las Vegas Raiders,32,LV,0

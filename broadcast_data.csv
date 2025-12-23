@@ -1,31 +1,49 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,Date1,sm_time,index
-0,8:15 pm,NFL,,Monday Night Football,,,Philadelphia Eagles,,Los Angeles Chargers,ABC,ESPN,NFL+,ESPN Unlimited,TSN,12/08/2025,2025-12-08 20:15:00-05:00,Philadelphia EaglesLos Angeles Chargers12/08/2025
-1,7:00 pm,NBA,,,,,Sacramento Kings,,Indiana Pacers,NBA League Pass,SN,,,,12/08/2025,2025-12-08 19:00:00-05:00,Sacramento KingsIndiana Pacers12/08/2025
-2,7:30 pm,NBA,,,,,Phoenix Suns,,Minnesota Timberwolves,Peacock,NBCSN,A KTVK,H FDSN NO,NBA TV Canada,12/08/2025,2025-12-08 19:30:00-05:00,Phoenix SunsMinnesota Timberwolves12/08/2025
-3,9:30 pm,NBA,,,,,San Antonio Spurs,,New Orleans Pelicans,NBA League Pass,A FDSN SW,SN,,,12/08/2025,2025-12-08 21:30:00-05:00,San Antonio SpursNew Orleans Pelicans12/08/2025
-4,7:30 pm,NHL,,,,,Tampa Bay Lightning,,Toronto Maple Leafs,NHL Network,A The Spot,Prime Video,,,12/08/2025,2025-12-08 19:30:00-05:00,Tampa Bay LightningToronto Maple Leafs12/08/2025
-5,9:00 pm,NHL,,,,,Buffalo Sabres,,Calgary Flames,NHL Power Play on ESPN+,A MSG,H SNW,,,12/08/2025,2025-12-08 21:00:00-05:00,Buffalo SabresCalgary Flames12/08/2025
-6,9:00 pm,NHL,,,,,Los Angeles Kings,,Utah Mammoth,NHL Power Play on ESPN+,A FDSN W,H Utah16,,,12/08/2025,2025-12-08 21:00:00-05:00,Los Angeles KingsUtah Mammoth12/08/2025
-7,10:00 pm,NHL,,,,,Detroit Red Wings,,Vancouver Canucks,NHL Power Play on ESPN+,A FDSN DET,H SNP,TVAS,,12/08/2025,2025-12-08 22:00:00-05:00,Detroit Red WingsVancouver Canucks12/08/2025
-8,10:00 pm,NHL,,,,,Minnesota Wild,,Seattle Kraken,NHL Power Play on ESPN+,A FDSN NOX,H KHN,,,12/08/2025,2025-12-08 22:00:00-05:00,Minnesota WildSeattle Kraken12/08/2025
-9,7:00 pm,WSOC,,NCAA Women's Soccer Tournament,,3.0,Florida State,1.0,Stanford,ESPNU,ESPN+,ESPN Select/Unlimited,,,12/08/2025,2025-12-08 19:00:00-05:00,Florida StateStanford12/08/2025
-10,12:00 pm,MCBB,,,,,Southern Wesleyan,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 12:00:00-05:00,Southern WesleyanKennesaw State12/08/2025
-11,6:00 pm,MCBB,,,,,Lafayette,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 18:00:00-05:00,LafayettePennsylvania12/08/2025
-12,7:00 pm,MCBB,,,,,South Carolina State,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 19:00:00-05:00,South Carolina StateCharleston Southern12/08/2025
-13,8:00 pm,MCBB,,,,,Grambling,,Southern Miss,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 20:00:00-05:00,GramblingSouthern Miss12/08/2025
-14,8:00 pm,MCBB,,,,,Incarnate Word,,New Orleans,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 20:00:00-05:00,Incarnate WordNew Orleans12/08/2025
-15,8:00 pm,MCBB,,,,,Mississippi Valley State,,Kansas State,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 20:00:00-05:00,Mississippi Valley StateKansas State12/08/2025
-16,8:00 pm,MCBB,,,,,Southern,,Texas,SEC Network,ESPN Unlimited,,,,12/08/2025,2025-12-08 20:00:00-05:00,SouthernTexas12/08/2025
-17,5:30 pm,WCBB,,,,,Yale,,New Haven,NEC Front Row,,,,,12/08/2025,2025-12-08 17:30:00-05:00,YaleNew Haven12/08/2025
-18,6:00 pm,WCBB,,,,,Albany,,Colgate,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 18:00:00-05:00,AlbanyColgate12/08/2025
-19,7:00 pm,WCBB,,,,,Norfolk State,,Georgia Tech,ACCNX,ESPN Unlimited,,,,12/08/2025,2025-12-08 19:00:00-05:00,Norfolk StateGeorgia Tech12/08/2025
-20,7:00 pm,WCBB,,,,21.0,Texas Southern,,West Virginia,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 19:00:00-05:00,Texas SouthernWest Virginia12/08/2025
-21,7:00 pm,TENN,,Miami Invitational,,,Amanda Anisimova,,Emma Raducanu,Tennis Channel,,,,,12/08/2025,2025-12-08 19:00:00-05:00,Amanda AnisimovaEmma Raducanu12/08/2025
-22,7:00 pm,TENN,,Miami Invitational,,,Carlos Alcaraz,,Joao Fonseca,Tennis Channel,,,,,12/08/2025,2025-12-08 19:00:00-05:00,Carlos AlcarazJoao Fonseca12/08/2025
-23,12:00 pm,MISC,,IHF Women's Handball World Cup,,,Poland,,Austria,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 12:00:00-05:00,PolandAustria12/08/2025
-24,2:30 pm,MISC,,IHF Women's Handball World Cup,,,France,,Netherlands,ESPN+,ESPN Select/Unlimited,,,,12/08/2025,2025-12-08 14:30:00-05:00,FranceNetherlands12/08/2025
-25,3:00 pm,EPL,,,,,Wolverhampton Wanderers,,Manchester United,USA Network,,,,,12/08/2025,2025-12-08 15:00:00-05:00,Wolverhampton WanderersManchester United12/08/2025
-26,3:00 pm,LALIGA,,,,,Osasuna,,Levante UD,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,12/08/2025,2025-12-08 15:00:00-05:00,OsasunaLevante UD12/08/2025
-27,9:00 am,SERIEA,,,,,Pisa,,Parma,Paramount+,DAZN,,,,12/08/2025,2025-12-08 09:00:00-05:00,PisaParma12/08/2025
-28,12:00 pm,SERIEA,,,,,Udinese,,Genoa,Paramount+,DAZN,,,,12/08/2025,2025-12-08 12:00:00-05:00,UdineseGenoa12/08/2025
-29,2:45 pm,SERIEA,,,,,Torino,,AC Milan,Paramount+,DAZN,,,,12/08/2025,2025-12-08 14:45:00-05:00,TorinoAC Milan12/08/2025
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
+0,2:00 pm,CFB,,Boca Raton Bowl,,,Toledo,,Louisville,ESPN,ESPN Deportes,ESPN Unlimited,,,,12/23/2025,2025-12-23 14:00:00-05:00,ToledoLouisville12/23/2025
+1,5:30 pm,CFB,,New Orleans Bowl,,,Western Kentucky,,Southern Miss,ESPN,ESPN Deportes,ESPN Unlimited,,,,12/23/2025,2025-12-23 17:30:00-05:00,Western KentuckySouthern Miss12/23/2025
+2,9:00 pm,CFB,,Frisco Bowl,,,UNLV,,Ohio,ESPN,ESPN Deportes,ESPN Unlimited,,,,12/23/2025,2025-12-23 21:00:00-05:00,UNLVOhio12/23/2025
+3,7:00 pm,NBA,,,,,Brooklyn Nets,,Philadelphia 76ers,NBA League Pass,A YES,H NBCSP,,,,12/23/2025,2025-12-23 19:00:00-05:00,Brooklyn NetsPhiladelphia 76ers12/23/2025
+4,7:00 pm,NBA,,,,,Washington Wizards,,Charlotte Hornets,NBA League Pass,A MNMT,H FDSN SE,,,,12/23/2025,2025-12-23 19:00:00-05:00,Washington WizardsCharlotte Hornets12/23/2025
+5,7:30 pm,NBA,,,,,Chicago Bulls,,Atlanta Hawks,NBA League Pass,A CHSN,H FDSN SE,,,,12/23/2025,2025-12-23 19:30:00-05:00,Chicago BullsAtlanta Hawks12/23/2025
+6,7:30 pm,NBA,,,,,Milwaukee Bucks,,Indiana Pacers,NBA League Pass,A FDSN WI,H FDSN IN,,,,12/23/2025,2025-12-23 19:30:00-05:00,Milwaukee BucksIndiana Pacers12/23/2025
+7,7:30 pm,NBA,,,,,New Orleans Pelicans,,Cleveland Cavaliers,NBA League Pass,A GCSEN,H FDSN OH,,,,12/23/2025,2025-12-23 19:30:00-05:00,New Orleans PelicansCleveland Cavaliers12/23/2025
+8,7:30 pm,NBA,,,,,Toronto Raptors,,Miami Heat,NBA League Pass,A SN,H FDSN SU,SN,,,12/23/2025,2025-12-23 19:30:00-05:00,Toronto RaptorsMiami Heat12/23/2025
+9,8:00 pm,NBA,,,,,Denver Nuggets,,Dallas Mavericks,NBC,Peacock,TSN+,TSN,,,12/23/2025,2025-12-23 20:00:00-05:00,Denver NuggetsDallas Mavericks12/23/2025
+10,8:00 pm,NBA,,,,,New York Knicks,,Minnesota Timberwolves,NBA League Pass,A MSG,H FDSN NO,SN+,,,12/23/2025,2025-12-23 20:00:00-05:00,New York KnicksMinnesota Timberwolves12/23/2025
+11,8:30 pm,NBA,,,,,Oklahoma City Thunder,,San Antonio Spurs,NBA League Pass,A FDSN OK,H FDSN SW,TSN,,,12/23/2025,2025-12-23 20:30:00-05:00,Oklahoma City ThunderSan Antonio Spurs12/23/2025
+12,9:00 pm,NBA,,,,,Los Angeles Lakers,,Phoenix Suns,NBA League Pass,A SPECSN,H KTVK,NBA TV Canada,,,12/23/2025,2025-12-23 21:00:00-05:00,Los Angeles LakersPhoenix Suns12/23/2025
+13,9:00 pm,NBA,,,,,Memphis Grizzlies,,Utah Jazz,NBA League Pass,A FDSN SE,H KJZZ,,,,12/23/2025,2025-12-23 21:00:00-05:00,Memphis GrizzliesUtah Jazz12/23/2025
+14,10:00 pm,NBA,,,,,Detroit Pistons,,Sacramento Kings,NBA League Pass,A FDSN DT,H NBCSCA,,,,12/23/2025,2025-12-23 22:00:00-05:00,Detroit PistonsSacramento Kings12/23/2025
+15,10:00 pm,NBA,,,,,Orlando Magic,,Portland Trail Blazers,NBA League Pass,A FDSN FL,H KUNP,SN,,,12/23/2025,2025-12-23 22:00:00-05:00,Orlando MagicPortland Trail Blazers12/23/2025
+16,10:30 pm,NBA,,,,,Houston Rockets,,Los Angeles Clippers,NBC,Peacock,A SCHN,H FDSN SC,TSN+,TSN,12/23/2025,2025-12-23 22:30:00-05:00,Houston RocketsLos Angeles Clippers12/23/2025
+17,4:00 pm,NHL,,,,,Pittsburgh Penguins,,Toronto Maple Leafs,TNT,HBO Max,truTV,H SNO,,,12/23/2025,2025-12-23 16:00:00-05:00,Pittsburgh PenguinsToronto Maple Leafs12/23/2025
+18,6:30 pm,NHL,,,,,Dallas Stars,,Detroit Red Wings,TNT,HBO Max,truTV,A Victory+,,,12/23/2025,2025-12-23 18:30:00-05:00,Dallas StarsDetroit Red Wings12/23/2025
+19,7:00 pm,NHL,,,,,Buffalo Sabres,,Ottawa Senators,NHL Power Play on ESPN+,A MSG,H RDS2,TSN,,,12/23/2025,2025-12-23 19:00:00-05:00,Buffalo SabresOttawa Senators12/23/2025
+20,7:00 pm,NHL,,,,,Florida Panthers,,Carolina Hurricanes,NHL Power Play on ESPN+,A SCRIPPS,H FDSN SO,,,,12/23/2025,2025-12-23 19:00:00-05:00,Florida PanthersCarolina Hurricanes12/23/2025
+21,7:00 pm,NHL,,,,,Montreal Canadiens,,Boston Bruins,NHL Power Play on ESPN+,A RDS,H NESN,TSN,,,12/23/2025,2025-12-23 19:00:00-05:00,Montreal CanadiensBoston Bruins12/23/2025
+22,7:00 pm,NHL,,,,,New Jersey Devils,,New York Islanders,NHL Power Play on ESPN+,A MSGSN2,H MSGSN,,,,12/23/2025,2025-12-23 19:00:00-05:00,New Jersey DevilsNew York Islanders12/23/2025
+23,7:00 pm,NHL,,,,,New York Rangers,,Washington Capitals,NHL Power Play on ESPN+,A MSG 2,H MNMT2,SNE,,,12/23/2025,2025-12-23 19:00:00-05:00,New York RangersWashington Capitals12/23/2025
+24,8:00 pm,NHL,,,,,Nashville Predators,,Minnesota Wild,ESPN+,ESPN Select/Unlimited,Disney+,Hulu,,,12/23/2025,2025-12-23 20:00:00-05:00,Nashville PredatorsMinnesota Wild12/23/2025
+25,9:00 pm,NHL,,,,,Calgary Flames,,Edmonton Oilers,NHL Power Play on ESPN+,SN360,,,,,12/23/2025,2025-12-23 21:00:00-05:00,Calgary FlamesEdmonton Oilers12/23/2025
+26,9:00 pm,NHL,,,,,Philadelphia Flyers,,Chicago Blackhawks,TNT,HBO Max,truTV,,,,12/23/2025,2025-12-23 21:00:00-05:00,Philadelphia FlyersChicago Blackhawks12/23/2025
+27,9:00 pm,NHL,,,,,Utah Mammoth,,Colorado Avalanche,NHL Power Play on ESPN+,A Utah16,H ALT,,,,12/23/2025,2025-12-23 21:00:00-05:00,Utah MammothColorado Avalanche12/23/2025
+28,10:00 pm,NHL,,,,,San Jose Sharks,,Vegas Golden Knights,NHL Power Play on ESPN+,A NBCSCA,H SCRIPPS,,,,12/23/2025,2025-12-23 22:00:00-05:00,San Jose SharksVegas Golden Knights12/23/2025
+29,10:00 pm,NHL,,,,,Seattle Kraken,,Los Angeles Kings,NHL Power Play on ESPN+,A KHN,H FDSN W,,,,12/23/2025,2025-12-23 22:00:00-05:00,Seattle KrakenLos Angeles Kings12/23/2025
+30,12:00 pm,MCBB,,,,,Green Bay,,Campbell,FloCollege,,,,,,12/23/2025,2025-12-23 12:00:00-05:00,Green BayCampbell12/23/2025
+31,12:00 pm,MCBB,,,,,Binghamton,,Army,ESPN+,ESPN Select/Unlimited,,,,,12/23/2025,2025-12-23 12:00:00-05:00,BinghamtonArmy12/23/2025
+32,1:00 pm,MCBB,,,,,Bellarmine,,Kentucky,SECN+,ESPN Unlimited,,,,,12/23/2025,2025-12-23 13:00:00-05:00,BellarmineKentucky12/23/2025
+33,2:00 pm,MCBB,,,,,Grambling,,Ohio State,BTN,FOX One,,,,,12/23/2025,2025-12-23 14:00:00-05:00,GramblingOhio State12/23/2025
+34,3:00 pm,MCBB,,,,,Lindenwood,,Missouri State,ESPN+,ESPN Select/Unlimited,,,,,12/23/2025,2025-12-23 15:00:00-05:00,LindenwoodMissouri State12/23/2025
+35,4:00 pm,MCBB,,,,,Riverside,,UCLA,BTN,FOX One,,,,,12/23/2025,2025-12-23 16:00:00-05:00,RiversideUCLA12/23/2025
+36,5:00 pm,MCBB,,,,,Idaho,,Cal State Bakersfield,ESPN+,ESPN Select/Unlimited,,,,,12/23/2025,2025-12-23 17:00:00-05:00,IdahoCal State Bakersfield12/23/2025
+37,6:00 pm,MCBB,,,,,Harvard,,St. John's,FS1,FOX One,,,,,12/23/2025,2025-12-23 18:00:00-05:00,HarvardSt. John's12/23/2025
+38,6:00 pm,MCBB,,,,,Morgan State,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,,12/23/2025,2025-12-23 18:00:00-05:00,Morgan StateLoyola Marymount12/23/2025
+39,7:00 pm,MCBB,,,,,West Virginia Tech,,Marshall,ESPN+,ESPN Select/Unlimited,,,,,12/23/2025,2025-12-23 19:00:00-05:00,West Virginia TechMarshall12/23/2025
+40,7:00 pm,MCBB,,,,,Villanova,,Seton Hall,Peacock,NBCSN,,,,,12/23/2025,2025-12-23 19:00:00-05:00,VillanovaSeton Hall12/23/2025
+41,3:00 pm,EFL,,Carabao Cup,,,Arsenal,,Crystal Palace,Paramount+,,,,,,12/23/2025,2025-12-23 15:00:00-05:00,ArsenalCrystal Palace12/23/2025
+42,7:30 am,INTLSC,,,,,DR Congo,,Benin,beIN Sports,,,,,,12/23/2025,2025-12-23 07:30:00-05:00,DR CongoBenin12/23/2025
+43,10:00 am,INTLSC,,,,,Senegal,,Botswana,beIN Sports,,,,,,12/23/2025,2025-12-23 10:00:00-05:00,SenegalBotswana12/23/2025
+44,12:30 pm,INTLSC,,,,,Nigeria,,Tanzania,beIN Sports,,,,,,12/23/2025,2025-12-23 12:30:00-05:00,NigeriaTanzania12/23/2025
+45,3:00 pm,INTLSC,,,,,Tunisia,,Uganda,beIN Sports,,,,,,12/23/2025,2025-12-23 15:00:00-05:00,TunisiaUganda12/23/2025
+46,7:00 pm,PWHL,,,,,Ottawa Charge,,Toronto Sceptres,PWHL on YouTube,Prime Video,,,,,12/23/2025,2025-12-23 19:00:00-05:00,Ottawa ChargeToronto Sceptres12/23/2025
+47,10:00 pm,PWHL,,,,,Montreal Victoire,,Seattle Torrent,PWHL on YouTube,H KJZO FOX 13+,Prime Video,,,,12/23/2025,2025-12-23 22:00:00-05:00,Montreal VictoireSeattle Torrent12/23/2025
