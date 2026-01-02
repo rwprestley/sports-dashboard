@@ -814,7 +814,7 @@ if mode == 'Live':
                 else:
                     merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
 
-                live_df = pd.merge(sp_df, pre_df[merge_cols], on='id', suffixes=(None, '_pre'))
+                live_df = pd.merge(sp_df, pre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
 
                 # Call processing function, setting run_odds based on whether the sport has live games
                 # Only call Odds API if 'should_run_odds' is True
