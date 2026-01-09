@@ -700,7 +700,7 @@ if 'filter_nonnational' not in st.session_state:
 if 'filter_unavailable' not in st.session_state:
     st.session_state['filter_unavailable'] = False
 
-col1, col2, col3 = st.columns([1, 1, 1])
+col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
 with col1:
     mode = st.radio('Mode', ['Pre-Event', 'Live'])
 with col2:
@@ -905,8 +905,20 @@ if mode == 'Live':
             else:
                 st.info("No games meet the 'Live & Accessible' criteria for an odds refresh.")
 
+    available_leagues = sorted(all_df['League'].dropna().unique().tolist())
+
+    with col4:
+        selected_leagues = st.multiselect("Filter by League",
+                                          options=available_leagues,
+                                          default=available_leagues)
+
+        excitement_cutoff = st.number_input("Minimum Excitement Index",
+                                            min_value=0.0, max_value=20.0, value=0.0, step=1.0)
+
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
+    all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
+    all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
     all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
 
     # Set colormap
