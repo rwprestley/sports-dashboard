@@ -913,7 +913,7 @@ if mode == 'Live':
                                           default=available_leagues)
 
         excitement_cutoff = st.number_input("Minimum Excitement Index",
-                                            min_value=0.0, max_value=20.0, value=0.0, step=1.0)
+                                            min_value=0.0, max_value=20.0, value=0.0, step=0.5)
 
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
@@ -956,8 +956,21 @@ if mode == 'Live':
 
     if not all_df_final.empty:
         st.subheader('Recently Finished Games')
-        styled = all_df_final.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
-        st.dataframe(styled, width='stretch',
+        finished_leagues = (all_df_final['League'].dropna().unique().tolist())
+        finished_leagues.sort()
+
+        for lg in finished_leagues:
+            lg_df = all_df_final[all_df_final['League'] == lg].copy()
+
+            if lg_df.empty:
+                continue
+
+            st.markdown(f'### {lg}')
+
+            lg_df = lg_df.sort_values('Live', ascending=False)
+            styled = lg_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
+
+            st.dataframe(styled, width='stretch',
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain'),
