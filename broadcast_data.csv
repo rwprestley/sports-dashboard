@@ -1,88 +1,144 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,broadcaster_7,Date1,sm_time,index
-0,7:30 pm,NBA,,,,,Phoenix Suns,,Miami Heat,NBA League Pass,A KTVK,H FDSN SU,NBA TV Canada,,,,01/13/2026,2026-01-13 19:30:00-05:00,Phoenix SunsMiami Heat01/13/2026
-1,8:00 pm,NBA,,,,,Chicago Bulls,,Houston Rockets,NBA League Pass,A CHSN,H SCHN,,,,,01/13/2026,2026-01-13 20:00:00-05:00,Chicago BullsHouston Rockets01/13/2026
-2,8:00 pm,NBA,,,,,Denver Nuggets,,New Orleans Pelicans,NBA League Pass,A ALT,H GCSEN,,,,,01/13/2026,2026-01-13 20:00:00-05:00,Denver NuggetsNew Orleans Pelicans01/13/2026
-3,8:00 pm,NBA,,,,,Minnesota Timberwolves,,Milwaukee Bucks,NBA League Pass,A FDSN NO,H FDSN WI,SN+,,,,01/13/2026,2026-01-13 20:00:00-05:00,Minnesota TimberwolvesMilwaukee Bucks01/13/2026
-4,8:00 pm,NBA,,,,,San Antonio Spurs,,Oklahoma City Thunder,NBC,Peacock,NBCSN2,H FDSN OK,CITY,,,01/13/2026,2026-01-13 20:00:00-05:00,San Antonio SpursOklahoma City Thunder01/13/2026
-5,10:30 pm,NBA,,,,,Atlanta Hawks,,Los Angeles Lakers,NBA League Pass,A FDSN SE,H SPECSN,NBA TV Canada,,,,01/13/2026,2026-01-13 22:30:00-05:00,Atlanta HawksLos Angeles Lakers01/13/2026
-6,11:00 pm,NBA,,,,,Portland Trail Blazers,,Golden State Warriors,NBC,Peacock,NBCSN3,H NBCSBA,SN,,,01/13/2026,2026-01-13 23:00:00-05:00,Portland Trail BlazersGolden State Warriors01/13/2026
-7,7:00 pm,NHL,,,,,Calgary Flames,,Columbus Blue Jackets,NHL Power Play on ESPN+,A SNW,H FDSN OH,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Calgary FlamesColumbus Blue Jackets01/13/2026
-8,7:00 pm,NHL,,,,,Montreal Canadiens,,Washington Capitals,NHL Power Play on ESPN+,A RDS,H MNMT,TSN,,,,01/13/2026,2026-01-13 19:00:00-05:00,Montreal CanadiensWashington Capitals01/13/2026
-9,7:00 pm,NHL,,,,,Tampa Bay Lightning,,Pittsburgh Penguins,NHL Power Play on ESPN+,A The Spot,H SN,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Tampa Bay LightningPittsburgh Penguins01/13/2026
-10,7:00 pm,NHL,,,,,Vancouver Canucks,,Ottawa Senators,NHL Power Play on ESPN+,A SNP,H RDS2,TSN,,,,01/13/2026,2026-01-13 19:00:00-05:00,Vancouver CanucksOttawa Senators01/13/2026
-11,7:30 pm,NHL,,,,,Carolina Hurricanes,,St. Louis Blues,ESPN+,ESPN Select/Unlimited,Hulu,Disney+,,,,01/13/2026,2026-01-13 19:30:00-05:00,Carolina HurricanesSt. Louis Blues01/13/2026
-12,7:30 pm,NHL,,,,,Detroit Red Wings,,Boston Bruins,TNT,HBO Max,H NESN,,,,,01/13/2026,2026-01-13 19:30:00-05:00,Detroit Red WingsBoston Bruins01/13/2026
-13,8:00 pm,NHL,,,,,Edmonton Oilers,,Nashville Predators,NHL Power Play on ESPN+,H FDSN SO,SN1,,,,,01/13/2026,2026-01-13 20:00:00-05:00,Edmonton OilersNashville Predators01/13/2026
-14,8:00 pm,NHL,,,,,New York Islanders,,Winnipeg Jets,NHL Power Play on ESPN+,A MSGSN,H TSN3,TSN,,,,01/13/2026,2026-01-13 20:00:00-05:00,New York IslandersWinnipeg Jets01/13/2026
-15,10:00 pm,NHL,,,,,Dallas Stars,,Anaheim Ducks,TNT,HBO Max,truTV,SN,,,,01/13/2026,2026-01-13 22:00:00-05:00,Dallas StarsAnaheim Ducks01/13/2026
-16,10:00 pm,NHL,,,,,Toronto Maple Leafs,,Utah Mammoth,ESPN+,ESPN Select/Unlimited,Hulu,Disney+,A TSN4,TVAS,TSN,01/13/2026,2026-01-13 22:00:00-05:00,Toronto Maple LeafsUtah Mammoth01/13/2026
-17,6:30 pm,MCBB,,,,,Kent State,,Buffalo,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:30:00-05:00,Kent StateBuffalo01/13/2026
-18,6:30 pm,MCBB,,,,,Marquette,,St. John's,Peacock,,,,,,,01/13/2026,2026-01-13 18:30:00-05:00,MarquetteSt. John's01/13/2026
-19,6:30 pm,MCBB,,,,,Northern Illinois,,Eastern Michigan,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:30:00-05:00,Northern IllinoisEastern Michigan01/13/2026
-20,6:30 pm,MCBB,,,,,Villanova,,Providence,FS1,FOX One,,,,,,01/13/2026,2026-01-13 18:30:00-05:00,VillanovaProvidence01/13/2026
-21,7:00 pm,MCBB,,,,,George Mason,,Loyola Chicago,CBSSN,,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,George MasonLoyola Chicago01/13/2026
-22,7:00 pm,MCBB,,,,,Ball State,,Akron,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Ball StateAkron01/13/2026
-23,7:00 pm,MCBB,,,,,Boston College,,Clemson,ACC Network,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Boston CollegeClemson01/13/2026
-24,7:00 pm,MCBB,,,,,Central Michigan,,Miami-OH,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Central MichiganMiami-OH01/13/2026
-25,7:00 pm,MCBB,,,,,Dayton,,Duquesne,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,DaytonDuquesne01/13/2026
-26,7:00 pm,MCBB,,,,12.0,Indiana,,Michigan State,Peacock,NBCSN,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,IndianaMichigan State01/13/2026
-27,7:00 pm,MCBB,,,,,Miami,,Notre Dame,ESPNU,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,MiamiNotre Dame01/13/2026
-28,7:00 pm,MCBB,,,,,Ohio,,Toledo,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,OhioToledo01/13/2026
-29,7:00 pm,MCBB,,,,21.0,Texas A&M,,Tennessee,SEC Network,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Texas A&MTennessee01/13/2026
-30,7:00 pm,MCBB,,,,,UIC,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,UICNorthern Iowa01/13/2026
-31,7:00 pm,MCBB,,,,,UMass Lowell,,Western Michigan,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,UMass LowellWestern Michigan01/13/2026
-32,7:00 pm,MCBB,,,,23.0,Virginia,20.0,Louisville,ESPN2,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,VirginiaLouisville01/13/2026
-33,7:00 pm,MCBB,,,,,Wisconsin,,Minnesota,BTN,FOX One,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,WisconsinMinnesota01/13/2026
-34,7:30 pm,MCBB,,,,,Valparaiso,,Belmont,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:30:00-05:00,ValparaisoBelmont01/13/2026
-35,8:00 pm,MCBB,,,,,Bradley,,Evansville,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 20:00:00-05:00,BradleyEvansville01/13/2026
-36,8:00 pm,MCBB,,,,4.0,UConn,,Seton Hall,truTV,HBO Max,,,,,,01/13/2026,2026-01-13 20:00:00-05:00,UConnSeton Hall01/13/2026
-37,8:30 pm,MCBB,,,,7.0,West Virginia,,Houston,FS1,FOX One,,,,,,01/13/2026,2026-01-13 20:30:00-05:00,West VirginiaHouston01/13/2026
-38,8:30 pm,MCBB,,,,,Western Illinois,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 20:30:00-05:00,Western IllinoisEastern Illinois01/13/2026
-39,9:00 pm,MCBB,,,,13.0,Alabama,,Mississippi State,SEC Network,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,AlabamaMississippi State01/13/2026
-40,9:00 pm,MCBB,,,,,Baylor,,Oklahoma State,CBSSN,,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,BaylorOklahoma State01/13/2026
-41,9:00 pm,MCBB,,,,,Colorado State,,Fresno State,MW Network,,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Colorado StateFresno State01/13/2026
-42,9:00 pm,MCBB,,,,,Florida,,Oklahoma,ESPN2,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,FloridaOklahoma01/13/2026
-43,9:00 pm,MCBB,,,,,Florida State,,Syracuse,ACC Network,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Florida StateSyracuse01/13/2026
-44,9:00 pm,MCBB,,,,,Georgetown,,Creighton,Peacock,NBCSN,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,GeorgetownCreighton01/13/2026
-45,9:00 pm,MCBB,,,,,Grand Canyon,,New Mexico,MW Network,,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Grand CanyonNew Mexico01/13/2026
-46,9:00 pm,MCBB,,,,3.0,Iowa State,22.0,Kansas,ESPN,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Iowa StateKansas01/13/2026
-47,9:00 pm,MCBB,,,,10.0,Oregon,,Nebraska,BTN,FOX One,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,OregonNebraska01/13/2026
-48,10:00 pm,MCBB,,,,,Air Force,,San Jose State,MW Network,,,,,,,01/13/2026,2026-01-13 22:00:00-05:00,Air ForceSan Jose State01/13/2026
-49,10:30 pm,MCBB,,,,,Maryland,,USC,FS1,FOX One,,,,,,01/13/2026,2026-01-13 22:30:00-05:00,MarylandUSC01/13/2026
-50,11:00 pm,MCBB,,,,,Boise State,,UNLV,CBSSN,,,,,,,01/13/2026,2026-01-13 23:00:00-05:00,Boise StateUNLV01/13/2026
-51,11:00 pm,MCBB,,,,,Saint Mary's,,San Francisco,ESPN2,ESPN Unlimited,,,,,,01/13/2026,2026-01-13 23:00:00-05:00,Saint Mary'sSan Francisco01/13/2026
-52,1:00 pm,WCBB,,,,,SUNY Delhi,,Cornell,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 13:00:00-05:00,SUNY DelhiCornell01/13/2026
-53,6:00 pm,WCBB,,,,,Tulsa,,East Carolina,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:00:00-05:00,TulsaEast Carolina01/13/2026
-54,6:00 pm,WCBB,,,,,Western Illinois,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:00:00-05:00,Western IllinoisEastern Illinois01/13/2026
-55,6:30 pm,WCBB,,,,,DePaul,,Xavier,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:30:00-05:00,DePaulXavier01/13/2026
-56,7:00 pm,WCBB,,,,17.0,Houston,,Texas Tech,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,HoustonTexas Tech01/13/2026
-57,7:00 pm,WCBB,,,,,Memphis,,North Texas,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,MemphisNorth Texas01/13/2026
-58,7:00 pm,WCBB,,,,,St. John's,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,St. John'sGeorgetown01/13/2026
-59,7:00 pm,WCBB,,,,,Tulane,,Temple,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,TulaneTemple01/13/2026
-60,7:00 pm,WCBB,,,,,UTSA,,South Florida,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,UTSASouth Florida01/13/2026
-61,7:00 pm,WCBB,,,,,Wichita State,,Florida Atlantic,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Wichita StateFlorida Atlantic01/13/2026
-62,7:30 pm,WCBB,,,,,Memphis,,North Texas,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:30:00-05:00,MemphisNorth Texas01/13/2026
-63,1:00 am,TENN,,Australian Open Opening Week,,,Elena Rybakina,,Qinwen Zheng,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 01:00:00-05:00,Elena RybakinaQinwen Zheng01/13/2026
-64,3:00 am,TENN,,Australian Open Opening Week,,,Alexander Zverev,,Lorenzo Musetti,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 03:00:00-05:00,Alexander ZverevLorenzo Musetti01/13/2026
-65,4:30 pm,WHKY,,,,,Harvard,,Boston College,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 16:30:00-05:00,HarvardBoston College01/13/2026
-66,7:30 pm,WHKY,,,,6.0,Northeastern,,Boston University,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 19:30:00-05:00,NortheasternBoston University01/13/2026
-67,3:00 pm,LIGUE1,,Coupe de France,,,Bayeux,,Marseille,FS2,FOX One,Fox Deportes,,,,,01/13/2026,2026-01-13 15:00:00-05:00,BayeuxMarseille01/13/2026
-68,9:00 am,CRIC,,Women's Premier League,,,Mumbai Indians Women,,Gujarat Giants Women,Willow,,,,,,,01/13/2026,2026-01-13 09:00:00-05:00,Mumbai Indians WomenGujarat Giants Women01/13/2026
-69,10:30 am,CRIC,,SA20,,,Paarl Royals,,Durban Super Giants,Willow,,,,,,,01/13/2026,2026-01-13 10:30:00-05:00,Paarl RoyalsDurban Super Giants01/13/2026
-70,6:40 pm,CRIC,,Men's Dream 11 Super Smash T20,,,Auckland Aces,,Canterbury Kings,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 18:40:00-05:00,Auckland AcesCanterbury Kings01/13/2026
-71,10:50 pm,CRIC,,Women's Dream 11 Super Smash T20,,,Auckland Hearts,,Canterbury Magicians,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 22:50:00-05:00,Auckland HeartsCanterbury Magicians01/13/2026
-72,12:30 pm,DFB,,,,,VfB Stuttgart,,Eintracht Frankfurt,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 12:30:00-05:00,VfB StuttgartEintracht Frankfurt01/13/2026
-73,2:30 pm,DFB,,,,,Borussia Dortmund,,Werder Bremen,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 14:30:00-05:00,Borussia DortmundWerder Bremen01/13/2026
-74,2:30 pm,DFB,,,,,Hamburger SV,,Bayer Leverkusen,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 14:30:00-05:00,Hamburger SVBayer Leverkusen01/13/2026
-75,2:30 pm,DFB,,,,,Mainz 05,,1. FC Heidenheim,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 14:30:00-05:00,Mainz 051. FC Heidenheim01/13/2026
-76,9:00 am,IIHF,,IIHF U18 Women's World Championship,,,Czechia,,Slovakia,,,,,,,,01/13/2026,2026-01-13 09:00:00-05:00,CzechiaSlovakia01/13/2026
-77,12:30 pm,IIHF,,IIHF U18 Women's World Championship,,,United States,,Finland,NHL Network,TSN1,TSN,,,,,01/13/2026,2026-01-13 12:30:00-05:00,United StatesFinland01/13/2026
-78,4:00 pm,IIHF,,IIHF U18 Women's World Championship,,,Canada,,Sweden,ESPN+,ESPN Select/Unlimited,TSN1,TSN,,,,01/13/2026,2026-01-13 16:00:00-05:00,CanadaSweden01/13/2026
-79,7:30 pm,IIHF,,IIHF U18 Women's World Championship,,,Hungary,,Switzerland,,,,,,,,01/13/2026,2026-01-13 19:30:00-05:00,HungarySwitzerland01/13/2026
-80,8:00 pm,NBAG,,,,,Austin Spurs,,Salt Lake City Stars,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 20:00:00-05:00,Austin SpursSalt Lake City Stars01/13/2026
-81,8:00 pm,NBAG,,,,,Sioux Falls Skyforce,,Memphis Hustle,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 20:00:00-05:00,Sioux Falls SkyforceMemphis Hustle01/13/2026
-82,9:00 pm,NBAG,,,,,Iowa Wolves,,Valley Suns,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Iowa WolvesValley Suns01/13/2026
-83,9:00 pm,NBAG,,,,,Rio Grande Valley Vipers,,Mexico City Capitane,ESPN+,ESPN Select/Unlimited,,,,,,01/13/2026,2026-01-13 21:00:00-05:00,Rio Grande Valley VipersMexico City Capitane01/13/2026
-84,7:00 pm,PWHL,,,,,Ottawa Charge,,Montreal Victoire,PWHL on YouTube,Prime Video,,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Ottawa ChargeMontreal Victoire01/13/2026
-85,3:00 pm,SERIEA,,Coppa Italia,,,AS Roma,,Torino,Paramount+,CBS Sports Golazo Network,,,,,,01/13/2026,2026-01-13 15:00:00-05:00,AS RomaTorino01/13/2026
-86,7:00 pm,TGL,,,,,Jupiter Links Golf Club,,New York Golf Club,ESPN,ESPN Unlimited,SNE,,,,,01/13/2026,2026-01-13 19:00:00-05:00,Jupiter Links Golf ClubNew York Golf Club01/13/2026
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,Date1,sm_time,index
+0,9:00 pm,CFB,,Polynesian Bowl,,,Team Makai,,Team Mauka,NFL Network,,,,,01/16/2026,2026-01-16 21:00:00-05:00,Team MakaiTeam Mauka01/16/2026
+1,7:00 pm,NBA,,,,,Chicago Bulls,,Brooklyn Nets,NBA League Pass,A CHSN,H YES,TSN,,01/16/2026,2026-01-16 19:00:00-05:00,Chicago BullsBrooklyn Nets01/16/2026
+2,7:00 pm,NBA,,,,,Cleveland Cavaliers,,Philadelphia 76ers,ESPN,ESPN Unlimited,A FDSN OH,H NBCSP,,01/16/2026,2026-01-16 19:00:00-05:00,Cleveland CavaliersPhiladelphia 76ers01/16/2026
+3,7:00 pm,NBA,,,,,New Orleans Pelicans,,Indiana Pacers,NBA League Pass,A GCSEN,H FDSN IN,,,01/16/2026,2026-01-16 19:00:00-05:00,New Orleans PelicansIndiana Pacers01/16/2026
+4,7:30 pm,NBA,,,,,Los Angeles Clippers,,Toronto Raptors,NBA League Pass,A FDSN SC,H SN,SN,,01/16/2026,2026-01-16 19:30:00-05:00,Los Angeles ClippersToronto Raptors01/16/2026
+5,9:30 pm,NBA,,,,,Minnesota Timberwolves,,Houston Rockets,ESPN,ESPN Unlimited,H SCHN,TSN,,01/16/2026,2026-01-16 21:30:00-05:00,Minnesota TimberwolvesHouston Rockets01/16/2026
+6,10:00 pm,NBA,,,,,Washington Wizards,,Sacramento Kings,NBA League Pass,A MNMT,H NBCSCA,NBA TV Canada,,01/16/2026,2026-01-16 22:00:00-05:00,Washington WizardsSacramento Kings01/16/2026
+7,7:00 pm,NHL,,,,,Florida Panthers,,Carolina Hurricanes,NHL Power Play on ESPN+,A SCRIPPS,H FDSN SO,SNO,,01/16/2026,2026-01-16 19:00:00-05:00,Florida PanthersCarolina Hurricanes01/16/2026
+8,7:00 pm,NHL,,,,,San Jose Sharks,,Detroit Red Wings,NHL Network,A NBCSCA,H FDSN DET,SNP,,01/16/2026,2026-01-16 19:00:00-05:00,San Jose SharksDetroit Red Wings01/16/2026
+9,8:00 pm,NHL,,,,,Tampa Bay Lightning,,St. Louis Blues,NHL Power Play on ESPN+,A The Spot,H FDSN MW,,,01/16/2026,2026-01-16 20:00:00-05:00,Tampa Bay LightningSt. Louis Blues01/16/2026
+10,9:00 pm,NHL,,,,,Nashville Predators,,Colorado Avalanche,NHL Power Play on ESPN+,A FDSN SO,H ALT,SN360,,01/16/2026,2026-01-16 21:00:00-05:00,Nashville PredatorsColorado Avalanche01/16/2026
+11,10:30 pm,NHL,,,,,Anaheim Ducks,,Los Angeles Kings,NHL Power Play on ESPN+,A KCOP,H FDSN W,SN,,01/16/2026,2026-01-16 22:30:00-05:00,Anaheim DucksLos Angeles Kings01/16/2026
+12,6:30 pm,MCBB,,,,,Toledo,,Kent State,CBSSN,,,,,01/16/2026,2026-01-16 18:30:00-05:00,ToledoKent State01/16/2026
+13,6:30 pm,MCBB,,,,,Creighton,,Providence,FS1,FOX One,,,,01/16/2026,2026-01-16 18:30:00-05:00,CreightonProvidence01/16/2026
+14,8:00 pm,MCBB,,,,,Baylor,,Kansas,FOX,FOX One,,,,01/16/2026,2026-01-16 20:00:00-05:00,BaylorKansas01/16/2026
+15,8:30 pm,MCBB,,,,,Ohio,,Ball State,CBSSN,,,,,01/16/2026,2026-01-16 20:30:00-05:00,OhioBall State01/16/2026
+16,8:30 pm,MCBB,,,,,Loyola Chicago,,Dayton,ESPN2,ESPN Unlimited,,,,01/16/2026,2026-01-16 20:30:00-05:00,Loyola ChicagoDayton01/16/2026
+17,8:30 pm,MCBB,,,,,Marquette,,DePaul,FS1,FOX One,,,,01/16/2026,2026-01-16 20:30:00-05:00,MarquetteDePaul01/16/2026
+18,10:30 pm,MCBB,,,,,Colorado State,,Boise State,FS1,FOX One,,,,01/16/2026,2026-01-16 22:30:00-05:00,Colorado StateBoise State01/16/2026
+19,6:00 pm,WCBB,,,,,Stony Brook,,Hofstra,FloHoops,,,,,01/16/2026,2026-01-16 18:00:00-05:00,Stony BrookHofstra01/16/2026
+20,7:00 pm,WCBB,,,,,Campbell,,Northeastern,FloHoops,,,,,01/16/2026,2026-01-16 19:00:00-05:00,CampbellNortheastern01/16/2026
+21,7:00 pm,WCBB,,,,,Drexel,,Charleston,FloCollege,,,,,01/16/2026,2026-01-16 19:00:00-05:00,DrexelCharleston01/16/2026
+22,7:00 pm,WCBB,,,,,Elon,,UNC Wilmington,FloHoops,,,,,01/16/2026,2026-01-16 19:00:00-05:00,ElonUNC Wilmington01/16/2026
+23,7:00 pm,WCBB,,,,,Hampton,,William & Mary,FloHoops,H MASN,,,,01/16/2026,2026-01-16 19:00:00-05:00,HamptonWilliam & Mary01/16/2026
+24,7:00 pm,WCBB,,,,,Monmouth,,Towson,FloHoops,,,,,01/16/2026,2026-01-16 19:00:00-05:00,MonmouthTowson01/16/2026
+25,7:00 pm,WCBB,,,,,Bradley,,Drake,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,BradleyDrake01/16/2026
+26,7:00 pm,WCBB,,,,,UIC,,Evansville,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,UICEvansville01/16/2026
+27,7:00 pm,WCBB,,,,,UTSA,,Florida Atlantic,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,UTSAFlorida Atlantic01/16/2026
+28,1:00 am,TENN,,Australian Open Opening Week,,,Jannik Sinner,,Felix Auger-Aliassime,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,01/16/2026,2026-01-16 01:00:00-05:00,Jannik SinnerFelix Auger-Aliassime01/16/2026
+29,8:00 pm,TENN,,Auckland (ATP) Final,,,Sebastian Baez,,Jakub Mensik,Tennis Channel,,,,,01/16/2026,2026-01-16 20:00:00-05:00,Sebastian BaezJakub Mensik01/16/2026
+30,9:30 pm,TENN,,Adelaide (WTA) Final,,,Mirra Andreeva,,Victoria Mboko,Tennis Channel,,,,,01/16/2026,2026-01-16 21:30:00-05:00,Mirra AndreevaVictoria Mboko01/16/2026
+31,11:30 pm,TENN,,Adelaide (ATP) Final,,,tbd,,Tomas Machac,Tennis Channel,,,,,01/16/2026,2026-01-16 23:30:00-05:00,tbdTomas Machac01/16/2026
+32,7:30 pm,URWB,,,,,Laces,,Phantom,TNT,HBO Max,truTV,,,01/16/2026,2026-01-16 19:30:00-05:00,LacesPhantom01/16/2026
+33,8:45 pm,URWB,,,,,Rose,,Hive,TNT,HBO Max,truTV,,,01/16/2026,2026-01-16 20:45:00-05:00,RoseHive01/16/2026
+34,7:00 pm,WGYM,,,,4.0,Alabama,1.0,Florida,ESPN2,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,AlabamaFlorida01/16/2026
+35,7:00 pm,WGYM,,,,,Arizona State,,Kentucky,SECN+,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,Arizona StateKentucky01/16/2026
+36,7:00 pm,WGYM,,,,2.0,LSU,8.0,Georgia,SEC Network,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,LSUGeorgia01/16/2026
+37,7:00 pm,WGYM,,,,17.0,Penn State,,Illinois,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,Penn StateIllinois01/16/2026
+38,8:00 pm,WGYM,,,,12.0,Denver & Arizona,25.0,TWU,FloCollege,,,,,01/16/2026,2026-01-16 20:00:00-05:00,Denver & ArizonaTWU01/16/2026
+39,8:45 pm,WGYM,,,,3.0,Oklahoma,7.0,Missouri,SEC Network,ESPN Unlimited,,,,01/16/2026,2026-01-16 20:45:00-05:00,OklahomaMissouri01/16/2026
+40,9:00 pm,WGYM,,,,23.0,Boise State,,BYU,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 21:00:00-05:00,Boise StateBYU01/16/2026
+41,10:00 pm,WGYM,,,,,Sacramento State,,Oregon State,Pac-12 Insider on YouTube,,,,,01/16/2026,2026-01-16 22:00:00-05:00,Sacramento StateOregon State01/16/2026
+42,7:00 pm,MHKY,,,,,Air Force,,Holy Cross,FloHockey,,,,,01/16/2026,2026-01-16 19:00:00-05:00,Air ForceHoly Cross01/16/2026
+43,7:00 pm,MHKY,,,,,Bentley,,Sacred Heart,FloHockey,,,,,01/16/2026,2026-01-16 19:00:00-05:00,BentleySacred Heart01/16/2026
+44,7:00 pm,MHKY,,,,,Brown,,Union,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,BrownUnion01/16/2026
+45,7:00 pm,MHKY,,,,10.0,Clarkson,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,ClarksonDartmouth01/16/2026
+46,7:00 pm,MHKY,,,,,Niagara,,Mercyhurst,FloHockey,,,,,01/16/2026,2026-01-16 19:00:00-05:00,NiagaraMercyhurst01/16/2026
+47,7:00 pm,MHKY,,,,,Northeastern,,New Hampshire,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,NortheasternNew Hampshire01/16/2026
+48,7:00 pm,MHKY,,,,8.0,Notre Dame,,Penn State,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,Notre DamePenn State01/16/2026
+49,7:00 pm,MHKY,,,,18.0,Princeton,13.0,Cornell,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,PrincetonCornell01/16/2026
+50,7:00 pm,MHKY,,,,14.0,Providence,12.0,Boston College,ESPNU,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,ProvidenceBoston College01/16/2026
+51,7:00 pm,MHKY,,,,7.0,Quinnipiac,,Colgate,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,QuinnipiacColgate01/16/2026
+52,7:00 pm,MHKY,,,,,RIT,,Canisius,FloHockey,,,,,01/16/2026,2026-01-16 19:00:00-05:00,RITCanisius01/16/2026
+53,7:00 pm,MHKY,,,,,Robert Morris,,Army,FloHockey,,,,,01/16/2026,2026-01-16 19:00:00-05:00,Robert MorrisArmy01/16/2026
+54,7:00 pm,MHKY,,,,,St. Lawrence,,Harvard,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,St. LawrenceHarvard01/16/2026
+55,7:00 pm,MHKY,,,,,UMass,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,UMassMerrimack01/16/2026
+56,7:00 pm,MHKY,,,,20.0,UMass Lowell,,Boston University,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,UMass LowellBoston University01/16/2026
+57,7:00 pm,MHKY,,,,11.0,Vermont,,UConn,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,VermontUConn01/16/2026
+58,7:00 pm,MHKY,,,,,Yale,,Rensselaer,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,YaleRensselaer01/16/2026
+59,7:05 pm,MHKY,,,,,Omaha,,Miami-OH,NCHC.tv,,,,,01/16/2026,2026-01-16 19:05:00-05:00,OmahaMiami-OH01/16/2026
+60,8:00 pm,MHKY,,,,9.0,Denver,5.0,North Dakota,Midco Sports,,,,,01/16/2026,2026-01-16 20:00:00-05:00,DenverNorth Dakota01/16/2026
+61,8:00 pm,MHKY,,,,15.0,Ferris State,,Augustana,Midco Sports Two,,,,,01/16/2026,2026-01-16 20:00:00-05:00,Ferris StateAugustana01/16/2026
+62,8:00 pm,MHKY,,,,1.0,Michigan,,Minnesota,B1G+,,,,,01/16/2026,2026-01-16 20:00:00-05:00,MichiganMinnesota01/16/2026
+63,8:00 pm,MHKY,,,,4.0,Michigan State,2.0,Wisconsin,B1G+,,,,,01/16/2026,2026-01-16 20:00:00-05:00,Michigan StateWisconsin01/16/2026
+64,8:00 pm,MHKY,,,,6.0,Minnesota Duluth,,St. Cloud State,NCHC.tv,H WUCW,,,,01/16/2026,2026-01-16 20:00:00-05:00,Minnesota DuluthSt. Cloud State01/16/2026
+65,8:07 pm,MHKY,,,,9.0,Denver,5.0,North Dakota,NCHC.tv,H Midco Sports,,,,01/16/2026,2026-01-16 20:07:00-05:00,DenverNorth Dakota01/16/2026
+66,8:30 pm,MHKY,,Club Hockey,,,Navy,,NC State,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 20:30:00-05:00,NavyNC State01/16/2026
+67,2:00 pm,WHKY,,,,,Providence,,Boston College,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 14:00:00-05:00,ProvidenceBoston College01/16/2026
+68,2:00 pm,WHKY,,,,,Stonehill,,Sacred Heart,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 14:00:00-05:00,StonehillSacred Heart01/16/2026
+69,2:00 pm,WHKY,,,,5.0,UConn,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 14:00:00-05:00,UConnMerrimack01/16/2026
+70,3:00 pm,WHKY,,,,1.0,Wisconsin,,St. Thomas-MN,B1G+,,,,,01/16/2026,2026-01-16 15:00:00-05:00,WisconsinSt. Thomas-MN01/16/2026
+71,4:00 pm,WHKY,,,,,Delaware,,Lindenwood,FloHockey,,,,,01/16/2026,2026-01-16 16:00:00-05:00,DelawareLindenwood01/16/2026
+72,6:00 pm,WHKY,,,,12.0,Colgate,13.0,Yale,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,ColgateYale01/16/2026
+73,6:00 pm,WHKY,,,,10.0,Cornell,,Brown,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,CornellBrown01/16/2026
+74,6:00 pm,WHKY,,,,6.0,Dartmouth,,Quinnipiac,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,DartmouthQuinnipiac01/16/2026
+75,6:00 pm,WHKY,,,,9.0,Harvard,,Princeton,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,HarvardPrinceton01/16/2026
+76,6:00 pm,WHKY,,,,,Maine,,Vermont,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,MaineVermont01/16/2026
+77,6:00 pm,WHKY,,,,,Mercyhurst,,RIT,FloHockey,,,,,01/16/2026,2026-01-16 18:00:00-05:00,MercyhurstRIT01/16/2026
+78,6:00 pm,WHKY,,,,4.0,Penn State,,Syracuse,FloHockey,,,,,01/16/2026,2026-01-16 18:00:00-05:00,Penn StateSyracuse01/16/2026
+79,6:00 pm,WHKY,,,,11.0,Rensselaer,,Clarkson,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,RensselaerClarkson01/16/2026
+80,6:00 pm,WHKY,,,,,Union,,St. Lawrence,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,UnionSt. Lawrence01/16/2026
+81,7:00 pm,WHKY,,,,2.0,Ohio State,14.0,Minnesota State,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,Ohio StateMinnesota State01/16/2026
+82,7:00 pm,WHKY,,,,15.0,St. Cloud State,8.0,Minnesota Duluth,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,St. Cloud StateMinnesota Duluth01/16/2026
+83,8:00 pm,WHKY,,,,3.0,Minnesota,,Bemidji State,B1G+,,,,,01/16/2026,2026-01-16 20:00:00-05:00,MinnesotaBemidji State01/16/2026
+84,1:05 pm,WRES,,,,10.0,South Dakota State,,Utah Valley,FloWrestling,,,,,01/16/2026,2026-01-16 13:05:00-05:00,South Dakota StateUtah Valley01/16/2026
+85,6:00 pm,WRES,,,,,Chattanooga,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,ChattanoogaGardner-Webb01/16/2026
+86,6:00 pm,WRES,,,,,Drexel,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,DrexelBinghamton01/16/2026
+87,6:00 pm,WRES,,,,,George Mason,,Bloomsburg,FloWrestling,,,,,01/16/2026,2026-01-16 18:00:00-05:00,George MasonBloomsburg01/16/2026
+88,6:00 pm,WRES,,,,,Slippery Rock,,Mercyhurst,NEC Front Row,,,,,01/16/2026,2026-01-16 18:00:00-05:00,Slippery RockMercyhurst01/16/2026
+89,6:30 pm,WRES,,,,21.0,Army,,Cornell,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:30:00-05:00,ArmyCornell01/16/2026
+90,7:00 pm,WRES,,,,7.0,App State,,Virginia Tech,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,App StateVirginia Tech01/16/2026
+91,7:00 pm,WRES,,,,7.0,Appalachian State,,Virginia Tech,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,Appalachian StateVirginia Tech01/16/2026
+92,7:00 pm,WRES,,,,,Buffalo,,Clarion,FloWrestling,,,,,01/16/2026,2026-01-16 19:00:00-05:00,BuffaloClarion01/16/2026
+93,7:00 pm,WRES,,,,11.0,Illinois,,Michigan State,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,IllinoisMichigan State01/16/2026
+94,7:00 pm,WRES,,,,,Long Island University,,American University,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,Long Island UniversityAmerican University01/16/2026
+95,7:00 pm,WRES,,,,13.0,Michigan,17.0,Rutgers,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,MichiganRutgers01/16/2026
+96,7:00 pm,WRES,,,,,Morgan State,,Columbia,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,Morgan StateColumbia01/16/2026
+97,7:00 pm,WRES,,,,12.0,North Carolina,,Virginia,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,North CarolinaVirginia01/16/2026
+98,7:00 pm,WRES,,,,1.0,Penn State,4.0,Iowa,BTN,FOX One,,,,01/16/2026,2026-01-16 19:00:00-05:00,Penn StateIowa01/16/2026
+99,7:00 pm,WRES,,,,,Purdue,,Maryland,B1G+,,,,,01/16/2026,2026-01-16 19:00:00-05:00,PurdueMaryland01/16/2026
+100,7:00 pm,WRES,,,,22.0,West Virginia,15.0,Pittsburgh,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,West VirginiaPittsburgh01/16/2026
+101,8:00 pm,WRES,,,,16.0,Air Force,,Oklahoma,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 20:00:00-05:00,Air ForceOklahoma01/16/2026
+102,8:00 pm,WRES,,,,,Central Michigan,,Northern Illinois,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 20:00:00-05:00,Central MichiganNorthern Illinois01/16/2026
+103,8:00 pm,WRES,,,,18.0,Northwestern,,Wisconsin,B1G+,,,,,01/16/2026,2026-01-16 20:00:00-05:00,NorthwesternWisconsin01/16/2026
+104,9:00 pm,WRES,,,,6.0,Nebraska,9.0,Minnesota,BTN,FOX One,,,,01/16/2026,2026-01-16 21:00:00-05:00,NebraskaMinnesota01/16/2026
+105,10:00 pm,WRES,,,,8.0,NC State,24.0,Stanford,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 22:00:00-05:00,NC StateStanford01/16/2026
+106,11:00 am,SWIM,,,,,Richmond,,Villanova,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 11:00:00-05:00,RichmondVillanova01/16/2026
+107,12:00 pm,SWIM,,,,,Florida,,Auburn,SECN+,ESPN Unlimited,,,,01/16/2026,2026-01-16 12:00:00-05:00,FloridaAuburn01/16/2026
+108,2:00 pm,SWIM,,,,,Kentucky & Texas A&M,,Vanderbilt,SECN+,ESPN Unlimited,,,,01/16/2026,2026-01-16 14:00:00-05:00,Kentucky & Texas A&MVanderbilt01/16/2026
+109,4:00 pm,SWIM,,,,,California,,USC,B1G+,,,,,01/16/2026,2026-01-16 16:00:00-05:00,CaliforniaUSC01/16/2026
+110,4:00 pm,SWIM,,,,,Cornell,,Yale,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 16:00:00-05:00,CornellYale01/16/2026
+111,4:00 pm,SWIM,,,,,NC State,,North Carolina,ACCNX,ESPN Unlimited,,,,01/16/2026,2026-01-16 16:00:00-05:00,NC StateNorth Carolina01/16/2026
+112,5:00 pm,SWIM,,,,,Bowling Green,,Ohio,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 17:00:00-05:00,Bowling GreenOhio01/16/2026
+113,6:00 pm,SWIM,,,,,Duquesne,,Marshall,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 18:00:00-05:00,DuquesneMarshall01/16/2026
+114,1:00 pm,LIGUE1,,,,,AS Monaco,,Lorient,beIN Sports,,,,,01/16/2026,2026-01-16 13:00:00-05:00,AS MonacoLorient01/16/2026
+115,3:00 pm,LIGUE1,,,,,Germain,,Lille,beIN Sports,,,,,01/16/2026,2026-01-16 15:00:00-05:00,GermainLille01/16/2026
+116,2:30 am,CRIC,,ICC U19 World Cup 2026,,,Afghanistan U19,,South Africa U19,Willow,,,,,01/16/2026,2026-01-16 02:30:00-05:00,Afghanistan U19South Africa U1901/16/2026
+117,2:30 am,CRIC,,ICC U19 World Cup 2026,,,Australia U19,,Ireland U19,Willow,,,,,01/16/2026,2026-01-16 02:30:00-05:00,Australia U19Ireland U1901/16/2026
+118,2:30 am,CRIC,,ICC U19 World Cup 2026,,,Pakistan U19,,England U19,Willow,,,,,01/16/2026,2026-01-16 02:30:00-05:00,Pakistan U19England U1901/16/2026
+119,9:00 am,CRIC,,Women's Premier League,,,Royal Challengers Bengaluru Women,,Gujarat Giants Women,Willow,,,,,01/16/2026,2026-01-16 09:00:00-05:00,Royal Challengers Bengaluru WomenGujarat Giants Women01/16/2026
+120,10:30 am,CRIC,,SA20,,,MI Cape Town,,Sunrisers Eastern Cape,Willow,,,,,01/16/2026,2026-01-16 10:30:00-05:00,MI Cape TownSunrisers Eastern Cape01/16/2026
+121,2:30 pm,DFB,,,,,Werder Bremen,,Eintracht Frankfurt,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 14:30:00-05:00,Werder BremenEintracht Frankfurt01/16/2026
+122,3:00 pm,LALIGA,,,,,Espanyol,,Girona,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,01/16/2026,2026-01-16 15:00:00-05:00,EspanyolGirona01/16/2026
+123,8:00 pm,LOVB,,,,,Nebraska,,Madison,Victory+,,,,,01/16/2026,2026-01-16 20:00:00-05:00,NebraskaMadison01/16/2026
+124,1:00 pm,MCVB,,,,,Long Beach State,,George Mason,B1G+,,,,,01/16/2026,2026-01-16 13:00:00-05:00,Long Beach StateGeorge Mason01/16/2026
+125,6:00 pm,MCVB,,,,,Missouri S&T,,Fairleigh Dickinson,NEC Front Row,,,,,01/16/2026,2026-01-16 18:00:00-05:00,Missouri S&TFairleigh Dickinson01/16/2026
+126,7:00 pm,MCVB,,,,,Manhattan,,Harvard,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,ManhattanHarvard01/16/2026
+127,7:00 pm,MCVB,,,,,PA,,Northern Kentucky,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 19:00:00-05:00,PANorthern Kentucky01/16/2026
+128,8:00 pm,MCVB,,,,,Cal State Northridge,,Lindenwood,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 20:00:00-05:00,Cal State NorthridgeLindenwood01/16/2026
+129,9:00 pm,MCVB,,,,,Springfield,,Concordia University,B1G+,,,,,01/16/2026,2026-01-16 21:00:00-05:00,SpringfieldConcordia University01/16/2026
+130,9:00 pm,MCVB,,,,,UC Irvine,,Pepperdine,B1G+,,,,,01/16/2026,2026-01-16 21:00:00-05:00,UC IrvinePepperdine01/16/2026
+131,9:00 pm,MCVB,,,,,UC San Diego,,BYU,B1G+,,,,,01/16/2026,2026-01-16 21:00:00-05:00,UC San DiegoBYU01/16/2026
+132,10:00 pm,MCVB,,,,,Princeton,,USC,B1G+,,,,,01/16/2026,2026-01-16 22:00:00-05:00,PrincetonUSC01/16/2026
+133,11:59 pm,MCVB,,,,,Roberts Wesleyan,,Hawaii,ESPN+,ESPN Select/Unlimited,,,,01/16/2026,2026-01-16 23:59:00-05:00,Roberts WesleyanHawaii01/16/2026
+134,8:00 pm,MLV,,,,,Atlanta Vibe,,Omaha Supernovas,YouTube,,,,,01/16/2026,2026-01-16 20:00:00-05:00,Atlanta VibeOmaha Supernovas01/16/2026
+135,7:00 pm,NBAG,,,,,Delaware Blue Coats,,College Park Skyhawks,Prime Video,H WPCH,,,,01/16/2026,2026-01-16 19:00:00-05:00,Delaware Blue CoatsCollege Park Skyhawks01/16/2026
+136,9:30 pm,NBAG,,,,,Oklahoma City Blue,,Rip City Remix,Prime Video,H KUNP,,,,01/16/2026,2026-01-16 21:30:00-05:00,Oklahoma City BlueRip City Remix01/16/2026
+137,6:30 pm,NLL,,,,,Colorado Mammoth,,Halifax Thunderbirds,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,01/16/2026,2026-01-16 18:30:00-05:00,Colorado MammothHalifax Thunderbirds01/16/2026
+138,7:30 pm,NLL,,,,,Ottawa Black Bears,,Buffalo Bandits,ESPN+,ESPN Select/Unlimited,TSN,,,01/16/2026,2026-01-16 19:30:00-05:00,Ottawa Black BearsBuffalo Bandits01/16/2026
+139,10:00 pm,NLL,,NLL UnBOXed Series,,,Calgary Roughnecks,,Georgia Swarm,ESPN+,ESPN Select/Unlimited,TSN,,,01/16/2026,2026-01-16 22:00:00-05:00,Calgary RoughnecksGeorgia Swarm01/16/2026
+140,10:00 pm,NLL,,,,,San Diego Seals,,Vancouver Warriors,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,01/16/2026,2026-01-16 22:00:00-05:00,San Diego SealsVancouver Warriors01/16/2026
+141,7:00 pm,PWHL,,,,,Minnesota Frost,,New York Sirens,PWHL on YouTube,FDSN,A FDSN NO,H MSG,SNE,01/16/2026,2026-01-16 19:00:00-05:00,Minnesota FrostNew York Sirens01/16/2026
+142,2:45 pm,SERIEA,,,,,Pisa,,Atalanta,Paramount+,Golazo Network,DAZN,,,01/16/2026,2026-01-16 14:45:00-05:00,PisaAtalanta01/16/2026
