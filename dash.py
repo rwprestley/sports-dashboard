@@ -9,13 +9,6 @@ import pytz
 import unicodedata
 import gc
 import os
-from sofascore_wrapper.api import SofascoreAPI
-from sofascore_wrapper.tennis import Tennis
-import asyncio
-import pprint
-import json
-
-
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -90,125 +83,6 @@ def sort_specific_teams(row, col1_name, col2_name):
     sorted_teams_list = sorted([team_a, team_b])
     # Join the sorted names with a separator
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
-
-
-async def fetch_tennis_matches(date):   # date_str = "2025-02-20"
-    api = SofascoreAPI()
-    tennis = Tennis(api)
-    matches = await tennis.matches_by_date('tennis', date)
-    await api.close()
-    return matches
-
-def tennis_to_df(results):
-    rows = []
-    for m in results["events"]:
-        rows.append({
-            "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
-            "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
-            "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
-            "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
-            "round": m.get("roundInfo", {}).get("name", ''),
-            "status": m.get("status", {}).get("description", ''),
-            "home_name":m.get("homeTeam", {}).get("name", ''),
-            "away_name":m.get("awayTeam", {}).get("name", ''),
-            "home_sets":m.get("homeScore", {}).get("current", ''),
-            "away_sets":m.get("awayScore", {}).get("current", ''),
-            "startTime":m.get("startTimestamp", '')
-            # "league": m["tournament"]["name"],
-            # "home": m["homeTeam"]["name"],
-            # "away": m["awayTeam"]["name"],
-            # "status": m["status"]["description"],
-            # "startTime": m.get("startTimestamp"),
-            # "home_sets": m["homeScore"].get("current"),
-            # "away_sets": m["awayScore"].get("current"),
-            # Add more fields as needed
-        })
-
-    return pd.DataFrame(rows)
-
-results = asyncio.run(fetch_tennis_matches("2026-01-13"))
-# for m in results["events"]:
-#     print(m["tournament"]["uniqueTournament"]["tennisPoints"])
-# end
-# with open('test.json', 'w') as f:
-#     json.dump(results, f, indent=4)
-# end
-results_df = tennis_to_df(results)
-results_df['startTime_utc'] = pd.to_datetime(results_df['startTime'], unit='s', utc=True)
-print(results_df)
-results_df.to_csv('test2.csv')
-end
-
-# def get_tennis_by_date(date):
-#     return asyncio.run(fetch_league_matches(date))
-
-# async def fetch_live_tennis():
-#     api = SofascoreAPI()
-#     live = await api.events_live("tennis")
-#     return live
-#
-# def get_live_tennis():
-#     return asyncio.run(fetch_live_tennis())
-
-def tennis_events_to_df(events):
-    rows = []
-
-    for e in events:
-        try:
-            home = e.home.name
-            away = e.away.name
-
-            tournament = e.tournament.name
-            category = e.tournament.category.name if e.tournament.category else None
-            round_name = e.round_info.name if e.round_info else None
-
-            status = e.status.description
-
-            # Set scores
-            home_sets = e.home_score.current if e.home_score else None
-            away_sets = e.away_score.current if e.away_score else None
-
-            # Per-set scoring
-            period_scores = e.home_score.periods if e.home_score else []
-            set_dict = {}
-            for i, s in enumerate(period_scores, start=1):
-                set_dict[f"set{i}_home"] = s
-            period_scores_away = e.away_score.periods if e.away_score else []
-            for i, s in enumerate(period_scores_away, start=1):
-                set_dict[f"set{i}_away"] = s
-
-            # Current game score (points within current set)
-            home_points = e.home_score.point if e.home_score else None
-            away_points = e.away_score.point if e.away_score else None
-
-            rows.append({
-                "EventID": e.id,
-                "Home": home,
-                "Away": away,
-                "Tournament": tournament,
-                "Category": category,
-                "Round": round_name,
-                "Status": status,
-                "HomeSets": home_sets,
-                "AwaySets": away_sets,
-                "HomePoints": home_points,
-                "AwayPoints": away_points,
-                **set_dict,
-                "StartTime": e.start_timestamp,
-            })
-
-        except Exception as ex:
-            print("Error parsing match:", ex)
-
-    return pd.DataFrame(rows)
-
-
-tennis_matches = fetch_league_matches('2026-01-13')
-print(tennis_matches)
-end
-df_tennis = tennis_events_to_df(tennis_matches)
-df_tennis.to_csv('test.csv')
-end
 
 @st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
