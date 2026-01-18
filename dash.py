@@ -1,25 +1,27 @@
-def install_playwright_browsers():
+import os
+import subprocess
+import streamlit as st
+
+@st.cache_resource
+def setup_playwright():
     try:
-        # Check if broswer is already installed in the expected cache
-        subprocess.run(['playwright', 'install', 'chromium'], check=True)
+        subprocess.run(["python", "-m", "playwright", "install", "chromium"], check=True)
     except Exception as e:
-        print(f"error installing playwright: {e}")
+        st.error(f"Playwright installation failed: {e}")
 
-install_playwright_browsers()
+setup_playwright()
 import asyncio
-
-def get_or_create_eventloop():
-    try:
-        return asyncio.get_event_loop()
-    except RuntimeError as ex:
-        if "There is no current event loop in thread" in str(ex):
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            return asyncio.get_event_loop()
-
-loop = get_or_create_eventloop()
 import nest_asyncio
+
 nest_asyncio.apply()
+def run_async(coro):
+    try:
+        loop = asyncio.get_event_loop()
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+    return loop.run_until_complete(coro)
+
 import requests
 import pandas as pd
 import numpy as np
@@ -160,47 +162,48 @@ def sort_specific_teams(row, col1_name, col2_name):
 
 async def fetch_tennis_matches():   # date_str = "2025-02-20"
     api = SofascoreAPI()
-    tennis = Tennis(api)
-    today = datetime.now(ZoneInfo('US/Mountain'))
-    days = today + timedelta(days=1)
-    dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
-    rows = []
-    for date in dates:
-        print(date)
-        matches = await tennis.matches_by_date('tennis', date)
+    try:
+        tennis = Tennis(api)
+        today = datetime.now(ZoneInfo('US/Mountain'))
+        days = today + timedelta(days=1)
+        dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
+        rows = []
+        for date in dates:
+            print(date)
+            matches = await tennis.matches_by_date('tennis', date)
 
-        for m in matches["events"]:
-            rows.append({
-                "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
-                "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
-                "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
-                "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
-                "round": m.get("roundInfo", {}).get("name", ''),
-                "status": m.get("status", {}).get("description", ''),
-                "home_name": m.get("homeTeam", {}).get("name", ''),
-                "away_name": m.get("awayTeam", {}).get("name", ''),
-                "home_sets": m.get("homeScore", {}).get("current", np.nan),
-                "away_sets": m.get("awayScore", {}).get("current", np.nan),
-                "home_period1": m.get("homeScore", {}).get("period1", np.nan),
-                "home_period2": m.get("homeScore", {}).get("period2", np.nan),
-                "home_period3": m.get("homeScore", {}).get("period3", np.nan),
-                "home_period4": m.get("homeScore", {}).get("period4", np.nan),
-                "home_period5": m.get("homeScore", {}).get("period5", np.nan),
-                "away_period1": m.get("awayScore", {}).get("period1", np.nan),
-                "away_period2": m.get("awayScore", {}).get("period2", np.nan),
-                "away_period3": m.get("awayScore", {}).get("period3", np.nan),
-                "away_period4": m.get("awayScore", {}).get("period4", np.nan),
-                "away_period5": m.get("awayScore", {}).get("period5", np.nan),
-                "startTime": m.get("startTimestamp", '')
-            })
+            for m in matches["events"]:
+                rows.append({
+                    "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
+                    "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
+                    "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
+                    "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
+                    "round": m.get("roundInfo", {}).get("name", ''),
+                    "status": m.get("status", {}).get("description", ''),
+                    "home_name": m.get("homeTeam", {}).get("name", ''),
+                    "away_name": m.get("awayTeam", {}).get("name", ''),
+                    "home_sets": m.get("homeScore", {}).get("current", np.nan),
+                    "away_sets": m.get("awayScore", {}).get("current", np.nan),
+                    "home_period1": m.get("homeScore", {}).get("period1", np.nan),
+                    "home_period2": m.get("homeScore", {}).get("period2", np.nan),
+                    "home_period3": m.get("homeScore", {}).get("period3", np.nan),
+                    "home_period4": m.get("homeScore", {}).get("period4", np.nan),
+                    "home_period5": m.get("homeScore", {}).get("period5", np.nan),
+                    "away_period1": m.get("awayScore", {}).get("period1", np.nan),
+                    "away_period2": m.get("awayScore", {}).get("period2", np.nan),
+                    "away_period3": m.get("awayScore", {}).get("period3", np.nan),
+                    "away_period4": m.get("awayScore", {}).get("period4", np.nan),
+                    "away_period5": m.get("awayScore", {}).get("period5", np.nan),
+                    "startTime": m.get("startTimestamp", '')
+                })
 
-    await api.close()
+    finally:
+        await api.close()
 
     output = pd.DataFrame(rows)
     output['id'] = (output['tournament'] + output['league'] + output['round'] +
                        output['home_name'] + output['away_name'])
     return output
-
 
 @st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
@@ -1091,6 +1094,8 @@ if mode == 'Pre-Event':
         remaining.append(rem_sp)
         used.append(used_sp)
 
+    with st.spinner("Fetching Tennis Matches..."):
+        tennis_df = run_async(fetch_tennis_matches())
     tennis_df = asyncio.run(fetch_tennis_matches())
     tennis_results, tennis_rem, tennis_use = process_tennis_matches(tennis_df, run=mode)
     all_df = pd.concat([all_df, tennis_results])
@@ -1216,7 +1221,7 @@ if mode == 'Live':
         tpre_df_date = tennis_pre.loc[tennis_pre['Date'] == today_mountain]
 
         if len(tpre_df_date) > 0:
-            tennis_df = asyncio.run(fetch_tennis_matches())
+            tennis_df = run_async(fetch_tennis_matches())
             tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started')]
 
             # Determine if we should attempt to pull odds
