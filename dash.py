@@ -1,3 +1,11 @@
+def install_playwright_browsers():
+    try:
+        # Check if broswer is already installed in the expected cache
+        subprocess.run(['playwright', 'install', 'chromium'], check=True)
+    except Exception as e:
+        print(f"error installing playwright: {e}")
+
+install_playwright_browsers()
 import asyncio
 
 def get_or_create_eventloop():
@@ -22,6 +30,7 @@ from matplotlib.colors import LinearSegmentedColormap
 import pytz
 import unicodedata
 import os
+import subprocess
 from sofascore_wrapper.api import SofascoreAPI
 from sofascore_wrapper.tennis import Tennis
 import re
