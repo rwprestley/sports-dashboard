@@ -2,14 +2,14 @@ import os
 import subprocess
 import streamlit as st
 
-@st.cache_resource
-def setup_playwright():
-    try:
-        subprocess.run(["python", "-m", "playwright", "install", "chromium"], check=True)
-    except Exception as e:
-        st.error(f"Playwright installation failed: {e}")
-
-setup_playwright()
+# @st.cache_resource
+# def setup_playwright():
+#     try:
+#         subprocess.run(["python", "-m", "playwright", "install", "chromium"], check=True)
+#     except Exception as e:
+#         st.error(f"Playwright installation failed: {e}")
+#
+# setup_playwright()
 import asyncio
 import nest_asyncio
 
