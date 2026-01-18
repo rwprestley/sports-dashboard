@@ -2,6 +2,8 @@ import os
 import subprocess
 import streamlit as st
 
+os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(os.getcwd(), "pw-browsers")
+
 # @st.cache_resource
 # def setup_playwright():
 #     try:
