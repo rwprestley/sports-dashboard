@@ -140,14 +140,12 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
     today = datetime.now(ZoneInfo('US/Mountain'))
     days = today + timedelta(days=1)
     dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
-    print(dates)
 
     all_events = []
     for date_str in dates:
         url = f"https://api.sofascore.com/api/v1/sport/tennis/scheduled-events/{date_str}"
         try:
             response = requests.get(url, headers=headers, impersonate='chrome', timeout=15)
-            print(response)
             if response.status_code == 200:
                 data = response.json()
                 events = data.get('events', [])
@@ -158,7 +156,6 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
             st.error(f"Error fetching data for {date_str}: {e}")
 
     parsed_data = []
-    print(all_events)
     for m in all_events:
         parsed_data.append({
             "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
@@ -185,7 +182,6 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
             })
 
     output = pd.DataFrame(parsed_data)
-    print(output)
     output['id'] = (output['tournament'] + output['league'] + output['round'] +
                        output['home_name'] + output['away_name'])
     return output

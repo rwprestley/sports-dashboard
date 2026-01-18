@@ -1,31 +1,31 @@
 Team,Team (Odds API),Abbrev,Rank,Bonus
 Oklahoma City Thunder,Oklahoma City Thunder,OKC,1,0
-Denver Nuggets,Denver Nuggets,DEN,2,0.25
-Houston Rockets,Houston Rockets,HOU,3,0
-New York Knicks,New York Knicks,NY,4,0
-Detroit Pistons,Detroit Pistons,DET,5,0
-San Antonio Spurs,San Antonio Spurs,SA,6,0.25
-Boston Celtics,Boston Celtics,BOS,7,-0.5
-Minnesota Timberwolves,Minnesota Timberwolves,MIN,8,0.25
-Miami Heat,Miami Heat,MIA,9,0
-Orlando Magic,Orlando Magic,ORL,10,0
-Golden State Warriors,Golden State Warriors,GS,11,0
-Cleveland Cavaliers,Cleveland Cavaliers,CLE,12,0
-Philadelphia 76ers,Philadelphia 76ers,PHI,13,0
-Toronto Raptors,Toronto Raptors,TOR,14,0
-Los Angeles Lakers,Los Angeles Lakers,LAL,15,-0.5
-Atlanta Hawks,Atlanta Hawks,ATL,16,0
-Phoenix Suns,Phoenix Suns,PHX,17,0
+Detroit Pistons,Detroit Pistons,DET,2,0
+Boston Celtics,Boston Celtics,BOS,3,-0.5
+Houston Rockets,Houston Rockets,HOU,4,0
+Minnesota Timberwolves,Minnesota Timberwolves,MIN,5,0.25
+Denver Nuggets,Denver Nuggets,DEN,6,0.25
+San Antonio Spurs,San Antonio Spurs,SA,7,0.25
+New York Knicks,New York Knicks,NY,8,0
+Golden State Warriors,Golden State Warriors,GS,9,0
+Phoenix Suns,Phoenix Suns,PHX,10,0
+Cleveland Cavaliers,Cleveland Cavaliers,CLE,11,0
+Toronto Raptors,Toronto Raptors,TOR,12,0
+Miami Heat,Miami Heat,MIA,13,0
+Philadelphia 76ers,Philadelphia 76ers,PHI,14,0
+Orlando Magic,Orlando Magic,ORL,15,0
+Charlotte Hornets,Charlotte Hornets,CHA,16,0
+Los Angeles Lakers,Los Angeles Lakers,LAL,17,-0.5
 Memphis Grizzlies,Memphis Grizzlies,MEM,18,0
-Portland Trail Blazers,Portland Trail Blazers,POR,19,0
-Chicago Bulls,Chicago Bulls,CHI,20,0
-Milwaukee Bucks,Milwaukee Bucks,MIL,21,2
+LA Clippers,Los Angeles Clippers,LAC,19,0
+Atlanta Hawks,Atlanta Hawks,ATL,20,0
+Portland Trail Blazers,Portland Trail Blazers,POR,21,0
 Dallas Mavericks,Dallas Mavericks,DAL,22,0
-Charlotte Hornets,Charlotte Hornets,CHA,23,0
-Brooklyn Nets,Brooklyn Nets,BKN,24,0
-LA Clippers,Los Angeles Clippers,LAC,25,0
+Milwaukee Bucks,Milwaukee Bucks,MIL,23,2
+Chicago Bulls,Chicago Bulls,CHI,24,0
+Brooklyn Nets,Brooklyn Nets,BKN,25,0
 New Orleans Pelicans,New Orleans Pelicans,NO,26,0
-Utah Jazz,Utah Jazz,UTAH,27,0
-Indiana Pacers,Indiana Pacers,IND,28,0
+Indiana Pacers,Indiana Pacers,IND,27,0
+Utah Jazz,Utah Jazz,UTAH,28,0
 Sacramento Kings,Sacramento Kings,SAC,29,0
 Washington Wizards,Washington Wizards,WSH,30,0
