@@ -1,6 +1,6 @@
 *.log
 *.gsheet
-test.csv
+test*.csv
 test.py
 odds_api_output*.csv
 ncaa_vb_pbp*.py
