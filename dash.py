@@ -1,3 +1,15 @@
+import asyncio
+
+def get_or_create_eventloop():
+    try:
+        return asyncio.get_event_loop()
+    except RuntimeError as ex:
+        if "There is no current event loop in thread" in str(ex):
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            return asyncio.get_event_loop()
+
+loop = get_or_create_eventloop()
 import requests
 import pandas as pd
 import numpy as np
@@ -7,13 +19,19 @@ from zoneinfo import ZoneInfo
 from matplotlib.colors import LinearSegmentedColormap
 import pytz
 import unicodedata
-import gc
 import os
+from sofascore_wrapper.api import SofascoreAPI
+from sofascore_wrapper.tennis import Tennis
+import re
+
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+
+# Set the event loop policy for Windows compatability
+asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 from pandas import DataFrame
 
@@ -24,7 +42,7 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball']
-lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
+lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
        'nhl', 'mens-college-basketball', 'womens-college-basketball']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
@@ -45,6 +63,7 @@ AUTO_REFRESH_MS_DEFAULT = 10 * 60 * 1000 # 10 minutes for optional auto-refresh 
 
 # Read in data
 mults = pd.read_csv('mults.csv')
+tennis_mults = pd.read_csv('tennis_mults.csv')
 contrib = pd.read_csv('rank_contribution.csv') # Mapping ranks to contributions
 vb_ranks = pd.read_csv('volleyball_rankings.csv') # NCAA VB rankings
 mlb_rank = pd.read_csv('mlb_rank.csv') # MLB rankings
@@ -52,6 +71,8 @@ wnba_rank = pd.read_csv('wnba_rank.csv') # WNBa rankings
 nfl_rank = pd.read_csv('nfl_rank.csv') # NFL rankings
 nhl_rank = pd.read_csv('nhl_rank.csv')
 nba_rank = pd.read_csv('nba_rank.csv')
+atp_rank = pd.read_csv('atp_rankings.csv')
+wta_rank = pd.read_csv('wta_rankings.csv')
 tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
 ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
 
@@ -74,6 +95,47 @@ def flatten(obj, parent_key='', sep='_'):
         items.append((parent_key, obj))
     return dict(items)
 
+def remove_diacritics(text):
+    nfkd_form = unicodedata.normalize('NFKD', text)
+    return "".join([c for c in nfkd_form if not unicodedata.category(c) == 'Mn'])
+
+def normalize_name(name):
+    # lowercase
+    name = name.lower().strip()
+
+    # remove accents ("Świątek" -> "swiatek")
+    name = unicodedata.normalize('NFKD', name)
+    name = ''.join(c for c in name if not unicodedata.combining(c))
+
+    # remove punctuation
+    name = re.sub(r"[^a-z\s]", "", name)
+
+    # remove suffixes
+    name = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", name)
+
+    # collapse multiple spaces
+    name = re.sub(r"\s+", " ", name)
+
+    return name.strip()
+
+def name_key(name):
+    name = normalize_name(name)
+    parts = name.split()
+
+    if len(parts) == 1:
+        return parts[0]
+
+    first = parts[0]
+    last = parts[1]
+
+    return f"{first[0]}_{last}"
+
+def last_name(name):
+    parts = name.split()
+    last = parts[-1]
+
+    return last
+
 
 # A flexible function that accepts the row object AND the names of the columns to sort
 def sort_specific_teams(row, col1_name, col2_name):
@@ -84,6 +146,51 @@ def sort_specific_teams(row, col1_name, col2_name):
     # Join the sorted names with a separator
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
 
+
+async def fetch_tennis_matches():   # date_str = "2025-02-20"
+    api = SofascoreAPI()
+    tennis = Tennis(api)
+    today = datetime.now(ZoneInfo('US/Mountain'))
+    days = today + timedelta(days=1)
+    dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
+    rows = []
+    for date in dates:
+        print(date)
+        matches = await tennis.matches_by_date('tennis', date)
+
+        for m in matches["events"]:
+            rows.append({
+                "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
+                "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
+                "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
+                "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
+                "round": m.get("roundInfo", {}).get("name", ''),
+                "status": m.get("status", {}).get("description", ''),
+                "home_name": m.get("homeTeam", {}).get("name", ''),
+                "away_name": m.get("awayTeam", {}).get("name", ''),
+                "home_sets": m.get("homeScore", {}).get("current", np.nan),
+                "away_sets": m.get("awayScore", {}).get("current", np.nan),
+                "home_period1": m.get("homeScore", {}).get("period1", np.nan),
+                "home_period2": m.get("homeScore", {}).get("period2", np.nan),
+                "home_period3": m.get("homeScore", {}).get("period3", np.nan),
+                "home_period4": m.get("homeScore", {}).get("period4", np.nan),
+                "home_period5": m.get("homeScore", {}).get("period5", np.nan),
+                "away_period1": m.get("awayScore", {}).get("period1", np.nan),
+                "away_period2": m.get("awayScore", {}).get("period2", np.nan),
+                "away_period3": m.get("awayScore", {}).get("period3", np.nan),
+                "away_period4": m.get("awayScore", {}).get("period4", np.nan),
+                "away_period5": m.get("awayScore", {}).get("period5", np.nan),
+                "startTime": m.get("startTimestamp", '')
+            })
+
+    await api.close()
+
+    output = pd.DataFrame(rows)
+    output['id'] = (output['tournament'] + output['league'] + output['round'] +
+                       output['home_name'] + output['away_name'])
+    return output
+
+
 @st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
@@ -93,6 +200,8 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         sport_key = 'americanfootball'
     elif 'Hockey' in sport:
         sport_key = 'icehockey'
+    elif 'tennis' in sport:
+        sport_key = sport
     else:
         sport_key = sport[2:].lower()
 
@@ -104,7 +213,12 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         league_key = 'wncaab'
     else:
         league_key = league
-    key = sport_key + '_' + league_key
+
+    if 'tennis' in sport:
+        key = sport_key
+    else:
+        key = sport_key + '_' + league_key
+    print(key)
 
     def flatten_odds(api_data: list):
         rows = []
@@ -184,6 +298,13 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
                                                                      'away_team',
                                                                      'home_team'), axis=1) +
                             df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        elif 'tennis' in sport:
+            df['away_team'] = df['away_team'].apply(normalize_name)
+            df['home_team'] = df['home_team'].apply(normalize_name)
+            df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                     'away_team',
+                                                                     'home_team'), axis=1) +
+                            df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         else:
             df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
                 lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
@@ -218,7 +339,7 @@ def fetch_espn_events(sport, league, mode):
     # Dates to gather data from
     today = datetime.now(ZoneInfo('US/Mountain'))
     if mode == 'Pre-Event':
-        seven_days = today + timedelta(days=7)
+        seven_days = today + timedelta(days=1)
         dates = pd.date_range(today, seven_days, freq='d').strftime('%Y%m%d')
     else:
         dates = [today.strftime('%Y%m%d')]
@@ -380,6 +501,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['game_per'] = df['period'].map({1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25})
         elif sport[2:] == 'Hockey':
             df['game_per'] = df['period'].map({1: 0.33, 2: 0.67, 3: 1, 4: 1.33, 5: 1.5, 6: 1.75, 7: 1.88, 8: 2})
+        elif league == 'mens-college-basketball':
+            df['game_per'] = df['period'].map({1: 0.5, 2: 1, 3: 1.25, 4: 1.5, 5: 1.75, 6: 2, 7: 2, 8: 2})
         else:
             df['game_per'] = df['period'].map({
                 1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25, 6: 1.5,
@@ -692,6 +815,234 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         use = np.nan
 
     return df, rem, use
+
+def process_tennis_matches(results, run, run_odds=True):
+    # Remove duplicates
+    results = results.drop_duplicates(subset=['id'])
+
+    if len(results) > 0:
+        # Filter output
+        results = results[(results['league'] == 'ATP') | (results['league'] == 'WTA')]
+        results = results[~results['tournament'].str.contains('Doubles')]
+        results = results[results['status'] != 'Canceled']
+        results['home_name'] = results['home_name'].apply(remove_diacritics)
+        results['away_name'] = results['away_name'].apply(remove_diacritics)
+
+        # Format start times
+        results['startTime_utc'] = pd.to_datetime(results['startTime'], unit='s', utc=True)
+        results['startDate_ET'] = results['startTime_utc'].dt.tz_convert('US/Eastern')
+        results['Start Time (MT)'] = results['startTime_utc'].dt.tz_convert('US/Mountain')
+        results['Date'] = results['startDate_ET'].dt.date
+
+        # Merge with ATP / WTA rankings data
+        results['away_name_merge'] = results['away_name'].apply(normalize_name)
+        results['away_name_key'] = results['away_name'].apply(name_key)
+        results['home_name_merge'] = results['home_name'].apply(normalize_name)
+        results['home_name_key'] = results['home_name'].apply(name_key)
+        atp_rank['Player'] = atp_rank['Player'].apply(normalize_name)
+        atp_rank['Player_key'] = atp_rank['Player'].apply(name_key)
+        results_atp = results[results['league'] == 'ATP']
+
+        # First pass - merge on normalized names
+        results_atp = pd.merge(results_atp, atp_rank[['Rank', 'Player']], how='left',
+                               left_on='away_name_merge', right_on='Player')
+        results_atp = pd.merge(results_atp, atp_rank[['Rank', 'Player']], how='left',
+                               left_on='home_name_merge', right_on='Player', suffixes=('_away', '_home'))
+
+        # Pull unmatched entries and perform second pass merge (on name key)
+        matched = results_atp[(~results_atp['Rank_away'].isna()) & (~results_atp['Rank_home'].isna())]
+        unmatched = results_atp[(results_atp['Rank_away'].isna()) | (results_atp['Rank_home'].isna())].copy()
+        unmatched = unmatched.drop(columns=['Rank_away', 'Rank_home', 'Player_away', 'Player_home'])
+        unmatched = pd.merge(unmatched, atp_rank[['Rank', 'Player', 'Player_key']], how='left',
+                                      left_on='away_name_key', right_on='Player_key')
+        unmatched = pd.merge(unmatched, atp_rank[['Rank', 'Player', 'Player_key']], how='left',
+                                      left_on='home_name_key', right_on='Player_key', suffixes=('_away', '_home'))
+
+        results_atp = pd.concat([matched, unmatched])
+
+        # Same for WTA data
+        results_wta = results[results['league'] == 'WTA']
+        wta_rank['Player'] = wta_rank['Player'].apply(normalize_name)
+        wta_rank['Player_key'] = wta_rank['Player'].apply(name_key)
+
+        # First pass - merge on normalized names
+        results_wta = pd.merge(results_wta, wta_rank[['Rank', 'Player']], how='left', left_on='away_name_merge', right_on='Player')
+        results_wta = pd.merge(results_wta, wta_rank[['Rank', 'Player']], how='left', left_on='home_name_merge', right_on='Player',
+                      suffixes=('_away', '_home'))
+
+        # Second pass - pull unmatched entries and merge on name key
+        matched = results_wta[(~results_wta['Rank_away'].isna()) & (~results_wta['Rank_home'].isna())]
+        unmatched = results_wta[(results_wta['Rank_away'].isna()) | (results_wta['Rank_home'].isna())].copy()
+        unmatched = unmatched.drop(columns=['Rank_away', 'Rank_home', 'Player_away', 'Player_home'])
+        unmatched = pd.merge(unmatched, wta_rank[['Rank', 'Player', 'Player_key']], how='left',
+                                      left_on='away_name_key', right_on='Player_key')
+        unmatched = pd.merge(unmatched, wta_rank[['Rank', 'Player', 'Player_key']], how='left',
+                                      left_on='home_name_key', right_on='Player_key', suffixes=('_away', '_home'))
+
+        results_wta = pd.concat([matched, unmatched])
+
+        # Merge ATP and WTA data together
+        results = pd.concat([results_atp, results_wta])
+
+        # Merge with mults data
+        results['league_level_stage'] = results['league'] + results['points'].astype('str') + '_' + results['round']
+        results = pd.merge(results, tennis_mults, how='left', on='league_level_stage')
+
+        # Clean up player / match names
+        results['Away'] = results['away_name']
+        results['Home'] = results['home_name']
+        results['Game'] = results['Away'] + ' vs ' + results['Home']
+
+        # Format score and game clock
+        results['current_set'] = results['home_sets'].astype('Int64') + results['away_sets'].astype('Int64') + 1
+        results.loc[results['status'] != 'Ended', 'Clock'] = 'Set ' + results['current_set'].astype('str')
+        results.loc[results['status'] == 'Ended', 'Clock'] = 'Final'
+
+        def build_set_summary_tennis(row, max_sets=5):
+            sets = []
+            for p in range(1, max_sets + 1):
+                a_col, h_col = f"away_period{p}", f"home_period{p}"
+                if (
+                        a_col in row and h_col in row
+                        and pd.notna(row[a_col]) and pd.notna(row[h_col])
+                ):
+                    sets.append(f"{int(row[a_col])}-{int(row[h_col])}")
+            return " ".join(sets) if sets else ""
+
+
+        results['Score'] = (results['away_name'].apply(last_name) + ' ' + results['away_sets'].astype('Int64').astype(str) + '-'
+                            + results['home_sets'].astype('Int64').astype(str) + ' ' + results['home_name'].apply(last_name))
+        results['set_summary'] = results.apply(build_set_summary_tennis, axis=1)
+        results['Score'] = results['Score'] + ' (' + results['set_summary'] + ')'
+
+        # Map game progress to excitement multipliers
+        results['Progress'] = results['status']
+        results.loc[(results['points'] > 1000) & (results['league'] == 'ATP'), 'game_per'] = (
+            results['current_set'].map({1.0: 0.33, 2.0: 0.5, 3.0: 1.0, 4.0: 1.25, 5.0: 1.5}))
+        results.loc[~((results['points'] > 1000) & (results['league'] == 'ATP')), 'game_per'] = (
+            results['current_set'].map({1.0: 0.5, 2.0: 1, 3.0: 1.5}))
+
+        # Map to broadcasters
+        results.loc[(results['tournament'] == 'Australian Open') |
+                    (results['tournament'] == 'Wimbledon') |
+                    (results['tournament'] == 'US Open'), 'Broadcast'] = 'ESPN/ESPN+'
+        results.loc[results['tournament'] == 'French Open', 'Broadcast'] = 'TNT/TBS/truTV/HBO Max'
+        results.loc[results['points'] < 2000, 'Broadcast'] = 'Tennis Channel/TC2/TC+'
+
+        # Merge with rank contributions data
+        results = pd.merge(results, contrib, how='left', left_on='Rank_away', right_on='Rank')
+        results = pd.merge(results, contrib, how='left', left_on='Rank_home', right_on='Rank',
+                      suffixes=('_away2', '_home2'))
+
+        # Create index for merging odds data
+        results['index2'] = (results.apply(lambda row: sort_specific_teams(row,
+                                                                 'away_name_merge',
+                                                                 'home_name_merge'), axis=1) +
+                        results['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+
+        if run_odds is True:
+            # Pull odds data (from Odds API) and merge
+            results_atp = results[results['league'] == 'ATP']
+            results_wta = results[results['league'] == 'WTA']
+            # ATP odds
+            odds, rem, use = fetch_odds_api(sport='tennis_atp_aus_open_singles', league='')
+            if not odds.empty:
+                results_atp = pd.merge(results_atp, odds, how='left', on='index2')
+                # results['time_diff'] = (results['commence_time_ET'] - results['startDate_ET']).abs()
+                # results = results.sort_values('time_diff').groupby('index2').first().reset_index()
+
+            # WTA odds
+            odds, rem, use = fetch_odds_api(sport='tennis_wta_aus_open_singles', league='')
+            if not odds.empty:
+                results_wta = pd.merge(results_wta, odds, how='left', on='index2')
+
+            results = pd.concat([results_atp, results_wta])
+            results = results.reset_index()
+
+        else:
+            results = results.copy()
+            results['h2h_home_avg'] = np.nan
+            results['h2h_away_avg'] = np.nan
+            results['h2h_diff'] = np.nan
+            rem = np.nan
+            use = np.nan
+
+        if run == 'Pre-Event':
+            if 'h2h_away_avg' in results.columns:
+                results = results.rename(columns={'h2h_away_avg': 'away_odds_pre'})
+                results['home_odds_pre'] = 1 - results['away_odds_pre']
+            else:
+                results['away_odds_pre'] = np.nan
+                results['home_odds_pre'] = np.nan
+
+        else:  # Live
+            if 'h2h_away_avg' in results.columns:
+                results = results.rename(columns={'h2h_away_avg': 'away_odds_live'})
+                results['home_odds_live'] = 1 - results['away_odds_live']
+
+        # Static contributions to rank - calculate pre-event
+        results['Contribution_home2'] = results['Contribution_home2'] / 100.0
+        results['Contribution_away2'] = results['Contribution_away2'] / 100.0
+        results['rank_contrib_total'] = results['Contribution_home2'] + results['Contribution_away2']
+        results['rank_contrib_diff'] = 1 - abs(results['Contribution_home2'] - results['Contribution_away2'])
+
+        # Establish player bonuses
+        bonus_map = {'carlos alcaraz': 1.5, 'coco gauff': 1.5, 'novak djokovic': 1.25, 'naomi osaka': 1.25,
+                     'frances tiafoe': 0.75, 'alexandra eala': 1, 'ben shelton': 1, 'jasmine paolini': 0.75,
+                     'joao fonseca': 0.75, 'taylor fritz': 0.5, 'jessica pegula': 0.5, 'danielle collins': 0.5,
+                     'madison keys': 0.5, 'taylor townsend': 0.5, 'learner tien': 0.5, 'karolina muchova': 0.25,
+                     'elina svitolina': 0.25, 'victoria azarenka': -0.25, 'aryna sabalenka': -0.25, 'jannik sinner': -0.25,
+                     'andrey rublev': -0.8}
+        results['bonus_home'] = results['home_name_merge'].map(bonus_map)
+        results['bonus_away'] = results['away_name_merge'].map(bonus_map)
+        results['bonus_home'] = results['bonus_home'].fillna(0)
+        results['bonus_away'] = results['bonus_away'].fillna(0)
+        results['bonus'] = results['bonus_home'] + results['bonus_away']
+
+        if run == 'Pre-Event':
+            # Dynamic contributions to excitement rank - calculated pre-event
+            results['per_diff_pre'] = abs(results['home_odds_pre'] - results['away_odds_pre'])
+            results['Total'] = ((results['Mult'] * results['rank_contrib_total'] * results['rank_contrib_diff'] +
+                                 results['bonus']) *
+                           (1 - results['per_diff_pre']))
+
+        if run == 'Live':
+            # Calculate total game score component of excitement index
+            results['score_mult'] = 0
+            if 'away_odds_live' in results.columns:
+                # Dynamic contributions to excitement rank - needed for live calculation
+                results['per_diff_live'] = abs(results['home_odds_live'] - results['away_odds_live'])
+                results.loc[results['home_odds_pre'] > 0.5, 'upset'] = results['away_odds_live']
+                results.loc[results['home_odds_pre'] <= 0.5, 'upset'] = results['home_odds_live']
+                results['Live'] = (results['Mult'] *
+                              (results['rank_contrib_total'] * results['rank_contrib_diff'] +
+                               results['game_per'] * (1 - results['rank_contrib_total'] * results['rank_contrib_diff']) +
+                               results['bonus'] +
+                               results['score_mult']
+                               ) *
+                              (1 - results['per_diff_live']) * (1 + (results['upset'] - 0.5)))
+            else:
+                results['Live'] = 0
+
+        # Sort and simplify output for display
+        results['Sport'] = '🎾 Tennis'
+        results['League'] = results['league']
+        if run == 'Pre-Event':
+            # Output - for use in live data plotting
+            results.to_csv('tennis_pre.csv')
+            show_cols = ['Sport', 'League', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+        else:
+            show_cols = ['Sport', 'League', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+
+        results = results[show_cols]
+
+    else:
+        results = pd.DataFrame()
+        rem = np.nan
+        use = np.nan
+
+    return results, rem, use
+
 #======================================================================================================================#
 #  🏐 NCAA VOLLEYBALL DATA PARSING
 #======================================================================================================================#
@@ -728,6 +1079,12 @@ if mode == 'Pre-Event':
         all_df = pd.concat([all_df, sp_df])
         remaining.append(rem_sp)
         used.append(used_sp)
+
+    tennis_df = asyncio.run(fetch_tennis_matches())
+    tennis_results, tennis_rem, tennis_use = process_tennis_matches(tennis_df, run=mode)
+    all_df = pd.concat([all_df, tennis_results])
+    remaining.append(tennis_rem)
+    used.append(tennis_use)
 
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
@@ -836,11 +1193,57 @@ if mode == 'Live':
                     remaining.append(np.nan)
                     used.append(np.nan)
 
+    if 'tennis_pre.csv' in os.listdir():
+        tennis_pre = pd.read_csv('tennis_pre.csv')
+        if 'id_x' in tennis_pre.columns:
+            tennis_pre = tennis_pre.rename(columns={'id_x': 'id'})
+        tennis_pre['id'] = tennis_pre['id'].astype(str)
+
+        mountain = pytz.timezone('US/Mountain')
+        tennis_pre['Date'] = pd.to_datetime(tennis_pre['startTime_utc'], utc=True).dt.tz_convert(mountain).dt.date
+        today_mountain = datetime.now(mountain).date()
+        tpre_df_date = tennis_pre.loc[tennis_pre['Date'] == today_mountain]
+
+        if len(tpre_df_date) > 0:
+            tennis_df = asyncio.run(fetch_tennis_matches())
+            tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started')]
+
+            # Determine if we should attempt to pull odds
+            # 1. Must have a live game today (len(sp_df_live) > 0)
+            # 2. Must not be Volleyball
+            merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
+            should_run_tennis_odds = len(tennis_live) > 0
+
+            if should_run_tennis_odds:
+                live_sports.append('🎾 Tennis')
+                live_lgs.append('🎾 Tennis')
+
+            tennis_live = pd.merge(tennis_live, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
+
+            # Call processing function, setting run_odds based on whether the sport has live games
+            # Only call Odds API if 'should_run_odds' is True
+            live_tennis_df, rem_tennis, used_tennis = process_tennis_matches(
+                tennis_live,
+                run=mode,
+                run_odds=should_run_tennis_odds  # <--- Crucial to limit API calls during auto-refresh
+            )
+
+            all_df = pd.concat([all_df, live_tennis_df])
+
+            # Only record usage if odds were actually requested
+            if should_run_tennis_odds:
+                remaining.append(rem_tennis)
+                used.append(used_tennis)
+            else:
+                remaining.append(np.nan)
+                used.append(np.nan)
+
     # ---------------------------
     # Refresh Live Odds Control
     # ---------------------------
     # Determine the set of sports that are live and use odds (i.e., not Volleyball)
     live_sports_odds = [s for s, lg in zip(sports, lgs) if (s != '🏐 Volleyball') and (lg in live_lgs)]
+
 
     with col3:
         # --- Logic to find accessible live leagues ---

@@ -7,3 +7,4 @@ selenium
 webdriver_manager
 bs4
 matplotlib
+sofascore_wrapper
