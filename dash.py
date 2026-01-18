@@ -183,6 +183,7 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
             continue
 
     output = pd.DataFrame(parsed_data)
+    print(output)
     output['id'] = (output['tournament'] + output['league'] + output['round'] +
                        output['home_name'] + output['away_name'])
     return output
