@@ -30,8 +30,8 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 
-# Set the event loop policy for Windows compatability
-asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+# # Set the event loop policy for Windows compatability
+# asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 from pandas import DataFrame
 
