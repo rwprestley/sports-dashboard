@@ -1,8 +1,7 @@
 import os
-import subprocess
 import streamlit as st
 
-os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(os.getcwd(), "pw-browsers")
+os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(os.getcwd(), "/home/appuser/playwright-browsers")
 
 # @st.cache_resource
 # def setup_playwright():
@@ -12,6 +11,7 @@ os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(os.getcwd(), "pw-browsers"
 #         st.error(f"Playwright installation failed: {e}")
 #
 # setup_playwright()
+import subprocess
 import asyncio
 import nest_asyncio
 
