@@ -1,4 +1,4 @@
-import requests
+from curl_cffi import requests
 import pandas as pd
 import numpy as np
 import streamlit as st
@@ -146,12 +146,14 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
     for date_str in dates:
         url = f"https://api.sofascore.com/api/v1/sport/tennis/scheduled-events/{date_str}"
         try:
-            response = requests.get(url, headers=headers, timeout=10)
+            response = requests.get(url, headers=headers, impersonate='chrome', timeout=15)
             print(response)
             if response.status_code == 200:
                 data = response.json()
                 events = data.get('events', [])
                 all_events.extend(events)
+            else:
+                st.error(f"Error {response.status_code}: Access denied")
         except Exception as e:
             st.error(f"Error fetching data for {date_str}: {e}")
 
