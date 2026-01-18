@@ -24,9 +24,9 @@ pd.set_option('future.no_silent_downcasting', True)
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
 sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
-          '🏒 Hockey', '🏀 Basketball', '🏀 Basketball']
+          '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis']
 lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
-       'nhl', 'mens-college-basketball', 'womens-college-basketball']
+       'nhl', 'mens-college-basketball', 'womens-college-basketball', 'atp', 'wta']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops']
@@ -1210,8 +1210,8 @@ if mode == 'Live':
             should_run_tennis_odds = len(tennis_live) > 0
 
             if should_run_tennis_odds:
-                live_sports.append('🎾 Tennis')
-                live_lgs.append('🎾 Tennis')
+                live_sports.append(['🎾 Tennis', '🎾 Tennis'])
+                live_lgs.append(['atp', 'wta'])
 
             tennis_live = pd.merge(tennis_df, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
 
