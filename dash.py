@@ -10,6 +10,8 @@ def get_or_create_eventloop():
             return asyncio.get_event_loop()
 
 loop = get_or_create_eventloop()
+import nest_asyncio
+nest_asyncio.apply()
 import requests
 import pandas as pd
 import numpy as np
@@ -30,8 +32,8 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 
-# # Set the event loop policy for Windows compatability
-# asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+# Set the event loop policy for Windows compatability
+asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 from pandas import DataFrame
 
