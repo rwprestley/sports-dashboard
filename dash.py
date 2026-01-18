@@ -1,4 +1,3 @@
-import streamlit as st
 import requests
 import pandas as pd
 import numpy as np
@@ -9,9 +8,6 @@ from matplotlib.colors import LinearSegmentedColormap
 import pytz
 import unicodedata
 import os
-import subprocess
-from sofascore_wrapper.api import SofascoreAPI
-from sofascore_wrapper.tennis import Tennis
 import re
 
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
@@ -29,7 +25,7 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball']
-lgs = ['womens-college-volleyball', 'nfl', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
+lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
        'nhl', 'mens-college-basketball', 'womens-college-basketball']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
@@ -1218,7 +1214,7 @@ if mode == 'Live':
                 live_sports.append('🎾 Tennis')
                 live_lgs.append('🎾 Tennis')
 
-            tennis_live = pd.merge(tennis_live, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
+            tennis_live = pd.merge(tennis_df, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
 
             # Call processing function, setting run_odds based on whether the sport has live games
             # Only call Odds API if 'should_run_odds' is True
@@ -1319,10 +1315,12 @@ if mode == 'Live':
                                             min_value=0.0, max_value=20.0, value=0.0, step=0.5)
 
     # Filter live games and those that have finished
-    all_df_live = all_df.loc[~all_df['Progress'].str.contains('final', case=False, na=False)]
+    all_df_live = all_df.loc[~((all_df['Progress'].str.contains('final', case=False, na=False)) |
+                               (all_df['Progress'].str.contains('ended', case=False, na=False)))]
     all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
     all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
-    all_df_final = all_df.loc[all_df['Progress'].str.contains('final', case=False, na=False)]
+    all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
+                              (all_df['Progress'].str.contains('ended', case=False, na=False))]
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
@@ -1371,14 +1369,8 @@ if mode == 'Live':
             st.markdown(f'### {lg}')
 
             lg_df = lg_df.sort_values('Live', ascending=False)
-            styled = lg_df.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
-
-            st.dataframe(styled, width='stretch',
-                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-                                                                                       format='h:mm a',
-                                                                                       timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.2f'),
-                                    'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+            lg_df = lg_df[['Game', 'Score']]
+            st.dataframe(lg_df)
     else:
         st.write('No recently concluded games at this time')
 
