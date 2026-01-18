@@ -154,33 +154,31 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
             st.error(f"Error fetching data for {date_str}: {e}")
 
     parsed_data = []
+    print(all_events)
     for m in all_events:
-        try:
-            parsed_data.append({
-                "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
-                "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
-                "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
-                "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
-                "round": m.get("roundInfo", {}).get("name", ''),
-                "status": m.get("status", {}).get("description", ''),
-                "home_name": m.get("homeTeam", {}).get("name", ''),
-                "away_name": m.get("awayTeam", {}).get("name", ''),
-                "home_sets": m.get("homeScore", {}).get("current", np.nan),
-                "away_sets": m.get("awayScore", {}).get("current", np.nan),
-                "home_period1": m.get("homeScore", {}).get("period1", np.nan),
-                "home_period2": m.get("homeScore", {}).get("period2", np.nan),
-                "home_period3": m.get("homeScore", {}).get("period3", np.nan),
-                "home_period4": m.get("homeScore", {}).get("period4", np.nan),
-                "home_period5": m.get("homeScore", {}).get("period5", np.nan),
-                "away_period1": m.get("awayScore", {}).get("period1", np.nan),
-                "away_period2": m.get("awayScore", {}).get("period2", np.nan),
-                "away_period3": m.get("awayScore", {}).get("period3", np.nan),
-                "away_period4": m.get("awayScore", {}).get("period4", np.nan),
-                "away_period5": m.get("awayScore", {}).get("period5", np.nan),
-                "startTime": m.get("startTimestamp", '')
+        parsed_data.append({
+            "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
+            "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
+            "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
+            "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
+            "round": m.get("roundInfo", {}).get("name", ''),
+            "status": m.get("status", {}).get("description", ''),
+            "home_name": m.get("homeTeam", {}).get("name", ''),
+            "away_name": m.get("awayTeam", {}).get("name", ''),
+            "home_sets": m.get("homeScore", {}).get("current", np.nan),
+            "away_sets": m.get("awayScore", {}).get("current", np.nan),
+            "home_period1": m.get("homeScore", {}).get("period1", np.nan),
+            "home_period2": m.get("homeScore", {}).get("period2", np.nan),
+            "home_period3": m.get("homeScore", {}).get("period3", np.nan),
+            "home_period4": m.get("homeScore", {}).get("period4", np.nan),
+            "home_period5": m.get("homeScore", {}).get("period5", np.nan),
+            "away_period1": m.get("awayScore", {}).get("period1", np.nan),
+            "away_period2": m.get("awayScore", {}).get("period2", np.nan),
+            "away_period3": m.get("awayScore", {}).get("period3", np.nan),
+            "away_period4": m.get("awayScore", {}).get("period4", np.nan),
+            "away_period5": m.get("awayScore", {}).get("period5", np.nan),
+            "startTime": m.get("startTimestamp", '')
             })
-        except:
-            continue
 
     output = pd.DataFrame(parsed_data)
     print(output)
