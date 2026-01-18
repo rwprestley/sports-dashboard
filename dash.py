@@ -1,29 +1,4 @@
-import os
 import streamlit as st
-
-os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(os.getcwd(), "/home/appuser/playwright-browsers")
-
-# @st.cache_resource
-# def setup_playwright():
-#     try:
-#         subprocess.run(["python", "-m", "playwright", "install", "chromium"], check=True)
-#     except Exception as e:
-#         st.error(f"Playwright installation failed: {e}")
-#
-# setup_playwright()
-import subprocess
-import asyncio
-import nest_asyncio
-
-nest_asyncio.apply()
-def run_async(coro):
-    try:
-        loop = asyncio.get_event_loop()
-    except RuntimeError:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-    return loop.run_until_complete(coro)
-
 import requests
 import pandas as pd
 import numpy as np
@@ -44,9 +19,6 @@ os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-
-# # Set the event loop policy for Windows compatability
-# asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 from pandas import DataFrame
 
@@ -151,7 +123,6 @@ def last_name(name):
 
     return last
 
-
 # A flexible function that accepts the row object AND the names of the columns to sort
 def sort_specific_teams(row, col1_name, col2_name):
     team_a = str(row[col1_name] if pd.notna(row[col1_name]) else "")
@@ -162,47 +133,60 @@ def sort_specific_teams(row, col1_name, col2_name):
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
 
 
-async def fetch_tennis_matches():   # date_str = "2025-02-20"
-    api = SofascoreAPI()
-    try:
-        tennis = Tennis(api)
-        today = datetime.now(ZoneInfo('US/Mountain'))
-        days = today + timedelta(days=1)
-        dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
-        rows = []
-        for date in dates:
-            print(date)
-            matches = await tennis.matches_by_date('tennis', date)
+def fetch_tennis_matches():   # date_str = "2025-02-20"
+    # 1. Setup Headers to look like a real browser
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://www.sofascore.com/",
+        "Origin": "https://www.sofascore.com"
+    }
 
-            for m in matches["events"]:
-                rows.append({
-                    "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
-                    "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
-                    "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
-                    "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
-                    "round": m.get("roundInfo", {}).get("name", ''),
-                    "status": m.get("status", {}).get("description", ''),
-                    "home_name": m.get("homeTeam", {}).get("name", ''),
-                    "away_name": m.get("awayTeam", {}).get("name", ''),
-                    "home_sets": m.get("homeScore", {}).get("current", np.nan),
-                    "away_sets": m.get("awayScore", {}).get("current", np.nan),
-                    "home_period1": m.get("homeScore", {}).get("period1", np.nan),
-                    "home_period2": m.get("homeScore", {}).get("period2", np.nan),
-                    "home_period3": m.get("homeScore", {}).get("period3", np.nan),
-                    "home_period4": m.get("homeScore", {}).get("period4", np.nan),
-                    "home_period5": m.get("homeScore", {}).get("period5", np.nan),
-                    "away_period1": m.get("awayScore", {}).get("period1", np.nan),
-                    "away_period2": m.get("awayScore", {}).get("period2", np.nan),
-                    "away_period3": m.get("awayScore", {}).get("period3", np.nan),
-                    "away_period4": m.get("awayScore", {}).get("period4", np.nan),
-                    "away_period5": m.get("awayScore", {}).get("period5", np.nan),
-                    "startTime": m.get("startTimestamp", '')
-                })
+    today = datetime.now(ZoneInfo('US/Mountain'))
+    days = today + timedelta(days=1)
+    dates = pd.date_range(today, days, freq='d').strftime('%Y-%m-%d')
 
-    finally:
-        await api.close()
+    all_events = []
+    for date_str in dates:
+        url = f"https://api.sofascore.com/api/v1/sport/tennis/scheduled-events/{date_str}"
+        try:
+            response = requests.get(url, headers=headers, timeout=10)
+            if response.status_code == 200:
+                data = response.json()
+                events = data.get('events', [])
+                all_events.extend(events)
+        except Exception as e:
+            st.error(f"Error fetching data for {date_str}: {e}")
 
-    output = pd.DataFrame(rows)
+    parsed_data = []
+    for m in all_events:
+        try:
+            parsed_data.append({
+                "tournament": m.get("tournament", {}).get("uniqueTournament", {}).get("name", ''),
+                "league": m.get("tournament", {}).get("uniqueTournament", {}).get("category", {}).get("name", ''),
+                "surface": m.get("tournament", {}).get("uniqueTournament", {}).get("groundType", ''),
+                "points": m.get("tournament", {}).get("uniqueTournament", {}).get("tennisPoints", ''),
+                "round": m.get("roundInfo", {}).get("name", ''),
+                "status": m.get("status", {}).get("description", ''),
+                "home_name": m.get("homeTeam", {}).get("name", ''),
+                "away_name": m.get("awayTeam", {}).get("name", ''),
+                "home_sets": m.get("homeScore", {}).get("current", np.nan),
+                "away_sets": m.get("awayScore", {}).get("current", np.nan),
+                "home_period1": m.get("homeScore", {}).get("period1", np.nan),
+                "home_period2": m.get("homeScore", {}).get("period2", np.nan),
+                "home_period3": m.get("homeScore", {}).get("period3", np.nan),
+                "home_period4": m.get("homeScore", {}).get("period4", np.nan),
+                "home_period5": m.get("homeScore", {}).get("period5", np.nan),
+                "away_period1": m.get("awayScore", {}).get("period1", np.nan),
+                "away_period2": m.get("awayScore", {}).get("period2", np.nan),
+                "away_period3": m.get("awayScore", {}).get("period3", np.nan),
+                "away_period4": m.get("awayScore", {}).get("period4", np.nan),
+                "away_period5": m.get("awayScore", {}).get("period5", np.nan),
+                "startTime": m.get("startTimestamp", '')
+            })
+        except:
+            continue
+
+    output = pd.DataFrame(parsed_data)
     output['id'] = (output['tournament'] + output['league'] + output['round'] +
                        output['home_name'] + output['away_name'])
     return output
@@ -1096,9 +1080,7 @@ if mode == 'Pre-Event':
         remaining.append(rem_sp)
         used.append(used_sp)
 
-    with st.spinner("Fetching Tennis Matches..."):
-        tennis_df = run_async(fetch_tennis_matches())
-    tennis_df = asyncio.run(fetch_tennis_matches())
+    tennis_df = fetch_tennis_matches()
     tennis_results, tennis_rem, tennis_use = process_tennis_matches(tennis_df, run=mode)
     all_df = pd.concat([all_df, tennis_results])
     remaining.append(tennis_rem)
@@ -1223,7 +1205,7 @@ if mode == 'Live':
         tpre_df_date = tennis_pre.loc[tennis_pre['Date'] == today_mountain]
 
         if len(tpre_df_date) > 0:
-            tennis_df = run_async(fetch_tennis_matches())
+            tennis_df = fetch_tennis_matches()
             tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started')]
 
             # Determine if we should attempt to pull odds

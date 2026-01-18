@@ -1,6 +1,3 @@
-playwright==1.57.0
-asyncio==4.0.0
-nest_asyncio==1.6.0
 requests
 pandas==2.2.2
 numpy==1.26.4
@@ -10,4 +7,3 @@ selenium
 webdriver_manager
 bs4
 matplotlib
-sofascore_wrapper
