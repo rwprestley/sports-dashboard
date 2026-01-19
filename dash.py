@@ -148,6 +148,8 @@ def detect_new_final_games(current_df, snapshot_file, status_colname):
         return pd.DataFrame()
 
     # Merge previous + current
+    current_df['id'] = current_df['id'].astype('str')
+    prev_df['id'] = prev_df['id'].astype('str')
     merged = current_df.merge(prev_df, on='id', how='left', suffixes=('', '_prev'))
 
     # Find games that just became final
