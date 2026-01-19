@@ -533,8 +533,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         df.loc[df['away_team_rank'].notnull(), 'away_abbrev'] = \
             (df['away_team_abbrev'].astype(str) + ' [' + df['away_team_rank'].astype('Int64').astype(str) + ']')
+        df.loc[df['away_team_rank'].isnull(), 'away_abbrev'] = df['away_team_abbrev']
         df.loc[df['home_team_rank'].notnull(), 'home_abbrev'] = \
             (df['home_team_abbrev'].astype(str) + ' [' + df['home_team_rank'].astype('Int64').astype(str) + ']')
+        df.loc[df['home_team_rank'].isnull(), 'home_abbrev'] = df['home_team_abbrev']
         df['Score'] = (df['away_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                        df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_abbrev'])
 
@@ -927,8 +929,10 @@ def process_tennis_matches(results, run, run_odds=True):
         # Clean up player / match names
         results.loc[results['Rank_away'].notnull(), 'Away'] = \
             (results['away_name'].astype(str) + ' [' + results['Rank_away'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_away'].isnull(), 'Away'] = results['away_name'].astype(str)
         results.loc[results['Rank_home'].notnull(), 'Home'] = \
             (results['home_name'].astype(str) + ' [' + results['Rank_home'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_home'].isnull(), 'Home'] = results['home_name'].astype(str)
         results['Game'] = results['Away'] + ' vs ' + results['Home']
 
         # Format score and game clock
@@ -950,8 +954,10 @@ def process_tennis_matches(results, run, run_odds=True):
 
         results.loc[results['Rank_away'].notnull(), 'away_lastname'] = \
             (results['away_name'].apply(last_name) + ' [' + results['Rank_away'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_away'].isnull(), 'away_lastname'] = results['away_name'].apply(last_name)
         results.loc[results['Rank_home'].notnull(), 'home_lastname'] = \
             (results['home_name'].apply(last_name) + ' [' + results['Rank_home'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_home'].isnull(), 'home_lastname'] = results['home_name'].apply(last_name)
         results['Score'] = (results['away_lastname'] + ' ' + results['away_sets'].astype('Int64').astype(str) + '-'
                             + results['home_sets'].astype('Int64').astype(str) + ' ' + results['home_lastname'])
         results['set_summary'] = results.apply(build_set_summary_tennis, axis=1)
