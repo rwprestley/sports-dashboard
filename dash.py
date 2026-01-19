@@ -23,10 +23,10 @@ pd.set_option('future.no_silent_downcasting', True)
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
-sports = ['🏐 Volleyball', '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
-          '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis']
+sports = ['🏐 Volleyball' , '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
+           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis']
 lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
-       'nhl', 'mens-college-basketball', 'womens-college-basketball', 'atp', 'wta']
+        'nhl', 'mens-college-basketball', 'womens-college-basketball', 'atp', 'wta']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops']
@@ -42,6 +42,11 @@ DATE_FORMAT = 'iso'  # iso | unix
 DATA_CACHE_TTL_SECONDS = 30 * 60 # 30 minutes cache for schedule/odds
 LIVE_CACHE_TTL_SECONDS = 60 # 1 minute for live ESPN events
 AUTO_REFRESH_MS_DEFAULT = 10 * 60 * 1000 # 10 minutes for optional auto-refresh in Live mode
+
+ESPN_SNAPSHOT_FILE = 'espn_last_snapshot.csv'
+ESPN_FINALIZED_FILE = 'espn_finalized_times.csv'
+TENNIS_SNAPSHOT_FILE = 'tennis_last_snapshot.csv'
+TENNIS_FINALIZED_FILE = 'tennis_finalized_times.csv'
 #======================================================================================================================#
 
 # Read in data
@@ -127,6 +132,54 @@ def sort_specific_teams(row, col1_name, col2_name):
     sorted_teams_list = sorted([team_a, team_b])
     # Join the sorted names with a separator
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
+
+def detect_new_final_games(current_df, snapshot_file, status_colname):
+    # Load old snapshots, if they exist
+    if os.path.exists(snapshot_file):
+        prev_df = pd.read_csv(snapshot_file)
+    else:
+        prev_df = pd.DataFrame(columns=['id', status_colname])
+
+    # Save the new snapshots for next time
+    current_df[['id', status_colname]].to_csv(snapshot_file, index=False)
+
+    # If no previous snapshot, nothing to compare
+    if prev_df.empty:
+        return pd.DataFrame()
+
+    # Merge previous + current
+    merged = current_df.merge(prev_df, on='id', how='left', suffixes=('', '_prev'))
+
+    # Find games that just became final
+    mask = (merged[status_colname + '_prev'].notna() &
+            ~merged[status_colname + '_prev'].str.contains('final', case=False, na=False) &
+            ((merged[status_colname].str.contains('final', case=False, na=False)) |
+              (merged[status_colname].str.contains('retired', case=False, na=False))))
+
+    newly_final = merged.loc[mask, ['id']].copy()
+    newly_final['finalized_at'] = datetime.now()
+
+    return newly_final
+
+def update_finalized_log(newly_final, finalized_file):
+    if newly_final.empty:
+        return
+
+    if os.path.exists(finalized_file):
+        log_df = pd.read_csv(finalized_file)
+        log_df = pd.concat([log_df, newly_final], ignore_index=True)
+    else:
+        log_df = newly_final
+
+    log_df.to_csv(finalized_file, index=False)
+
+def merge_finalized_times(all_df, finalized_file):
+    if not os.path.exists(finalized_file):
+        all_df['finalized_at'] = pd.NaT
+        return all_df
+
+    log_df = pd.read_csv(finalized_file)
+    return all_df.merge(log_df, on='id', how='left')
 
 
 def fetch_tennis_matches():   # date_str = "2025-02-20"
@@ -475,8 +528,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Away Score'] = df['away_team_score'].replace({'': np.nan})
         df['Home Score'] = df['home_team_score'].replace({'': np.nan})
         df['Total Score'] = df['Away Score'].astype('Int64') + df['Home Score'].astype('Int64')
-        df['Score'] = (df['away_team_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
-                       df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_team_abbrev'])
+
+        df.loc[df['away_team_rank'].notnull(), 'away_abbrev'] = \
+            (df['away_team_abbrev'].astype(str) + ' [' + df['away_team_rank'].astype('Int64').astype(str) + ']')
+        df.loc[df['home_team_rank'].notnull(), 'home_abbrev'] = \
+            (df['home_team_abbrev'].astype(str) + ' [' + df['home_team_rank'].astype('Int64').astype(str) + ']')
+        df['Score'] = (df['away_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
+                       df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_abbrev'])
 
         if (league == 'womens-college-volleyball') | (league == 'mlb'):
             df['Clock'] = ''
@@ -772,35 +830,16 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
 
         df['League'] = df['league']
+        df['Stage'] = np.nan
 
         # Sort and simplify output for display
         if run == 'Pre-Event':
             # Output - for use in live data plotting
             df.to_csv(league + '_pre.csv')
-            show_cols = ['Sport', 'League', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+            show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
-            # --- Track new finals across refreshes ---
-            if "prev_final_ids" not in st.session_state:
-                st.session_state["prev_final_ids"] = set()
-
-            if league == 'womens-college-volleyball':
-                col = 'id'
-            elif 'id_x' in df.columns:
-                col = 'id_x'
-            else:
-                col = 'id'
-
-            # Identify current finals
-            current_final_ids = set(df.loc[df['status_description'] == 'Final', col])
-
-            # Determine which games just went final
-            newly_final_ids = current_final_ids - st.session_state['prev_final_ids']
-
-            # Create dataframes for live and newly final games and concatenate
-            df_live = df.loc[(df['status_description'] != 'Scheduled') & (df['status_description'] != 'Final')]
-            df_final = df.loc[df[col].isin(newly_final_ids)]
-            df = pd.concat([df_live, df_final])
-            show_cols = ['Sport', 'League', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+            show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
+                         'finalized_at']
 
         df = df[show_cols]
 
@@ -884,8 +923,10 @@ def process_tennis_matches(results, run, run_odds=True):
         results = pd.merge(results, tennis_mults, how='left', on='league_level_stage')
 
         # Clean up player / match names
-        results['Away'] = results['away_name']
-        results['Home'] = results['home_name']
+        results.loc[results['Rank_away'].notnull(), 'Away'] = \
+            (results['away_name'].astype(str) + ' [' + results['Rank_away'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_home'].notnull(), 'Home'] = \
+            (results['home_name'].astype(str) + ' [' + results['Rank_home'].astype('Int64').astype(str) + ']')
         results['Game'] = results['Away'] + ' vs ' + results['Home']
 
         # Format score and game clock
@@ -905,8 +946,12 @@ def process_tennis_matches(results, run, run_odds=True):
             return " ".join(sets) if sets else ""
 
 
-        results['Score'] = (results['away_name'].apply(last_name) + ' ' + results['away_sets'].astype('Int64').astype(str) + '-'
-                            + results['home_sets'].astype('Int64').astype(str) + ' ' + results['home_name'].apply(last_name))
+        results.loc[results['Rank_away'].notnull(), 'away_lastname'] = \
+            (results['away_name'].apply(last_name) + ' [' + results['Rank_away'].astype('Int64').astype(str) + ']')
+        results.loc[results['Rank_home'].notnull(), 'home_lastname'] = \
+            (results['home_name'].apply(last_name) + ' [' + results['Rank_home'].astype('Int64').astype(str) + ']')
+        results['Score'] = (results['away_lastname'] + ' ' + results['away_sets'].astype('Int64').astype(str) + '-'
+                            + results['home_sets'].astype('Int64').astype(str) + ' ' + results['home_lastname'])
         results['set_summary'] = results.apply(build_set_summary_tennis, axis=1)
         results['Score'] = results['Score'] + ' (' + results['set_summary'] + ')'
 
@@ -1022,12 +1067,14 @@ def process_tennis_matches(results, run, run_odds=True):
         # Sort and simplify output for display
         results['Sport'] = '🎾 Tennis'
         results['League'] = results['league']
+        results['Stage'] = results['tournament'] + ' : ' + results['round']
         if run == 'Pre-Event':
             # Output - for use in live data plotting
             results.to_csv('tennis_pre.csv')
-            show_cols = ['Sport', 'League', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
+            show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
-            show_cols = ['Sport', 'League', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live']
+            show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
+                         'finalized_at']
 
         results = results[show_cols]
 
@@ -1142,6 +1189,9 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+                newly_final_espn = detect_new_final_games(sp_df, ESPN_SNAPSHOT_FILE, 'status_shortDetail')
+                update_finalized_log(newly_final_espn, ESPN_FINALIZED_FILE)
+                sp_df = merge_finalized_times(sp_df, ESPN_FINALIZED_FILE)
 
                 if 'status_shortDetail' in sp_df.columns:
                     sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
@@ -1201,7 +1251,12 @@ if mode == 'Live':
 
         if len(tpre_df_date) > 0:
             tennis_df = fetch_tennis_matches()
-            tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started')]
+            newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
+            update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
+            tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
+
+            tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started') &
+                                    (tennis_df['status'] != 'Retired')]
 
             # Determine if we should attempt to pull odds
             # 1. Must have a live game today (len(sp_df_live) > 0)
@@ -1320,6 +1375,7 @@ if mode == 'Live':
     all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
                               (all_df['Progress'].str.contains('ended', case=False, na=False))]
+    all_df_final.to_csv('test.csv')
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
