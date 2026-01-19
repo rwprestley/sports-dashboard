@@ -1426,7 +1426,7 @@ if mode == 'Live':
             st.markdown(f'### {lg}')
 
             lg_df = lg_df.sort_values('Live', ascending=False)
-            lg_df = lg_df[['Game', 'Score']]
+            lg_df = lg_df[['Game', 'Score', 'finalized_at']]
             st.dataframe(lg_df)
     else:
         st.write('No recently concluded games at this time')
