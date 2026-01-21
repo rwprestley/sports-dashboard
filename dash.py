@@ -1378,12 +1378,13 @@ if mode == 'Live':
 
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~((all_df['Progress'].str.contains('final', case=False, na=False)) |
-                               (all_df['Progress'].str.contains('ended', case=False, na=False)))]
+                               (all_df['Progress'].str.contains('ended', case=False, na=False)) |
+                               (all_df['Progress'].str.contains('retired', case=False, na=False)))]
     all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
     all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
                               (all_df['Progress'].str.contains('ended', case=False, na=False)) |
-                              (all_df['Progress'].str.contains('Retired'))]
+                              (all_df['Progress'].str.contains('retired', case=False, na=False))]
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
