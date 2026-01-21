@@ -843,7 +843,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'finalized_at']
+                         'Start Time (MT)']
 
         df = df[show_cols]
 
@@ -1082,7 +1082,7 @@ def process_tennis_matches(results, run, run_odds=True):
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'finalized_at']
+                         'Start Time (MT)']
 
         results = results[show_cols]
 
@@ -1382,8 +1382,8 @@ if mode == 'Live':
     all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
     all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
-                              (all_df['Progress'].str.contains('ended', case=False, na=False))]
-    all_df_final.to_csv('test.csv')
+                              (all_df['Progress'].str.contains('ended', case=False, na=False)) |
+                              (all_df['Progress'].str.contains('Retired'))]
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
@@ -1431,7 +1431,7 @@ if mode == 'Live':
 
             st.markdown(f'### {lg}')
 
-            lg_df = lg_df.sort_values('Live', ascending=False)
+            lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
             lg_df = lg_df[['Game', 'Score', 'finalized_at']]
             st.dataframe(lg_df)
     else:
