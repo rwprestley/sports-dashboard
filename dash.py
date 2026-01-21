@@ -1082,7 +1082,7 @@ def process_tennis_matches(results, run, run_odds=True):
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)']
+                         'Start Time (MT)', 'finalized_at']
 
         results = results[show_cols]
 
@@ -1407,6 +1407,8 @@ if mode == 'Live':
 
         # Sort by live ranking
         all_df_live = all_df_live.sort_values('Live', ascending=False)
+        show_cols = all_df_live.columns.tolist()[:-2]
+        all_df_live = all_df_live[show_cols]
 
         styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
         st.dataframe(styled, width='stretch',
