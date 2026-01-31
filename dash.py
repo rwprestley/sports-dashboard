@@ -845,8 +845,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else:
             df['Home Win Pre %'] = df['home_odds_pre']
             df['Home Win %'] = df['home_odds_live']
+            df['rank_contribs'] = df['rank_contrib_total'] * df['rank_contrib_diff']
+            df['rank_game_adjust'] = df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff'])
+
+
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset']
+                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset', 'mult',
+                         'rank_contribs', 'rank_game_adjust', 'game_per', 'bonus']
 
         df = df[show_cols]
 
