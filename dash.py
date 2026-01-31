@@ -1438,7 +1438,7 @@ if mode == 'Live':
             st.markdown(f'### {lg}')
 
             lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
-            lg_df = lg_df[['Game', 'Score', 'finalized_at', 'Start Time (MT)']]
+            lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
             st.dataframe(lg_df, width='stretch',
                          column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                            format='h:mm a',
