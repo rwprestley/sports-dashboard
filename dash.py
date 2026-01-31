@@ -1259,6 +1259,8 @@ if mode == 'Live':
 
         if len(tpre_df_date) > 0:
             tennis_df = fetch_tennis_matches()
+            print(tennis_df)
+            end
             newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
             update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
             tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
