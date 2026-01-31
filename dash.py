@@ -1410,10 +1410,9 @@ if mode == 'Live':
 
         # Sort by live ranking
         all_df_live = all_df_live.sort_values('Live', ascending=False)
-        print(all_df_live)
-        show_cols = all_df_live.columns.tolist()[:-2]
-        print(show_cols)
-        all_df_live = all_df_live[show_cols]
+        # show_cols = all_df_live.columns.tolist()[:-2]
+        # print(show_cols)
+        # all_df_live = all_df_live[show_cols]
 
         styled = all_df_live.reset_index(drop=True).style.background_gradient(subset=['Live'], cmap=gra_gre)
         st.dataframe(styled, width='stretch',
