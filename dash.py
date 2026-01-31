@@ -850,7 +850,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
 
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset', 'mult',
+                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset', 'mult', 'rank_contrib_total',
+                         'rank_contrib_diff',
                          'rank_contribs', 'rank_game_adjust', 'game_per', 'bonus']
 
         df = df[show_cols]
