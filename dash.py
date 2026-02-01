@@ -241,7 +241,7 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
                        output['home_name'] + output['away_name'])
     return output
 
-# @st.cache_data
+@st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
         st.warning('Odds API key not found in .streamlit/secrets.toml')
@@ -383,7 +383,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         r_used = np.nan
         return odds_json, r_remain, r_used
 
-# @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
+@st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
     print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
     # Dates to gather data from
@@ -846,13 +846,23 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['Home Win Pre %'] = df['home_odds_pre']
             df['Home Win %'] = df['home_odds_live']
             df['rank_contribs'] = df['rank_contrib_total'] * df['rank_contrib_diff']
-            df['rank_game_adjust'] = df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff'])
+            df['rank_game_adjust'] = df['game_per'] * (1 - (df['rank_contrib_total'] * df['rank_contrib_diff']))
 
+            df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                         (1 - df['per_diff_pre']))
+            df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                         (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
+            df['Live'] = ((1 - df['game_per']) *  df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
+                          #  df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
+                          #  df['bonus'] +
+                          #  df['score_mult']
+                          #  ) *
+                          # (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
 
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
                          'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset', 'mult', 'rank_contrib_total',
                          'rank_contrib_diff',
-                         'rank_contribs', 'rank_game_adjust', 'game_per', 'bonus']
+                         'rank_contribs', 'rank_game_adjust', 'game_per', 'pre', 'lve', 'bonus']
 
         df = df[show_cols]
 
