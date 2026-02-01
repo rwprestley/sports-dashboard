@@ -1095,7 +1095,7 @@ def process_tennis_matches(results, run, run_odds=True):
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)', 'finalized_at']
+                         'Start Time (MT)']
 
         results = results[show_cols]
 
@@ -1210,9 +1210,9 @@ if mode == 'Live':
 
             if len(pre_df_date) > 0:
                 sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
-                newly_final_espn = detect_new_final_games(sp_df, ESPN_SNAPSHOT_FILE, 'status_shortDetail')
-                update_finalized_log(newly_final_espn, ESPN_FINALIZED_FILE)
-                sp_df = merge_finalized_times(sp_df, ESPN_FINALIZED_FILE)
+                # newly_final_espn = detect_new_final_games(sp_df, ESPN_SNAPSHOT_FILE, 'status_shortDetail')
+                # update_finalized_log(newly_final_espn, ESPN_FINALIZED_FILE)
+                # sp_df = merge_finalized_times(sp_df, ESPN_FINALIZED_FILE)
 
                 if 'status_shortDetail' in sp_df.columns:
                     sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
@@ -1261,7 +1261,7 @@ if mode == 'Live':
 
     if 'tennis_pre.csv' in os.listdir():
         tennis_pre = pd.read_csv('tennis_pre.csv')
-        if 'id' in tennis_pre.columns:
+        if ('id' in tennis_pre.columns) & ('id_y' in tennis_pre.columns):
             tennis_pre = tennis_pre.drop('id', axis=1)
         if 'id_x' in tennis_pre.columns:
             tennis_pre = tennis_pre.rename(columns={'id_x': 'id'})
@@ -1274,9 +1274,9 @@ if mode == 'Live':
 
         if len(tpre_df_date) > 0:
             tennis_df = fetch_tennis_matches()
-            newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
-            update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
-            tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
+            # newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
+            # update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
+            # tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
 
             tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started') &
                                     (tennis_df['status'] != 'Retired')]
