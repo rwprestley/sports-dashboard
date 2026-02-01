@@ -799,13 +799,21 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
                     df.loc[df['home_odds_pre'] > 0.5, 'upset'] = df['away_odds_live']
                     df.loc[df['home_odds_pre'] <= 0.5, 'upset'] = df['home_odds_live']
-                    df['Live'] = (df['mult'] *
-                                  (df['rank_contrib_total'] * df['rank_contrib_diff'] +
-                                   df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
-                                   df['bonus'] +
-                                   df['score_mult']
-                                   ) *
-                                  (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
+                    df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
+
+                    df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                                 (1 - df['per_diff_pre']))
+                    df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                                 (1 - df['per_diff_live']) * (1 + df['upset']))
+                    df['Live'] = ((1 - df['game_per']) * df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
+
+                    # df['Live'] = (df['mult'] *
+                    #               (df['rank_contrib_total'] * df['rank_contrib_diff'] +
+                    #                df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
+                    #                df['bonus'] +
+                    #                df['score_mult']
+                    #                ) *
+                    #               (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
                 else:
                     df['Live'] = 0
 
@@ -845,25 +853,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else:
             df['Home Win Pre %'] = df['home_odds_pre']
             df['Home Win %'] = df['home_odds_live']
-            df['rank_contribs'] = df['rank_contrib_total'] * df['rank_contrib_diff']
-            df['rank_game_adjust'] = df['game_per'] * (1 - (df['rank_contrib_total'] * df['rank_contrib_diff']))
-            df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
-
-            df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
-                         (1 - df['per_diff_pre']))
-            df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
-                         (1 - df['per_diff_live']) * (1 + df['upset']))
-            df['Live'] = ((1 - df['game_per']) *  df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
-                          #  df['game_per'] * (1 - df['rank_contrib_total'] * df['rank_contrib_diff']) +
-                          #  df['bonus'] +
-                          #  df['score_mult']
-                          #  ) *
-                          # (1 - df['per_diff_live']) * (1 + (df['upset'] - 0.5)))
 
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'upset', 'mult', 'rank_contrib_total',
-                         'rank_contrib_diff',
-                         'rank_contribs', 'rank_game_adjust', 'game_per', 'pre', 'lve', 'bonus']
+                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'game_per', 'upset', 'pre', 'lve']
 
         df = df[show_cols]
 
