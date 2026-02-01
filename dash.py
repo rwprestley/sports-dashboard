@@ -874,6 +874,7 @@ def process_tennis_matches(results, run, run_odds=True):
         # Filter output
         results = results[(results['league'] == 'ATP') | (results['league'] == 'WTA')]
         results = results[~results['tournament'].str.contains('Doubles')]
+        results = results[~results['round'].str.contains('Qualif')]
         results = results[results['status'] != 'Canceled']
         results['home_name'] = results['home_name'].apply(remove_diacritics)
         results['away_name'] = results['away_name'].apply(remove_diacritics)
@@ -1395,7 +1396,7 @@ if mode == 'Live':
                                (all_df['Progress'].str.contains('ended', case=False, na=False)) |
                                (all_df['Progress'].str.contains('retired', case=False, na=False)))]
     all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
-    all_df_live = all_df_live[all_df_live['Live'] >= excitement_cutoff]
+    all_df_live = all_df_live[(all_df_live['Live'] >= excitement_cutoff) | (all_df_live['Live'].isna())]
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
                               (all_df['Progress'].str.contains('ended', case=False, na=False)) |
                               (all_df['Progress'].str.contains('retired', case=False, na=False))]
