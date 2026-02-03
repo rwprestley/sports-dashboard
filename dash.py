@@ -817,16 +817,20 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 else:
                     df['Live'] = 0
 
-        if league == 'womens-college-volleyball':
-            tv_league = 'CVB'
-        elif league == 'college-football':
-            tv_league = 'CFB'
-        elif league == 'mens-college-basketball':
-            tv_league = 'MCBB'
-        elif league == 'womens-college-basketball':
-            tv_league = 'WCBB'
+        if len(df) > 0:
+            if league == 'womens-college-volleyball':
+                tv_league = 'CVB'
+            elif league == 'college-football':
+                tv_league = 'CFB'
+            elif league == 'mens-college-basketball':
+                tv_league = 'MCBB'
+            elif league == 'womens-college-basketball':
+                tv_league = 'WCBB'
+            else:
+                tv_league = df['league'][0]
+
         else:
-            tv_league = df['league'][0]
+            tv_league = ''
 
         df['Broadcast'] = None
         # Merge with TV data to pull in broadcast data
