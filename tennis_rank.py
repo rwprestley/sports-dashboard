@@ -66,10 +66,10 @@ def scrape_tennis_rank(url):
     return data_df
 
 
-# atp_rank = scrape_tennis_rank("https://live-tennis.eu/en/official-atp-ranking")
-# atp_rank.to_csv('atp_rankings.csv')
-# print(atp_rank)
-# end
+atp_rank = scrape_tennis_rank("https://live-tennis.eu/en/official-atp-ranking")
+atp_rank.to_csv('atp_rankings.csv')
+print(atp_rank)
+end
 wta_rank = scrape_tennis_rank("https://live-tennis.eu/en/official-wta-ranking")
 wta_rank.to_csv('wta_rankings.csv')
 print(wta_rank)
