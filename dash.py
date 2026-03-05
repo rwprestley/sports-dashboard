@@ -451,6 +451,9 @@ def fetch_espn_events(sport, league, mode):
 
             df = pd.DataFrame(rows)
 
+            if league1 == 'mlb':
+                df = df[df['stage'] != 'EXH']
+
         except Exception as e:
             st.write(f'Failed to fetch ESPN events: {e}')
             df = pd.DataFrame()
