@@ -1013,14 +1013,14 @@ def process_tennis_matches(results, run, run_odds=True):
             results_atp = results[results['league'] == 'ATP']
             results_wta = results[results['league'] == 'WTA']
             # ATP odds
-            odds, rem, use = fetch_odds_api(sport='tennis_atp_indian_wells', league='')
+            odds, rem, use = fetch_odds_api(sport='tennis_atp_miami_open', league='')
             if not odds.empty:
                 results_atp = pd.merge(results_atp, odds, how='left', on='index2')
                 # results['time_diff'] = (results['commence_time_ET'] - results['startDate_ET']).abs()
                 # results = results.sort_values('time_diff').groupby('index2').first().reset_index()
 
             # WTA odds
-            odds, rem, use = fetch_odds_api(sport='tennis_wta_indian_wells', league='')
+            odds, rem, use = fetch_odds_api(sport='tennis_wta_miami_open', league='')
             if not odds.empty:
                 results_wta = pd.merge(results_wta, odds, how='left', on='index2')
 
@@ -1224,7 +1224,8 @@ if mode == 'Live':
                 if 'status_shortDetail' in sp_df.columns:
                     sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
                                            (~sp_df['status_description'].str.contains('scheduled', case=False,
-                                                                                      na=False))]
+                                                                                      na=False)) &
+                                           (~sp_df['status_description'].str.contains('EDT', case=False, na=False))]
                 else:
                     print(f'Missing status_shortDetail for {sport}, skipping filter')
                     sp_df_live = sp_df
