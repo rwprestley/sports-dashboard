@@ -426,7 +426,8 @@ def fetch_espn_events(sport, league, mode):
                     'status_description': comp.get('status', {}).get('type', {}).get('description'),
                     'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail', ""),
                     'period': comp.get('status', {}).get('period'),
-                    'displayClock': comp.get('status', {}).get('displayClock')
+                    'displayClock': comp.get('status', {}).get('displayClock'),
+                    'headline': comp.get('notes', [{}])[0].get('headline').rsplit('- ', 1)[-1] if comp.get('notes') else None
                     }
 
                 for competitor in comp.get('competitors', []):
@@ -451,7 +452,7 @@ def fetch_espn_events(sport, league, mode):
 
             df = pd.DataFrame(rows)
 
-            if league1 == 'mlb':
+            if league1 == 'MLB':
                 df = df[df['stage'] != 'EXH']
 
         except Exception as e:
@@ -569,7 +570,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 7: 1.75, 8: 2, 9: 2, 10: 2, 11: 2.25, 12: 2.25, 13: 2.5, 14: 2.5})
 
         # Merge with multipliers data
-        df['league_stage'] = df['league'] + '_' + df['stage']
+        df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
+        df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
+        df['Stage'] = df['headline']
         df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
         # Create indices to merge broadcast and odds data
@@ -849,7 +852,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df.loc[(df['Broadcast'].isnull()) & ~(df['espn_broadcast'].isnull()), 'Broadcast'] = df['espn_broadcast']
 
         df['League'] = df['league']
-        df['Stage'] = np.nan
+        # df['Stage'] = np.nan
 
 
         # Sort and simplify output for display
@@ -862,7 +865,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['Home Win %'] = df['home_odds_live']
 
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
-                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'game_per', 'upset', 'pre', 'lve']
+                         'Start Time (MT)', 'Home Win %', 'Home Win Pre %', 'game_per', 'upset', 'pre', 'lve', 'mult']
 
         df = df[show_cols]
 
@@ -1402,8 +1405,10 @@ if mode == 'Live':
     # Filter live games and those that have finished
     all_df_live = all_df.loc[~((all_df['Progress'].str.contains('final', case=False, na=False)) |
                                (all_df['Progress'].str.contains('ended', case=False, na=False)) |
-                               (all_df['Progress'].str.contains('retired', case=False, na=False) |
-                                (all_df['Progress'].str.contains('EST'))))]
+                               (all_df['Progress'].str.contains('retired', case=False, na=False)) |
+                                (all_df['Progress'].str.contains('EST', case=False, na=False)) |
+                                (all_df['Progress'].str.contains('EDT', case=False, na=False)) |
+                                (all_df['Progress'].str.contains('Not started', case=False, na=False)))]
     all_df_live = all_df_live[all_df_live['League'].isin(selected_leagues)]
     all_df_live = all_df_live[(all_df_live['Live'] >= excitement_cutoff) | (all_df_live['Live'].isna())]
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
