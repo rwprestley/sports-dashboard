@@ -696,7 +696,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['bonus'] = df['like_dislike_vb_home'] + df['like_dislike_vb_away']
 
             if run == 'Pre-Event':
-                df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
+                df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6 / 1.5
 
             # Filter - only include matchups involving at least one Top 25 team or PSU
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25) |
@@ -790,7 +790,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if run == 'Pre-Event':
                 # Dynamic contributions to excitement rank - calculated pre-event
                 df['per_diff_pre'] = abs(df['home_odds_pre'] - df['away_odds_pre'])
-                df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) *
+                df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 *
                                (1 - df['per_diff_pre']))
 
             if run == 'Live':
@@ -1074,7 +1074,7 @@ def process_tennis_matches(results, run, run_odds=True):
             # Dynamic contributions to excitement rank - calculated pre-event
             results['per_diff_pre'] = abs(results['home_odds_pre'] - results['away_odds_pre'])
             results['Total'] = ((results['Mult'] * results['rank_contrib_total'] * results['rank_contrib_diff'] +
-                                 results['bonus']) *
+                                 results['bonus']) / 1.5 *
                            (1 - results['per_diff_pre']))
 
         if run == 'Live':
@@ -1183,7 +1183,7 @@ if mode == 'Pre-Event':
                         (~all_df['Broadcast'].isna()) &
                         (all_df['Broadcast'] != '')]
 
-    styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
+    styled = all_df.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=10)
     st.dataframe(styled, width='stretch',
                  column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                    format='h:mm a',
