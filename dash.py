@@ -20,18 +20,6 @@ from pandas import DataFrame
 
 pd.set_option('future.no_silent_downcasting', True)
 
-# -------------------------
-# Persistent Daily Cache for Pre-Event Data
-# -------------------------
-
-CACHE_DIR = "daily_cache"
-os.makedirs(CACHE_DIR, exist_ok=True)
-
-def get_cache_path(league):
-    # Each league gets its own daily cache file
-    today_str = datetime.now(pytz.timezone("US/Mountain")).strftime("%Y-%m-%d")
-    return os.path.join(CACHE_DIR, f"{league}_pre_{today_str}.csv")
-
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
@@ -79,26 +67,6 @@ ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
 #======================================================================================================================#
 #  FUNCTIONS
 #======================================================================================================================#
-def safe_load_cache(file_path):
-    """
-    Attempts to load a CSV. If it's missing, empty, or corrupted,
-    it deletes the file and returns None.
-    """
-    if os.path.exists(file_path):
-        if os.path.getsize(file_path) > 0:
-            try:
-                df = pd.read_csv(file_path)
-                if not df.empty:
-                    return df
-            except Exception:
-                pass
-        # If we reach here, the file is invalid, empty, or size 0
-        try:
-            os.remove(file_path)
-        except OSError:
-            pass
-    return None
-
 # --- Helper function to recursively flatten a dict ---
 def flatten(obj, parent_key='', sep='_'):
     """Recursively flattens dicts and lists of unknown depth."""
@@ -890,7 +858,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # Sort and simplify output for display
         if run == 'Pre-Event':
             # Output - for use in live data plotting
-            # df.to_csv(league + '_pre.csv')
+            df.to_csv(league + '_pre.csv')
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             df['Home Win Pre %'] = df['home_odds_pre']
@@ -1133,7 +1101,7 @@ def process_tennis_matches(results, run, run_odds=True):
         results['Stage'] = results['tournament'] + ' : ' + results['round']
         if run == 'Pre-Event':
             # Output - for use in live data plotting
-            # results.to_csv('tennis_pre.csv')
+            results.to_csv('tennis_pre.csv')
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Date', 'Start Time (MT)', 'Broadcast', 'Total']
         else:
             show_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Live',
@@ -1173,55 +1141,23 @@ with col3:
 # mode = 'Live'
 # mode = 'Pre-Event'
 if mode == 'Pre-Event':
-    # Add a specific button to clear the daily cache if you NEED to update it
-    force_refresh_pre = st.button("Force Refresh Pre-Event")
-
     # Pull and process today's events from ESPN API and Odds API
     all_df = pd.DataFrame()
     remaining = []
     used = []
     for i, sport in enumerate(sports):
         print(sport)
-        cache_path = get_cache_path(lgs[i])
-        baseline_path = f'{lgs[i]}_pre.csv'
-
-        # Attempt safe load
-        sp_df = None if force_refresh_pre else safe_load_cache(cache_path)
-
-        if sp_df is not None:
-            if not os.path.exists(baseline_path):
-                sp_df.to_csv(baseline_path, index=False)
-        else:
-            # Only fetch if file is missing or user forced a refresh
-            raw_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
-            sp_df, rem_sp, used_sp = process_espn_events(raw_df, sport=sport, league=lgs[i], run=mode)
-            remaining.append(rem_sp)
-            used.append(used_sp)
-
-            if not sp_df.empty:
-                # Save to both the dated cache and the active baseline file
-                sp_df.to_csv(cache_path, index=False)
-                sp_df.to_csv(baseline_path, index=False)
-            else:
-                st.warning(f'No games found for {lgs[i]} today')
-
+        sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+        sp_df, rem_sp, used_sp = process_espn_events(sp_df, sport=sport, league=lgs[i], run=mode)
         all_df = pd.concat([all_df, sp_df])
+        remaining.append(rem_sp)
+        used.append(used_sp)
 
-    tennis_cache = get_cache_path('tennis')
-    tennis_baseline = 'tennis_pre.csv'
-    tennis_results = None if force_refresh_pre else safe_load_cache(tennis_cache)
-
-    if tennis_results is None:
-        tennis_df = fetch_tennis_matches()
-        tennis_results, tennis_rem, tennis_use = process_tennis_matches(tennis_df, run=mode)
-        remaining.append(tennis_rem)
-        used.append(tennis_use)
-        if not tennis_results.empty:
-            # Save the daily baseline
-            tennis_results.to_csv(tennis_cache, index=False)
-            tennis_results.to_csv(tennis_baseline, index=False)
-
+    tennis_df = fetch_tennis_matches()
+    tennis_results, tennis_rem, tennis_use = process_tennis_matches(tennis_df, run=mode)
     all_df = pd.concat([all_df, tennis_results])
+    remaining.append(tennis_rem)
+    used.append(tennis_use)
 
     # Sort by pre-event ranking
     all_df = all_df.sort_values('Total', ascending=False)
@@ -1271,144 +1207,120 @@ if mode == 'Live':
     live_lgs = []
 
     for i, sport in enumerate(sports):
-        print(sport)
-        baseline_path = lgs[i] + '_pre.csv'
-        pre_df = safe_load_cache(baseline_path)
-
-        if pre_df is not None:
-            # Verify the file is actually from today
-            file_time = datetime.fromtimestamp(os.path.getmtime(baseline_path)).date()
-            today = datetime.now().date()
-
-            if file_time == today:
-                pre_df = pd.read_csv(baseline_path)
-                if 'id_x' in pre_df.columns:
-                    pre_df = pre_df.rename(columns={'id_x': 'id'})
-                pre_df['id'] = pre_df['id'].astype(str)
-
-                mountain = pytz.timezone('US/Mountain')
-                pre_df['Date'] = pd.to_datetime(pre_df['startDate_UTC'], utc=True).dt.tz_convert(mountain).dt.date
-                today_mountain = datetime.now(mountain).date()
-                pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
-
-                if len(pre_df_date) > 0:
-                    sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
-                    # newly_final_espn = detect_new_final_games(sp_df, ESPN_SNAPSHOT_FILE, 'status_shortDetail')
-                    # update_finalized_log(newly_final_espn, ESPN_FINALIZED_FILE)
-                    # sp_df = merge_finalized_times(sp_df, ESPN_FINALIZED_FILE)
-
-                    if 'status_shortDetail' in sp_df.columns:
-                        sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
-                                               (~sp_df['status_description'].str.contains('scheduled', case=False,
-                                                                                          na=False)) &
-                                               (~sp_df['status_description'].str.contains('EDT', case=False, na=False))]
-                    else:
-                        print(f'Missing status_shortDetail for {sport}, skipping filter')
-                        sp_df_live = sp_df
-
-                    # Determine if we should attempt to pull odds
-                    # 1. Must have a live game today (len(sp_df_live) > 0)
-                    # 2. Must not be Volleyball
-                    should_run_odds = len(sp_df_live) > 0 and lgs[i] != 'womens-college-volleyball'
-
-                    if should_run_odds:
-                        live_sports.append(sport)
-                        live_lgs.append(lgs[i])
-
-                    # Setup base data for merge
-                    if lgs[i] == 'womens-college-volleyball':
-                        merge_cols = ['id', 'Total']
-                    else:
-                        merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
-
-                    live_df = pd.merge(sp_df, pre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
-
-                    # Call processing function, setting run_odds based on whether the sport has live games
-                    # Only call Odds API if 'should_run_odds' is True
-                    live_sp_df, rem_sp, used_sp = process_espn_events(
-                        live_df,
-                        sport=sport,
-                        league=lgs[i],
-                        run=mode,
-                        run_odds=should_run_odds  # <--- Crucial to limit API calls during auto-refresh
-                    )
-
-                    all_df = pd.concat([all_df, live_sp_df])
-
-                    # Only record usage if odds were actually requested
-                    if should_run_odds:
-                        remaining.append(rem_sp)
-                        used.append(used_sp)
-                    else:
-                        remaining.append(np.nan)
-                        used.append(np.nan)
-
-            else:
-                st.warning(f'Baseline for {lgs[i]} is outdated. Run pre-event tab to update.')
-        else:
-            st.error(f'Missing baseline for {lgs[i]}. Run pre-event tab to create.')
-
-
-    tennis_pre = 'tennis_pre.csv'
-    if os.path.exists(tennis_pre) and os.path.getsize(tennis_pre) > 0:
-        # Verify the file is actually from today
-        file_time = datetime.fromtimestamp(os.path.getmtime(tennis_pre)).date()
-        today = datetime.now().date()
-
-        if file_time == today:
-            pre_df = pd.read_csv(tennis_pre)
-            if ('id' in tennis_pre.columns) & ('id_y' in tennis_pre.columns):
-                tennis_pre = tennis_pre.drop('id', axis=1)
-            if 'id_x' in tennis_pre.columns:
-                tennis_pre = tennis_pre.rename(columns={'id_x': 'id'})
-            tennis_pre['id'] = tennis_pre['id'].astype(str)
+        if lgs[i] + '_pre.csv' in os.listdir():
+            pre_df = pd.read_csv(lgs[i] + '_pre.csv')
+            if 'id_x' in pre_df.columns:
+                pre_df = pre_df.rename(columns={'id_x': 'id'})
+            pre_df['id'] = pre_df['id'].astype(str)
 
             mountain = pytz.timezone('US/Mountain')
-            tennis_pre['Date'] = pd.to_datetime(tennis_pre['startTime_utc'], utc=True).dt.tz_convert(mountain).dt.date
+            pre_df['Date'] = pd.to_datetime(pre_df['startDate_UTC'], utc=True).dt.tz_convert(mountain).dt.date
             today_mountain = datetime.now(mountain).date()
-            tpre_df_date = tennis_pre.loc[tennis_pre['Date'] == today_mountain]
+            pre_df_date = pre_df.loc[pre_df['Date'] == today_mountain]
 
-            if len(tpre_df_date) > 0:
-                tennis_df = fetch_tennis_matches()
-                # newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
-                # update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
-                # tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
+            if len(pre_df_date) > 0:
+                sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode=mode)
+                # newly_final_espn = detect_new_final_games(sp_df, ESPN_SNAPSHOT_FILE, 'status_shortDetail')
+                # update_finalized_log(newly_final_espn, ESPN_FINALIZED_FILE)
+                # sp_df = merge_finalized_times(sp_df, ESPN_FINALIZED_FILE)
 
-                tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started') &
-                                        (tennis_df['status'] != 'Retired')]
+                if 'status_shortDetail' in sp_df.columns:
+                    sp_df_live = sp_df.loc[(~sp_df['status_description'].str.contains('final', case=False, na=False)) &
+                                           (~sp_df['status_description'].str.contains('scheduled', case=False,
+                                                                                      na=False)) &
+                                           (~sp_df['status_description'].str.contains('EDT', case=False, na=False))]
+                else:
+                    print(f'Missing status_shortDetail for {sport}, skipping filter')
+                    sp_df_live = sp_df
 
                 # Determine if we should attempt to pull odds
                 # 1. Must have a live game today (len(sp_df_live) > 0)
                 # 2. Must not be Volleyball
-                merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
-                should_run_tennis_odds = len(tennis_live) > 0
+                should_run_odds = len(sp_df_live) > 0 and lgs[i] != 'womens-college-volleyball'
 
-                if should_run_tennis_odds:
-                    live_sports.append(['🎾 Tennis', '🎾 Tennis'])
-                    live_lgs.append(['atp', 'wta'])
+                if should_run_odds:
+                    live_sports.append(sport)
+                    live_lgs.append(lgs[i])
 
-                tennis_live = pd.merge(tennis_df, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
+                # Setup base data for merge
+                if lgs[i] == 'womens-college-volleyball':
+                    merge_cols = ['id', 'Total']
+                else:
+                    merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
+
+                live_df = pd.merge(sp_df, pre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
 
                 # Call processing function, setting run_odds based on whether the sport has live games
                 # Only call Odds API if 'should_run_odds' is True
-                live_tennis_df, rem_tennis, used_tennis = process_tennis_matches(
-                    tennis_live,
+                live_sp_df, rem_sp, used_sp = process_espn_events(
+                    live_df,
+                    sport=sport,
+                    league=lgs[i],
                     run=mode,
-                    run_odds=should_run_tennis_odds  # <--- Crucial to limit API calls during auto-refresh
+                    run_odds=should_run_odds  # <--- Crucial to limit API calls during auto-refresh
                 )
 
-                all_df = pd.concat([all_df, live_tennis_df])
+                all_df = pd.concat([all_df, live_sp_df])
 
                 # Only record usage if odds were actually requested
-                if should_run_tennis_odds:
-                    remaining.append(rem_tennis)
-                    used.append(used_tennis)
+                if should_run_odds:
+                    remaining.append(rem_sp)
+                    used.append(used_sp)
                 else:
                     remaining.append(np.nan)
                     used.append(np.nan)
 
-        else:
-            st.warning(f'Baseline for tennis is outdated. Run pre-event to update.')
+    if 'tennis_pre.csv' in os.listdir():
+        tennis_pre = pd.read_csv('tennis_pre.csv')
+        if ('id' in tennis_pre.columns) & ('id_y' in tennis_pre.columns):
+            tennis_pre = tennis_pre.drop('id', axis=1)
+        if 'id_x' in tennis_pre.columns:
+            tennis_pre = tennis_pre.rename(columns={'id_x': 'id'})
+        tennis_pre['id'] = tennis_pre['id'].astype(str)
+
+        mountain = pytz.timezone('US/Mountain')
+        tennis_pre['Date'] = pd.to_datetime(tennis_pre['startTime_utc'], utc=True).dt.tz_convert(mountain).dt.date
+        today_mountain = datetime.now(mountain).date()
+        tpre_df_date = tennis_pre.loc[tennis_pre['Date'] == today_mountain]
+
+        if len(tpre_df_date) > 0:
+            tennis_df = fetch_tennis_matches()
+            # newly_final_tennis = detect_new_final_games(tennis_df, TENNIS_SNAPSHOT_FILE, 'status')
+            # update_finalized_log(newly_final_tennis, TENNIS_FINALIZED_FILE)
+            # tennis_df = merge_finalized_times(tennis_df, TENNIS_FINALIZED_FILE)
+
+            tennis_live = tennis_df[(tennis_df['status'] != 'Ended') & (tennis_df['status'] != 'Not started') &
+                                    (tennis_df['status'] != 'Retired')]
+
+            # Determine if we should attempt to pull odds
+            # 1. Must have a live game today (len(sp_df_live) > 0)
+            # 2. Must not be Volleyball
+            merge_cols = ['id', 'home_odds_pre', 'away_odds_pre', 'Total']
+            should_run_tennis_odds = len(tennis_live) > 0
+
+            if should_run_tennis_odds:
+                live_sports.append(['🎾 Tennis', '🎾 Tennis'])
+                live_lgs.append(['atp', 'wta'])
+
+            tennis_live = pd.merge(tennis_df, tpre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
+
+            # Call processing function, setting run_odds based on whether the sport has live games
+            # Only call Odds API if 'should_run_odds' is True
+            live_tennis_df, rem_tennis, used_tennis = process_tennis_matches(
+                tennis_live,
+                run=mode,
+                run_odds=should_run_tennis_odds  # <--- Crucial to limit API calls during auto-refresh
+            )
+
+            all_df = pd.concat([all_df, live_tennis_df])
+
+            # Only record usage if odds were actually requested
+            if should_run_tennis_odds:
+                remaining.append(rem_tennis)
+                used.append(used_tennis)
+            else:
+                remaining.append(np.nan)
+                used.append(np.nan)
 
     # ---------------------------
     # Refresh Live Odds Control
