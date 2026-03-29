@@ -1414,6 +1414,11 @@ if mode == 'Live':
     all_df_final = all_df.loc[(all_df['Progress'].str.contains('final', case=False, na=False)) |
                               (all_df['Progress'].str.contains('ended', case=False, na=False)) |
                               (all_df['Progress'].str.contains('retired', case=False, na=False))]
+    now = pd.Timestamp.now(tz='US/Mountain')
+    one_hour_later = now + pd.Timedelta(hours=1)
+    all_df_upcoming = all_df.loc[(all_df['Start Time (MT)'] > now) & (all_df['Start Time (MT)'] <= one_hour_later)]
+    all_df_upcoming = all_df_upcoming[['Sport', 'League', 'Stage', 'Game', 'Start Time (MT)', 'Broadcast', 'Total']]
+    all_df_upcoming = all_df_upcoming.sort_values(['Start Time (MT)', 'Total'], ascending=[True, False])
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']
@@ -1450,6 +1455,17 @@ if mode == 'Live':
                                     'Live': st.column_config.NumberColumn('Live', format='%.2f')})
     else:
         st.write('No live games at this time')
+
+    if not all_df_upcoming.empty:
+        st.subheader('Upcoming Games')
+        styled = all_df_upcoming.reset_index(drop=True).style.background_gradient(subset=['Total'], cmap=gra_gre)
+        st.dataframe(styled, width='stretch',
+                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
+                                                                                       format='h:mm a',
+                                                                                       timezone='US/Mountain'),
+                                    'Total': st.column_config.NumberColumn('Total', format='%.2f')})
+    else:
+        st.write('No upcoming games at this time')
 
     if not all_df_final.empty:
         st.subheader('Recently Finished Games')
