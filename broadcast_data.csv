@@ -1,467 +1,264 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
-0,4:09 pm,MCBB,,NCAA Division I Men's Basketball Tournament,,9.0,Iowa,3.0,Illinois,TBS,truTV,HBO Max,TSN4,TSN,,03/28/2026,2026-03-28 16:09:00-04:00,IowaIllinois03/28/2026
-1,6:49 pm,MCBB,,NCAA Division I Men's Basketball Tournament,,2.0,Purdue,1.0,Arizona,TBS,truTV,HBO Max,TSN4,TSN,,03/28/2026,2026-03-28 18:49:00-04:00,PurdueArizona03/28/2026
-2,10:30 am,WCBB,,NCAA Division I Women's Basketball Tournament,,3.0,Louisville,2.0,Michigan,ABC,ESPN Unlimited,TSN3,TSN,,,03/28/2026,2026-03-28 10:30:00-04:00,LouisvilleMichigan03/28/2026
-3,1:00 pm,WCBB,,NCAA Division II Tournament,,,Grand Valley State,,Indiana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Grand Valley StateIndiana03/28/2026
-4,1:00 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,5.0,Kentucky,1.0,Texas,ABC,ESPN Unlimited,TSN3,TSN,,,03/28/2026,2026-03-28 13:00:00-04:00,KentuckyTexas03/28/2026
-5,3:00 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,4.0,Oklahoma,1.0,South Carolina,ESPN,ESPN Unlimited,TSN3,TSN,,,03/28/2026,2026-03-28 15:00:00-04:00,OklahomaSouth Carolina03/28/2026
-6,5:30 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,10.0,Virginia,3.0,TCU,ESPN,ESPN Unlimited,TSN1,TSN,,,03/28/2026,2026-03-28 17:30:00-04:00,VirginiaTCU03/28/2026
-7,1:00 pm,NBA,,,,,San Antonio Spurs,,Milwaukee Bucks,Prime Video,A FDSN SW,NBA TV Canada,,,,03/28/2026,2026-03-28 13:00:00-04:00,San Antonio SpursMilwaukee Bucks03/28/2026
-8,3:30 pm,NBA,,,,,Detroit Pistons,,Minnesota Timberwolves,ABC,ESPN Unlimited,NBA TV Canada,,,,03/28/2026,2026-03-28 15:30:00-04:00,Detroit PistonsMinnesota Timberwolves03/28/2026
-9,4:00 pm,NBA,,,,,Philadelphia 76ers,,Charlotte Hornets,NBA League Pass,A NBCSP,H FDSN SE,,,,03/28/2026,2026-03-28 16:00:00-04:00,Philadelphia 76ersCharlotte Hornets03/28/2026
-10,5:30 pm,NBA,,,,,Sacramento Kings,,Atlanta Hawks,NBA League Pass,A NBCSCA,H FDSN SE,,,,03/28/2026,2026-03-28 17:30:00-04:00,Sacramento KingsAtlanta Hawks03/28/2026
-11,6:00 pm,NBA,,,,,Chicago Bulls,,Memphis Grizzlies,NBA League Pass,A CHSN,H FDSN SE,,,,03/28/2026,2026-03-28 18:00:00-04:00,Chicago BullsMemphis Grizzlies03/28/2026
-12,8:00 pm,NBA,,,,,Utah Jazz,,Phoenix Suns,NBA TV,A KJZZ,H KTVK,NBA TV Canada,,,03/28/2026,2026-03-28 20:00:00-04:00,Utah JazzPhoenix Suns03/28/2026
-13,12:15 pm,MLB,,,,,Tampa Bay Rays,,St. Louis Cardinals,Peacock,MLB.tv,MLB Extra Innings,A Rays,H Cardinals,,03/28/2026,2026-03-28 12:15:00-04:00,Tampa Bay RaysSt. Louis Cardinals03/28/2026
-14,12:20 pm,MLB,,,,,Washington Nationals,,Chicago Cubs,ESPN Unlimited,MLB.tv,MLB Extra Innings,A Nationals,H MARQ,,03/28/2026,2026-03-28 12:20:00-04:00,Washington NationalsChicago Cubs03/28/2026
-15,1:07 pm,MLB,,,,,Athletics,,Toronto Blue Jays,MLB.tv,MLB Extra Innings,A NBCSCA,SN,,,03/28/2026,2026-03-28 13:07:00-04:00,AthleticsToronto Blue Jays03/28/2026
-16,2:05 pm,MLB,,,,,Minnesota Twins,,Baltimore Orioles,FS1,FOX One,MLB.tv,MLB Extra Innings,A Twins,H MASN,03/28/2026,2026-03-28 14:05:00-04:00,Minnesota TwinsBaltimore Orioles03/28/2026
-17,2:05 pm,MLB,,,,,Texas Rangers,,Philadelphia Phillies,MLB.tv,MLB Extra Innings,A RSN,H NBCSP+,,,03/28/2026,2026-03-28 14:05:00-04:00,Texas RangersPhiladelphia Phillies03/28/2026
-18,2:10 pm,MLB,,,,,Boston Red Sox,,Cincinnati Reds,MLB.tv,MLB Extra Innings,A NESN,H Reds,,,03/28/2026,2026-03-28 14:10:00-04:00,Boston Red SoxCincinnati Reds03/28/2026
-19,2:10 pm,MLB,,,,,Colorado Rockies,,Miami Marlins,MLB.tv,MLB Extra Innings,A Rockies,H Marlins,,,03/28/2026,2026-03-28 14:10:00-04:00,Colorado RockiesMiami Marlins03/28/2026
-20,2:10 pm,MLB,,,,,Pittsburgh Pirates,,New York Mets,MLB.tv,MLB Extra Innings,A SNP,H SNY,,,03/28/2026,2026-03-28 14:10:00-04:00,Pittsburgh PiratesNew York Mets03/28/2026
-21,5:10 pm,MLB,,,,,Chicago White Sox,,Milwaukee Brewers,MLB.tv,MLB Extra Innings,A CHSN,H Brewers,,,03/28/2026,2026-03-28 17:10:00-04:00,Chicago White SoxMilwaukee Brewers03/28/2026
-22,5:10 pm,MLB,,,,,Los Angeles Angels,,Houston Astros,MLB.tv,MLB Extra Innings,A FDSN W,H SCHN,,,03/28/2026,2026-03-28 17:10:00-04:00,Los Angeles AngelsHouston Astros03/28/2026
-23,5:15 pm,MLB,,,,,Kansas City Royals,,Atlanta Braves,FOX,FOX One,MLB.tv,MLB Extra Innings,,,03/28/2026,2026-03-28 17:15:00-04:00,Kansas City RoyalsAtlanta Braves03/28/2026
-24,5:15 pm,MLB,,,,,New York Yankees,,San Francisco Giants,FOX,FOX One,MLB.tv,MLB Extra Innings,SN+,,03/28/2026,2026-03-28 17:15:00-04:00,New York YankeesSan Francisco Giants03/28/2026
-25,6:40 pm,MLB,,,,,Detroit Tigers,,San Diego Padres,MLB.tv,MLB Extra Innings,A DSN,H Padres,,,03/28/2026,2026-03-28 18:40:00-04:00,Detroit TigersSan Diego Padres03/28/2026
-26,7:10 pm,MLB,,,,,Arizona Diamondbacks,,Los Angeles Dodgers,MLB.tv,MLB Extra Innings,A DBacks,H SNLA,,,03/28/2026,2026-03-28 19:10:00-04:00,Arizona DiamondbacksLos Angeles Dodgers03/28/2026
-27,7:40 pm,MLB,,,,,Cleveland Guardians,,Seattle Mariners,MLBN,MLB.tv,MLB Extra Innings,A CleGuardians,H Mariners,,03/28/2026,2026-03-28 19:40:00-04:00,Cleveland GuardiansSeattle Mariners03/28/2026
-28,11:00 am,NHL,,,,,Florida Panthers,,New York Islanders,NHL Power Play on ESPN+,A SCRIPPS,H MSGSN,SN360,,,03/28/2026,2026-03-28 11:00:00-04:00,Florida PanthersNew York Islanders03/28/2026
-29,11:00 am,NHL,,,,,Ottawa Senators,,Tampa Bay Lightning,NHL Power Play on ESPN+,A TSN5,H The Spot,TVAS,TSN,,03/28/2026,2026-03-28 11:00:00-04:00,Ottawa SenatorsTampa Bay Lightning03/28/2026
-30,1:30 pm,NHL,,,,,Anaheim Ducks,,Edmonton Oilers,NHL Power Play on ESPN+,A KTTV,SNW,,,,03/28/2026,2026-03-28 13:30:00-04:00,Anaheim DucksEdmonton Oilers03/28/2026
-31,3:00 pm,NHL,,,,,Dallas Stars,,Pittsburgh Penguins,NHL Network Alternate,NHL Power Play on ESPN+,A Victory+,H SN,,,03/28/2026,2026-03-28 15:00:00-04:00,Dallas StarsPittsburgh Penguins03/28/2026
-32,3:00 pm,NHL,,,,,Minnesota Wild,,Boston Bruins,NHL Network,A FDSN NO,H NESN,,,,03/28/2026,2026-03-28 15:00:00-04:00,Minnesota WildBoston Bruins03/28/2026
-33,3:00 pm,NHL,,,,,New Jersey Devils,,Carolina Hurricanes,NHL Power Play on ESPN+,A MSGSN,H FDSN SO,,,,03/28/2026,2026-03-28 15:00:00-04:00,New Jersey DevilsCarolina Hurricanes03/28/2026
-34,3:00 pm,NHL,,,,,San Jose Sharks,,Columbus Blue Jackets,NHL Power Play on ESPN+,A NBCSCA,H FDSN OH,,,,03/28/2026,2026-03-28 15:00:00-04:00,San Jose SharksColumbus Blue Jackets03/28/2026
-35,3:30 pm,NHL,,,,,Seattle Kraken,,Buffalo Sabres,NHL Power Play on ESPN+,A KHN,H MSG,,,,03/28/2026,2026-03-28 15:30:00-04:00,Seattle KrakenBuffalo Sabres03/28/2026
-36,5:00 pm,NHL,,,,,Montreal Canadiens,,Nashville Predators,NHL Power Play on ESPN+,H FDSN SO,CITY,,,,03/28/2026,2026-03-28 17:00:00-04:00,Montreal CanadiensNashville Predators03/28/2026
-37,5:00 pm,NHL,,,,,Toronto Maple Leafs,,St. Louis Blues,NHL Power Play on ESPN+,H FDSN MW,CBC,,,,03/28/2026,2026-03-28 17:00:00-04:00,Toronto Maple LeafsSt. Louis Blues03/28/2026
-38,5:00 pm,NHL,,,,,Winnipeg Jets,,Colorado Avalanche,NHL Power Play on ESPN+,H ALT,SN1,,,,03/28/2026,2026-03-28 17:00:00-04:00,Winnipeg JetsColorado Avalanche03/28/2026
-39,6:00 pm,NHL,,,,,Philadelphia Flyers,,Detroit Red Wings,ABC,ESPN Unlimited,SN+,,,,03/28/2026,2026-03-28 18:00:00-04:00,Philadelphia FlyersDetroit Red Wings03/28/2026
-40,7:00 pm,NHL,,,,,Utah Mammoth,,Los Angeles Kings,NHL Power Play on ESPN+,A Utah16,H FDSN W,,,,03/28/2026,2026-03-28 19:00:00-04:00,Utah MammothLos Angeles Kings03/28/2026
-41,8:00 pm,NHL,,,,,Vancouver Canucks,,Calgary Flames,NHL Power Play on ESPN+,CBC,,,,,03/28/2026,2026-03-28 20:00:00-04:00,Vancouver CanucksCalgary Flames03/28/2026
-42,8:30 pm,NHL,,,,,Washington Capitals,,Vegas Golden Knights,NHL Power Play on ESPN+,A MNMT,H SCRIPPS,,,,03/28/2026,2026-03-28 20:30:00-04:00,Washington CapitalsVegas Golden Knights03/28/2026
-43,1:00 pm,TENN,,Miami Open,,1.0,Aryna Sabalenka,4.0,Coco Gauff,Tennis Channel,TSN2,TSN,,,,03/28/2026,2026-03-28 13:00:00-04:00,Aryna SabalenkaCoco Gauff03/28/2026
-44,9:30 am,BSBL,,,,,Columbia,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:30:00-04:00,ColumbiaDartmouth03/28/2026
-45,9:30 am,BSBL,,,,,Harvard,,Cornell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:30:00-04:00,HarvardCornell03/28/2026
-46,9:30 am,BSBL,,,,,Pennsylvania,,Yale,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:30:00-04:00,PennsylvaniaYale03/28/2026
-47,9:30 am,BSBL,,,,,Princeton,,Brown,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:30:00-04:00,PrincetonBrown03/28/2026
-48,10:00 am,BSBL,,,,,Fairfield,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,FairfieldBinghamton03/28/2026
-49,11:00 am,BSBL,,,,,Northeastern,,Hofstra,FloBaseball,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,NortheasternHofstra03/28/2026
-50,11:00 am,BSBL,,,,,Towson,,Stony Brook,FloBaseball,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,TowsonStony Brook03/28/2026
-51,11:00 am,BSBL,,,,,Norfolk State,,Mercyhurst,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Norfolk StateMercyhurst03/28/2026
-52,11:00 am,BSBL,,,,,Wagner,,New Haven,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,WagnerNew Haven03/28/2026
-53,11:00 am,BSBL,,,,,Canisius,,Rider,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,CanisiusRider03/28/2026
-54,11:00 am,BSBL,,,,,La Salle,,George Washington,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,La SalleGeorge Washington03/28/2026
-55,11:00 am,BSBL,,,,,Lehigh,,Bucknell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,LehighBucknell03/28/2026
-56,11:00 am,BSBL,,,,,Manhattan,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,ManhattanMerrimack03/28/2026
-57,11:00 am,BSBL,,,,,NJIT,,Bryant,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,NJITBryant03/28/2026
-58,11:00 am,BSBL,,,,,Ohio,,Ball State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,OhioBall State03/28/2026
-59,11:00 am,BSBL,,,,,St. Bonaventure,,VCU,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,St. BonaventureVCU03/28/2026
-60,11:00 am,BSBL,,,,,Youngstown State,,Northern Kentucky,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Youngstown StateNorthern Kentucky03/28/2026
-61,12:00 pm,BSBL,,,,,Georgetown,,North Carolina A&T,FloBaseball,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,GeorgetownNorth Carolina A&T03/28/2026
-62,12:00 pm,BSBL,,,,,Monmouth,,Elon,FloBaseball,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,MonmouthElon03/28/2026
-63,12:00 pm,BSBL,,,,,Abilene Christian,,McNeese,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Abilene ChristianMcNeese03/28/2026
-64,12:00 pm,BSBL,,,,,Charleston Southern,,Winthrop,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Charleston SouthernWinthrop03/28/2026
-65,12:00 pm,BSBL,,,,10.0,Duke,,Florida State,ACC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,DukeFlorida State03/28/2026
-66,12:00 pm,BSBL,,,,4.0,Florida,,Arkansas,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,FloridaArkansas03/28/2026
-67,12:00 pm,BSBL,,,,,Florida International,,Liberty,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Florida InternationalLiberty03/28/2026
-68,12:00 pm,BSBL,,,,,Iona,,Niagara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,IonaNiagara03/28/2026
-69,12:00 pm,BSBL,,,,,Kennesaw State,,Delaware,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Kennesaw StateDelaware03/28/2026
-70,12:00 pm,BSBL,,,,,Navy,,Army,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,NavyArmy03/28/2026
-71,12:00 pm,BSBL,,,,,Pittsburgh,,Louisville,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,PittsburghLouisville03/28/2026
-72,12:00 pm,BSBL,,,,7.0,South Carolina,,Georgia,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,South CarolinaGeorgia03/28/2026
-73,12:00 pm,BSBL,,,,,Southeast Missouri State,,Western Illinois,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Southeast Missouri StateWestern Illinois03/28/2026
-74,12:00 pm,BSBL,,,,21.0,Tennessee,,Vanderbilt,SEC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,TennesseeVanderbilt03/28/2026
-75,12:00 pm,BSBL,,,,,Texas Tech,,TCU,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Texas TechTCU03/28/2026
-76,12:00 pm,BSBL,,,,,Troy,,Georgia Southern,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,TroyGeorgia Southern03/28/2026
-77,12:00 pm,BSBL,,,,,UNC Asheville,,South Carolina Upstate,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,UNC AshevilleSouth Carolina Upstate03/28/2026
-78,12:00 pm,BSBL,,,,,UNC Greensboro,,Wofford,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,UNC GreensboroWofford03/28/2026
-79,12:00 pm,BSBL,,,,9.0,Virginia,,Boston College,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,VirginiaBoston College03/28/2026
-80,12:00 pm,BSBL,,,,,VMI,,East Tennessee State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,VMIEast Tennessee State03/28/2026
-81,12:00 pm,BSBL,,,,,Western Carolina,,The Citadel,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Western CarolinaThe Citadel03/28/2026
-82,12:00 pm,BSBL,,,,,Xavier,,UConn,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,XavierUConn03/28/2026
-83,12:00 pm,BSBL,,,,,Illinois,,Penn State,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,IllinoisPenn State03/28/2026
-84,12:00 pm,BSBL,,,,12.0,USC,,Maryland,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,USCMaryland03/28/2026
-85,12:30 pm,BSBL,,,,,Harvard,,Cornell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,HarvardCornell03/28/2026
-86,12:30 pm,BSBL,,,,6.0,Mississippi State,18.0,Ole Miss,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,Mississippi StateOle Miss03/28/2026
-87,12:30 pm,BSBL,,,,,Pennsylvania,,Yale,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,PennsylvaniaYale03/28/2026
-88,12:30 pm,BSBL,,,,,Princeton,,Brown,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,PrincetonBrown03/28/2026
-89,1:00 pm,BSBL,,,,,Charleston,,Campbell,FloBaseball,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,CharlestonCampbell03/28/2026
-90,1:00 pm,BSBL,,,,11.0,Appalachian State,,Southern Miss,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Appalachian StateSouthern Miss03/28/2026
-91,1:00 pm,BSBL,,,,,East Carolina,,UTSA,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,East CarolinaUTSA03/28/2026
-92,1:00 pm,BSBL,,,,,Florida Atlantic,,Rice,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Florida AtlanticRice03/28/2026
-93,1:00 pm,BSBL,,,,,High Point,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,High PointGardner-Webb03/28/2026
-94,1:00 pm,BSBL,,,,,Illinois State,,Evansville,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Illinois StateEvansville03/28/2026
-95,1:00 pm,BSBL,,,,,Jacksonville State,,Louisiana Tech,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Jacksonville StateLouisiana Tech03/28/2026
-96,1:00 pm,BSBL,,,,19.0,Kentucky,,LSU,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,KentuckyLSU03/28/2026
-97,1:00 pm,BSBL,,,,,Miami,,Clemson,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,MiamiClemson03/28/2026
-98,1:00 pm,BSBL,,,,,Murray State,,Bradley,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Murray StateBradley03/28/2026
-99,1:00 pm,BSBL,,,,,New Orleans,,SE Louisiana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,New OrleansSE Louisiana03/28/2026
-100,1:00 pm,BSBL,,,,,Oklahoma State,,BYU,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Oklahoma StateBYU03/28/2026
-101,1:00 pm,BSBL,,,,,Old Dominion,,South Alabama,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Old DominionSouth Alabama03/28/2026
-102,1:00 pm,BSBL,,,,,Sacramento State,,Creighton,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Sacramento StateCreighton03/28/2026
-103,1:00 pm,BSBL,,,,,Stanford,,Virginia Tech,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,StanfordVirginia Tech03/28/2026
-104,1:00 pm,BSBL,,,,,Tennessee Tech,,SIU Edwardsville,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Tennessee TechSIU Edwardsville03/28/2026
-105,1:00 pm,BSBL,,,,,Tulane,,UAB,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,TulaneUAB03/28/2026
-106,1:00 pm,BSBL,,,,,UIC,,Belmont,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,UICBelmont03/28/2026
-107,1:00 pm,BSBL,,,,,UL Monroe,,Louisiana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,UL MonroeLouisiana03/28/2026
-108,1:00 pm,BSBL,,,,,Wichita State,,Memphis,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Wichita StateMemphis03/28/2026
-109,1:00 pm,BSBL,,,,24.0,Indiana,,Nebraska,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,IndianaNebraska03/28/2026
-110,1:00 pm,BSBL,,,,,Michigan,,Rutgers,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,MichiganRutgers03/28/2026
-111,1:00 pm,BSBL,,,,,Ohio State,,Minnesota,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Ohio StateMinnesota03/28/2026
-112,1:00 pm,BSBL,,,,1.0,UCLA,,Iowa,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,UCLAIowa03/28/2026
-113,1:30 pm,BSBL,,,,,Purdue,,Michigan State,B1G+,,,,,,03/28/2026,2026-03-28 13:30:00-04:00,PurdueMichigan State03/28/2026
-114,2:00 pm,BSBL,,,,,Fresno State,,New Mexico,MW Network,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Fresno StateNew Mexico03/28/2026
-115,2:00 pm,BSBL,,,,,William & Mary,,UNC Wilmington,FloBaseball,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,William & MaryUNC Wilmington03/28/2026
-116,2:00 pm,BSBL,,,,,Air Force,,Tarleton State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Air ForceTarleton State03/28/2026
-117,2:00 pm,BSBL,,,,,Cal Poly,,UC Riverside,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Cal PolyUC Riverside03/28/2026
-118,2:00 pm,BSBL,,,,,California,,Wake Forest,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,CaliforniaWake Forest03/28/2026
-119,2:00 pm,BSBL,,,,15.0,Coastal Carolina,,Marshall,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Coastal CarolinaMarshall03/28/2026
-120,2:00 pm,BSBL,,,,,Kansas,,Cincinnati,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,KansasCincinnati03/28/2026
-121,2:00 pm,BSBL,,,,,Kansas State,,Utah,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Kansas StateUtah03/28/2026
-122,2:00 pm,BSBL,,,,,Lindenwood,,UT Martin,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,LindenwoodUT Martin03/28/2026
-123,2:00 pm,BSBL,,,,,Longwood,,Radford,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,LongwoodRadford03/28/2026
-124,2:00 pm,BSBL,,,,,Loyola Marymount,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Loyola MarymountSanta Clara03/28/2026
-125,2:00 pm,BSBL,,,,,Missouri State,,Dallas Baptist,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Missouri StateDallas Baptist03/28/2026
-126,2:00 pm,BSBL,,,,,Seattle U,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Seattle USan Francisco03/28/2026
-127,2:00 pm,BSBL,,,,,South Florida,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,South FloridaCharlotte03/28/2026
-128,2:00 pm,BSBL,,,,,Stetson,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,StetsonFlorida Gulf Coast03/28/2026
-129,2:00 pm,BSBL,,,,,Texas State,,Georgia State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Texas StateGeorgia State03/28/2026
-130,3:00 pm,BSBL,,,,,San Diego State,,Grand Canyon,MW Network,,,,,,03/28/2026,2026-03-28 15:00:00-04:00,San Diego StateGrand Canyon03/28/2026
-131,3:00 pm,BSBL,,,,,Austin Peay,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,Austin PeayCentral Arkansas03/28/2026
-132,3:00 pm,BSBL,,,,8.0,Oklahoma,2.0,Texas,SEC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,OklahomaTexas03/28/2026
-133,3:00 pm,BSBL,,,,,San Diego,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,San DiegoPepperdine03/28/2026
-134,3:00 pm,BSBL,,,,,Southern Indiana,,Little Rock,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,Southern IndianaLittle Rock03/28/2026
-135,3:00 pm,BSBL,,,,25.0,Texas A&M,,Missouri,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,Texas A&MMissouri03/28/2026
-136,3:05 pm,BSBL,,,,,Nevada,,Washington State,MW Network,,,,,,03/28/2026,2026-03-28 15:05:00-04:00,NevadaWashington State03/28/2026
-137,4:00 pm,BSBL,,,,,Arizona,,UCF,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,ArizonaUCF03/28/2026
-138,4:00 pm,BSBL,,,,,Gonzaga,,Pacific,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,GonzagaPacific03/28/2026
-139,4:00 pm,BSBL,,,,,Incarnate Word,,Lamar,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,Incarnate WordLamar03/28/2026
-140,4:00 pm,BSBL,,,,,Saint Mary's,,Portland,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,Saint Mary'sPortland03/28/2026
-141,4:00 pm,BSBL,,,,,Wake Forest,,High Point,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,Wake ForestHigh Point03/28/2026
-142,4:05 pm,BSBL,,,,20.0,Oregon,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:05:00-04:00,OregonUC Santa Barbara03/28/2026
-143,5:00 pm,BSBL,,,,,Cal State Bakersfield,,Cal State Northridge,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Cal State BakersfieldCal State Northridge03/28/2026
-144,5:00 pm,BSBL,,,,,Houston Christian,,Stephen F. Austin,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Houston ChristianStephen F. Austin03/28/2026
-145,5:00 pm,BSBL,,,,,James Madison,,Arkansas State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,James MadisonArkansas State03/28/2026
-146,5:00 pm,BSBL,,,,14.0,NC State,3.0,Georgia Tech,ACC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,NC StateGeorgia Tech03/28/2026
-147,5:00 pm,BSBL,,,,,New Mexico State,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,New Mexico StateMiddle Tennessee03/28/2026
-148,5:00 pm,BSBL,,,,,North Florida,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,North FloridaJacksonville03/28/2026
-149,5:00 pm,BSBL,,,,,Northwestern State,,Nicholls,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Northwestern StateNicholls03/28/2026
-150,5:30 pm,BSBL,,,,,Baylor,,Houston,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:30:00-04:00,BaylorHouston03/28/2026
-151,5:30 pm,BSBL,,,,,Corpus Christi,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:30:00-04:00,Corpus ChristiUT Rio Grande Valley03/28/2026
-152,6:00 pm,BSBL,,,,5.0,Auburn,,Alabama,SEC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 18:00:00-04:00,AuburnAlabama03/28/2026
-153,6:00 pm,BSBL,,,,,Xavier,,Cal State Fullerton,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 18:00:00-04:00,XavierCal State Fullerton03/28/2026
-154,7:00 pm,BSBL,,,,,UC San Diego,,UC Davis,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 19:00:00-04:00,UC San DiegoUC Davis03/28/2026
-155,7:05 pm,BSBL,,,,,San Jose State,,UNLV,MW Network,,,,,,03/28/2026,2026-03-28 19:05:00-04:00,San Jose StateUNLV03/28/2026
-156,7:30 pm,BSBL,,,,17.0,West Virginia,22.0,Arizona State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 19:30:00-04:00,West VirginiaArizona State03/28/2026
-157,8:00 pm,BSBL,,,,,Northwestern,,Washington,B1G+,,,,,,03/28/2026,2026-03-28 20:00:00-04:00,NorthwesternWashington03/28/2026
-158,9:00 am,SFBL,,,,,St. Bonaventure,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,St. BonaventureLoyola Chicago03/28/2026
-159,10:00 am,SFBL,,,,,Iona,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,IonaMerrimack03/28/2026
-160,10:00 am,SFBL,,,,,Binghamton,,Maine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BinghamtonMaine03/28/2026
-161,10:00 am,SFBL,,,,,Colgate,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,ColgateHoly Cross03/28/2026
-162,10:00 am,SFBL,,,,,Dayton,,George Mason,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,DaytonGeorge Mason03/28/2026
-163,10:00 am,SFBL,,,,,Fairfield,,Canisius,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,FairfieldCanisius03/28/2026
-164,10:00 am,SFBL,,,,10.0,Florida State,,Clemson,ACC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Florida StateClemson03/28/2026
-165,10:00 am,SFBL,,,,,George Washington,,Fordham,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,George WashingtonFordham03/28/2026
-166,10:00 am,SFBL,,,,,Georgia Southern,,Coastal Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Georgia SouthernCoastal Carolina03/28/2026
-167,10:00 am,SFBL,,,,,Lafayette,,Army,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,LafayetteArmy03/28/2026
-168,10:00 am,SFBL,,,,3.0,Oklahoma,20.0,LSU,SEC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,OklahomaLSU03/28/2026
-169,10:00 am,SFBL,,,,,Providence,,Seton Hall,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,ProvidenceSeton Hall03/28/2026
-170,10:00 am,SFBL,,,,,Robert Morris,,Oakland,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Robert MorrisOakland03/28/2026
-171,10:00 am,SFBL,,,,22.0,Stanford,,Villanova,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,StanfordVillanova03/28/2026
-172,10:00 am,SFBL,,,,,Tennessee Tech,,Morehead State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Tennessee TechMorehead State03/28/2026
-173,10:30 am,SFBL,,,,25.0,Arizona State,,North Carolina,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,Arizona StateNorth Carolina03/28/2026
-174,10:30 am,SFBL,,,,,Brown,,Yale,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,BrownYale03/28/2026
-175,10:30 am,SFBL,,,,,Cornell,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,CornellPennsylvania03/28/2026
-176,10:30 am,SFBL,,,,,Dartmouth,,Harvard,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,DartmouthHarvard03/28/2026
-177,10:30 am,SFBL,,,,,Princeton,,Columbia,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,PrincetonColumbia03/28/2026
-178,11:00 am,SFBL,,,,,Drexel,,Hofstra,FloSoftball,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,DrexelHofstra03/28/2026
-179,11:00 am,SFBL,,,,,Hampton,,North Carolina A&T,FloSoftball,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,HamptonNorth Carolina A&T03/28/2026
-180,11:00 am,SFBL,,,,,Long Island University,,Fairleigh Dickinson,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Long Island UniversityFairleigh Dickinson03/28/2026
-181,11:00 am,SFBL,,,,,New Haven,,Wagner,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,New HavenWagner03/28/2026
-182,11:00 am,SFBL,,,,,Mercyhurst,,Central Connecticut,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,MercyhurstCentral Connecticut03/28/2026
-183,11:00 am,SFBL,,,,,Maryland,,Wisconsin,B1G+,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,MarylandWisconsin03/28/2026
-184,11:00 am,SFBL,,,,17.0,Oregon,,Northwestern,B1G+,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,OregonNorthwestern03/28/2026
-185,11:00 am,SFBL,,,,,Ball State,,Toledo,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Ball StateToledo03/28/2026
-186,11:00 am,SFBL,,,,,California,,Notre Dame,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,CaliforniaNotre Dame03/28/2026
-187,11:00 am,SFBL,,,,,Central Michigan,,Ohio,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Central MichiganOhio03/28/2026
-188,11:00 am,SFBL,,,,,East Tennessee State,,Furman,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,East Tennessee StateFurman03/28/2026
-189,11:00 am,SFBL,,,,,East Texas A&M,,Northwestern State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,East Texas A&MNorthwestern State03/28/2026
-190,11:00 am,SFBL,,,,,Georgia Tech,,Louisville,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Georgia TechLouisville03/28/2026
-191,11:00 am,SFBL,,,,,Incarnate Word,,McNeese,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Incarnate WordMcNeese03/28/2026
-192,11:00 am,SFBL,,,,,Nicholls,,Lamar,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,NichollsLamar03/28/2026
-193,11:00 am,SFBL,,,,,North Alabama,,Bellarmine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,North AlabamaBellarmine03/28/2026
-194,11:00 am,SFBL,,,,,North Texas,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,North TexasCharlotte03/28/2026
-195,11:00 am,SFBL,,,,,Queens University,,Stetson,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Queens UniversityStetson03/28/2026
-196,11:00 am,SFBL,,,,,Rhode Island,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Rhode IslandSaint Louis03/28/2026
-197,11:00 am,SFBL,,,,,SE Louisiana,,Texas A&M-Corpus Christi,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,SE LouisianaTexas A&M-Corpus Christi03/28/2026
-198,11:00 am,SFBL,,,,,South Alabama,,James Madison,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,South AlabamaJames Madison03/28/2026
-199,11:00 am,SFBL,,,,,South Carolina Upstate,,Longwood,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,South Carolina UpstateLongwood03/28/2026
-200,11:00 am,SFBL,,,,,Stephen F. Austin,,Houston Christian,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Stephen F. AustinHouston Christian03/28/2026
-201,11:00 am,SFBL,,,,,Tarleton State,,UT Arlington,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Tarleton StateUT Arlington03/28/2026
-202,11:00 am,SFBL,,,,,UNC Greensboro,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,UNC GreensboroWestern Carolina03/28/2026
-203,11:00 am,SFBL,,,,,Western Illinois,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Western IllinoisEastern Illinois03/28/2026
-204,11:00 am,SFBL,,,,,Winthrop,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,WinthropCharleston Southern03/28/2026
-205,11:00 am,SFBL,,,,,Wofford,,Mercer,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,WoffordMercer03/28/2026
-206,11:30 am,SFBL,,,,,St. Bonaventure,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:30:00-04:00,St. BonaventureLoyola Chicago03/28/2026
-207,12:00 pm,SFBL,,,,,Campbell,,Elon,FloSoftball,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,CampbellElon03/28/2026
-208,12:00 pm,SFBL,,,,,Towson,,Stony Brook,FloSoftball,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,TowsonStony Brook03/28/2026
-209,12:00 pm,SFBL,,,,,Detroit Mercy,,Indiana,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Detroit MercyIndiana03/28/2026
-210,12:00 pm,SFBL,,,,,Illinois,,Minnesota,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,IllinoisMinnesota03/28/2026
-211,12:00 pm,SFBL,,,,,Michigan State,,Ohio State,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Michigan StateOhio State03/28/2026
-212,12:00 pm,SFBL,,,,,Purdue,,Michigan,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,PurdueMichigan03/28/2026
-213,12:00 pm,SFBL,,,,16.0,Washington,,Iowa,B1G+,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,WashingtonIowa03/28/2026
-214,12:00 pm,SFBL,,,,,Iona,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,IonaMerrimack03/28/2026
-215,12:00 pm,SFBL,,,,,Belmont,,Southern Illinois,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,BelmontSouthern Illinois03/28/2026
-216,12:00 pm,SFBL,,,,,Binghamton,,Maine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,BinghamtonMaine03/28/2026
-217,12:00 pm,SFBL,,,,,Chattanooga,,Samford,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,ChattanoogaSamford03/28/2026
-218,12:00 pm,SFBL,,,,,Eastern Kentucky,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Eastern KentuckyLipscomb03/28/2026
-219,12:00 pm,SFBL,,,,,Fairfield,,Canisius,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,FairfieldCanisius03/28/2026
-220,12:00 pm,SFBL,,,,11.0,Georgia,,Kentucky,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,GeorgiaKentucky03/28/2026
-221,12:00 pm,SFBL,,,,,Kansas,,BYU,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,KansasBYU03/28/2026
-222,12:00 pm,SFBL,,,,,Lehigh,,Boston University,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,LehighBoston University03/28/2026
-223,12:00 pm,SFBL,,,,7.0,North Dakota State,,Alabama,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,North Dakota StateAlabama03/28/2026
-224,12:00 pm,SFBL,,,,18.0,Pittsburgh,,Virginia,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,PittsburghVirginia03/28/2026
-225,12:00 pm,SFBL,,,,,Portland State,,Montana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Portland StateMontana03/28/2026
-226,12:00 pm,SFBL,,,,,Sacramento State,,Northern Colorado,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Sacramento StateNorthern Colorado03/28/2026
-227,12:00 pm,SFBL,,,,,Southern Utah,,Utah Tech,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Southern UtahUtah Tech03/28/2026
-228,12:00 pm,SFBL,,,,,Tennessee State,,Southeast Missouri State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Tennessee StateSoutheast Missouri State03/28/2026
-229,12:00 pm,SFBL,,,,15.0,Texas A&M,1.0,Texas,ESPN2,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Texas A&MTexas03/28/2026
-230,12:00 pm,SFBL,,,,,UAB,,East Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,UABEast Carolina03/28/2026
-231,12:00 pm,SFBL,,,,,UTEP,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,UTEPKennesaw State03/28/2026
-232,12:30 pm,SFBL,,,,,Brown,,Yale,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,BrownYale03/28/2026
-233,12:30 pm,SFBL,,,,,Dayton,,George Mason,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,DaytonGeorge Mason03/28/2026
-234,12:30 pm,SFBL,,,,,George Washington,,Fordham,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,George WashingtonFordham03/28/2026
-235,12:30 pm,SFBL,,,,,Lafayette,,Army,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,LafayetteArmy03/28/2026
-236,12:30 pm,SFBL,,,,,Robert Morris,,Oakland,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,Robert MorrisOakland03/28/2026
-237,12:30 pm,SFBL,,,,,Tennessee Tech,,Morehead State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:30:00-04:00,Tennessee TechMorehead State03/28/2026
-238,1:00 pm,SFBL,,,,,Long Island University,,Fairleigh Dickinson,NEC Front Row,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Long Island UniversityFairleigh Dickinson03/28/2026
-239,1:00 pm,SFBL,,,,,New Haven,,Wagner,NEC Front Row,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,New HavenWagner03/28/2026
-240,1:00 pm,SFBL,,,,,Penn State,,Rutgers,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Penn StateRutgers03/28/2026
-241,1:00 pm,SFBL,,,,8.0,UCLA,6.0,Nebraska,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,UCLANebraska03/28/2026
-242,1:00 pm,SFBL,,,,,Ball State,,Toledo,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Ball StateToledo03/28/2026
-243,1:00 pm,SFBL,,,,,Cal State Bakersfield,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Cal State BakersfieldUC Santa Barbara03/28/2026
-244,1:00 pm,SFBL,,,,,Central Michigan,,Ohio,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Central MichiganOhio03/28/2026
-245,1:00 pm,SFBL,,,,,Cornell,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,CornellPennsylvania03/28/2026
-246,1:00 pm,SFBL,,,,,Delaware,,Liberty,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,DelawareLiberty03/28/2026
-247,1:00 pm,SFBL,,,,,DePaul,,UConn,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,DePaulUConn03/28/2026
-248,1:00 pm,SFBL,,,,,East Tennessee State,,Furman,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,East Tennessee StateFurman03/28/2026
-249,1:00 pm,SFBL,,,,,Evansville,,Drake,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,EvansvilleDrake03/28/2026
-250,1:00 pm,SFBL,,,,,Georgia State,,Appalachian State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Georgia StateAppalachian State03/28/2026
-251,1:00 pm,SFBL,,,,,Illinois State,,Northern Iowa,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Illinois StateNorthern Iowa03/28/2026
-252,1:00 pm,SFBL,,,,,Indiana State,,Valparaiso,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Indiana StateValparaiso03/28/2026
-253,1:00 pm,SFBL,,,,2.0,Iowa State,,Texas Tech,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Iowa StateTexas Tech03/28/2026
-254,1:00 pm,SFBL,,,,,Louisiana,,UL Monroe,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,LouisianaUL Monroe03/28/2026
-255,1:00 pm,SFBL,,,,,Marist,,North Carolina,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,MaristNorth Carolina03/28/2026
-256,1:00 pm,SFBL,,,,,Marshall,,Texas State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,MarshallTexas State03/28/2026
-257,1:00 pm,SFBL,,,,,Missouri,,Auburn,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,MissouriAuburn03/28/2026
-258,1:00 pm,SFBL,,,,,Missouri State,,Louisiana Tech,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Missouri StateLouisiana Tech03/28/2026
-259,1:00 pm,SFBL,,,,4.0,Ole Miss,,Tennessee,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Ole MissTennessee03/28/2026
-260,1:00 pm,SFBL,,,,,Portland State,,Montana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Portland StateMontana03/28/2026
-261,1:00 pm,SFBL,,,,,Princeton,,Columbia,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,PrincetonColumbia03/28/2026
-262,1:00 pm,SFBL,,,,,Rhode Island,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Rhode IslandSaint Louis03/28/2026
-263,1:00 pm,SFBL,,,,24.0,South Carolina,14.0,Mississippi State,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,South CarolinaMississippi State03/28/2026
-264,1:00 pm,SFBL,,,,,Tulsa,,Memphis,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,TulsaMemphis03/28/2026
-265,1:00 pm,SFBL,,,,,UNC Greensboro,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,UNC GreensboroWestern Carolina03/28/2026
-266,1:00 pm,SFBL,,,,,Weber State,,Idaho State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Weber StateIdaho State03/28/2026
-267,1:00 pm,SFBL,,,,,Winthrop,,Charleston Southern,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,WinthropCharleston Southern03/28/2026
-268,1:00 pm,SFBL,,,,12.0,Virginia Tech,,Boston College,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Virginia TechBoston College03/28/2026
-269,1:30 pm,SFBL,,,,,Dartmouth,,Harvard,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,DartmouthHarvard03/28/2026
-270,1:30 pm,SFBL,,,,,North Alabama,,Bellarmine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,North AlabamaBellarmine03/28/2026
-271,1:30 pm,SFBL,,,,,Queens University,,Stetson,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,Queens UniversityStetson03/28/2026
-272,1:30 pm,SFBL,,,,,South Carolina Upstate,,Longwood,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,South Carolina UpstateLongwood03/28/2026
-273,1:30 pm,SFBL,,,,,Tarleton State,,UT Arlington,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,Tarleton StateUT Arlington03/28/2026
-274,1:30 pm,SFBL,,,,,Western Illinois,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,Western IllinoisEastern Illinois03/28/2026
-275,1:30 pm,SFBL,,,,,Wofford,,Mercer,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,WoffordMercer03/28/2026
-276,2:00 pm,SFBL,,,,,Charleston,,UNC Wilmington,FloSoftball,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,CharlestonUNC Wilmington03/28/2026
-277,2:00 pm,SFBL,,,,,Chattanooga,,Samford,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,ChattanoogaSamford03/28/2026
-278,2:00 pm,SFBL,,,,,Jacksonville State,,Florida International,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Jacksonville StateFlorida International03/28/2026
-279,2:00 pm,SFBL,,,,,Long Beach State,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Long Beach StateUC San Diego03/28/2026
-280,2:00 pm,SFBL,,,,,Middle Tennessee,,Sam Houston,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Middle TennesseeSam Houston03/28/2026
-281,2:00 pm,SFBL,,,,,North Florida,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,North FloridaFlorida Gulf Coast03/28/2026
-282,2:00 pm,SFBL,,,,,Pacific,,Saint Mary's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,PacificSaint Mary's03/28/2026
-283,2:00 pm,SFBL,,,,,Southern Indiana,,Lindenwood,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Southern IndianaLindenwood03/28/2026
-284,2:00 pm,SFBL,,,,,UC Riverside,,Cal Poly,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,UC RiversideCal Poly03/28/2026
-285,2:00 pm,SFBL,,,,,UCF,,Houston,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,UCFHouston03/28/2026
-286,2:00 pm,SFBL,,,,,Utah Valley,,California Baptist,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Utah ValleyCalifornia Baptist03/28/2026
-287,2:30 pm,SFBL,,,,,Eastern Kentucky,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:30:00-04:00,Eastern KentuckyLipscomb03/28/2026
-288,2:30 pm,SFBL,,,,,Southern Miss,,Troy,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:30:00-04:00,Southern MissTroy03/28/2026
-289,2:30 pm,SFBL,,,,,Tennessee State,,Southeast Missouri State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:30:00-04:00,Tennessee StateSoutheast Missouri State03/28/2026
-290,2:30 pm,SFBL,,,,,Wichita State,,South Florida,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:30:00-04:00,Wichita StateSouth Florida03/28/2026
-291,3:00 pm,SFBL,,,,,San Diego,,Oregon State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,San DiegoOregon State03/28/2026
-292,3:00 pm,SFBL,,,,22.0,Stanford,19.0,Duke,ACC Network,ESPN Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,StanfordDuke03/28/2026
-293,3:00 pm,SFBL,,,,,UTSA,,Florida Atlantic,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,UTSAFlorida Atlantic03/28/2026
-294,3:30 pm,SFBL,,,,,Cal State Bakersfield,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:30:00-04:00,Cal State BakersfieldUC Santa Barbara03/28/2026
-295,3:30 pm,SFBL,,,,,Portland State,,Montana,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:30:00-04:00,Portland StateMontana03/28/2026
-296,3:30 pm,SFBL,,,,,Weber State,,Idaho State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:30:00-04:00,Weber StateIdaho State03/28/2026
-297,4:00 pm,SFBL,,,,13.0,Baylor,,Arizona,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,BaylorArizona03/28/2026
-298,4:00 pm,SFBL,,,,,Long Beach State,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,Long Beach StateUC San Diego03/28/2026
-299,4:00 pm,SFBL,,,,,UIC,,Bradley,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,UICBradley03/28/2026
-300,4:00 pm,SFBL,,,,,Western Kentucky,,New Mexico State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,Western KentuckyNew Mexico State03/28/2026
-301,4:30 pm,SFBL,,,,,North Florida,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:30:00-04:00,North FloridaFlorida Gulf Coast03/28/2026
-302,4:30 pm,SFBL,,,,,UC Riverside,,Cal Poly,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:30:00-04:00,UC RiversideCal Poly03/28/2026
-303,5:00 pm,SFBL,,,,21.0,Oklahoma State,,Utah,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Oklahoma StateUtah03/28/2026
-304,5:00 pm,SFBL,,,,,Santa Clara,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Santa ClaraLoyola Marymount03/28/2026
-305,6:00 pm,SFBL,,,,5.0,Florida,9.0,Arkansas,SECN+,ESPN Unlimited,,,,,03/28/2026,2026-03-28 18:00:00-04:00,FloridaArkansas03/28/2026
-306,9:00 am,MLAX,,,,,Hampton,,Monmouth,FloCollege,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,HamptonMonmouth03/28/2026
-307,10:00 am,MLAX,,,,1.0,Notre Dame,,Virgina,ESPNU,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Notre DameVirgina03/28/2026
-308,10:00 am,MLAX,,,,,Mercyhurst,,Wagner,NEC Front Row,,,,,,03/28/2026,2026-03-28 10:00:00-04:00,MercyhurstWagner03/28/2026
-309,10:00 am,MLAX,,,,,Bryant,,UMBC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BryantUMBC03/28/2026
-310,10:00 am,MLAX,,,,,Canisius,,Siena,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,CanisiusSiena03/28/2026
-311,10:00 am,MLAX,,,,,Colgate,,Navy,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,ColgateNavy03/28/2026
-312,10:00 am,MLAX,,,,,Lafayette,,Bucknell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,LafayetteBucknell03/28/2026
-313,10:00 am,MLAX,,,,14.0,Lehigh,,Army,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,LehighArmy03/28/2026
-314,10:00 am,MLAX,,,,,Long Island University,,Detroit Mercy,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Long Island UniversityDetroit Mercy03/28/2026
-315,10:00 am,MLAX,,,,1.0,Notre Dame,,Virginia,ESPNU,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Notre DameVirginia03/28/2026
-316,10:00 am,MLAX,,,,3.0,Princeton,,Brown,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,PrincetonBrown03/28/2026
-317,10:00 am,MLAX,,,,17.0,UMass,,St. Bonaventure,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,UMassSt. Bonaventure03/28/2026
-318,10:30 am,MLAX,,,,,Providence,,Marquette,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:30:00-04:00,ProvidenceMarquette03/28/2026
-319,11:00 am,MLAX,,,,,Sacred Heart,,Hofstra,FloCollege,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Sacred HeartHofstra03/28/2026
-320,11:00 am,MLAX,,,,,Iona,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,IonaMerrimack03/28/2026
-321,11:00 am,MLAX,,,,,Loyola Maryland,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Loyola MarylandHoly Cross03/28/2026
-322,11:00 am,MLAX,,,,16.0,Pennsylvania,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,PennsylvaniaDartmouth03/28/2026
-323,11:00 am,MLAX,,,,,Villanova,,St. John's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,VillanovaSt. John's03/28/2026
-324,12:00 pm,MLAX,,,,6.0,Duke,8.0,Syracuse,ESPNU,ESPN Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,DukeSyracuse03/28/2026
-325,12:00 pm,MLAX,,,,,Bellarmine,,Utah,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,BellarmineUtah03/28/2026
-326,12:00 pm,MLAX,,,,2.0,Hobart College,,Richmond,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Hobart CollegeRichmond03/28/2026
-327,12:00 pm,MLAX,,,,,Jacksonville,,Air Force,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,JacksonvilleAir Force03/28/2026
-328,12:00 pm,MLAX,,,,,Mercer,,Queens University,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,MercerQueens University03/28/2026
-329,12:00 pm,MLAX,,,,10.0,Maryland,,Michigan,BTN,FOX One,,,,,03/28/2026,2026-03-28 12:00:00-04:00,MarylandMichigan03/28/2026
-330,1:00 pm,MLAX,,,,20.0,Drexel,,Towson,FloCollege,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,DrexelTowson03/28/2026
-331,1:00 pm,MLAX,,,,,Binghamton,,Delaware,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,BinghamtonDelaware03/28/2026
-332,1:00 pm,MLAX,,,,18.0,High Point,,Saint Joseph's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,High PointSaint Joseph's03/28/2026
-333,1:00 pm,MLAX,,,,,Le Moyne,,Robert Morris,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,Le MoyneRobert Morris03/28/2026
-334,1:30 pm,MLAX,,,,,Stony Brook,,Fairfield,FloCollege,,,,,,03/28/2026,2026-03-28 13:30:00-04:00,Stony BrookFairfield03/28/2026
-335,1:30 pm,MLAX,,,,11.0,Yale,,Cornell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:30:00-04:00,YaleCornell03/28/2026
-336,2:00 pm,MLAX,,,,,Manhattan,,Mount St. Mary's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,ManhattanMount St. Mary's03/28/2026
-337,2:00 pm,MLAX,,,,,UAlbany,,UMass Lowell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 14:00:00-04:00,UAlbanyUMass Lowell03/28/2026
-338,2:00 pm,MLAX,,,,9.0,Penn State,7.0,Ohio State,BTN,FOX One,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Penn StateOhio State03/28/2026
-339,2:30 pm,MHKY,,NCAA Men's Hockey Tournament,,3.0,Wisconsin,,Michigan State,ESPN2,ESPN Unlimited,,,,,03/28/2026,2026-03-28 14:30:00-04:00,WisconsinMichigan State03/28/2026
-340,5:00 pm,MHKY,,NCAA Men's Hockey Tournament,,2.0,Quinnipiac,,North Dakota,ESPN2,ESPN Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,QuinnipiacNorth Dakota03/28/2026
-341,8:00 am,WLAX,,,,23.0,Pittsburgh,15.0,Syracuse,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 08:00:00-04:00,PittsburghSyracuse03/28/2026
-342,9:00 am,WLAX,,,,,Stonehill,,Mercyhurst,NEC Front Row,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,StonehillMercyhurst03/28/2026
-343,9:00 am,WLAX,,,,,Austin Peay,,Coastal Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,Austin PeayCoastal Carolina03/28/2026
-344,9:00 am,WLAX,,,,,Holy Cross,,Colgate,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,Holy CrossColgate03/28/2026
-345,9:00 am,WLAX,,,,,Lindenwood,,Queens University,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,LindenwoodQueens University03/28/2026
-346,9:00 am,WLAX,,,,,Siena,,Niagara,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,SienaNiagara03/28/2026
-347,9:00 am,WLAX,,,,25.0,St. Bonaventure,,Richmond,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 09:00:00-04:00,St. BonaventureRichmond03/28/2026
-348,10:00 am,WLAX,,,,,Elon,,Drexel,FloCollege,,,,,,03/28/2026,2026-03-28 10:00:00-04:00,ElonDrexel03/28/2026
-349,10:00 am,WLAX,,,,,Fairleigh Dickinson,,Howard,NEC Front Row,,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Fairleigh DickinsonHoward03/28/2026
-350,10:00 am,WLAX,,,,,Hofstra,,Towson,FloCollege,,,,,,03/28/2026,2026-03-28 10:00:00-04:00,HofstraTowson03/28/2026
-351,10:00 am,WLAX,,,,,American University,,Boston University,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,American UniversityBoston University03/28/2026
-352,10:00 am,WLAX,,,,,Binghamton,,UAlbany,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BinghamtonUAlbany03/28/2026
-353,10:00 am,WLAX,,,,,Brown,,Harvard,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BrownHarvard03/28/2026
-354,10:00 am,WLAX,,,,,Bryant,,UMass Lowell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BryantUMass Lowell03/28/2026
-355,10:00 am,WLAX,,,,,Bucknell,,Lehigh,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,BucknellLehigh03/28/2026
-356,10:00 am,WLAX,,,,,Canisius,,Fairfield,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,CanisiusFairfield03/28/2026
-357,10:00 am,WLAX,,,,,Columbia,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,ColumbiaPennsylvania03/28/2026
-358,10:00 am,WLAX,,,,,Dartmouth,,Cornell,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,DartmouthCornell03/28/2026
-359,10:00 am,WLAX,,,,1.0,East Carolina,,North Carolina,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,East CarolinaNorth Carolina03/28/2026
-360,10:00 am,WLAX,,,,,George Mason,,Davidson,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,George MasonDavidson03/28/2026
-361,10:00 am,WLAX,,,,,La Salle,,Saint Joseph's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,La SalleSaint Joseph's03/28/2026
-362,10:00 am,WLAX,,,,,Marquette,,Xavier,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,MarquetteXavier03/28/2026
-363,10:00 am,WLAX,,,,,Mercer,,High Point,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,MercerHigh Point03/28/2026
-364,10:00 am,WLAX,,,,,Rhode Island,,Duquesne,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,Rhode IslandDuquesne03/28/2026
-365,10:00 am,WLAX,,,,,Rider,,Mount St. Mary's,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,RiderMount St. Mary's03/28/2026
-366,10:00 am,WLAX,,,,,South Florida,,Old Dominion,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,South FloridaOld Dominion03/28/2026
-367,10:00 am,WLAX,,,,2.0,Stanford,,Villanova,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,StanfordVillanova03/28/2026
-368,10:00 am,WLAX,,,,,Stetson,,Delaware,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,StetsonDelaware03/28/2026
-369,10:00 am,WLAX,,,,,Temple,,James Madison,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,TempleJames Madison03/28/2026
-370,10:00 am,WLAX,,,,19.0,UConn,,Georgetown,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,UConnGeorgetown03/28/2026
-371,10:00 am,WLAX,,,,,UMass,,Robert Morris,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,UMassRobert Morris03/28/2026
-372,10:00 am,WLAX,,,,21.0,Virginia,,Louisville,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,VirginiaLouisville03/28/2026
-373,10:00 am,WLAX,,,,6.0,Yale,22.0,Princeton,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,YalePrinceton03/28/2026
-374,11:00 am,WLAX,,,,12.0,California,,Notre Dame,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,CaliforniaNotre Dame03/28/2026
-375,11:00 am,WLAX,,,,,Charlotte,,Vanderbilt,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,CharlotteVanderbilt03/28/2026
-376,11:00 am,WLAX,,,,7.0,Florida,,Arizona State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,FloridaArizona State03/28/2026
-377,11:00 am,WLAX,,,,,Iona,,Marist,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,IonaMarist03/28/2026
-378,11:00 am,WLAX,,,,,Jacksonville,,Liberty,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,JacksonvilleLiberty03/28/2026
-379,11:00 am,WLAX,,,,,Merrimack,,Sacred Heart,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:00:00-04:00,MerrimackSacred Heart03/28/2026
-380,11:00 am,WLAX,,,,,Long Island University,,New Haven,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Long Island UniversityNew Haven03/28/2026
-381,12:00 pm,WLAX,,,,,William & Mary,,Monmouth,FloCollege,,,,,,03/28/2026,2026-03-28 12:00:00-04:00,William & MaryMonmouth03/28/2026
-382,12:00 pm,WLAX,,,,14.0,San Diego State,,Colorado,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,San Diego StateColorado03/28/2026
-383,4:00 pm,WLAX,,,,,Rutgers,,USC,BTN,FOX One,,,,,03/28/2026,2026-03-28 16:00:00-04:00,RutgersUSC03/28/2026
-384,5:00 pm,WLAX,,,,10.0,Virginia Tech,,Clemson,ACCNX,ESPN Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Virginia TechClemson03/28/2026
-385,5:00 pm,SAVB,,,,,Party Animals,,Loco Beach Coconuts,Stadium,YouTube,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Party AnimalsLoco Beach Coconuts03/28/2026
-386,7:00 pm,SAVB,,,,,Firefighters,,Texas Tailgaters,YouTube,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,FirefightersTexas Tailgaters03/28/2026
-387,8:00 pm,SAVB,,,,,Indianapolis Clowns,,Savannah Bananas,Disney+,ESPN Unlimited,YouTube,,,,03/28/2026,2026-03-28 20:00:00-04:00,Indianapolis ClownsSavannah Bananas03/28/2026
-388,10:00 am,NWSL,,,,,Boston Legacy FC,,Utah Royals FC,ESPN2,ESPN Deportes,ESPN Unlimited,,,,03/28/2026,2026-03-28 10:00:00-04:00,Boston Legacy FCUtah Royals FC03/28/2026
-389,12:00 pm,NWSL,,,,,Denver Summit FC,,Washington Spirit,CBS,Paramount+,,,,,03/28/2026,2026-03-28 12:00:00-04:00,Denver Summit FCWashington Spirit03/28/2026
-390,2:00 pm,NWSL,,,,,Portland Thorns FC,,Kansas City Current,CBS,Paramount+,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Portland Thorns FCKansas City Current03/28/2026
-391,4:30 pm,NWSL,,,,,Seattle Reign,,Racing Louisville FC,ION,,,,,,03/28/2026,2026-03-28 16:30:00-04:00,Seattle ReignRacing Louisville FC03/28/2026
-392,5:00 pm,NWSL,,,,,North Carolina Courage,,Bay FC,NWSL+,,,,,,03/28/2026,2026-03-28 17:00:00-04:00,North Carolina CourageBay FC03/28/2026
-393,6:45 pm,NWSL,,,,,San Diego Wave FC,,Chicago Stars FC,ION,,,,,,03/28/2026,2026-03-28 18:45:00-04:00,San Diego Wave FCChicago Stars FC03/28/2026
-394,12:00 pm,USL,,USL League One,,,New York Cosmos,,Fort Wayne FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 12:00:00-04:00,New York CosmosFort Wayne FC03/28/2026
-395,1:00 pm,USL,,USL Championship,,,New Mexico United,,Colorado Springs Switchbacks,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,New Mexico UnitedColorado Springs Switchbacks03/28/2026
-396,2:00 pm,USL,,USL Championship,,,Detroit City FC,,Charleston Battery,ESPN+,ESPN Select/Unlimited,TUDN,,,,03/28/2026,2026-03-28 14:00:00-04:00,Detroit City FCCharleston Battery03/28/2026
-397,3:00 pm,USL,,USL Championship,,,Hartford Athletic,,Indy Eleven,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,Hartford AthleticIndy Eleven03/28/2026
-398,3:00 pm,USL,,USL League One,,,Union Omaha,,Corpus Christi FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,Union OmahaCorpus Christi FC03/28/2026
-399,5:00 pm,USL,,USL Championship,,,Brooklyn FC,,Louisville City FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Brooklyn FCLouisville City FC03/28/2026
-400,5:00 pm,USL,,USL League One,,,FC Naples,,Forward Madison FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,FC NaplesForward Madison FC03/28/2026
-401,5:00 pm,USL,,USL Championship,,,Miami FC,,Rhode Island FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Miami FCRhode Island FC03/28/2026
-402,5:00 pm,USL,,USL Championship,,,Pittsburgh Riverhounds SC,,Sporting Club Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Pittsburgh Riverhounds SCSporting Club Jacksonville03/28/2026
-403,5:30 pm,USL,,USL League One,,,Sarasota Paradise,,Portland Hearts of Pine,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:30:00-04:00,Sarasota ParadisePortland Hearts of Pine03/28/2026
-404,5:30 pm,USL,,USL Championship,,,Tampa Bay Rowdies,,Loudoun United FC,CBS Sports Golazo Network,Paramount+,,,,,03/28/2026,2026-03-28 17:30:00-04:00,Tampa Bay RowdiesLoudoun United FC03/28/2026
-405,6:00 pm,USL,,USL Championship,,,FC Tulsa,,Phoenix Rising FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 18:00:00-04:00,FC TulsaPhoenix Rising FC03/28/2026
-406,6:00 pm,USL,,USL Championship,,,Oakland Roots SC,,Orange County SC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 18:00:00-04:00,Oakland Roots SCOrange County SC03/28/2026
-407,8:00 pm,USL,,USL Championship,,,Sacramento Republic FC,,El Paso Locomotive,CBS Sports Golazo Network,Paramount+,,,,,03/28/2026,2026-03-28 20:00:00-04:00,Sacramento Republic FCEl Paso Locomotive03/28/2026
-408,8:30 pm,USL,,USL League One,,,AV Alta FC,,Chattanooga Red Wolves,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 20:30:00-04:00,AV Alta FCChattanooga Red Wolves03/28/2026
-409,8:30 pm,USL,,USL Championship,,,Las Vegas Lights FC,,Monterey Bay FC,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 20:30:00-04:00,Las Vegas Lights FCMonterey Bay FC03/28/2026
-410,11:00 am,INTLSC,,,,,Scotland,,Japan,Fox Soccer Plus,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,ScotlandJapan03/28/2026
-411,1:30 pm,INTLSC,,,,,United States,,Belgium,TNT,HBO Max,Telemundo,Universo,Peacock,,03/28/2026,2026-03-28 13:30:00-04:00,United StatesBelgium03/28/2026
-412,6:30 pm,INTLSC,,,,,Mexico,,Portugal,Univision,TUDN,ViX,,,,03/28/2026,2026-03-28 18:30:00-04:00,MexicoPortugal03/28/2026
-413,8:00 am,CRIC,,Indian Premier League,,,Royal Challengers Bengaluru,,Sunrisers Hyderabad,Willow,,,,,,03/28/2026,2026-03-28 08:00:00-04:00,Royal Challengers BengaluruSunrisers Hyderabad03/28/2026
-414,9:00 am,CURL,,,,,Germany,,Czech Republic,Curling Channel,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,GermanyCzech Republic03/28/2026
-415,9:00 am,CURL,,,,,Sweden,,Italy,Curling Channel,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,SwedenItaly03/28/2026
-416,9:00 am,CURL,,,,,Switzerland,,Norway,Curling Channel,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,SwitzerlandNorway03/28/2026
-417,9:00 am,CURL,,,,,United States,,Korea,Curling Channel,,,,,,03/28/2026,2026-03-28 09:00:00-04:00,United StatesKorea03/28/2026
-418,2:00 pm,CURL,,,,,Canada,,Scotland,Curling Channel,TSN,,,,,03/28/2026,2026-03-28 14:00:00-04:00,CanadaScotland03/28/2026
-419,2:00 pm,CURL,,,,,China,,Sweden,Curling Channel,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,ChinaSweden03/28/2026
-420,2:00 pm,CURL,,,,,Korea,,Poland,Curling Channel,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,KoreaPoland03/28/2026
-421,2:00 pm,CURL,,,,,Norway,,Czech Republic,Curling Channel,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,NorwayCzech Republic03/28/2026
-422,7:00 pm,CURL,,,,,Italy,,China,Curling Channel,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,ItalyChina03/28/2026
-423,7:00 pm,CURL,,,,,Japan,,Switzerland,Curling Channel,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,JapanSwitzerland03/28/2026
-424,7:00 pm,CURL,,,,,Poland,,Germany,Curling Channel,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,PolandGermany03/28/2026
-425,7:00 pm,CURL,,,,,United States,,Scotland,Curling Channel,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,United StatesScotland03/28/2026
-426,3:00 pm,LOVB,,,,,Madison,,Atlanta,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,MadisonAtlanta03/28/2026
-427,3:30 pm,LOVB,,,,,Salt Lake,,Nebraska,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:30:00-04:00,Salt LakeNebraska03/28/2026
-428,11:00 am,MCVB,,,,,Fairleigh Dickinson,,D'Youville,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,Fairleigh DickinsonD'Youville03/28/2026
-429,11:00 am,MCVB,,,,,Manhattan,,Long Island University,NEC Front Row,,,,,,03/28/2026,2026-03-28 11:00:00-04:00,ManhattanLong Island University03/28/2026
-430,1:00 pm,MCVB,,,,,NJIT,,Penn State,B1G+,,,,,,03/28/2026,2026-03-28 13:00:00-04:00,NJITPenn State03/28/2026
-431,1:00 pm,MCVB,,,,,WV,,Princeton,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 13:00:00-04:00,WVPrinceton03/28/2026
-432,2:00 pm,MCVB,,,,,Maryland Eastern Shore,,Daemen,NEC Front Row,,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Maryland Eastern ShoreDaemen03/28/2026
-433,3:00 pm,MCVB,,,,,Vanguard,,Jessup University,B1G+,,,,,,03/28/2026,2026-03-28 15:00:00-04:00,VanguardJessup University03/28/2026
-434,3:00 pm,MCVB,,,,,Harvard,,Sacred Heart,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,HarvardSacred Heart03/28/2026
-435,3:00 pm,MCVB,,,,,PA,,George Mason,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 15:00:00-04:00,PAGeorge Mason03/28/2026
-436,6:00 pm,MCVB,,,,,Menlo,,USC,B1G+,,,,,,03/28/2026,2026-03-28 18:00:00-04:00,MenloUSC03/28/2026
-437,7:00 pm,MCVB,,,,,Concordia University,,UC Merced,B1G+,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,Concordia UniversityUC Merced03/28/2026
-438,7:00 pm,MCVB,,,,,Pepperdine,,BYU,B1G+,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,PepperdineBYU03/28/2026
-439,7:00 pm,MCVB,,,,,UCLA,,Stanford,B1G+,,,,,,03/28/2026,2026-03-28 19:00:00-04:00,UCLAStanford03/28/2026
-440,8:00 pm,MCVB,,,,,Cal State Northridge,,Long Beach State,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 20:00:00-04:00,Cal State NorthridgeLong Beach State03/28/2026
-441,8:00 pm,MCVB,,,,,UC Irvine,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 20:00:00-04:00,UC IrvineUC San Diego03/28/2026
-442,12:30 pm,NBAG,,,,,Windy City Bulls,,Westchester Knicks,NBA TV,A CHSN,H MSG 2,,,,03/28/2026,2026-03-28 12:30:00-04:00,Windy City BullsWestchester Knicks03/28/2026
-443,4:00 pm,NBAG,,,,,Go,,Delaware Blue Coats,NBAGLeague.com,H WPSG,,,,,03/28/2026,2026-03-28 16:00:00-04:00,GoDelaware Blue Coats03/28/2026
-444,4:00 pm,NBAG,,,,,College Park Skyhawks,,Greensboro Swarm,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 16:00:00-04:00,College Park SkyhawksGreensboro Swarm03/28/2026
-445,4:00 pm,NBAG,,,,,Wisconsin Herd,,Raptors 905,Prime Video,A WACY,H NBA TV Canada,,,,03/28/2026,2026-03-28 16:00:00-04:00,Wisconsin HerdRaptors 90503/28/2026
-446,5:00 pm,NBAG,,,,,Long Island Nets,,Cleveland Charge,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Long Island NetsCleveland Charge03/28/2026
-447,5:00 pm,NBAG,,,,,Osceola Magic,,Motor City Cruise,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 17:00:00-04:00,Osceola MagicMotor City Cruise03/28/2026
-448,5:30 pm,NBAG,,,,,Oklahoma City Blue,,Iowa Wolves,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 17:30:00-04:00,Oklahoma City BlueIowa Wolves03/28/2026
-449,6:00 pm,NBAG,,,,,Memphis Hustle,,Rio Grande Valley Vipers,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 18:00:00-04:00,Memphis HustleRio Grande Valley Vipers03/28/2026
-450,6:00 pm,NBAG,,,,,Sioux Falls Skyforce,,South Bay Lakers,Prime Video,H SPECSN,,,,,03/28/2026,2026-03-28 18:00:00-04:00,Sioux Falls SkyforceSouth Bay Lakers03/28/2026
-451,6:30 pm,NBAG,,,,,Mexico City Capitanes,,Austin Spurs,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 18:30:00-04:00,Mexico City CapitanesAustin Spurs03/28/2026
-452,8:00 pm,NBAG,,,,,Stockton Kings,,San Diego Clippers,NBAGLeague.com,,,,,,03/28/2026,2026-03-28 20:00:00-04:00,Stockton KingsSan Diego Clippers03/28/2026
-453,8:00 pm,NBAG,,,,,Texas Legends,,Santa Cruz Warriors,NBAGLeague.com,A KFAA,H NBCSBA+,,,,03/28/2026,2026-03-28 20:00:00-04:00,Texas LegendsSanta Cruz Warriors03/28/2026
-454,5:00 pm,NLL,,,,,Georgia Swarm,,Ottawa Black Bears,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,,03/28/2026,2026-03-28 17:00:00-04:00,Georgia SwarmOttawa Black Bears03/28/2026
-455,5:00 pm,NLL,,,,,Rochester Knighthawks,,Oshawa Firewolves,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,,03/28/2026,2026-03-28 17:00:00-04:00,Rochester KnighthawksOshawa Firewolves03/28/2026
-456,7:00 pm,NLL,,,,,Buffalo Bandits,,Saskatchewan Rush,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,,03/28/2026,2026-03-28 19:00:00-04:00,Buffalo BanditsSaskatchewan Rush03/28/2026
-457,8:00 pm,NLL,,,,,Calgary Roughnecks,,Las Vegas Desert Dogs,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,,03/28/2026,2026-03-28 20:00:00-04:00,Calgary RoughnecksLas Vegas Desert Dogs03/28/2026
-458,11:00 am,PWHL,,PWHL Takeover Tour,,,New York Sirens,,Montreal Victoire,ION,PWHL on YouTube,A MSG,CBC,,,03/28/2026,2026-03-28 11:00:00-04:00,New York SirensMontreal Victoire03/28/2026
-459,4:00 pm,RUG,,Major League Rugby,,,California Legion,,Anthem Rugby Carolina,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 16:00:00-04:00,California LegionAnthem Rugby Carolina03/28/2026
-460,10:00 am,UFL,,,,,DC Defenders,,St. Louis Battlehawks,ESPN,ESPN Unlimited,,,,,03/28/2026,2026-03-28 10:00:00-04:00,DC DefendersSt. Louis Battlehawks03/28/2026
-461,2:00 pm,UFL,,,,,Houston Gamblers,,Dallas Renegades,FOX,FOX One,,,,,03/28/2026,2026-03-28 14:00:00-04:00,Houston GamblersDallas Renegades03/28/2026
-462,5:00 pm,WPOLO,,NCAA Women,,,Brown,,UC San Diego,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 17:00:00-04:00,BrownUC San Diego03/28/2026
-463,5:55 am,WSPL,,,,,Everton,,Liverpool,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 05:55:00-04:00,EvertonLiverpool03/28/2026
-464,7:20 am,WSPL,,,,,Manchester United,,Manchester City,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,,03/28/2026,2026-03-28 07:20:00-04:00,Manchester UnitedManchester City03/28/2026
-465,11:25 am,WSPL,,,,,Arsenal,,Tottenham Hotspur,ESPN+,ESPN Select/Unlimited,,,,,03/28/2026,2026-03-28 11:25:00-04:00,ArsenalTottenham Hotspur03/28/2026
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,Date1,sm_time,index
+0,12:20 pm,MCBB,,NCAA Division I Men's Basketball Tournament,,6.0,Tennessee,1.0,Michigan,CBS,Paramount+,TSN3,TSN,,03/29/2026,2026-03-29 12:20:00-04:00,TennesseeMichigan03/29/2026
+1,3:05 pm,MCBB,,NCAA Division I Men's Basketball Tournament,,2.0,UConn,1.0,Duke,CBS,Paramount+,TSN3,TSN,,03/29/2026,2026-03-29 15:05:00-04:00,UConnDuke03/29/2026
+2,11:00 am,WCBB,,NCAA Division I Women's Basketball Tournament,,6.0,Notre Dame,1.0,UConn,ABC,ESPN Unlimited,TSN1,TSN,,03/29/2026,2026-03-29 11:00:00-04:00,Notre DameUConn03/29/2026
+3,1:00 pm,WCBB,,WNIT,,,Montana State,,South Dakota,Midco Sports,,,,,03/29/2026,2026-03-29 13:00:00-04:00,Montana StateSouth Dakota03/29/2026
+4,1:00 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,3.0,Duke,1.0,UCLA,ABC,ESPN Unlimited,TSN+,TSN,,03/29/2026,2026-03-29 13:00:00-04:00,DukeUCLA03/29/2026
+5,1:30 pm,NBA,,,,,Los Angeles Clippers,,Milwaukee Bucks,NBA TV,A FDSN SC,H FDSN WI,,,03/29/2026,2026-03-29 13:30:00-04:00,Los Angeles ClippersMilwaukee Bucks03/29/2026
+6,3:00 pm,NBA,,,,,Miami Heat,,Indiana Pacers,NBA League Pass,A FDSN SU,H FDSN IN,,,03/29/2026,2026-03-29 15:00:00-04:00,Miami HeatIndiana Pacers03/29/2026
+7,4:00 pm,NBA,,,,,Boston Celtics,,Charlotte Hornets,NBA League Pass,A NBCSB,H FDSN SE,NBA TV Canada,,03/29/2026,2026-03-29 16:00:00-04:00,Boston CelticsCharlotte Hornets03/29/2026
+8,4:00 pm,NBA,,,,,Orlando Magic,,Toronto Raptors,NBA League Pass,A FDSN FL,H TSN,TSN,,03/29/2026,2026-03-29 16:00:00-04:00,Orlando MagicToronto Raptors03/29/2026
+9,4:00 pm,NBA,,,,,Sacramento Kings,,Brooklyn Nets,NBA League Pass,A NBCSCA,H YES,,,03/29/2026,2026-03-29 16:00:00-04:00,Sacramento KingsBrooklyn Nets03/29/2026
+10,4:00 pm,NBA,,,,,Washington Wizards,,Portland Trail Blazers,NBA League Pass,A MNMT,H KATU,,,03/29/2026,2026-03-29 16:00:00-04:00,Washington WizardsPortland Trail Blazers03/29/2026
+11,5:00 pm,NBA,,,,,Houston Rockets,,New Orleans Pelicans,NBA League Pass,A SCHN,H GCSEN,,,03/29/2026,2026-03-29 17:00:00-04:00,Houston RocketsNew Orleans Pelicans03/29/2026
+12,5:30 pm,NBA,,Sunday Night Basketball,,,New York Knicks,,Oklahoma City Thunder,NBC,Peacock,TSN+,TSN,,03/29/2026,2026-03-29 17:30:00-04:00,New York KnicksOklahoma City Thunder03/29/2026
+13,8:00 pm,NBA,,Sunday Night Basketball,,,Golden State Warriors,,Denver Nuggets,NBC,Peacock,Telemundo,,,03/29/2026,2026-03-29 20:00:00-04:00,Golden State WarriorsDenver Nuggets03/29/2026
+14,11:35 am,MLB,,,,,Kansas City Royals,,Atlanta Braves,MLBN,MLB.tv,MLB Extra Innings,A Royals,H BravesVision,03/29/2026,2026-03-29 11:35:00-04:00,Kansas City RoyalsAtlanta Braves03/29/2026
+15,11:35 am,MLB,,,,,Minnesota Twins,,Baltimore Orioles,MLB.tv,MLB Extra Innings,A Twins,H MASN,,03/29/2026,2026-03-29 11:35:00-04:00,Minnesota TwinsBaltimore Orioles03/29/2026
+16,11:35 am,MLB,,,,,Texas Rangers,,Philadelphia Phillies,Peacock,MLB.tv,MLB Extra Innings,A RSN,H NBCSP,03/29/2026,2026-03-29 11:35:00-04:00,Texas RangersPhiladelphia Phillies03/29/2026
+17,11:37 am,MLB,,,,,Athletics,,Toronto Blue Jays,MLB.tv,MLB Extra Innings,A NBCSCA,SN,,03/29/2026,2026-03-29 11:37:00-04:00,AthleticsToronto Blue Jays03/29/2026
+18,11:40 am,MLB,,,,,Boston Red Sox,,Cincinnati Reds,ESPN Unlimited,MLB.tv,MLB Extra Innings,A NESN,H Reds,03/29/2026,2026-03-29 11:40:00-04:00,Boston Red SoxCincinnati Reds03/29/2026
+19,11:40 am,MLB,,,,,Colorado Rockies,,Miami Marlins,MLB.tv,MLB Extra Innings,A Rockies,H Marlins,,03/29/2026,2026-03-29 11:40:00-04:00,Colorado RockiesMiami Marlins03/29/2026
+20,11:40 am,MLB,,,,,Pittsburgh Pirates,,New York Mets,MLB.tv,MLB Extra Innings,A SNP,H SNY,,03/29/2026,2026-03-29 11:40:00-04:00,Pittsburgh PiratesNew York Mets03/29/2026
+21,12:10 pm,MLB,,,,,Chicago White Sox,,Milwaukee Brewers,MLB.tv,MLB Extra Innings,A CHSN,H Brewers,,03/29/2026,2026-03-29 12:10:00-04:00,Chicago White SoxMilwaukee Brewers03/29/2026
+22,12:10 pm,MLB,,,,,Los Angeles Angels,,Houston Astros,MLB.tv,MLB Extra Innings,A FDSN W,H SCHN,,03/29/2026,2026-03-29 12:10:00-04:00,Los Angeles AngelsHouston Astros03/29/2026
+23,12:15 pm,MLB,,,,,Tampa Bay Rays,,St. Louis Cardinals,MLB.tv,MLB Extra Innings,A Rays,H Cardinals,,03/29/2026,2026-03-29 12:15:00-04:00,Tampa Bay RaysSt. Louis Cardinals03/29/2026
+24,12:20 pm,MLB,,,,,Washington Nationals,,Chicago Cubs,MLB.tv,MLB Extra Innings,A Nationals,H MARQ,SN+,03/29/2026,2026-03-29 12:20:00-04:00,Washington NationalsChicago Cubs03/29/2026
+25,5:20 pm,MLB,,Sunday Night Baseball,,,Cleveland Guardians,,Seattle Mariners,Peacock,NBCSN,TSN1,TSN,,03/29/2026,2026-03-29 17:20:00-04:00,Cleveland GuardiansSeattle Mariners03/29/2026
+26,11:00 am,NHL,,,,,Florida Panthers,,New York Rangers,NHL Network,A SCRIPPS,H MSG,SN1,,03/29/2026,2026-03-29 11:00:00-04:00,Florida PanthersNew York Rangers03/29/2026
+27,3:00 pm,NHL,,,,,Boston Bruins,,Columbus Blue Jackets,NHL Power Play on ESPN+,A NESN,H FDSN OH,SN,,03/29/2026,2026-03-29 15:00:00-04:00,Boston BruinsColumbus Blue Jackets03/29/2026
+28,3:00 pm,NHL,,,,,Montreal Canadiens,,Carolina Hurricanes,NHL Power Play on ESPN+,A RDS,H FDSN SO,TSN,,03/29/2026,2026-03-29 15:00:00-04:00,Montreal CanadiensCarolina Hurricanes03/29/2026
+29,3:00 pm,NHL,,,,,Nashville Predators,,Tampa Bay Lightning,NHL Power Play on ESPN+,A FDSN SO,H The Spot,,,03/29/2026,2026-03-29 15:00:00-04:00,Nashville PredatorsTampa Bay Lightning03/29/2026
+30,5:00 pm,NHL,,,,,Chicago Blackhawks,,New Jersey Devils,NHL Network,A CHSN,H MSGSN,,,03/29/2026,2026-03-29 17:00:00-04:00,Chicago BlackhawksNew Jersey Devils03/29/2026
+31,5:00 pm,NHL,,,,,Dallas Stars,,Philadelphia Flyers,NHL Power Play on ESPN+,A Victory+,H NBCSP,SN360,,03/29/2026,2026-03-29 17:00:00-04:00,Dallas StarsPhiladelphia Flyers03/29/2026
+32,9:00 am,TENN,,NCAA Men,,,VCU,,Tulsa,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 09:00:00-04:00,VCUTulsa03/29/2026
+33,12:30 pm,TENN,,NCAA Women,,,North Texas,,Tulsa,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:30:00-04:00,North TexasTulsa03/29/2026
+34,1:00 pm,TENN,,Miami Open,,22.0,Jiri Lehecka,2.0,Jannik Sinner,Tennis Channel,,,,,03/29/2026,2026-03-29 13:00:00-04:00,Jiri LeheckaJannik Sinner03/29/2026
+35,9:00 am,BSBL,,,,,Illinois,,Penn State,B1G+,,,,,03/29/2026,2026-03-29 09:00:00-04:00,IllinoisPenn State03/29/2026
+36,10:00 am,BSBL,,,,,Northeastern,,Hofstra,FloBaseball,,,,,03/29/2026,2026-03-29 10:00:00-04:00,NortheasternHofstra03/29/2026
+37,10:00 am,BSBL,,,,,Towson,,Stony Brook,FloBaseball,,,,,03/29/2026,2026-03-29 10:00:00-04:00,TowsonStony Brook03/29/2026
+38,10:00 am,BSBL,,,,,Norfolk State,,Mercyhurst,NEC Front Row,,,,,03/29/2026,2026-03-29 10:00:00-04:00,Norfolk StateMercyhurst03/29/2026
+39,10:00 am,BSBL,,,,,Abilene Christian,,McNeese,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Abilene ChristianMcNeese03/29/2026
+40,10:00 am,BSBL,,,,,Canisius,,Rider,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,CanisiusRider03/29/2026
+41,10:00 am,BSBL,,,,,Columbia,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,ColumbiaDartmouth03/29/2026
+42,10:00 am,BSBL,,,,,Harvard,,Cornell,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,HarvardCornell03/29/2026
+43,10:00 am,BSBL,,,,,Iona,,Niagara,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,IonaNiagara03/29/2026
+44,10:00 am,BSBL,,,,,James Madison,,Arkansas State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,James MadisonArkansas State03/29/2026
+45,10:00 am,BSBL,,,,,Kennesaw State,,Delaware,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Kennesaw StateDelaware03/29/2026
+46,10:00 am,BSBL,,,,,La Salle,,George Washington,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,La SalleGeorge Washington03/29/2026
+47,10:00 am,BSBL,,,,,Manhattan,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,ManhattanMerrimack03/29/2026
+48,10:00 am,BSBL,,,,,Pennsylvania,,Yale,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,PennsylvaniaYale03/29/2026
+49,10:00 am,BSBL,,,,,Princeton,,Brown,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,PrincetonBrown03/29/2026
+50,10:00 am,BSBL,,,,21.0,Tennessee,,Vanderbilt,ESPN2,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,TennesseeVanderbilt03/29/2026
+51,10:00 am,BSBL,,,,,UMass Lowell,,Maine,America East TV,,,,,03/29/2026,2026-03-29 10:00:00-04:00,UMass LowellMaine03/29/2026
+52,10:00 am,BSBL,,,,,Xavier,,UConn,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,XavierUConn03/29/2026
+53,10:00 am,BSBL,,,,1.0,UCLA,,Iowa,B1G+,,,,,03/29/2026,2026-03-29 10:00:00-04:00,UCLAIowa03/29/2026
+54,11:00 am,BSBL,,,,,Charleston,,Campbell,FloBaseball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,CharlestonCampbell03/29/2026
+55,11:00 am,BSBL,,,,,Georgetown,,North Carolina A&T,FloBaseball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,GeorgetownNorth Carolina A&T03/29/2026
+56,11:00 am,BSBL,,,,,Monmouth,,Elon,FloBaseball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,MonmouthElon03/29/2026
+57,11:00 am,BSBL,,,,,Wagner,,New Haven,NEC Front Row,,,,,03/29/2026,2026-03-29 11:00:00-04:00,WagnerNew Haven03/29/2026
+58,11:00 am,BSBL,,,,,Arizona,,UCF,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,ArizonaUCF03/29/2026
+59,11:00 am,BSBL,,,,,California,,Wake Forest,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,CaliforniaWake Forest03/29/2026
+60,11:00 am,BSBL,,,,15.0,Coastal Carolina,,Marshall,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Coastal CarolinaMarshall03/29/2026
+61,11:00 am,BSBL,,,,,Dayton,,Davidson,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,DaytonDavidson03/29/2026
+62,11:00 am,BSBL,,,,10.0,Duke,,Florida State,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,DukeFlorida State03/29/2026
+63,11:00 am,BSBL,,,,4.0,Florida,,Arkansas,SEC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,FloridaArkansas03/29/2026
+64,11:00 am,BSBL,,,,,Florida International,,Liberty,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Florida InternationalLiberty03/29/2026
+65,11:00 am,BSBL,,,,,George Mason,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,George MasonSaint Louis03/29/2026
+66,11:00 am,BSBL,,,,,High Point,,Gardner-Webb,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,High PointGardner-Webb03/29/2026
+67,11:00 am,BSBL,,,,19.0,Kentucky,,LSU,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,KentuckyLSU03/29/2026
+68,11:00 am,BSBL,,,,,Lafayette,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,LafayetteHoly Cross03/29/2026
+69,11:00 am,BSBL,,,,,Lehigh,,Bucknell,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,LehighBucknell03/29/2026
+70,11:00 am,BSBL,,,,,Longwood,,Radford,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,LongwoodRadford03/29/2026
+71,11:00 am,BSBL,,,,,Navy,,Army,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,NavyArmy03/29/2026
+72,11:00 am,BSBL,,,,,NJIT,,Bryant,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,NJITBryant03/29/2026
+73,11:00 am,BSBL,,,,,North Alabama,,Bellarmine,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,North AlabamaBellarmine03/29/2026
+74,11:00 am,BSBL,,,,,North Florida,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,North FloridaJacksonville03/29/2026
+75,11:00 am,BSBL,,,,,Ohio,,Ball State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,OhioBall State03/29/2026
+76,11:00 am,BSBL,,,,,Pittsburgh,,Louisville,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,PittsburghLouisville03/29/2026
+77,11:00 am,BSBL,,,,,Rhode Island,,Richmond,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Rhode IslandRichmond03/29/2026
+78,11:00 am,BSBL,,,,,Seton Hall,,Binghamton,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Seton HallBinghamton03/29/2026
+79,11:00 am,BSBL,,,,7.0,South Carolina,,Georgia,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,South CarolinaGeorgia03/29/2026
+80,11:00 am,BSBL,,,,,South Florida,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,South FloridaCharlotte03/29/2026
+81,11:00 am,BSBL,,,,,St. Bonaventure,,VCU,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,St. BonaventureVCU03/29/2026
+82,11:00 am,BSBL,,,,,Stanford,,Virginia Tech,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,StanfordVirginia Tech03/29/2026
+83,11:00 am,BSBL,,,,,Stetson,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,StetsonFlorida Gulf Coast03/29/2026
+84,11:00 am,BSBL,,,,,Texas State,,Georgia State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Texas StateGeorgia State03/29/2026
+85,11:00 am,BSBL,,,,,Texas Tech,,TCU,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Texas TechTCU03/29/2026
+86,11:00 am,BSBL,,,,,Troy,,Georgia Southern,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,TroyGeorgia Southern03/29/2026
+87,11:00 am,BSBL,,,,,UIC,,Belmont,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,UICBelmont03/29/2026
+88,11:00 am,BSBL,,,,,UNC Asheville,,South Carolina Upstate,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,UNC AshevilleSouth Carolina Upstate03/29/2026
+89,11:00 am,BSBL,,,,,UNC Greensboro,,Wofford,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,UNC GreensboroWofford03/29/2026
+90,11:00 am,BSBL,,,,9.0,Virginia,,Boston College,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,VirginiaBoston College03/29/2026
+91,11:00 am,BSBL,,,,,VMI,,East Tennessee State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,VMIEast Tennessee State03/29/2026
+92,11:00 am,BSBL,,,,,Western Carolina,,The Citadel,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Western CarolinaThe Citadel03/29/2026
+93,11:00 am,BSBL,,,,24.0,Indiana,,Nebraska,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,IndianaNebraska03/29/2026
+94,11:00 am,BSBL,,,,,Michigan,,Rutgers,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,MichiganRutgers03/29/2026
+95,11:00 am,BSBL,,,,,Purdue,,Michigan State,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,PurdueMichigan State03/29/2026
+96,11:00 am,BSBL,,,,12.0,USC,,Maryland,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,USCMaryland03/29/2026
+97,12:00 pm,BSBL,,,,,Fresno State,,New Mexico,MW Network,,,,,03/29/2026,2026-03-29 12:00:00-04:00,Fresno StateNew Mexico03/29/2026
+98,12:00 pm,BSBL,,,,,William & Mary,,UNC Wilmington,FloBaseball,,,,,03/29/2026,2026-03-29 12:00:00-04:00,William & MaryUNC Wilmington03/29/2026
+99,12:00 pm,BSBL,,,,,Air Force,,Tarleton State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Air ForceTarleton State03/29/2026
+100,12:00 pm,BSBL,,,,11.0,Appalachian State,,Southern Miss,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Appalachian StateSouthern Miss03/29/2026
+101,12:00 pm,BSBL,,,,5.0,Auburn,,Alabama,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,AuburnAlabama03/29/2026
+102,12:00 pm,BSBL,,,,,Austin Peay,,Central Arkansas,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Austin PeayCentral Arkansas03/29/2026
+103,12:00 pm,BSBL,,,,,Baylor,,Houston,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,BaylorHouston03/29/2026
+104,12:00 pm,BSBL,,,,,Charleston Southern,,Winthrop,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Charleston SouthernWinthrop03/29/2026
+105,12:00 pm,BSBL,,,,,East Carolina,,UTSA,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,East CarolinaUTSA03/29/2026
+106,12:00 pm,BSBL,,,,,Eastern Kentucky,,Lipscomb,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Eastern KentuckyLipscomb03/29/2026
+107,12:00 pm,BSBL,,,,,Florida Atlantic,,Rice,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Florida AtlanticRice03/29/2026
+108,12:00 pm,BSBL,,,,,Illinois State,,Evansville,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Illinois StateEvansville03/29/2026
+109,12:00 pm,BSBL,,,,,Incarnate Word,,Lamar,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Incarnate WordLamar03/29/2026
+110,12:00 pm,BSBL,,,,,Indiana State,,Valparaiso,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Indiana StateValparaiso03/29/2026
+111,12:00 pm,BSBL,,,,,Jacksonville State,,Louisiana Tech,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Jacksonville StateLouisiana Tech03/29/2026
+112,12:00 pm,BSBL,,,,,Lindenwood,,UT Martin,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,LindenwoodUT Martin03/29/2026
+113,12:00 pm,BSBL,,,,,Missouri State,,Dallas Baptist,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Missouri StateDallas Baptist03/29/2026
+114,12:00 pm,BSBL,,,,,Morehead State,,Eastern Illinois,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Morehead StateEastern Illinois03/29/2026
+115,12:00 pm,BSBL,,,,,Murray State,,Bradley,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Murray StateBradley03/29/2026
+116,12:00 pm,BSBL,,,,,New Orleans,,SE Louisiana,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,New OrleansSE Louisiana03/29/2026
+117,12:00 pm,BSBL,,,,,Northwestern State,,Nicholls,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Northwestern StateNicholls03/29/2026
+118,12:00 pm,BSBL,,,,,Old Dominion,,South Alabama,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Old DominionSouth Alabama03/29/2026
+119,12:00 pm,BSBL,,,,,Sacramento State,,Creighton,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Sacramento StateCreighton03/29/2026
+120,12:00 pm,BSBL,,,,,Southeast Missouri State,,Western Illinois,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Southeast Missouri StateWestern Illinois03/29/2026
+121,12:00 pm,BSBL,,,,,Southern Indiana,,Little Rock,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Southern IndianaLittle Rock03/29/2026
+122,12:00 pm,BSBL,,,,,Tennessee Tech,,SIU Edwardsville,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Tennessee TechSIU Edwardsville03/29/2026
+123,12:00 pm,BSBL,,,,25.0,Texas A&M,,Missouri,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Texas A&MMissouri03/29/2026
+124,12:00 pm,BSBL,,,,,Corpus Christi,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Corpus ChristiUT Rio Grande Valley03/29/2026
+125,12:00 pm,BSBL,,,,,Tulane,,UAB,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,TulaneUAB03/29/2026
+126,12:00 pm,BSBL,,,,,UL Monroe,,Louisiana,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,UL MonroeLouisiana03/29/2026
+127,12:00 pm,BSBL,,,,,Utah Tech,,Southern Illinois,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Utah TechSouthern Illinois03/29/2026
+128,12:00 pm,BSBL,,,,,Villanova,,UT Arlington,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,VillanovaUT Arlington03/29/2026
+129,12:00 pm,BSBL,,,,,Wichita State,,Memphis,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Wichita StateMemphis03/29/2026
+130,12:00 pm,BSBL,,,,,Ohio State,,Minnesota,B1G+,,,,,03/29/2026,2026-03-29 12:00:00-04:00,Ohio StateMinnesota03/29/2026
+131,1:00 pm,BSBL,,,,,San Diego State,,Grand Canyon,MW Network,,,,,03/29/2026,2026-03-29 13:00:00-04:00,San Diego StateGrand Canyon03/29/2026
+132,1:00 pm,BSBL,,,,,Kansas State,,Utah,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,Kansas StateUtah03/29/2026
+133,1:00 pm,BSBL,,,,,Loyola Marymount,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,Loyola MarymountSanta Clara03/29/2026
+134,1:00 pm,BSBL,,,,14.0,NC State,3.0,Georgia Tech,ACC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,NC StateGeorgia Tech03/29/2026
+135,1:05 pm,BSBL,,,,,Nevada,,Washington State,MW Network,,,,,03/29/2026,2026-03-29 13:05:00-04:00,NevadaWashington State03/29/2026
+136,1:05 pm,BSBL,,,,,San Jose State,,UNLV,MW Network,,,,,03/29/2026,2026-03-29 13:05:00-04:00,San Jose StateUNLV03/29/2026
+137,2:00 pm,BSBL,,,,,Cal Poly,,UC Riverside,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Cal PolyUC Riverside03/29/2026
+138,2:00 pm,BSBL,,,,,Cal State Bakersfield,,Cal State Northridge,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Cal State BakersfieldCal State Northridge03/29/2026
+139,2:00 pm,BSBL,,,,,Gonzaga,,Pacific,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,GonzagaPacific03/29/2026
+140,2:00 pm,BSBL,,,,,Kansas,,Cincinnati,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,KansasCincinnati03/29/2026
+141,2:00 pm,BSBL,,,,6.0,Mississippi State,18.0,Ole Miss,SEC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Mississippi StateOle Miss03/29/2026
+142,2:00 pm,BSBL,,,,,Saint Mary's,,Portland,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Saint Mary'sPortland03/29/2026
+143,2:00 pm,BSBL,,,,,San Diego,,Pepperdine,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,San DiegoPepperdine03/29/2026
+144,2:00 pm,BSBL,,,,,Seattle U,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Seattle USan Francisco03/29/2026
+145,2:00 pm,BSBL,,,,,UC Irvine,,Long Beach State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,UC IrvineLong Beach State03/29/2026
+146,2:00 pm,BSBL,,,,,UC San Diego,,UC Davis,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,UC San DiegoUC Davis03/29/2026
+147,2:00 pm,BSBL,,,,,Northwestern,,Washington,B1G+,,,,,03/29/2026,2026-03-29 14:00:00-04:00,NorthwesternWashington03/29/2026
+148,2:05 pm,BSBL,,,,20.0,Oregon,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:05:00-04:00,OregonUC Santa Barbara03/29/2026
+149,5:00 pm,BSBL,,,,,Cal State Fullerton,,Hawai'i,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 17:00:00-04:00,Cal State FullertonHawai'i03/29/2026
+150,5:00 pm,BSBL,,,,,Houston Christian,,Stephen F. Austin,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 17:00:00-04:00,Houston ChristianStephen F. Austin03/29/2026
+151,5:00 pm,BSBL,,,,,New Mexico State,,Middle Tennessee,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 17:00:00-04:00,New Mexico StateMiddle Tennessee03/29/2026
+152,6:00 pm,BSBL,,,,17.0,West Virginia,22.0,Arizona State,ESPN2,ESPN Unlimited,,,,03/29/2026,2026-03-29 18:00:00-04:00,West VirginiaArizona State03/29/2026
+153,9:00 am,SFBL,,,,,Jacksonville State,,Florida International,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 09:00:00-04:00,Jacksonville StateFlorida International03/29/2026
+154,9:00 am,SFBL,,,,,Marshall,,Texas State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 09:00:00-04:00,MarshallTexas State03/29/2026
+155,9:00 am,SFBL,,,,,St. Bonaventure,,Loyola Chicago,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 09:00:00-04:00,St. BonaventureLoyola Chicago03/29/2026
+156,9:00 am,SFBL,,,,,UTEP,,Kennesaw State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 09:00:00-04:00,UTEPKennesaw State03/29/2026
+157,10:00 am,SFBL,,,,,Drexel,,Hofstra,FloSoftball,,,,,03/29/2026,2026-03-29 10:00:00-04:00,DrexelHofstra03/29/2026
+158,10:00 am,SFBL,,,,,Long Island University,,Fairleigh Dickinson,NEC Front Row,,,,,03/29/2026,2026-03-29 10:00:00-04:00,Long Island UniversityFairleigh Dickinson03/29/2026
+159,10:00 am,SFBL,,,,,New Haven,,Wagner,NEC Front Row,,,,,03/29/2026,2026-03-29 10:00:00-04:00,New HavenWagner03/29/2026
+160,10:00 am,SFBL,,,,,Mercyhurst,,Central Connecticut,NEC Front Row,,,,,03/29/2026,2026-03-29 10:00:00-04:00,MercyhurstCentral Connecticut03/29/2026
+161,10:00 am,SFBL,,,,,Butler,,St. John's,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,ButlerSt. John's03/29/2026
+162,10:00 am,SFBL,,,,,Colgate,,Holy Cross,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,ColgateHoly Cross03/29/2026
+163,10:00 am,SFBL,,,,,Dayton,,George Mason,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,DaytonGeorge Mason03/29/2026
+164,10:00 am,SFBL,,,,,Delaware,,Liberty,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,DelawareLiberty03/29/2026
+165,10:00 am,SFBL,,,,,DePaul,,UConn,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,DePaulUConn03/29/2026
+166,10:00 am,SFBL,,,,,George Washington,,Fordham,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,George WashingtonFordham03/29/2026
+167,10:00 am,SFBL,,,,,Georgia State,,Appalachian State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Georgia StateAppalachian State03/29/2026
+168,10:00 am,SFBL,,,,,Georgia Tech,,Louisville,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Georgia TechLouisville03/29/2026
+169,10:00 am,SFBL,,,,,Lafayette,,Army,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,LafayetteArmy03/29/2026
+170,10:00 am,SFBL,,,,,Lehigh,,Boston University,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,LehighBoston University03/29/2026
+171,10:00 am,SFBL,,,,,Middle Tennessee,,Sam Houston,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Middle TennesseeSam Houston03/29/2026
+172,10:00 am,SFBL,,,,,Missouri State,,Louisiana Tech,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Missouri StateLouisiana Tech03/29/2026
+173,10:00 am,SFBL,,,,,North Texas,,Charlotte,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,North TexasCharlotte03/29/2026
+174,10:00 am,SFBL,,,,3.0,Oklahoma,20.0,LSU,ESPN,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,OklahomaLSU03/29/2026
+175,10:00 am,SFBL,,,,18.0,Pittsburgh,,Virginia,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,PittsburghVirginia03/29/2026
+176,10:00 am,SFBL,,,,,Providence,,Seton Hall,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,ProvidenceSeton Hall03/29/2026
+177,10:00 am,SFBL,,,,,South Alabama,,James Madison,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,South AlabamaJames Madison03/29/2026
+178,10:00 am,SFBL,,,,22.0,Stanford,19.0,Duke,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,StanfordDuke03/29/2026
+179,10:00 am,SFBL,,,,,Tennessee Tech,,Morehead State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,Tennessee TechMorehead State03/29/2026
+180,10:00 am,SFBL,,,,,UAB,,East Carolina,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,UABEast Carolina03/29/2026
+181,10:00 am,SFBL,,,,,UTSA,,Florida Atlantic,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,UTSAFlorida Atlantic03/29/2026
+182,10:00 am,SFBL,,,,,Iona,,Merrimack,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,IonaMerrimack03/29/2026
+183,10:30 am,SFBL,,,,,Brown,,Yale,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:30:00-04:00,BrownYale03/29/2026
+184,10:30 am,SFBL,,,,,Cornell,,Pennsylvania,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:30:00-04:00,CornellPennsylvania03/29/2026
+185,10:30 am,SFBL,,,,,Dartmouth,,Harvard,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:30:00-04:00,DartmouthHarvard03/29/2026
+186,10:30 am,SFBL,,,,,Princeton,,Columbia,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 10:30:00-04:00,PrincetonColumbia03/29/2026
+187,11:00 am,SFBL,,,,,Campbell,,Elon,FloSoftball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,CampbellElon03/29/2026
+188,11:00 am,SFBL,,,,,Charleston,,UNC Wilmington,FloSoftball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,CharlestonUNC Wilmington03/29/2026
+189,11:00 am,SFBL,,,,,Hampton,,North Carolina A&T,FloSoftball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,HamptonNorth Carolina A&T03/29/2026
+190,11:00 am,SFBL,,,,,Towson,,Stony Brook,FloSoftball,,,,,03/29/2026,2026-03-29 11:00:00-04:00,TowsonStony Brook03/29/2026
+191,11:00 am,SFBL,,,,,Illinois,,Minnesota,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,IllinoisMinnesota03/29/2026
+192,11:00 am,SFBL,,,,,Maryland,,Wisconsin,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,MarylandWisconsin03/29/2026
+193,11:00 am,SFBL,,,,,Penn State,,Rutgers,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,Penn StateRutgers03/29/2026
+194,11:00 am,SFBL,,,,,Purdue,,Michigan,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,PurdueMichigan03/29/2026
+195,11:00 am,SFBL,,,,8.0,UCLA,6.0,Nebraska,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,UCLANebraska03/29/2026
+196,11:00 am,SFBL,,,,16.0,Washington,,Iowa,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,WashingtonIowa03/29/2026
+197,11:00 am,SFBL,,,,,California,,Notre Dame,ACC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,CaliforniaNotre Dame03/29/2026
+198,11:00 am,SFBL,,,,,East Tennessee State,,Furman,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,East Tennessee StateFurman03/29/2026
+199,11:00 am,SFBL,,,,11.0,Georgia,,Kentucky,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,GeorgiaKentucky03/29/2026
+200,11:00 am,SFBL,,,,2.0,Iowa State,,Texas Tech,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Iowa StateTexas Tech03/29/2026
+201,11:00 am,SFBL,,,,,Louisiana,,UL Monroe,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,LouisianaUL Monroe03/29/2026
+202,11:00 am,SFBL,,,,,North Florida,,Florida Gulf Coast,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,North FloridaFlorida Gulf Coast03/29/2026
+203,11:00 am,SFBL,,,,21.0,Oklahoma State,,Utah,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Oklahoma StateUtah03/29/2026
+204,11:00 am,SFBL,,,,,Queens University,,Stetson,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Queens UniversityStetson03/29/2026
+205,11:00 am,SFBL,,,,,Southern Indiana,,Lindenwood,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Southern IndianaLindenwood03/29/2026
+206,11:00 am,SFBL,,,,,Southern Miss,,Troy,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Southern MissTroy03/29/2026
+207,11:00 am,SFBL,,,,,Tulsa,,Memphis,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,TulsaMemphis03/29/2026
+208,11:00 am,SFBL,,,,,UNC Greensboro,,Western Carolina,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,UNC GreensboroWestern Carolina03/29/2026
+209,11:00 am,SFBL,,,,,Western Kentucky,,New Mexico State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Western KentuckyNew Mexico State03/29/2026
+210,11:00 am,SFBL,,,,,Wofford,,Mercer,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,WoffordMercer03/29/2026
+211,11:00 am,SFBL,,,,12.0,Virginia Tech,,Boston College,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:00:00-04:00,Virginia TechBoston College03/29/2026
+212,11:30 am,SFBL,,,,4.0,Ole Miss,,Tennessee,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 11:30:00-04:00,Ole MissTennessee03/29/2026
+213,12:00 pm,SFBL,,,,,Chattanooga,,Samford,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,ChattanoogaSamford03/29/2026
+214,12:00 pm,SFBL,,,,5.0,Florida,9.0,Arkansas,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,FloridaArkansas03/29/2026
+215,12:00 pm,SFBL,,,,,Missouri,,Auburn,SECN+,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,MissouriAuburn03/29/2026
+216,12:00 pm,SFBL,,,,,NC State,,Syracuse,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,NC StateSyracuse03/29/2026
+217,12:00 pm,SFBL,,,,,Tennessee State,,Southeast Missouri State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Tennessee StateSoutheast Missouri State03/29/2026
+218,12:00 pm,SFBL,,,,15.0,Texas A&M,1.0,Texas,ESPN,ESPN Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,Texas A&MTexas03/29/2026
+219,12:00 pm,SFBL,,,,,UCF,,Houston,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 12:00:00-04:00,UCFHouston03/29/2026
+220,1:00 pm,SFBL,,,,13.0,Baylor,,Arizona,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,BaylorArizona03/29/2026
+221,1:00 pm,SFBL,,,,,Pacific,,Saint Mary's,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,PacificSaint Mary's03/29/2026
+222,1:00 pm,SFBL,,,,,San Diego,,Oregon State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,San DiegoOregon State03/29/2026
+223,1:00 pm,SFBL,,,,,Santa Clara,,Loyola Marymount,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,Santa ClaraLoyola Marymount03/29/2026
+224,1:00 pm,SFBL,,,,,Weber State,,Idaho State,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,Weber StateIdaho State03/29/2026
+225,1:30 pm,SFBL,,,,,Southern Indiana,,Lindenwood,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:30:00-04:00,Southern IndianaLindenwood03/29/2026
+226,2:00 pm,SFBL,,,,,Cal State Bakersfield,,UC Santa Barbara,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Cal State BakersfieldUC Santa Barbara03/29/2026
+227,2:00 pm,SFBL,,,,,UC Riverside,,Cal Poly,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,UC RiversideCal Poly03/29/2026
+228,2:00 pm,SFBL,,,,,Wichita State,,South Florida,ESPNU,ESPN Unlimited,,,,03/29/2026,2026-03-29 14:00:00-04:00,Wichita StateSouth Florida03/29/2026
+229,4:00 pm,SFBL,,,,10.0,Florida State,,Clemson,ACC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 16:00:00-04:00,Florida StateClemson03/29/2026
+230,5:00 pm,SFBL,,,,24.0,South Carolina,14.0,Mississippi State,SEC Network,ESPN Unlimited,,,,03/29/2026,2026-03-29 17:00:00-04:00,South CarolinaMississippi State03/29/2026
+231,10:00 am,MLAX,,,,12.0,Johns Hopkins,19.0,Rutgers,BTN,FOX One,,,,03/29/2026,2026-03-29 10:00:00-04:00,Johns HopkinsRutgers03/29/2026
+232,1:00 pm,MLAX,,,,,Clemson,,Liberty,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,ClemsonLiberty03/29/2026
+233,1:00 pm,MHKY,,NCAA Men's Hockey Tournament,,4.0,Denver,,Western Michigan,ESPN2,ESPN Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,DenverWestern Michigan03/29/2026
+234,3:30 pm,MHKY,,NCAA Men's Hockey Tournament,,1.0,Duluth,,Michigan,ESPN,ESPN Unlimited,,,,03/29/2026,2026-03-29 15:30:00-04:00,DuluthMichigan03/29/2026
+235,9:00 am,WLAX,,,,11.0,Campbell,,Stony Brook,FloCollege,,,,,03/29/2026,2026-03-29 09:00:00-04:00,CampbellStony Brook03/29/2026
+236,10:00 am,WLAX,,,,18.0,Penn State,3.0,Maryland,B1G+,,,,,03/29/2026,2026-03-29 10:00:00-04:00,Penn StateMaryland03/29/2026
+237,10:00 am,WLAX,,,,13.0,Duke,,Florida State,ACCNX,ESPN Unlimited,,,,03/29/2026,2026-03-29 10:00:00-04:00,DukeFlorida State03/29/2026
+238,11:00 am,WLAX,,,,9.0,Oregon,,Michigan,B1G+,,,,,03/29/2026,2026-03-29 11:00:00-04:00,OregonMichigan03/29/2026
+239,12:00 pm,WLAX,,,,8.0,Johns Hopkins,4.0,Northwestern,BTN,FOX One,,,,03/29/2026,2026-03-29 12:00:00-04:00,Johns HopkinsNorthwestern03/29/2026
+240,11:00 am,SAVB,,,,,Loco Beach Coconuts,,Party Animals,YouTube,,,,,03/29/2026,2026-03-29 11:00:00-04:00,Loco Beach CoconutsParty Animals03/29/2026
+241,2:00 pm,SAVB,,,,,Texas Tailgaters,,Firefighters,YouTube,,,,,03/29/2026,2026-03-29 14:00:00-04:00,Texas TailgatersFirefighters03/29/2026
+242,5:00 pm,NWSL,,,,,Gotham FC,,Orlando Pride,Victory+,,,,,03/29/2026,2026-03-29 17:00:00-04:00,Gotham FCOrlando Pride03/29/2026
+243,7:00 am,INTLSC,,,,,Lithuania,,Georgia,Fox Soccer Plus,ViX,,,,03/29/2026,2026-03-29 07:00:00-04:00,LithuaniaGeorgia03/29/2026
+244,9:00 am,CURL,,,,,Czech Republic,,Korea,Curling Channel,,,,,03/29/2026,2026-03-29 09:00:00-04:00,Czech RepublicKorea03/29/2026
+245,9:00 am,CURL,,,,,Italy,,Germany,Curling Channel,,,,,03/29/2026,2026-03-29 09:00:00-04:00,ItalyGermany03/29/2026
+246,9:00 am,CURL,,,,,Sweden,,Japan,Curling Channel,,,,,03/29/2026,2026-03-29 09:00:00-04:00,SwedenJapan03/29/2026
+247,2:00 pm,CURL,,,,,Canada,,United States,Curling Channel,TSN,,,,03/29/2026,2026-03-29 14:00:00-04:00,CanadaUnited States03/29/2026
+248,2:00 pm,CURL,,,,,China,,Norway,Curling Channel,,,,,03/29/2026,2026-03-29 14:00:00-04:00,ChinaNorway03/29/2026
+249,2:00 pm,CURL,,,,,Czech Republic,,Switzerland,Curling Channel,,,,,03/29/2026,2026-03-29 14:00:00-04:00,Czech RepublicSwitzerland03/29/2026
+250,2:00 pm,CURL,,,,,Scotland,,Poland,Curling Channel,,,,,03/29/2026,2026-03-29 14:00:00-04:00,ScotlandPoland03/29/2026
+251,7:00 pm,CURL,,,,,Germany,,Korea,Curling Channel,,,,,03/29/2026,2026-03-29 19:00:00-04:00,GermanyKorea03/29/2026
+252,7:00 pm,CURL,,,,,Japan,,China,Curling Channel,,,,,03/29/2026,2026-03-29 19:00:00-04:00,JapanChina03/29/2026
+253,7:00 pm,CURL,,,,,Switzerland,,Italy,Curling Channel,,,,,03/29/2026,2026-03-29 19:00:00-04:00,SwitzerlandItaly03/29/2026
+254,7:00 pm,CURL,,,,,United States,,Sweden,Curling Channel,,,,,03/29/2026,2026-03-29 19:00:00-04:00,United StatesSweden03/29/2026
+255,11:00 pm,MCVB,,,,,UC Santa Barbara,,Hawai'i,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 23:00:00-04:00,UC Santa BarbaraHawai'i03/29/2026
+256,11:00 am,NLL,,,,,Toronto Rock,,Philadelphia Wings,ESPN+,ESPN Select/Unlimited,TSN+,TSN,,03/29/2026,2026-03-29 11:00:00-04:00,Toronto RockPhiladelphia Wings03/29/2026
+257,11:00 am,PWHL,,,,,Vancouver Goldeneyes,,Toronto Sceptres,PWHL on YouTube,TSN,,,,03/29/2026,2026-03-29 11:00:00-04:00,Vancouver GoldeneyesToronto Sceptres03/29/2026
+258,2:00 pm,PWHL,,,,,Boston Fleet,,Minnesota Frost,PWHL on YouTube,FDSN,A NESN 360,H FDSN NO,SN1,03/29/2026,2026-03-29 14:00:00-04:00,Boston FleetMinnesota Frost03/29/2026
+259,5:00 pm,PWHL,,,,,Ottawa Charge,,Seattle Torrent,PWHL on YouTube,H KJZO FOX 13+,SNE,,,03/29/2026,2026-03-29 17:00:00-04:00,Ottawa ChargeSeattle Torrent03/29/2026
+260,6:00 pm,UFL,,,,,Columbus Aviators,,Orlando Storm,ESPN,ESPN Unlimited,,,,03/29/2026,2026-03-29 18:00:00-04:00,Columbus AviatorsOrlando Storm03/29/2026
+261,1:00 pm,WPOLO,,NCAA Women,,,UC Davis,,Cal State Fullerton,ESPN+,ESPN Select/Unlimited,,,,03/29/2026,2026-03-29 13:00:00-04:00,UC DavisCal State Fullerton03/29/2026
+262,4:55 am,WSPL,,,,,Chelsea,,Aston Villa,ESPN2,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,03/29/2026,2026-03-29 04:55:00-04:00,ChelseaAston Villa03/29/2026
