@@ -1016,7 +1016,7 @@ def process_tennis_matches(results, run, run_odds=True):
             results_atp = results[results['league'] == 'ATP']
             results_wta = results[results['league'] == 'WTA']
             # ATP odds
-            odds, rem, use = fetch_odds_api(sport='tennis_atp_miami_open', league='')
+            odds, rem, use = fetch_odds_api(sport='tennis_atp_monte_carlo_masters', league='')
             if not odds.empty:
                 results_atp = pd.merge(results_atp, odds, how='left', on='index2')
                 # results['time_diff'] = (results['commence_time_ET'] - results['startDate_ET']).abs()

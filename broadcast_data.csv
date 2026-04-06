@@ -1,64 +1,52 @@
-,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,Date1,sm_time,index
-0,12:30 pm,WCBB,,WBIT,,,Columbia,,Wisconsin,ESPNU,ESPN Unlimited,,,,03/30/2026,2026-03-30 12:30:00-04:00,ColumbiaWisconsin03/30/2026
-1,3:00 pm,WCBB,,WBIT,,,Kansas,,BYU,ESPNU,ESPN Unlimited,,,,03/30/2026,2026-03-30 15:00:00-04:00,KansasBYU03/30/2026
-2,4:00 pm,WCBB,,WNIT,,,Army,,Marshall,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 16:00:00-04:00,ArmyMarshall03/30/2026
-3,5:00 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,2.0,Michigan,1.0,Texas,ESPN,ESPN Unlimited,,,,03/30/2026,2026-03-30 17:00:00-04:00,MichiganTexas03/30/2026
-4,5:30 pm,WCBB,,WNIT,,,George Washington,,Illinois State,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 17:30:00-04:00,George WashingtonIllinois State03/30/2026
-5,6:00 pm,WCBB,,WNIT,,,Cleveland State,,Arkansas State,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 18:00:00-04:00,Cleveland StateArkansas State03/30/2026
-6,7:00 pm,WCBB,,NCAA Division I Women's Basketball Tournament,,3.0,TCU,1.0,South Carolina,ESPN,ESPN Unlimited,,,,03/30/2026,2026-03-30 19:00:00-04:00,TCUSouth Carolina03/30/2026
-7,5:00 pm,NBA,,,,,Philadelphia 76ers,,Miami Heat,Peacock,NBCSN,A NBCSP,,,03/30/2026,2026-03-30 17:00:00-04:00,Philadelphia 76ersMiami Heat03/30/2026
-8,5:30 pm,NBA,,,,,Boston Celtics,,Atlanta Hawks,NBA League Pass,A NBCSB,H FDSN SE,NBA TV Canada,,03/30/2026,2026-03-30 17:30:00-04:00,Boston CelticsAtlanta Hawks03/30/2026
-9,6:00 pm,NBA,,,,,Chicago Bulls,,San Antonio Spurs,Peacock,H FDSN SW,,,,03/30/2026,2026-03-30 18:00:00-04:00,Chicago BullsSan Antonio Spurs03/30/2026
-10,6:00 pm,NBA,,,,,Phoenix Suns,,Memphis Grizzlies,NBA League Pass,A KTVK,H FDSN SE,,,03/30/2026,2026-03-30 18:00:00-04:00,Phoenix SunsMemphis Grizzlies03/30/2026
-11,6:30 pm,NBA,,,,,Minnesota Timberwolves,,Dallas Mavericks,NBA League Pass,A FDSN NO,H KFAA,,,03/30/2026,2026-03-30 18:30:00-04:00,Minnesota TimberwolvesDallas Mavericks03/30/2026
-12,7:00 pm,NBA,,,,,Cleveland Cavaliers,,Utah Jazz,NBA League Pass,A FDSN OH,H KJZZ,,,03/30/2026,2026-03-30 19:00:00-04:00,Cleveland CavaliersUtah Jazz03/30/2026
-13,7:30 pm,NBA,,,,,Detroit Pistons,,Oklahoma City Thunder,Peacock,NBCSN,SN,,,03/30/2026,2026-03-30 19:30:00-04:00,Detroit PistonsOklahoma City Thunder03/30/2026
-14,8:00 pm,NBA,,,,,Washington Wizards,,Los Angeles Lakers,NBA League Pass,A MNMT,H SPECSN,NBA TV Canada,,03/30/2026,2026-03-30 20:00:00-04:00,Washington WizardsLos Angeles Lakers03/30/2026
-15,2:10 pm,MLB,,,,,Minnesota Twins,,Kansas City Royals,ESPN Unlimited,MLB.tv,MLB Extra Innings,A Twins,H KCTV,03/30/2026,2026-03-30 14:10:00-04:00,Minnesota TwinsKansas City Royals03/30/2026
-16,4:35 pm,MLB,,,,,Texas Rangers,,Baltimore Orioles,MLB.tv,MLB Extra Innings,A RSN,H MASN,,03/30/2026,2026-03-30 16:35:00-04:00,Texas RangersBaltimore Orioles03/30/2026
-17,4:40 pm,MLB,,,,,Chicago White Sox,,Miami Marlins,MLB.tv,MLB Extra Innings,A CHSN,H Marlins,,03/30/2026,2026-03-30 16:40:00-04:00,Chicago White SoxMiami Marlins03/30/2026
-18,4:40 pm,MLB,,,,,Pittsburgh Pirates,,Cincinnati Reds,FS1,FOX One,MLB.tv,MLB Extra Innings,,03/30/2026,2026-03-30 16:40:00-04:00,Pittsburgh PiratesCincinnati Reds03/30/2026
-19,4:40 pm,MLB,,,,,Washington Nationals,,Philadelphia Phillies,MLB.tv,MLB Extra Innings,A Nationals,H NBCSP+,,03/30/2026,2026-03-30 16:40:00-04:00,Washington NationalsPhiladelphia Phillies03/30/2026
-20,5:07 pm,MLB,,,,,Colorado Rockies,,Toronto Blue Jays,MLB.tv,MLB Extra Innings,A Rockies,H SN,,03/30/2026,2026-03-30 17:07:00-04:00,Colorado RockiesToronto Blue Jays03/30/2026
-21,5:15 pm,MLB,,,,,Athletics,,Atlanta Braves,MLB.tv,MLB Extra Innings,A NBCSCA,H BravesVision,,03/30/2026,2026-03-30 17:15:00-04:00,AthleticsAtlanta Braves03/30/2026
-22,5:40 pm,MLB,,,,,Los Angeles Angels,,Chicago Cubs,MLB.tv,MLB Extra Innings,A FDSN W,H MARQ,,03/30/2026,2026-03-30 17:40:00-04:00,Los Angeles AngelsChicago Cubs03/30/2026
-23,5:40 pm,MLB,,,,,Tampa Bay Rays,,Milwaukee Brewers,MLB.tv,MLB Extra Innings,A Rays,H Brewers,,03/30/2026,2026-03-30 17:40:00-04:00,Tampa Bay RaysMilwaukee Brewers03/30/2026
-24,5:45 pm,MLB,,,,,New York Mets,,St. Louis Cardinals,MLB.tv,MLB Extra Innings,A SNY,H Cardinals,,03/30/2026,2026-03-30 17:45:00-04:00,New York MetsSt. Louis Cardinals03/30/2026
-25,6:10 pm,MLB,,,,,Boston Red Sox,,Houston Astros,MLB.tv,MLB Extra Innings,A NESN,H SCHN,,03/30/2026,2026-03-30 18:10:00-04:00,Boston Red SoxHouston Astros03/30/2026
-26,7:40 pm,MLB,,,,,New York Yankees,,Seattle Mariners,MLB.tv,MLB Extra Innings,A YES,H Mariners,SN+,03/30/2026,2026-03-30 19:40:00-04:00,New York YankeesSeattle Mariners03/30/2026
-27,7:40 pm,MLB,,,,,San Francisco Giants,,San Diego Padres,FS1,FOX One,MLB.tv,MLB Extra Innings,,03/30/2026,2026-03-30 19:40:00-04:00,San Francisco GiantsSan Diego Padres03/30/2026
-28,8:10 pm,MLB,,,,,Cleveland Guardians,,Los Angeles Dodgers,MLB.tv,MLB Extra Innings,A Guardians,H SNLA,,03/30/2026,2026-03-30 20:10:00-04:00,Cleveland GuardiansLos Angeles Dodgers03/30/2026
-29,8:10 pm,MLB,,,,,Detroit Tigers,,Arizona Diamondbacks,MLB.tv,MLB Extra Innings,A DSN,H DBacks,,03/30/2026,2026-03-30 20:10:00-04:00,Detroit TigersArizona Diamondbacks03/30/2026
-30,5:00 pm,NHL,,,,,Pittsburgh Penguins,,New York Islanders,NHL Network,A SN,H MSGSN,TVAS,,03/30/2026,2026-03-30 17:00:00-04:00,Pittsburgh PenguinsNew York Islanders03/30/2026
-31,6:30 pm,NHL,,,,,Calgary Flames,,Colorado Avalanche,NHL Power Play on ESPN+,H ALT,Prime Video,,,03/30/2026,2026-03-30 18:30:00-04:00,Calgary FlamesColorado Avalanche03/30/2026
-32,8:00 pm,NHL,,,,,St. Louis Blues,,San Jose Sharks,NHL Power Play on ESPN+,A FDSN MW,H NBCSCA,,,03/30/2026,2026-03-30 20:00:00-04:00,St. Louis BluesSan Jose Sharks03/30/2026
-33,8:00 pm,NHL,,,,,Toronto Maple Leafs,,Anaheim Ducks,NHL Power Play on ESPN+,A SNO,H KCOP,TVAS,,03/30/2026,2026-03-30 20:00:00-04:00,Toronto Maple LeafsAnaheim Ducks03/30/2026
-34,8:00 pm,NHL,,,,,Vancouver Canucks,,Vegas Golden Knights,NHL Power Play on ESPN+,A SNP,H SCRIPPS,,,03/30/2026,2026-03-30 20:00:00-04:00,Vancouver CanucksVegas Golden Knights03/30/2026
-35,9:00 am,WTA,Charleston,Early Rounds,,,,,,Tennis Channel,,,,,03/30/2026,2026-03-30 09:00:00-04:00,
-36,10:00 am,BSBL,,,,,Harvard,,Cornell,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 10:00:00-04:00,HarvardCornell03/30/2026
-37,11:00 am,BSBL,,,,,Columbia,,Dartmouth,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 11:00:00-04:00,ColumbiaDartmouth03/30/2026
-38,2:00 pm,BSBL,,,,,Nevada,,Gonzaga,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 14:00:00-04:00,NevadaGonzaga03/30/2026
-39,2:00 pm,BSBL,,,,,Utah Tech,,Saint Louis,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 14:00:00-04:00,Utah TechSaint Louis03/30/2026
-40,7:00 pm,BSBL,,,,,San Jose State,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 19:00:00-04:00,San Jose StateSanta Clara03/30/2026
-41,7:30 pm,BSBL,,,,22.0,San Diego State,,Arizona State,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 19:30:00-04:00,San Diego StateArizona State03/30/2026
-42,9:00 am,SFBL,,,,,PA,,Le Moyne,NEC Front Row,,,,,03/30/2026,2026-03-30 09:00:00-04:00,PALe Moyne03/30/2026
-43,10:00 am,SFBL,,,,,Lafayette,,Army,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 10:00:00-04:00,LafayetteArmy03/30/2026
-44,1:00 pm,SFBL,,,,,Cornell,,Drexel,FloSoftball,,,,,03/30/2026,2026-03-30 13:00:00-04:00,CornellDrexel03/30/2026
-45,2:00 pm,SFBL,,,,,Bradley,,Drake,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 14:00:00-04:00,BradleyDrake03/30/2026
-46,4:30 pm,SFBL,,,,,Bradley,,Drake,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 16:30:00-04:00,BradleyDrake03/30/2026
-47,5:00 pm,SFBL,,,,24.0,South Carolina,14.0,Mississippi State,SEC Network,ESPN Unlimited,,,,03/30/2026,2026-03-30 17:00:00-04:00,South CarolinaMississippi State03/30/2026
-48,9:00 am,WLAX,,,,25.0,South Florida,,Richmond,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 09:00:00-04:00,South FloridaRichmond03/30/2026
-49,1:00 pm,WLAX,,,,17.0,Boston College,,UAlbany,ESPN+,ESPN Select/Unlimited,,,,03/30/2026,2026-03-30 13:00:00-04:00,Boston CollegeUAlbany03/30/2026
-50,10:00 am,INTLSC,,,,,Cyprus,,Moldova,FS2,FOX One,,,,03/30/2026,2026-03-30 10:00:00-04:00,CyprusMoldova03/30/2026
-51,12:45 pm,INTLSC,,,,,Germany,,Ghana,FS1,FOX One,,,,03/30/2026,2026-03-30 12:45:00-04:00,GermanyGhana03/30/2026
-52,9:00 am,CURL,,,,,Korea,,Sweden,Curling Channel,,,,,03/30/2026,2026-03-30 09:00:00-04:00,KoreaSweden03/30/2026
-53,9:00 am,CURL,,,,,Norway,,Germany,Curling Channel,,,,,03/30/2026,2026-03-30 09:00:00-04:00,NorwayGermany03/30/2026
-54,9:00 am,CURL,,,,,Poland,,Canada,Curling Channel,TSN,,,,03/30/2026,2026-03-30 09:00:00-04:00,PolandCanada03/30/2026
-55,2:00 pm,CURL,,,,,Italy,,Scotland,Curling Channel,,,,,03/30/2026,2026-03-30 14:00:00-04:00,ItalyScotland03/30/2026
-56,2:00 pm,CURL,,,,,Japan,,United States,Curling Channel,,,,,03/30/2026,2026-03-30 14:00:00-04:00,JapanUnited States03/30/2026
-57,2:00 pm,CURL,,,,,Poland,,Czech Republic,Curling Channel,,,,,03/30/2026,2026-03-30 14:00:00-04:00,PolandCzech Republic03/30/2026
-58,2:00 pm,CURL,,,,,Switzerland,,China,Curling Channel,,,,,03/30/2026,2026-03-30 14:00:00-04:00,SwitzerlandChina03/30/2026
-59,7:00 pm,CURL,,,,,Canada,,Japan,Curling Channel,TSN,,,,03/30/2026,2026-03-30 19:00:00-04:00,CanadaJapan03/30/2026
-60,7:00 pm,CURL,,,,,Germany,,Switzerland,Curling Channel,,,,,03/30/2026,2026-03-30 19:00:00-04:00,GermanySwitzerland03/30/2026
-61,7:00 pm,CURL,,,,,Korea,,Italy,Curling Channel,,,,,03/30/2026,2026-03-30 19:00:00-04:00,KoreaItaly03/30/2026
-62,7:00 pm,CURL,,,,,Sweden,,Norway,Curling Channel,,,,,03/30/2026,2026-03-30 19:00:00-04:00,SwedenNorway03/30/2026
+,time,league,tournament,stage,game_number,team1_seed,team1_name,team2_seed,team2_name,broadcaster_1,broadcaster_2,broadcaster_3,broadcaster_4,broadcaster_5,broadcaster_6,Date1,sm_time,index
+0,6:50 pm,MCBB,,NCAA Division I Men's Basketball Tournament,,2.0,UConn,1.0,Michigan,TBS,TNT,truTV,HBO Max,TSN1,TSN,04/06/2026,2026-04-06 18:50:00-04:00,UConnMichigan04/06/2026
+1,5:00 pm,NBA,,,,,Detroit Pistons,,Orlando Magic,NBA League Pass,A FDSN DT,H FDSN FL,NBA TV Canada,,,04/06/2026,2026-04-06 17:00:00-04:00,Detroit PistonsOrlando Magic04/06/2026
+2,5:00 pm,NBA,,,,,New York Knicks,,Atlanta Hawks,Peacock,NBCSN,A MSG,RDS,,,04/06/2026,2026-04-06 17:00:00-04:00,New York KnicksAtlanta Hawks04/06/2026
+3,6:00 pm,NBA,,,,,Cleveland Cavaliers,,Memphis Grizzlies,NBA League Pass,A FDSN OH,H FDSN SE,SN+,,,04/06/2026,2026-04-06 18:00:00-04:00,Cleveland CavaliersMemphis Grizzlies04/06/2026
+4,6:00 pm,NBA,,,,,Philadelphia 76ers,,San Antonio Spurs,NBA League Pass,A NBCSP,H FDSN SW,SN,,,04/06/2026,2026-04-06 18:00:00-04:00,Philadelphia 76ersSan Antonio Spurs04/06/2026
+5,7:00 pm,NBA,,,,,Portland Trail Blazers,,Denver Nuggets,NBA League Pass,A KUNP,H ALT,,,,04/06/2026,2026-04-06 19:00:00-04:00,Portland Trail BlazersDenver Nuggets04/06/2026
+6,2:10 pm,MLB,,,,,Chicago Cubs,,Tampa Bay Rays,Peacock GOTD,MLB.TV,MLB Extra Innings,A MARQ,H Rays,SN1,04/06/2026,2026-04-06 14:10:00-04:00,Chicago CubsTampa Bay Rays04/06/2026
+7,4:10 pm,MLB,,,,,Kansas City Royals,,Cleveland Guardians,MLB.TV,MLB Extra Innings,A Royals,H CleGuardians,,,04/06/2026,2026-04-06 16:10:00-04:00,Kansas City RoyalsCleveland Guardians04/06/2026
+8,4:40 pm,MLB,,,,,Cincinnati Reds,,Miami Marlins,MLB.TV,MLB Extra Innings,A Reds,H Marlins,,,04/06/2026,2026-04-06 16:40:00-04:00,Cincinnati RedsMiami Marlins04/06/2026
+9,4:40 pm,MLB,,,,,San Diego Padres,,Pittsburgh Pirates,MLB.TV,MLB Extra Innings,A Padres,H SNP,,,04/06/2026,2026-04-06 16:40:00-04:00,San Diego PadresPittsburgh Pirates04/06/2026
+10,4:45 pm,MLB,,,,,Milwaukee Brewers,,Boston Red Sox,MLB.TV,MLB Extra Innings,A Brewers,H NESN,RDS2,,04/06/2026,2026-04-06 16:45:00-04:00,Milwaukee BrewersBoston Red Sox04/06/2026
+11,4:45 pm,MLB,,,,,St. Louis Cardinals,,Washington Nationals,MLB.TV,MLB Extra Innings,A Cardinals,H Nationals,,,04/06/2026,2026-04-06 16:45:00-04:00,St. Louis CardinalsWashington Nationals04/06/2026
+12,5:07 pm,MLB,,,,,Los Angeles Dodgers,,Toronto Blue Jays,FS1,FOX One,MLB.TV,MLB Extra Innings,A SNLA,SN,04/06/2026,2026-04-06 17:07:00-04:00,Los Angeles DodgersToronto Blue Jays04/06/2026
+13,5:40 pm,MLB,,,,,Baltimore Orioles,,Chicago White Sox,MLB.TV,MLB Extra Innings,A MASN,H CHSN,,,04/06/2026,2026-04-06 17:40:00-04:00,Baltimore OriolesChicago White Sox04/06/2026
+14,5:40 pm,MLB,,,,,Detroit Tigers,,Minnesota Twins,MLB.TV,MLB Extra Innings,A DSN,H Twins,,,04/06/2026,2026-04-06 17:40:00-04:00,Detroit TigersMinnesota Twins04/06/2026
+15,6:05 pm,MLB,,,,,Seattle Mariners,,Texas Rangers,MLB.TV,MLB Extra Innings,A Mariners,H RSN,,,04/06/2026,2026-04-06 18:05:00-04:00,Seattle MarinersTexas Rangers04/06/2026
+16,6:40 pm,MLB,,,,,Houston Astros,,Colorado Rockies,MLB.TV,MLB Extra Innings,A SCHN,H Rockies,,,04/06/2026,2026-04-06 18:40:00-04:00,Houston AstrosColorado Rockies04/06/2026
+17,7:38 pm,MLB,,,,,Atlanta Braves,,Los Angeles Angels,ESPN Unlimited GOTD,MLB.TV,MLB Extra Innings,A BravesVision,H FDSN W,,04/06/2026,2026-04-06 19:38:00-04:00,Atlanta BravesLos Angeles Angels04/06/2026
+18,7:45 pm,MLB,,,,,Philadelphia Phillies,,San Francisco Giants,MLBN,MLB.TV,MLB Extra Innings,A NBCSP+,H NBCSBA,SN+,04/06/2026,2026-04-06 19:45:00-04:00,Philadelphia PhilliesSan Francisco Giants04/06/2026
+19,5:00 pm,NHL,,,,,Tampa Bay Lightning,,Buffalo Sabres,NHL Network,A The Spot,H MSG,TVAS,,,04/06/2026,2026-04-06 17:00:00-04:00,Tampa Bay LightningBuffalo Sabres04/06/2026
+20,5:30 pm,NHL,,,,,Seattle Kraken,,Winnipeg Jets,NHL Power Play on ESPN+,A KHN,Prime Video,,,,04/06/2026,2026-04-06 17:30:00-04:00,Seattle KrakenWinnipeg Jets04/06/2026
+21,8:00 pm,NHL,,,,,Chicago Blackhawks,,San Jose Sharks,NHL Power Play on ESPN+,A CHSN,H NBCSCA,,,,04/06/2026,2026-04-06 20:00:00-04:00,Chicago BlackhawksSan Jose Sharks04/06/2026
+22,8:30 pm,NHL,,,,,Nashville Predators,,Los Angeles Kings,NHL Power Play on ESPN+,A FDSN SO,H FDSN W,,,,04/06/2026,2026-04-06 20:30:00-04:00,Nashville PredatorsLos Angeles Kings04/06/2026
+23,3:00 am,ATP,Monte Carlo,Early Rounds,,,,,,Tennis Channel,,,,,,04/06/2026,2026-04-06 03:00:00-04:00,
+24,3:00 am,WTA,Linz,Early Rounds,,,,,,Tennis Channel,,,,,,04/06/2026,2026-04-06 03:00:00-04:00,
+25,1:00 pm,BSBL,,,,,Michigan,,Eastern Michigan,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 13:00:00-04:00,MichiganEastern Michigan04/06/2026
+26,2:00 pm,BSBL,,,,,Bellarmine,,Southern Indiana,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 14:00:00-04:00,BellarmineSouthern Indiana04/06/2026
+27,3:00 pm,BSBL,,,,,California,,San Francisco,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 15:00:00-04:00,CaliforniaSan Francisco04/06/2026
+28,5:05 pm,BSBL,,,,7.0,Oregon State,,Washington State,MW Network,,,,,,04/06/2026,2026-04-06 17:05:00-04:00,Oregon StateWashington State04/06/2026
+29,5:30 pm,BSBL,,,,,Houston Christian,,UT Rio Grande Valley,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 17:30:00-04:00,Houston ChristianUT Rio Grande Valley04/06/2026
+30,5:30 pm,BSBL,,,,16.0,Oklahoma,,Dallas Baptist,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 17:30:00-04:00,OklahomaDallas Baptist04/06/2026
+31,7:00 pm,BSBL,,,,,California Baptist,,Long Beach State,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 19:00:00-04:00,California BaptistLong Beach State04/06/2026
+32,7:00 pm,BSBL,,,,,Clemson,,Santa Clara,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 19:00:00-04:00,ClemsonSanta Clara04/06/2026
+33,7:00 pm,BSBL,,,,,Nevada,,Sacramento State,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 19:00:00-04:00,NevadaSacramento State04/06/2026
+34,7:00 pm,BSBL,,,,,Saint Mary's,,UC Davis,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 19:00:00-04:00,Saint Mary'sUC Davis04/06/2026
+35,7:30 pm,BSBL,,,,,Pacific,,Cal State Bakersfield,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 19:30:00-04:00,PacificCal State Bakersfield04/06/2026
+36,1:00 pm,SFBL,,,,,Northwestern Ohio,,Detroit Mercy,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 13:00:00-04:00,Northwestern OhioDetroit Mercy04/06/2026
+37,3:00 pm,SFBL,,,,,Utah Tech,,San Diego,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 15:00:00-04:00,Utah TechSan Diego04/06/2026
+38,3:30 pm,SFBL,,,,,Northwestern,,Detroit Mercy,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 15:30:00-04:00,NorthwesternDetroit Mercy04/06/2026
+39,4:00 pm,SFBL,,,,,Lamar,,Baylor,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 16:00:00-04:00,LamarBaylor04/06/2026
+40,5:00 pm,SFBL,,,,6.0,Auburn,,Arkansas,SEC Network,ESPN Unlimited,,,,,04/06/2026,2026-04-06 17:00:00-04:00,AuburnArkansas04/06/2026
+41,10:00 am,WLAX,,,,16.0,Colorado,,Jacksonville,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 10:00:00-04:00,ColoradoJacksonville04/06/2026
+42,11:00 am,WLAX,,,,13.0,Notre Dame,,Liberty,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 11:00:00-04:00,Notre DameLiberty04/06/2026
+43,10:00 am,CURL,,Rock League Preview Season,,,Alpine Curling Club,,Shield Curling Club,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 10:00:00-04:00,Alpine Curling ClubShield Curling Club04/06/2026
+44,1:30 pm,CURL,,Rock League Preview Season,,,Frontier Curling Club,,Typhoon Curling Club,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 13:30:00-04:00,Frontier Curling ClubTyphoon Curling Club04/06/2026
+45,5:00 pm,CURL,,Rock League Preview Season,,,Maple United,,Northern United,ESPN+,ESPN Select/Unlimited,,,,,04/06/2026,2026-04-06 17:00:00-04:00,Maple UnitedNorthern United04/06/2026
+46,1:00 pm,LALIGA,,,,,Girona,,Valencia,ESPN+,ESPN Select/Unlimited,ESPN Deportes,,,,04/06/2026,2026-04-06 13:00:00-04:00,GironaValencia04/06/2026
+47,4:30 am,SERIEA,,,,,Udinese,,Como,Paramount+,DAZN,,,,,04/06/2026,2026-04-06 04:30:00-04:00,UdineseComo04/06/2026
+48,7:00 am,SERIEA,,,,,Lecce,,Atalanta,Paramount+,DAZN,,,,,04/06/2026,2026-04-06 07:00:00-04:00,LecceAtalanta04/06/2026
+49,10:00 am,SERIEA,,,,,Juventus,,Genoa,Paramount+,DAZN,,,,,04/06/2026,2026-04-06 10:00:00-04:00,JuventusGenoa04/06/2026
+50,12:45 pm,SERIEA,,,,,Napoli,,AC Milan,Paramount+,DAZN,,,,,04/06/2026,2026-04-06 12:45:00-04:00,NapoliAC Milan04/06/2026
