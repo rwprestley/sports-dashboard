@@ -237,8 +237,9 @@ def fetch_tennis_matches():   # date_str = "2025-02-20"
             })
 
     output = pd.DataFrame(parsed_data)
-    output['id'] = (output['tournament'] + output['league'] + output['round'] +
-                       output['home_name'] + output['away_name'])
+    if len(output) > 0:
+        output['id'] = (output['tournament'] + output['league'] + output['round'] +
+                           output['home_name'] + output['away_name'])
     return output
 
 @st.cache_data
