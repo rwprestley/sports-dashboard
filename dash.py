@@ -571,7 +571,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         # Merge with multipliers data
         df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
+        df.loc[df['headline'].str.contains('Game', na=False), 'league_stage'] = df['league'] + '_' + df['stage']
         df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
+
         df['Stage'] = df['headline']
         df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
@@ -1016,14 +1018,14 @@ def process_tennis_matches(results, run, run_odds=True):
             results_atp = results[results['league'] == 'ATP']
             results_wta = results[results['league'] == 'WTA']
             # ATP odds
-            odds, rem, use = fetch_odds_api(sport='tennis_atp_monte_carlo_masters', league='')
+            odds, rem, use = fetch_odds_api(sport='tennis_atp_madrid_open', league='')
             if not odds.empty:
                 results_atp = pd.merge(results_atp, odds, how='left', on='index2')
                 # results['time_diff'] = (results['commence_time_ET'] - results['startDate_ET']).abs()
                 # results = results.sort_values('time_diff').groupby('index2').first().reset_index()
 
             # WTA odds
-            odds, rem, use = fetch_odds_api(sport='tennis_wta_miami_open', league='')
+            odds, rem, use = fetch_odds_api(sport='tennis_wta_madrid_open', league='')
             if not odds.empty:
                 results_wta = pd.merge(results_wta, odds, how='left', on='index2')
 
