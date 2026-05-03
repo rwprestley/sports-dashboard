@@ -454,7 +454,8 @@ def fetch_espn_events(sport, league, mode):
             df = pd.DataFrame(rows)
 
             # Remove preseason / exhibition games
-            df = df[df['stage'] != 'pre']
+            if league1 == 'WNBA':
+                df = df[df['stage'] != 'pre']
             if league1 == 'MLB':
                 df = df[df['stage'] != 'EXH']
 
