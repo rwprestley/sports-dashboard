@@ -187,9 +187,9 @@ def merge_finalized_times(all_df, finalized_file):
 def fetch_tennis_matches():   # date_str = "2025-02-20"
     # 1. Setup Headers to look like a real browser
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Referer": "https://www.sofascore.com/",
-        "Origin": "https://www.sofascore.com"
+        "Origin": "https://www.sofascore.com",
+        "Accept": "application/json, text/plain, */*"
     }
 
     today = datetime.now(ZoneInfo('US/Mountain'))
