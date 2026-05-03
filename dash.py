@@ -29,7 +29,7 @@ lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wn
         'nhl', 'mens-college-basketball', 'womens-college-basketball', 'atp', 'wta']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops']
+                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV']
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
                        'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops']
 
