@@ -419,6 +419,7 @@ def fetch_espn_events(sport, league, mode):
 
                 row = {
                     'id': event.get('id'),
+                    'season_slug': event.get('season', {}).get('slug'),
                     'startDate': comp.get('startDate'),
                     'espn_broadcast': comp.get('broadcast'),
                     'Sport': sport,
@@ -455,7 +456,7 @@ def fetch_espn_events(sport, league, mode):
 
             # Remove preseason / exhibition games
             if league1 == 'WNBA':
-                df = df[df['stage'] != 'pre']
+                df = df[(df['stage'] != 'pre') & (df['season_slug'] != 'preseason')]
             if league1 == 'MLB':
                 df = df[df['stage'] != 'EXH']
 
