@@ -461,7 +461,8 @@ def fetch_espn_events(sport, league, mode):
 
     # Remove preseason / exhibition games
     if league == 'wnba':
-        all_df = all_df[all_df['season_slug'] != 'preseason']
+        if 'season_slug' in all_df.columns:
+            all_df = all_df[all_df['season_slug'] != 'preseason']
     if league == 'mlb':
         all_df = all_df[all_df['stage'] != 'EXH']
 
