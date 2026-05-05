@@ -183,7 +183,6 @@ def merge_finalized_times(all_df, finalized_file):
     log_df = pd.read_csv(finalized_file)
     return all_df.merge(log_df, on='id', how='left')
 
-
 def fetch_tennis_matches():   # date_str = "2025-02-20"
     # 1. Setup Headers to look like a real browser
     headers = {
@@ -419,7 +418,7 @@ def fetch_espn_events(sport, league, mode):
 
                 row = {
                     'id': event.get('id'),
-                    'season_slug': event.get('season', {}).get('slug'),
+                    'season_slug': event.get('season', {}).get('slug', None),
                     'startDate': comp.get('startDate'),
                     'espn_broadcast': comp.get('broadcast'),
                     'Sport': sport,
