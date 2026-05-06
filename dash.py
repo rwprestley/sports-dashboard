@@ -1057,6 +1057,7 @@ for i, sport in enumerate(sports):
 # Filter and categorize view
 # ------------------------------------------
 if not all_df.empty:
+    all_df = all_df.reset_index(drop=True)
     with col3:
         # Use a radio button to select the scope of the odds refresh
         refresh_scope = st.radio(
