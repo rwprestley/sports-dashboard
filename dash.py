@@ -1335,6 +1335,8 @@ if mode == 'Live':
     # Determine the set of sports that are live and use odds (i.e., not Volleyball)
     live_sports_odds = [s for s, lg in zip(sports, lgs) if (s != '🏐 Volleyball') and (lg in live_lgs)]
 
+    print(all_df)
+
 
     with col3:
         # --- Logic to find accessible live leagues ---
