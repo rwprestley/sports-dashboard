@@ -453,18 +453,18 @@ def fetch_espn_events(sport, league, mode):
 
             df = pd.DataFrame(rows)
 
+            # Remove preseason / exhibition games
+            if league == 'wnba':
+                if 'season_slug' in df.columns:
+                    df = df[df['season_slug'] != 'preseason']
+            if league == 'mlb':
+                df = df[df['stage'] != 'EXH']
+
         except Exception as e:
             st.write(f'Failed to fetch ESPN events: {e}')
             df = pd.DataFrame()
 
         all_df = pd.concat([all_df, df])
-
-    # Remove preseason / exhibition games
-    if league == 'wnba':
-        if 'season_slug' in all_df.columns:
-            all_df = all_df[all_df['season_slug'] != 'preseason']
-    if league == 'mlb':
-        all_df = all_df[all_df['stage'] != 'EXH']
 
     return all_df
 
