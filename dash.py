@@ -9,6 +9,7 @@ import pytz
 import unicodedata
 import os
 import re
+import json
 
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -1030,10 +1031,12 @@ def get_espn_daily_baseline(sport, league):
 
     # Save fresh data back to the database
     if not today_df.empty:
+        # Use pandas to sfely serialize Timestamps, then load back to dict
+        safe_data = json.loads(today_df.to_json(orient='records', date_format='iso'))
         # Store dataframe as list of dictionaries
         db_data[league_key] = {
             'date': today_str,
-            'data': today_df.to_dict(orient='records')
+            'data': safe_data
         }
         try:
             requests.put(jsonbin_url, json=db_data, headers=headers)
