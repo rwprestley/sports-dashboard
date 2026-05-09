@@ -1115,6 +1115,7 @@ if not all_df.empty:
     colors = ['dimgray', 'darkgreen']
     gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
+    live_cols = [col for col in all_df_live.columns if col != 'id']
     if not all_df_live.empty:
         st.subheader('🔴 Live Now')
         styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=10)
