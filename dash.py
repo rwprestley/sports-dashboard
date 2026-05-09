@@ -605,7 +605,8 @@ def fetch_espn_events(sport, league, mode):
                     'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail', ""),
                     'period': comp.get('status', {}).get('period'),
                     'displayClock': comp.get('status', {}).get('displayClock'),
-                    'headline': comp.get('notes', [{}])[0].get('headline').rsplit('- ', 1)[-1] if comp.get('notes') else None
+                    'headline': comp.get('notes', [{}])[0].get('headline').rsplit('- ', 1)[-1] if comp.get('notes') else None,
+                    'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary')
                     }
 
                 for competitor in comp.get('competitors', []):
@@ -723,7 +724,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
     df.loc[df['headline'].str.contains('Game', na=False), 'league_stage'] = df['league'] + '_' + df['stage']
     df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
-    df['Stage'] = df['headline']
+    df['Stage'] = df['headline'].fillna(df['stage'])
+
+    # Safely merge the series summary without duplicating text
+    def format_stage(row):
+        stage = str(row['Stage']) if pd.notna(row['Stage']) else ''
+        summary = str(row['series_summary']) if pd.notna(row['series_summary']) else ''
+
+        # If there's a summary and it isn't already part of the headline
+        if summary and summary not in stage:
+            return f'{stage} ({summary})' if stage else summary
+        return stage
+
+    df['Stage'] = df.apply(format_stage, axis=1)
     df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
     # Create indices to merge broadcast and odds data
