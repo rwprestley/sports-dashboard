@@ -737,7 +737,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         return stage
 
     df['Stage'] = df.apply(format_stage, axis=1)
-    df['Stage'] = df['Stage'].map({'STD': 'Regular Season'})
+    df[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
     df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
     # Create indices to merge broadcast and odds data
