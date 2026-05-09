@@ -702,6 +702,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     df['Score'] = (df['away_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                    df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_abbrev'])
+    is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed', case=False, na=False)
+    df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
+        'status_description'] + ')'
+
     df['Clock'] = '' if league in ['womens-college-volleyball', 'mlb'] else df['displayClock']
     df['Progress'] = df['status_shortDetail']
 
@@ -1150,7 +1154,7 @@ if not all_df.empty:
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
 
-    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed', case=False, na=False)
+    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled', case=False, na=False)
     is_unstarted = all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
                 all_df['Start Time (MT)'] > now)
     is_live = ~is_final & ~is_unstarted
