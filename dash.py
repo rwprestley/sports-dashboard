@@ -1117,7 +1117,7 @@ if not all_df.empty:
 
     if not all_df_live.empty:
         st.subheader('🔴 Live Now')
-        styled = all_df_live.style.background_gradient(subset=['Live', 'Total'], cmap=gra_gre, vmin=0, vmax=10)
+        styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=10)
         st.dataframe(styled, width='stretch', hide_index=True,
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
@@ -1127,8 +1127,10 @@ if not all_df.empty:
     else:
         st.write('No live games at this time')
 
+    soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)']
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
+        all_df_soon = all_df_soon[soon_later_cols]
         styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=10)
         st.dataframe(styled, width='stretch', hide_index=True,
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
@@ -1138,6 +1140,7 @@ if not all_df.empty:
 
     if not all_df_later.empty:
         st.subheader('📅 Later Today')
+        all_df_later = all_df_later[soon_later_cols]
         styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=10)
         st.dataframe(styled, width='stretch', hide_index=True, column_config={
             'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
