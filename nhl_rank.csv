@@ -1,33 +1,33 @@
 Team,Team (Odds API),Rank,Abbrev,Bonus
 Colorado Avalanche,Colorado Avalanche,1,COL,0.25
-Tampa Bay Lightning,Tampa Bay Lightning,2,TB,0
+Carolina Hurricanes,Carolina Hurricanes,2,CAR,0
 Dallas Stars,Dallas Stars,3,DAL,0
 Buffalo Sabres,Buffalo Sabres,4,BUF,0
-Carolina Hurricanes,Carolina Hurricanes,5,CAR,0
-Minnesota Wild,Minnesota Wild,6,MIN,0
-Ottawa Senators,Ottawa Senators,7,OTT,0
-Montreal Canadiens,Montreal Canadiens,8,MTL,0
-Pittsburgh Penguins,Pittsburgh Penguins,9,PIT,0
-Utah Mammoth,Utah Mammoth,10,UTA,0
-Boston Bruins,Boston Bruins,11,BOS,0
-Columbus Blue Jackets,Columbus Blue Jackets,12,CBJ,0
-Washington Capitals,Washington Capitals,13,WSH,0
+Tampa Bay Lightning,Tampa Bay Lightning,5,TB,0
+Montreal Canadiens,Montreal Canadiens,6,MTL,0
+Minnesota Wild,Minnesota Wild,7,MIN,0
+Boston Bruins,Boston Bruins,8,BOS,0
+Ottawa Senators,Ottawa Senators,9,OTT,0
+Pittsburgh Penguins,Pittsburgh Penguins,10,PIT,0
+Philadelphia Flyers,Philadelphia Flyers,11,PHI,0
+Washington Capitals,Washington Capitals,12,WSH,0
+Vegas Golden Knights,Vegas Golden Knights,13,VGK,0
 Edmonton Oilers,Edmonton Oilers,14,EDM,0
-New York Islanders,New York Islanders,15,NYI,0
-Vegas Golden Knights,Vegas Golden Knights,16,VGK,0
+Utah Mammoth,Utah Mammoth,15,UTA,0
+Detroit Red Wings,Detroit Red Wings,16,DET,0
 Anaheim Ducks,Anaheim Ducks,17,ANA,0
-Detroit Red Wings,Detroit Red Wings,18,DET,0
-Philadelphia Flyers,Philadelphia Flyers,19,PHI,0
-Seattle Kraken,Seattle Kraken,20,SEA,0.25
+Columbus Blue Jackets,Columbus Blue Jackets,18,CBJ,0
+New York Islanders,New York Islanders,19,NYI,0
+Los Angeles Kings,Los Angeles Kings,20,LA,0
 New Jersey Devils,New Jersey Devils,21,NJ,0
-Winnipeg Jets,Winnipeg Jets,22,WPG,0
-Nashville Predators,Nashville Predators,23,NSH,0
-Los Angeles Kings,Los Angeles Kings,24,LA,0
+San Jose Sharks,San Jose Sharks,22,SJ,0.25
+St. Louis Blues,St Louis Blues,23,STL,1
+Nashville Predators,Nashville Predators,24,NSH,0
 Florida Panthers,Florida Panthers,25,FLA,0
-Toronto Maple Leafs,Toronto Maple Leafs,26,TOR,0
-New York Rangers,New York Rangers,27,NYR,0
-San Jose Sharks,San Jose Sharks,28,SJ,0.25
-St. Louis Blues,St Louis Blues,29,STL,1
+Winnipeg Jets,Winnipeg Jets,26,WPG,0
+Seattle Kraken,Seattle Kraken,27,SEA,0.25
+Toronto Maple Leafs,Toronto Maple Leafs,28,TOR,0
+New York Rangers,New York Rangers,29,NYR,0
 Calgary Flames,Calgary Flames,30,CGY,0
 Chicago Blackhawks,Chicago Blackhawks,31,CHI,0
 Vancouver Canucks,Vancouver Canucks,32,VAN,0.25

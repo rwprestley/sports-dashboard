@@ -737,6 +737,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         return stage
 
     df['Stage'] = df.apply(format_stage, axis=1)
+    df['Stage'] = df['Stage'].map({'STD': 'Regular Season'})
     df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
 
     # Create indices to merge broadcast and odds data
@@ -1119,10 +1120,10 @@ if not all_df.empty:
     all_df_final = all_df.loc[is_final].sort_values('Start Time (MT)', ascending=False)
 
     future_games = all_df.loc[is_unstarted]
-    all_df_soon = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later].sort_values('Total',
-                                                                                                  ascending=False)
-    all_df_later = future_games.loc[future_games['Start Time (MT)'] > one_hour_later].sort_values('Total',
-                                                                                                  ascending=False)
+    all_df_soon = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later].sort_values(['Start Time (MT)', 'Total'],
+                                                                                                  ascending=[True, False])
+    all_df_later = future_games.loc[future_games['Start Time (MT)'] > one_hour_later].sort_values(['Start Time (MT)', 'Total'],
+                                                                                                  ascending=[True, False])
 
     # Set colormap
     colors = ['dimgray', 'darkgreen']

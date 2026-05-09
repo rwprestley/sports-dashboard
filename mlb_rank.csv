@@ -1,31 +1,31 @@
 Team,Team2,Abbrev,Rank,Bonus
-Milwaukee Brewers,Milwaukee Brewers,MIL,1,2
-New York Yankees,New York Yankees,NYY,2,-0.5
-Chicago Cubs,Chicago Cubs,CHC,3,0
-Los Angeles Dodgers,Los Angeles Dodgers,LAD,4,-0.5
-Philadelphia Phillies,Philadelphia Phillies,PHI,5,0
-Boston Red Sox,Boston Red Sox,BOS,6,0
-San Diego Padres,San Diego Padres,SD,7,0
-Texas Rangers,Texas Rangers,TEX,8,0
-Toronto Blue Jays,Toronto Blue Jays,TOR,9,0.25
-Seattle Mariners,Seattle Mariners,SEA,10,0
-Detroit Tigers,Detroit Tigers,DET,11,0
-New York Mets,New York Mets,NYM,12,-0.25
-Cincinnati Reds,Cincinnati Reds,CIN,13,0
-Tampa Bay Rays,Tampa Bay Rays,TB,14,0
-Houston Astros,Houston Astros,HOU,15,0
-San Francisco Giants,San Francisco Giants,SF,16,0
-Kansas City Royals,Kansas City Royals,KC,17,0
-Arizona Diamondbacks,Arizona Diamondbacks,ARI,18,0
-Cleveland Guardians,Cleveland Guardians,CLE,19,0.25
-Atlanta Braves,Atlanta Braves,ATL,20,0
-Pittsburgh Pirates,Pittsburgh Pirates,PIT,21,0
-St. Louis Cardinals,St. Louis Cardinals,STL,22,-0.25
-Athletics,Athletics,ATH,23,0
-Miami Marlins,Miami Marlins,MIA,24,0
-Minnesota Twins,Minnesota Twins,MIN,25,0
-Chicago White Sox,Chicago White Sox,CHW,26,0
+Los Angeles Dodgers,Los Angeles Dodgers,LAD,1,-0.5
+Atlanta Braves,Atlanta Braves,ATL,2,0
+New York Yankees,New York Yankees,NYY,3,-0.5
+Chicago Cubs,Chicago Cubs,CHC,4,0
+Milwaukee Brewers,Milwaukee Brewers,MIL,5,2
+Pittsburgh Pirates,Pittsburgh Pirates,PIT,6,0
+Tampa Bay Rays,Tampa Bay Rays,TB,7,0
+Seattle Mariners,Seattle Mariners,SEA,8,0
+St. Louis Cardinals,St. Louis Cardinals,STL,9,-0.25
+Detroit Tigers,Detroit Tigers,DET,10,0
+San Diego Padres,San Diego Padres,SD,11,0
+Cleveland Guardians,Cleveland Guardians,CLE,12,0.25
+Miami Marlins,Miami Marlins,MIA,13,0
+Athletics,Athletics,ATH,14,0
+Washington Nationals,Washington Nationals,WSH,15,0
+Boston Red Sox,Boston Red Sox,BOS,16,0
+Texas Rangers,Texas Rangers,TEX,17,0
+Minnesota Twins,Minnesota Twins,MIN,18,0
+Kansas City Royals,Kansas City Royals,KC,19,0
+Los Angeles Angels,Los Angeles Angels,LAA,20,0
+Chicago White Sox,Chicago White Sox,CHW,21,0
+Toronto Blue Jays,Toronto Blue Jays,TOR,22,0.25
+Colorado Rockies,Colorado Rockies,COL,23,0
+New York Mets,New York Mets,NYM,24,-0.25
+Arizona Diamondbacks,Arizona Diamondbacks,ARI,25,0
+Houston Astros,Houston Astros,HOU,26,0
 Baltimore Orioles,Baltimore Orioles,BAL,27,0
-Los Angeles Angels,Los Angeles Angels,LAA,28,0
-Washington Nationals,Washington Nationals,WSH,29,0
-Colorado Rockies,Colorado Rockies,COL,30,0
+San Francisco Giants,San Francisco Giants,SF,28,0
+Cincinnati Reds,Cincinnati Reds,CIN,29,0
+Philadelphia Phillies,Philadelphia Phillies,PHI,30,0
