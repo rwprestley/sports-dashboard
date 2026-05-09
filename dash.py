@@ -988,22 +988,59 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
-@st.cache_data(ttl=86400)
 def get_espn_daily_baseline(sport, league):
+    jsonbin_url = f'https://api.jsonbin.io/v3/b/{st.secrets['jsonbin']['bin_id']}'
+    headers = {
+        'X-Master-Key': st.secrets['jsonbin']['api_key'],
+        'Content Type': 'application/json'
+    }
+
+    mountain = pytz.timezone('US/Mountain')
+    today_str = datetime.now(mountain).strftime('%Y-%m-%d')
+    league_key = f'{sport}_{league}'
+
+    # Check database first
+    try:
+        req = requests.get(jsonbin_url, headers=headers, timeout=10)
+        req.raise_for_status()
+        db_data = req.json().get('record', {})
+
+        # If tody's data is already in the database, return immediately
+        if league_key in db_data:
+            if db_data[league_key].get('date') == today_str:
+                return pd.DataFrame(db_data[league_key]['data'])
+
+    except Exception as e:
+        print(f'Failed to read cached data: {e}')
+        db_data = {}
+
+    # If stale or missing, fetch new baseline
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
     if sp_df.empty: return pd.DataFrame()
+
     sp_df_pre, _, _ = process_espn_events(sp_df, sport=sport, league=league, run='Pre-Event')
     if sp_df_pre.empty: return pd.DataFrame()
 
-    print(sp_df)
-
-    mountain = pytz.timezone('US/Mountain')
     # Use the original API startDate_UTC for accurate daily filtering
     dates_utc = pd.to_datetime(sp_df.drop_duplicates('id').set_index('id')['startDate'], utc=True)
-    sp_df_pre['Date'] = sp_df_pre['id'].map(dates_utc).dt.tz_convert(mountain).dt.date
-    today = datetime.now(mountain).date()
+    sp_df_pre['Date'] = sp_df_pre['id'].map(dates_utc).dt.tz_convert(mountain).dt.strftime('%Y-%m-%d')
 
-    return sp_df_pre.loc[sp_df_pre['Date'] == today]
+    # Filter for today
+    today_df = sp_df_pre.loc[sp_df_pre['Date'] == today_str]
+
+    # Save fresh data back to the database
+    if not today_df.empty:
+        # Store dataframe as list of dictionaries
+        db_data[league_key] = {
+            'date': today_str,
+            'data': today_df.to_dict(orient='records')
+        }
+        try:
+            requests.put(jsonbin_url, json=db_data, headers=headers)
+        except Exception as e:
+            print(f'Failed to save to cache: {e}')
+
+    return today_df
 
 #======================================================================================================================#
 #  MAIN EXECUTION AND UI
