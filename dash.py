@@ -993,7 +993,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
-def get_espn_daily_baseline(sport, league):
+def get_espn_daily_baseline(sport, league, force_refresh=False):
     jsonbin_url = f'https://api.jsonbin.io/v3/b/{st.secrets['jsonbin']['bin_id']}'
     headers = {
         'X-Master-Key': st.secrets['jsonbin']['api_key'],
@@ -1004,20 +1004,29 @@ def get_espn_daily_baseline(sport, league):
     today_str = datetime.now(mountain).strftime('%Y-%m-%d')
     league_key = f'{sport}_{league}'
 
-    # Check database first
-    try:
-        req = requests.get(jsonbin_url, headers=headers, timeout=10)
-        req.raise_for_status()
-        db_data = req.json().get('record', {})
+    # Check database first (skip if forced)
+    if not force_refresh:
+        try:
+            req = requests.get(jsonbin_url, headers=headers, timeout=10)
+            req.raise_for_status()
+            db_data = req.json().get('record', {})
 
-        # If tody's data is already in the database, return immediately
-        if league_key in db_data:
-            if db_data[league_key].get('date') == today_str:
-                return pd.DataFrame(db_data[league_key]['data'])
+            # If tody's data is already in the database, return immediately
+            if league_key in db_data:
+                if db_data[league_key].get('date') == today_str:
+                    return pd.DataFrame(db_data[league_key]['data'])
 
-    except Exception as e:
-        print(f'Failed to read cached data: {e}')
-        db_data = {}
+        except Exception as e:
+            print(f'Failed to read cached data: {e}')
+            db_data = {}
+
+    else:
+        # If we are forcing a refresh, we still need to grab the current db_data
+        # so we don't accidentally delete other leagues when we PUT the new data.
+        try:
+            db_data = requests.get(jsonbin_url, headers=headers, timeout=10).json().get('record', {})
+        except:
+            db_data = {}
 
     # If stale or missing, fetch new baseline
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
@@ -1069,12 +1078,21 @@ with col2:
     if st.button('🔄 Refresh Game Data'):
         fetch_espn_events.clear()
         st.rerun()
+    if st.button('⚠️ Rebuild Daily Baseline'):
+        # Clean the odds API cache just in case the nulls are stuck there
+        fetch_odds_api.clear()
+        # Set a flag to trigger the rebuild on the next rerun
+        st.session_state['force_rebuild'] = True
+        st.rerun()
 
 all_df = pd.DataFrame()
 remaining, used = [], []
 
+# Catch the rebuild flag (defaults to False, resets to False after popping)
+force_rebuild = st.session_state.pop('force_rebuild', False)
+
 for i, sport in enumerate(sports):
-    pre_df_date = get_espn_daily_baseline(sport, lgs[i])
+    pre_df_date = get_espn_daily_baseline(sport, lgs[i], force_refresh=force_rebuild)
 
     if not pre_df_date.empty:
         sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode='Live')
