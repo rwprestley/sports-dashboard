@@ -964,7 +964,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else:
             df['bonus'] = df.get('Bonus_home', 0) + df.get('Bonus_away', 0)
 
-        df['Quality_Score'] = (df['rank_contrib_total'] * 30) + df['bonus']
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
         df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
 
         if run == 'Pre-Event':
