@@ -733,7 +733,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     # Merge with multipliers data
     df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
-    df.loc[df['headline'].str.contains('Game', na=False), 'league_stage'] = df['league'] + '_' + df['stage']
+    df.loc[(df['headline'].str.contains('Game', na=False)) |
+           (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
     df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
     df['Stage'] = df['headline'].fillna(df['stage'])
 
@@ -1248,7 +1249,7 @@ if not all_df.empty:
         st.write('No live games at this time')
 
     soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
-                       'Base_Stakes', 'Quality_Score', 'Closeness']
+                       'Base_Stakes', 'Quality_Score', 'Closeness_Score']
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
         all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
