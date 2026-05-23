@@ -1200,7 +1200,7 @@ if not all_df.empty:
                                           default=available_leagues)
 
         excitement_cutoff = st.number_input("Minimum Excitement Index",
-                                            min_value=0.0, max_value=100, value=0.0, step=1)
+                                            min_value=0.0, max_value=100.0, value=0.0, step=1.0)
 
     # Apply global filters
     if st.session_state['filter_unavailable']:
