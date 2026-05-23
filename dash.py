@@ -1031,7 +1031,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
         df['Home Win %'] = df.get('home_odds_live', np.nan)
         show_cols.extend(['Live', 'Home Win %', 'Home Win Pre %',
-                          'Base Stakes', 'Quality Score', 'Live_Closeness', 'Late_Game_Bonus'])
+                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Late_Game_Bonus'])
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
@@ -1200,7 +1200,7 @@ if not all_df.empty:
                                           default=available_leagues)
 
         excitement_cutoff = st.number_input("Minimum Excitement Index",
-                                            min_value=0.0, max_value=20.0, value=0.0, step=0.5)
+                                            min_value=0.0, max_value=100, value=0.0, step=1)
 
     # Apply global filters
     if st.session_state['filter_unavailable']:
@@ -1242,12 +1242,13 @@ if not all_df.empty:
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.2f'),
-                                    'Live': st.column_config.NumberColumn('Live', format='%.2f')})
+                                    'Total': st.column_config.NumberColumn('Total', format='%.0f'),
+                                    'Live': st.column_config.NumberColumn('Live', format='%.0f')})
     else:
         st.write('No live games at this time')
 
-    soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)']
+    soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
+                       'Base_Stakes', 'Quality_Score', 'Closeness']
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
         all_df_soon = all_df_soon[soon_later_cols]
@@ -1256,7 +1257,7 @@ if not all_df.empty:
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.2f')})
+                                    'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
     if not all_df_later.empty:
         st.subheader('📅 Later Today')
@@ -1264,7 +1265,7 @@ if not all_df.empty:
         styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
         st.dataframe(styled, width='stretch', hide_index=True, column_config={
             'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
-        'Total': st.column_config.NumberColumn('Total', format='%.2f')})
+        'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
     if not all_df_final.empty:
         st.subheader('✅ Finished')
