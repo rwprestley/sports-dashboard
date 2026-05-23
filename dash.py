@@ -709,21 +709,27 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df['Clock'] = '' if league in ['womens-college-volleyball', 'mlb'] else df['displayClock']
     df['Progress'] = df['status_shortDetail']
 
-    # Map game progress to excitement multipliers
+    # Map game progress to game completion statuses
     sport_type = sport[2:]
-    period_mults = {1: 0.25, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25, 6: 1.5, 7: 1.75, 8: 2, 9: 2, 10: 2, 11: 2.25, 12: 2.25,
-                    13: 2.5, 14: 2.5}
+    # period_mults = {1: 0.11, 2: 0.22, 3: 0.33, 4: 0.44, 5: 0.55, 6: 0.66, 7: 1.75, 8: 2, 9: 2, 10: 2, 11: 2.25, 12: 2.25,
+    #                 13: 2.5, 14: 2.5}
     if sport_type == 'Baseball':
-        period_mults = {1: 0.33, 2: 0.33, 3: 0.33, 4: 0.67, 5: 0.67, 6: 0.67, 7: 1, 8: 1, 9: 1, 10: 1.33, 11: 1.33,
-                        12: 1.33, 13: 1.5, 14: 1.5, 15: 1.5, 16: 1.67, 17: 1.67, 18: 1.67, 19: 1.8, 20: 1.8}
+        # period_mults = {1: 0.33, 2: 0.33, 3: 0.33, 4: 0.67, 5: 0.67, 6: 0.67, 7: 1, 8: 1, 9: 1, 10: 1.33, 11: 1.33,
+        #                 12: 1.33, 13: 1.5, 14: 1.5, 15: 1.5, 16: 1.67, 17: 1.67, 18: 1.67, 19: 1.8, 20: 1.8}
+        df['game_per'] = df['period'] / 9
     elif sport_type == 'Volleyball':
-        period_mults = {1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25}
+        # period_mults = {1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25}
+        df['game_per'] = df['period'] / 4 # view 5th period as an OT period
     elif sport_type == 'Hockey':
         period_mults = {1: 0.33, 2: 0.67, 3: 1, 4: 1.33, 5: 1.5, 6: 1.75, 7: 1.88, 8: 2}
+        df['game_per'] = df['period'] / 3
     elif league == 'mens-college-basketball':
-        period_mults = {1: 0.5, 2: 1, 3: 1.25, 4: 1.5, 5: 1.75, 6: 2, 7: 2, 8: 2}
+        # period_mults = {1: 0.5, 2: 1, 3: 1.25, 4: 1.5, 5: 1.75, 6: 2, 7: 2, 8: 2}
+        df['game_per'] = df['period'] / 2
+    else:
+        df['game_per'] = df['period'] / 4
 
-    df['game_per'] = df['period'].map(period_mults).fillna(1)
+    # df['game_per'] = df['period'].map(period_mults).fillna(1)
 
     # Merge with multipliers data
     df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
@@ -743,7 +749,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     df['Stage'] = df.apply(format_stage, axis=1)
     df.loc[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
-    df = pd.merge(df, mults[['league_stage', 'mult']], how='left', on='league_stage')
+    df = pd.merge(df, mults[['league_stage', 'mult_new']], how='left', on='league_stage')
+    df['Base_Stakes'] = df['mult_new']
 
     # Create indices to merge broadcast and odds data
     if league == 'mlb':
@@ -868,21 +875,37 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Contribution_home3'] = df.get('Contribution_home3', 0) / 100.0
         df['Contribution_away3'] = df.get('Contribution_away3', 0) / 100.0
         df['rank_contrib_total'] = df['Contribution_home3'] + df['Contribution_away3']
-        df['rank_contrib_diff'] = 1 - abs(df['Contribution_home3'] - df['Contribution_away3'])
+        # df['rank_contrib_diff'] = 1 - abs(df['Contribution_home3'] - df['Contribution_away3'])
         df['bonus'] = df.get('like_dislike_vb_home', 0) + df.get('like_dislike_vb_away', 0)
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
+        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
 
         if run == 'Pre-Event':
-            df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6 / 1.5
+            df['Closeness_Score'] = 15 # assume mid-point since we don't have pre-event odds
+            # df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
         else: # Live
             # Dynamic contributions to excitement rank - needed for live calculation
-            df['score_mult'] = 0
             df['away_win_prob'] = 1 - df.get('home_win_prob', 0.5)
             df['per_diff_live'] = abs(df.get('home_win_prob', 0.5) - df['away_win_prob'])
-            df['upset'] = 0.5
-            df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
-                        1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus'] + df['score_mult']) * (
-                                      (1 - df['per_diff_live']) * df['game_per']) * (
-                                      (1 + (df['upset'] - 0.5)) * df['game_per']))
+
+            # Map game completion statuses to late-game excitement bonuses
+            conditions = [
+                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
+                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
+                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
+            ]
+
+            choices = [20, 15, 8]
+            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0)
+            # df['score_mult'] = 0
+            # df['upset'] = 0.5
+            df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
+            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+            # df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
+            #             1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus'] + df['score_mult']) * (
+            #                           (1 - df['per_diff_live']) * df['game_per']) * (
+            #                           (1 + (df['upset'] - 0.5)) * df['game_per']))
 
 
     else:
@@ -930,7 +953,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Contribution_home2'] = df.get('Contribution_home2', 0) / 100.0
         df['Contribution_away2'] = df.get('Contribution_away2', 0) / 100.0
         df['rank_contrib_total'] = df['Contribution_home2'] + df['Contribution_away2']
-        df['rank_contrib_diff'] = 1 - abs(df['Contribution_home2'] - df['Contribution_away2'])
+        # df['rank_contrib_diff'] = 1 - abs(df['Contribution_home2'] - df['Contribution_away2'])
 
         if league == 'college-football':
             df['bonus'] = df.get('like_dislike_fb_home', 0) + df.get('like_dislike_fb_away', 0)
@@ -941,26 +964,44 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else:
             df['bonus'] = df.get('Bonus_home', 0) + df.get('Bonus_away', 0)
 
+        df['Quality_Score'] = (df['rank_contrib_total'] * 30) + df['bonus']
+        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
+
         if run == 'Pre-Event':
             # Dynamic contributions to excitement rank - calculated pre-event
             df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
-            df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 * (
-                        1 - df['per_diff_pre']))
+            df['Closeness_Score'] = 30 * (1 - (df['per_diff_pre'] ** 0.5))
+            # df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 * (
+            #             1 - df['per_diff_pre']))
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
 
         if run == 'Live':
             # Calculate total game score component of excitement index
-            df['score_mult'] = df['Total Score'] / 50 if league == 'college-football' else 0
+            # df['score_mult'] = df['Total Score'] / 50 if league == 'college-football' else 0
 
             if 'away_odds_live' in df.columns and not df['away_odds_live'].isna().all():
                 # Dynamic contributions to excitement rank - needed for live calculation
                 df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
-                df['upset'] = np.where(df.get('home_odds_pre', 0.5) > 0.5, df['away_odds_live'], df['home_odds_live'])
-                df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
-                df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
-                            1 - df['per_diff_pre']))
-                df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
-                            1 - df['per_diff_live']) * (1 + df['upset']))
-                df['Live'] = ((1 - df['game_per']) * df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
+
+                # Map game completion statuses to late-game excitement bonuses
+                conditions = [
+                    (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
+                    (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
+                    (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
+                ]
+
+                choices = [20, 15, 8]
+                df['Late_Game_Bonus'] = np.select(conditions, choices, default=0)
+
+                df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
+                df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+                # df['upset'] = np.where(df.get('home_odds_pre', 0.5) > 0.5, df['away_odds_live'], df['home_odds_live'])
+                # df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
+                # df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
+                #             1 - df['per_diff_pre']))
+                # df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
+                #             1 - df['per_diff_live']) * (1 + df['upset']))
+                # df['Live'] = ((1 - df['game_per']) * df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
             else:
                 df['Live'] = 0
 
@@ -985,11 +1026,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     # Sort and simplify output for display
     show_cols = ['id', 'Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Start Time (MT)']
     if run == 'Pre-Event':
-        show_cols.extend(['home_odds_pre', 'away_odds_pre'])
+        show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness'])
     if run == 'Live':
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
         df['Home Win %'] = df.get('home_odds_live', np.nan)
-        show_cols.extend(['Live', 'Home Win %', 'Home Win Pre %', 'game_per', 'upset', 'pre', 'lve', 'mult'])
+        show_cols.extend(['Live', 'Home Win %', 'Home Win Pre %',
+                          'Base Stakes', 'Quality Score', 'Live_Closeness', 'Late_Game_Bonus'])
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
@@ -1195,7 +1237,7 @@ if not all_df.empty:
     if not all_df_live.empty:
         st.subheader('🔴 Live Now')
         all_df_live = all_df_live[live_cols]
-        styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=10)
+        styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
         st.dataframe(styled, width='stretch', hide_index=True,
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
@@ -1209,7 +1251,7 @@ if not all_df.empty:
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
         all_df_soon = all_df_soon[soon_later_cols]
-        styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=10)
+        styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
         st.dataframe(styled, width='stretch', hide_index=True,
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
                                                                                        format='h:mm a',
@@ -1219,7 +1261,7 @@ if not all_df.empty:
     if not all_df_later.empty:
         st.subheader('📅 Later Today')
         all_df_later = all_df_later[soon_later_cols]
-        styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=10)
+        styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
         st.dataframe(styled, width='stretch', hide_index=True, column_config={
             'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
         'Total': st.column_config.NumberColumn('Total', format='%.2f')})
