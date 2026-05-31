@@ -668,6 +668,7 @@ def fetch_espn_events(sport, league, mode):
                         row[f'{home_away}_team_abbrev'] = team_abbrev
                         row[f'{home_away}_team_rank'] = team_rank
                         row[f'{home_away}_team_score'] = score
+                        row[f'{home_away}_serving'] = competitor.get('possession', False)
 
                         # Grab the linescore array to process below (for tennis primarily)
                         if home_away == 'away':
@@ -823,11 +824,15 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         'status_description'] + ')'
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
+        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed', case=False, na=False)
+        # Indicate which players is serving
+        away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
+        home_serve = np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', '')
         df.loc[is_tennis, 'Score'] = (
-                df['away_abbrev'] + ' ' +
+                df['away_abbrev'] + away_serve + ' ' +
                 df['Away Score'].astype('Int64').astype(str) + '-' +
                 df['Home Score'].astype('Int64').astype(str) + ' ' +
-                df['home_abbrev'] + ' (' +
+                home_serve + df['home_abbrev'] + ' (' +
                 df['tennis_score_string'] + ')')
 
     df['Clock'] = '' if league in ['womens-college-volleyball', 'mlb'] else df['displayClock']
