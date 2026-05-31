@@ -25,9 +25,9 @@ pd.set_option('future.no_silent_downcasting', True)
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
 sports = ['🏐 Volleyball' , '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
-           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball'] #, '🎾 Tennis', '🎾 Tennis']
+           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis']
 lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
-        'nhl', 'mens-college-basketball', 'womens-college-basketball'] #, 'atp', 'wta']
+        'nhl', 'mens-college-basketball', 'womens-college-basketball' , 'atp', 'wta']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV']
@@ -100,7 +100,11 @@ def normalize_name(name):
     # collapse multiple spaces
     name = re.sub(r"\s+", " ", name)
 
-    return name.strip()
+    # split into words and sort alphabetically
+    words = name.split()
+    words.sort()
+
+    return " ".join(words)
 
 def name_key(name):
     name = normalize_name(name)
@@ -452,7 +456,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
 
     if 'Football' in sport: sport_key = 'americanfootball'
     elif 'Hockey' in sport: sport_key = 'icehockey'
-    elif 'tennis' in sport: sport_key = sport
+    elif 'Tennis' in sport: sport_key = 'tennis'
     else: sport_key = sport[2:].lower()
 
     if league == 'college-football': league_key = 'ncaaf'
@@ -460,7 +464,9 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     elif league == 'womens-college-basketball': league_key = 'wncaab'
     else: league_key = league
 
-    key = sport_key if 'tennis' in sport else sport_key + '_' + league_key
+    tourney_key = 'french_open'
+
+    key = sport_key + '_' + league_key + '_' + tourney_key if 'Tennis' in sport else sport_key + '_' + league_key
     print(key)
 
     def flatten_odds(api_data: list):
@@ -541,7 +547,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
                                                                      'away_team',
                                                                      'home_team'), axis=1) +
                             df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        elif 'tennis' in sport:
+        elif 'Tennis' in sport:
             df['away_team'] = df['away_team'].apply(normalize_name)
             df['home_team'] = df['home_team'].apply(normalize_name)
             df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
@@ -591,36 +597,121 @@ def fetch_espn_events(sport, league, mode):
 
             rows = []
             for event in events_json.get('events', []):
-                comp = event.get('competitions', [None])[0]
-                if not comp: continue
+                # Handle tennis groupings vs standard sports
+                groupings = event.get('groupings', [])
+                competitions = []
 
-                row = {
-                    'id': event.get('id'),
-                    'season_slug': event.get('season', {}).get('slug', None),
-                    'startDate': comp.get('startDate'),
-                    'espn_broadcast': comp.get('broadcast'),
-                    'Sport': sport,
-                    'league': league1,
-                    'stage': comp.get('type', {}).get('abbreviation'),
-                    'status_description': comp.get('status', {}).get('type', {}).get('description'),
-                    'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail', ""),
-                    'period': comp.get('status', {}).get('period'),
-                    'displayClock': comp.get('status', {}).get('displayClock'),
-                    'headline': comp.get('notes', [{}])[0].get('headline').rsplit('- ', 1)[-1] if comp.get('notes') else None,
-                    'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary')
-                    }
+                if groupings: # Tennis: extract matches from inside the groupings
+                    for g in groupings:
+                        group_name = g.get('grouping', {}).get('displayName', '')
+                        for c in g.get('competitions', []):
+                            c['_group_name'] = group_name # Stash stage name
+                            c['_tournament_name'] = event.get('name', '') # Stash tournament name
+                            competitions.append(c)
+                else: # Standard sports: Just grab the first competition
+                    comps = event.get('competitions', [None])
+                    if comps and comps[0]:
+                        competitions.append(comps[0])
 
-                for competitor in comp.get('competitors', []):
-                    home_away = competitor.get('homeAway')
-                    row[f'{home_away}_team_displayName'] = competitor.get('team', {}).get('displayName')
-                    row[f'{home_away}_team_abbrev'] = competitor.get('team', {}).get('abbreviation')
-                    row[f'{home_away}_team_rank'] = competitor.get('curatedRank', {}).get('current')
-                    row[f'{home_away}_team_score'] = competitor.get('score')
+                for comp in competitions: # Process every competition
+                    if not comp: continue
 
-                    for ls in competitor.get('linescores', []):
-                        row[f'period{ls.get('period')}_{home_away}_score'] = ls.get('value')
+                    # Use the competition ID to prevent tournament matches from overwriting each other
+                    match_id = comp.get('id')
 
-                    rows.append(row)
+                    # Format a nice stage name for tennis (e.g., Roland Garros (Women's Singles))
+                    tourney = comp.get('_tournament_name', '')
+                    group = comp.get('_group_name', '')
+                    stage_val = f"{tourney} ({group})" if tourney and group else comp.get('type', {}).get('abbreviation')
+
+                    # Extract headline, regardless of whether it uses 'headline' (other sports) or 'text' (tennis)
+                    notes = comp.get('notes', [])
+                    raw_headline = notes[0].get('headline') or notes[0].get('text') if notes else None
+                    clean_headline = raw_headline.rsplit('- ', 1)[-1] if raw_headline else None
+
+                    row = {
+                        'id': match_id,
+                        'major': event.get('major', {}),
+                        'season_slug': event.get('season', {}).get('slug', None),
+                        'startDate': comp.get('startDate'),
+                        'espn_broadcast': comp.get('broadcast'),
+                        'Sport': sport,
+                        'league': league1,
+                        'tourney': tourney,
+                        'stage': stage_val,
+                        'round': comp.get('round', {}).get('displayName', {}),
+                        'status_description': comp.get('status', {}).get('type', {}).get('description'),
+                        'status_shortDetail': comp.get('status', {}).get('type', {}).get('shortDetail', ""),
+                        'period': comp.get('status', {}).get('period'),
+                        'max_periods': comp.get('format', {}).get('regulation', {}).get('periods', {}),
+                        'displayClock': comp.get('status', {}).get('displayClock'),
+                        'headline': clean_headline,
+                        'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary')
+                        }
+
+                    away_ls = []
+                    home_ls = []
+                    for competitor in comp.get('competitors', []):
+                        home_away = competitor.get('homeAway')
+
+                        if 'athlete' in competitor: # For tennis matches
+                            team_name = competitor.get('athlete', {}).get('displayName')
+                            team_abbrev = competitor.get('athlete', {}).get('shortName')
+                        else:
+                            team_name = competitor.get('team', {}).get('displayName')
+                            team_abbrev = competitor.get('team', {}).get('abbreviation')
+
+                        team_rank = competitor.get('curatedRank', {}).get('current')
+                        score = competitor.get('score')
+
+                        row[f'{home_away}_team_displayName'] = team_name
+                        row[f'{home_away}_team_abbrev'] = team_abbrev
+                        row[f'{home_away}_team_rank'] = team_rank
+                        row[f'{home_away}_team_score'] = score
+
+                        # Grab the linescore array to process below (for tennis primarily)
+                        if home_away == 'away':
+                            away_ls = competitor.get('linescores', [])
+                        else:
+                            home_ls = competitor.get('linescores', [])
+
+                        for ls in competitor.get('linescores', []): # Standard per-period scoring
+                            if ls.get('period'):
+                                row[f'period{ls.get('period')}_{home_away}_score'] = ls.get('value')
+
+                        if 'tennis' in sport.lower() and (away_ls or home_ls): # Tennis scoring builder
+                            sets = []
+
+                            # Counts how many sets have a 'winner' key set to True
+                            away_sets_won = sum(1 for ls in away_ls if ls.get('winner') is True)
+                            home_sets_won = sum(1 for ls in home_ls if ls.get('winner') is True)
+
+                            # Overwrite the top-level scores with our calculated totals
+                            row['away_team_score'] = away_sets_won
+                            row['home_team_score'] = home_sets_won
+
+                            for idx in range(max(len(away_ls), len(home_ls))):
+                                a_set = away_ls[idx] if idx < len(away_ls) else {}
+                                h_set = home_ls[idx] if idx < len(home_ls) else {}
+
+                                a_val = int(a_set.get('value', 0))
+                                h_val = int(h_set.get('value', 0))
+
+                                a_tb = a_set.get('tiebreak')
+                                h_tb = h_set.get('tiebreak')
+
+                                set_score = f'{a_val}-{h_val}'
+
+                                tb_val = None
+                                if a_tb is not None and h_tb is not None:
+                                    a_tb_val = int(a_tb) if a_tb is not None else 0
+                                    h_tb_val = int(h_tb) if h_tb is not None else 0
+                                    set_score += f' [{a_tb_val}-{h_tb_val}]'
+
+                                sets.append(set_score)
+                            row['tennis_score_string'] = " ".join(sets)
+
+                        rows.append(row)
 
             df = pd.DataFrame(rows)
 
@@ -634,6 +725,20 @@ def fetch_espn_events(sport, league, mode):
 
         all_df = pd.concat([all_df, df])
 
+        # Filter out matches / games that don't match given dates (e.g., given tennis tournament bloat)
+        if not all_df.empty:
+            mountain = pytz.timezone('US/Mountain')
+
+            # Convert the raw startDate into a Mountain Time YYYYMMDD string
+            all_df['match_date_str'] = pd.to_datetime(all_df['startDate'], utc=True).dt.tz_convert(
+                mountain).dt.strftime('%Y%m%d')
+
+            # Only keep matches that explicitly match the dates we asked for
+            all_df = all_df[all_df['match_date_str'].isin(dates)].copy()
+
+            # Clean up the temporary column
+            all_df = all_df.drop(columns=['match_date_str'])
+
     return all_df
 
 def process_espn_events(df, sport, league, run, run_odds=True):
@@ -641,6 +746,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df = df.drop_duplicates(subset=['id']).copy()
     if len(df) == 0:
         return pd.DataFrame(), np.nan, np.nan
+
+    # Additional filtering for tennis matches
+    if 'tennis' in sport.lower():
+        df = df[~df['round'].str.contains('Qualifying')]
+        if 'atp' in league:
+            df = df[df['stage'].str.contains("Men's Singles")]
+        elif 'wta' in league:
+            df = df[df['stage'].str.contains("Women's Singles")]
 
     # Clean top-25 ranking data
     df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
@@ -655,14 +768,17 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         'wnba': wnba_rank,
         'nfl': nfl_rank,
         'nhl': nhl_rank,
-        'nba': nba_rank
+        'nba': nba_rank,
+        'atp': atp_rank,
+        'wta': wta_rank
     }
 
     if league in rank_map:
         rank_df = rank_map[league]
-        merge_col = 'Team' if 'college' in league else 'Abbrev'
-        df = pd.merge(df, rank_df, how='left', left_on='away_team_abbrev', right_on=merge_col)
-        df = pd.merge(df, rank_df, how='left', left_on='home_team_abbrev', right_on=merge_col,
+        left_merge_stem = 'displayName' if 'Tennis' in sport else 'abbrev'
+        right_merge_col = 'Team' if 'college' in league else 'Player' if 'Tennis' in sport else 'Abbrev'
+        df = pd.merge(df, rank_df, how='left', left_on=f'away_team_{left_merge_stem}', right_on=right_merge_col)
+        df = pd.merge(df, rank_df, how='left', left_on=f'home_team_{left_merge_stem}', right_on=right_merge_col,
                       suffixes=('_away', '_home'))
 
     # Clean up team and game names - add rankings in brackets
@@ -705,6 +821,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed', case=False, na=False)
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
+    if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
+        is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
+        df.loc[is_tennis, 'Score'] = (
+                df['away_abbrev'] + ' ' +
+                df['Away Score'].astype('Int64').astype(str) + '-' +
+                df['Home Score'].astype('Int64').astype(str) + ' ' +
+                df['home_abbrev'] + ' (' +
+                df['tennis_score_string'] + ')')
 
     df['Clock'] = '' if league in ['womens-college-volleyball', 'mlb'] else df['displayClock']
     df['Progress'] = df['status_shortDetail']
@@ -721,22 +845,29 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # period_mults = {1: 0.33, 2: 0.5, 3: 0.75, 4: 1, 5: 1.25}
         df['game_per'] = df['period'] / 4 # view 5th period as an OT period
     elif sport_type == 'Hockey':
-        period_mults = {1: 0.33, 2: 0.67, 3: 1, 4: 1.33, 5: 1.5, 6: 1.75, 7: 1.88, 8: 2}
+        # period_mults = {1: 0.33, 2: 0.67, 3: 1, 4: 1.33, 5: 1.5, 6: 1.75, 7: 1.88, 8: 2}
         df['game_per'] = df['period'] / 3
     elif league == 'mens-college-basketball':
         # period_mults = {1: 0.5, 2: 1, 3: 1.25, 4: 1.5, 5: 1.75, 6: 2, 7: 2, 8: 2}
         df['game_per'] = df['period'] / 2
+    elif sport_type == 'Tennis': # NEED TO ADJUST POST-MAJORS?
+        df['game_per'] = df['period'] / (df['max_periods'] - 1) # view 3rd (WTA / ATP) / 5th (APT Majors) as an OT period
     else:
         df['game_per'] = df['period'] / 4
 
     # df['game_per'] = df['period'].map(period_mults).fillna(1)
 
     # Merge with multipliers data
-    df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
-    df.loc[(df['headline'].str.contains('Game', na=False)) |
-           (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
-    df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
-    df['Stage'] = df['headline'].fillna(df['stage'])
+    if 'tennis' in sport.lower():
+        df['points'] = 2000 if True else 1000 # Fix later for sub-1000 tourneys
+        df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
+        df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
+    else:
+        df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
+        df.loc[(df['headline'].str.contains('Game', na=False)) |
+               (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
+        df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
+        df['Stage'] = df['headline'].fillna(df['stage'])
 
     # Safely merge the series summary without duplicating text
     def format_stage(row):
@@ -781,6 +912,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['index'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = df['index']
+    elif 'tennis' in sport.lower():
+        df['Player_away_index'] = df['Player_away'].fillna('').apply(normalize_name)
+        df['Player_home_index'] = df['Player_home'].fillna('').apply(normalize_name)
+        df['index'] = (df['Player_away_index'] + df['Player_home_index'] +
+                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        df['index2'] = (df.apply(lambda row:
+                                 sort_specific_teams(row,'Player_away_index','Player_home_index'), axis=1) +
+                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     else:
         df['index'] = (df['Team_away'] + df['Team_home'] +
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
@@ -931,7 +1070,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         if run_odds:
             # Pull odds data (from Odds API) and merge
-            odds, rem, use = fetch_odds_api(sport=sport, league=lgs[i])
+            odds, rem, use = fetch_odds_api(sport=sport, league=league)
             if not odds.empty:
                 # Drop the Odds API to prevent 'id' collisions
                 odds = odds.drop(columns=['id'], errors='ignore')
@@ -962,6 +1101,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['bonus'] = df.get('like_dislike_mbb_home', 0) + df.get('like_dislike_mbb_away', 0)
         elif league == 'womens-college-basketball':
             df['bonus'] = df.get('like_dislike_wbb_home', 0) + df.get('like_dislike_wbb_away', 0)
+        elif 'tennis' in sport.lower():
+            # Establish player bonuses
+            bonus_map = {'carlos alcaraz': 1.5, 'coco gauff': 1.5, 'novak djokovic': 1.25, 'naomi osaka': 1.25,
+                         'frances tiafoe': 0.75, 'alexandra eala': 1, 'ben shelton': 1, 'jasmine paolini': 0.75,
+                         'joao fonseca': 0.75, 'taylor fritz': 0.5, 'jessica pegula': 0.5, 'danielle collins': 0.5,
+                         'madison keys': 0.5, 'taylor townsend': 0.5, 'learner tien': 0.5, 'karolina muchova': 0.25,
+                         'elina svitolina': 0.25, 'victoria azarenka': -0.25, 'aryna sabalenka': -0.25,
+                         'jannik sinner': -0.25, 'andrey rublev': -0.8}
+            df['bonus_home'] = df['Player_home_index'].map(bonus_map)
+            df['bonus_away'] = df['Player_away_index'].map(bonus_map)
+            df['bonus_home'] = df['bonus_home'].fillna(0)
+            df['bonus_away'] = df['bonus_away'].fillna(0)
+            df['bonus'] = df['bonus_home'] + df['bonus_away']
         else:
             df['bonus'] = df.get('Bonus_home', 0) + df.get('Bonus_away', 0)
 
