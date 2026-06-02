@@ -756,6 +756,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         elif 'wta' in league:
             df = df[df['stage'].str.contains("Women's Singles")]
 
+        wta_tourneys = pd.read_csv('wta_tourneys.csv')
+        df = df.merge(wta_tourneys, how='left', left_on='tourney', right_on='Tourney Name')
+        df = df[df['Point Level'] != 'WTA 125']
+
     # Clean top-25 ranking data
     df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
     df['away_team_rank'] = df['away_team_rank'].replace(99, np.nan).astype(float)
@@ -1257,6 +1261,10 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
             print(f'Failed to save to cache: {e}')
 
     return today_df
+
+df = fetch_espn_events('🎾 Tennis', 'wta', 'Live')
+df = process_espn_events(df, '🎾 Tennis', 'wta', 'Live', run_odds=False)
+end
 
 #======================================================================================================================#
 #  MAIN EXECUTION AND UI
