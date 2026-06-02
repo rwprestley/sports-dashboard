@@ -1262,10 +1262,6 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
     return today_df
 
-df = fetch_espn_events('🎾 Tennis', 'wta', 'Live')
-df = process_espn_events(df, '🎾 Tennis', 'wta', 'Live', run_odds=False)
-end
-
 #======================================================================================================================#
 #  MAIN EXECUTION AND UI
 #======================================================================================================================#
