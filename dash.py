@@ -629,6 +629,12 @@ def fetch_espn_events(sport, league, mode):
                     raw_headline = notes[0].get('headline') or notes[0].get('text') if notes else None
                     clean_headline = raw_headline.rsplit('- ', 1)[-1] if raw_headline else None
 
+                    # Extract live win probabilities
+                    sit = comp.get('situation', {})
+                    prob = sit.get('lastPlay', {}).get('probability', {})
+                    espn_home_prob = prob.get('homeWinPercentage')
+                    espn_away_prob = prob.get('awayWinPercentage')
+
                     row = {
                         'id': match_id,
                         'major': event.get('major', {}),
@@ -646,7 +652,9 @@ def fetch_espn_events(sport, league, mode):
                         'max_periods': comp.get('format', {}).get('regulation', {}).get('periods', {}),
                         'displayClock': comp.get('status', {}).get('displayClock'),
                         'headline': clean_headline,
-                        'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary')
+                        'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary'),
+                        'Home_Win_Prob': float(espn_home_prob) if espn_home_prob is not None else np.nan,
+                        'Away_Win_Prob': float(espn_away_prob) if espn_away_prob is not None else np.nan
                         }
 
                     away_ls = []
@@ -826,9 +834,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed', case=False, na=False)
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
+    df['Tiebreak_Bonus'] = 0
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
-        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed', case=False, na=False)
+        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed|walkover', case=False, na=False)
         # Indicate which players is serving
         away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
         home_serve = np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', '')
@@ -838,6 +847,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['Home Score'].astype('Int64').astype(str) + ' ' +
                 home_serve + df['home_abbrev'] + ' (' +
                 df['tennis_score_string'] + ')')
+
+        # Create tiebreak excitement bonus for tennis matches
+        active_tiebreak = (
+                df['tennis_score_string'].str.contains(r'6-6\(\d+-\d+\)$', na=False) &
+                (df['Sport'].str.contains('Tennis', case=False, na=False)) &
+                is_live
+        )
+        df.loc[active_tiebreak, 'Tiebreak_Bonus'] = 10
 
     df['Clock'] = '' if league in ['womens-college-volleyball', 'mlb'] else df['displayClock']
     df['Progress'] = df['status_shortDetail']
@@ -1046,7 +1063,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             ]
 
             choices = [20, 15, 8]
-            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0)
+            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
             # df['score_mult'] = 0
             # df['upset'] = 0.5
             df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
@@ -1076,27 +1093,47 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             # Filter - only include matchups involving at least one Top 25 team or PSU
             df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25) |
                         (df['home_team_abbrev'] == 'PSU') | (df['away_team_abbrev'] == 'PSU')]
+        
+        # Initialize home/away win probability columns if not already created
+        if 'Home_Win_Prob' not in df.columns: df['Home_Win_Prob'] = np.nan
+        if 'Away_Win_Prob' not in df.columns: df['Away_Win_Prob'] = np.nan
 
         if run_odds:
-            # Pull odds data (from Odds API) and merge
-            odds, rem, use = fetch_odds_api(sport=sport, league=league)
-            if not odds.empty:
-                # Drop the Odds API to prevent 'id' collisions
-                odds = odds.drop(columns=['id'], errors='ignore')
+            if run == 'Pre-Event':
+                needs_odds = True # ESPN doesn't include pre-event win probabilities
+            else:
+                # Active / live games filter
+                is_live_game = ~df['status_shortDetail'].str.contains('final|finished|postponed|scheduled|EDT|EST|Not started|walkover', case=False, na=False)
 
-                df = pd.merge(df, odds, how='left', on='index2')
-                df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
-                df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+                # Only trigger API call if any game is active and missing ESPN win probabilities
+                needs_odds = (df.loc[is_live_game, 'Home_Win_Prob'].isna().any() or
+                              df.loc[is_live_game, 'Away_Win_Prob'].isna().any())
+
+            # Pull odds data (from Odds API) and merge
+            if needs_odds:
+                odds, rem, use = fetch_odds_api(sport=sport, league=league)
+                if not odds.empty:
+                    # Drop the Odds API to prevent 'id' collisions
+                    odds = odds.drop(columns=['id'], errors='ignore')
+
+                    df = pd.merge(df, odds, how='left', on='index2')
+                    df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
+                    df = df.sort_values('time_diff').groupby('index2').first().reset_index()
         else:
             df['h2h_home_avg'] = np.nan
             df['h2h_away_avg'] = np.nan
 
+        # Prioritize Odds API odds only if ESPN probabilities don't exist
+        if 'h2h_away_avg' in df.columns:
+            df['Away_Win_Prob'] = df['Away_Win_Prob'].fillna(df['h2h_away_avg'])
+            df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(1 - df['h2h_away_avg'])
+
         if run == 'Pre-Event':
-            df['away_odds_pre'] = df.get('h2h_away_avg', np.nan)
-            df['home_odds_pre'] = 1 - df['away_odds_pre'] if 'away_odds_pre' in df.columns else np.nan
+            df['home_odds_pre'] = df['Home_Win_Prob']
+            df['away_odds_pre'] = df['Away_Win_Prob']
         else: # Live
-            df['away_odds_live'] = df.get('h2h_away_avg', np.nan)
-            df['home_odds_live'] = 1 - df['away_odds_live'] if 'away_odds_live' in df.columns else np.nan
+            df['home_odds_live'] = df['Home_Win_Prob']
+            df['away_odds_live'] = df['Away_Win_Prob']
 
         # Static contributions to rank - calculate pre-event
         df['Contribution_home2'] = df.get('Contribution_home2', 0) / 100.0
@@ -1153,7 +1190,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 ]
 
                 choices = [20, 15, 8]
-                df['Late_Game_Bonus'] = np.select(conditions, choices, default=0)
+                df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
 
                 df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
                 df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
@@ -1376,7 +1413,7 @@ if not all_df.empty:
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
 
-    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled', case=False, na=False)
+    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled|walkover', case=False, na=False)
     is_unstarted = all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
                 all_df['Start Time (MT)'] > now)
     is_live = ~is_final & ~is_unstarted
