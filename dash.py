@@ -831,7 +831,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     df['Score'] = (df['away_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                    df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_abbrev'])
-    is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed', case=False, na=False)
+    is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed|Walkover', case=False, na=False)
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
     df['Tiebreak_Bonus'] = 0
