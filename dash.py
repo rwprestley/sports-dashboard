@@ -133,6 +133,37 @@ def sort_specific_teams(row, col1_name, col2_name):
     # Join the sorted names with a separator
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
 
+def normalize_rank_for_contrib(raw_rank, league, rank_map):
+    try:
+        rank = float(raw_rank)
+        if pd.isna(rank): return 30
+    except:
+        return 30 # default to anchor floor if missing
+
+    # Dynamically determine the max rank for specific leagues
+    max_rank = 30
+    if league in rank_map and not rank_map[league].empty:
+        df_league = rank_map[league]
+        if league == 'mens-college-basketball' and 'mbb_rank' in df_league.columns:
+            max_rank = df_league['mbb_rank'].max()
+        elif league == 'womens-college-basketball' and 'wbb_rank' in df_league.columns:
+            max_rank = df_league['wbb_rank'].max()
+        elif 'Rank' in df_league.columns:
+            max_rank = df_league['Rank'].max()
+
+    if pd.isna(max_rank) or max_rank <= 1:
+        max_rank = 30 # Safe fallback
+
+    closed_leagues = ['wnba', 'nfl', 'nba', 'mlb', 'nhl']
+
+    if league in closed_leagues:
+        scaled_rank = 1 + (rank - 1) * (29) / (max_rank - 1)
+        return round(min(30, max(1, scaled_rank)))
+    else:
+        scaled_rank = (np.log10(max(1.1, rank)) / np.log10(max_rank)) * 30
+        return round(max(1, min(30, scaled_rank)))
+
+
 # ==================================================================================================================== #
 # TENNIS FUNCTIONS (Quarantined - not executed)
 # ==================================================================================================================== #
@@ -629,11 +660,44 @@ def fetch_espn_events(sport, league, mode):
                     raw_headline = notes[0].get('headline') or notes[0].get('text') if notes else None
                     clean_headline = raw_headline.rsplit('- ', 1)[-1] if raw_headline else None
 
-                    # Extract live win probabilities
+                    # Extract live win probabilities (if available)
                     sit = comp.get('situation', {})
                     prob = sit.get('lastPlay', {}).get('probability', {})
                     espn_home_prob = prob.get('homeWinPercentage')
                     espn_away_prob = prob.get('awayWinPercentage')
+
+                    # Check Core API if game is Live and extraction above fails
+                    game_state = comp.get('status', {}).get('type', {}).get('state', '')
+                    if espn_home_prob is None and game_state == 'in':
+                        core_url = (f"https://sports.core.api.espn.com/v2/sports/{sport_parse}/leagues/{league}/"
+                                    f"events/{match_id}/competitions/{match_id}/probabilities")
+                        try:
+                            prob_req = requests.get(core_url, timeout=2) # keep timeout very short
+                            if prob_req.status_code == 200:
+                                prob_data = prob_req.json()
+                                page_count = prob_data.get('pageCount', 1)
+
+                                # If there are multiple pages, fetch the last page
+                                if page_count > 1:
+                                    last_page_url = f"{core_url}?page={page_count}"
+                                    last_page_req = requests.get(last_page_url, timeout=2)
+                                    if last_page_req.status_code == 200:
+                                        prob_data = last_page_req.json()
+
+                                if prob_data.get('items'):
+                                    last_prob = prob_data['items'][-1]
+                                    espn_home_prob = last_prob.get('homeWinPercentage')
+                                    espn_away_prob = last_prob.get('awayWinPercentage')
+                        except Exception:
+                            pass # Fails gracefully if sport doesn't support
+
+                    # Normalize ESPN formats in case of mismatches (e.g., 55.5 instead of 0.555)
+                    if espn_home_prob is not None:
+                        espn_home_prob = float(espn_home_prob)
+                        if espn_home_prob > 1.0: espn_home_prob /= 100.0
+                    if espn_away_prob is not None:
+                        espn_away_prob = float(espn_away_prob)
+                        if espn_away_prob > 1.0: espn_away_prob /= 100.0
 
                     row = {
                         'id': match_id,
@@ -777,6 +841,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         'college-football': ncaa,
         'mens-college-basketball': ncaa,
         'womens-college-basketball': ncaa,
+        'womens-college-volleyball': vb_ranks,
         'mlb': mlb_rank,
         'wnba': wnba_rank,
         'nfl': nfl_rank,
@@ -960,6 +1025,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df = pd.merge(df, vb_ranks, how='left', left_on='Team (Massey VB)_home', right_on='Team',
                       suffixes=('_away2', '_home2'))
 
+        # Compress ranks onto 1-30 scale
+        if 'Rank_away2' in df.columns:
+            df['Rank_away2'] = df['Rank_away2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_home2' in df.columns:
+            df['Rank_home2'] = df['Rank_home2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+
         # Merge with rank contribution data
         df = pd.merge(df, contrib, how='left', left_on='Rank_away2', right_on='Rank')
         df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
@@ -1075,6 +1146,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
 
     else:
+        # Compress ranks dynamically onto 1-30 scale
+        if league == 'mens-college-basketball':
+            df['mbb_rank_away'] = df['mbb_rank_away'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+            df['mbb_rank_home'] = df['mbb_rank_home'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        elif league == 'womens-college-basketball':
+            df['wbb_rank_away'] = df['wbb_rank_away'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+            df['wbb_rank_home'] = df['wbb_rank_home'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        else:
+            if 'Rank_away' in df.columns:
+                df['Rank_away'] = df['Rank_away'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+            if 'Rank_home' in df.columns:
+                df['Rank_home'] = df['Rank_home'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+
         # Merge with rank contributions data
         if league == 'mens-college-basketball':
             df = pd.merge(df, contrib, how='left', left_on='mbb_rank_away', right_on='Rank')
