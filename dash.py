@@ -1561,6 +1561,12 @@ if not all_df.empty:
             if lg_df.empty:
                 continue
 
+            if 'ATP' in lg or 'WTA' in lg:
+                finished_tourneys = lg_df['Stage'].unique().tolist()
+                for trny in finished_tourneys:
+                    lg_df = lg_df[lg_df['State'] == trny].copy()
+                    lg += f': {trny}'
+
             st.markdown(f'### {lg}')
 
             lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
