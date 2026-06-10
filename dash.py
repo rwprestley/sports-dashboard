@@ -1564,19 +1564,25 @@ if not all_df.empty:
             if 'ATP' in lg or 'WTA' in lg:
                 finished_tourneys = lg_df['Stage'].unique().tolist()
                 for trny in finished_tourneys:
-                    lg_df = lg_df[lg_df['Stage'] == trny].copy()
-                    lg += f': {trny}'
+                    trny_df = lg_df[lg_df['Stage'] == trny].copy()
+                    lg_trny = f'{lg}: {trny}'
 
-            st.markdown(f'### {lg}')
+                    st.markdown(f'### {lg_trny}')
+                    trny_df = trny_df.sort_values('Start Time (MT)', ascending=False)
+                    trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                    st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
+                        'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+            else:
+                st.markdown(f'### {lg}')
+    
+                lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
+                # if (lg == 'ATP') or (lg == 'WTA'):
+                lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                # else:
+                #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
 
-            lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
-            # if (lg == 'ATP') or (lg == 'WTA'):
-            lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-            # else:
-            #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
-
-            st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
-                'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+                st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
+                    'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
 
     remaining = [x for x in remaining if not np.isnan(x)]
     used = [x for x in used if not np.isnan(x)]
