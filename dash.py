@@ -1564,7 +1564,7 @@ if not all_df.empty:
             if 'ATP' in lg or 'WTA' in lg:
                 finished_tourneys = lg_df['Stage'].unique().tolist()
                 for trny in finished_tourneys:
-                    lg_df = lg_df[lg_df['State'] == trny].copy()
+                    lg_df = lg_df[lg_df['Stage'] == trny].copy()
                     lg += f': {trny}'
 
             st.markdown(f'### {lg}')
