@@ -102,3 +102,10 @@ WTA,250,Round 4,WTA250_Round 4,1,4
 WTA,250,Quarterfinal,WTA250_Quarterfinal,2,8
 WTA,250,Semifinal,WTA250_Semifinal,3,12
 WTA,250,Final,WTA250_Final,4,16
+FIFA World Cup,,group-stage,FIFA World Cup_group-stage,,20
+FIFA World Cup,,round-of-32,FIFA World Cup_round-of-32,,24
+FIFA World Cup,,round-of-16,FIFA World Cup_round-of-16,,28
+FIFA World Cup,,quarterfinals,FIFA World Cup_quarterfinals,,32
+FIFA World Cup,,semifinals,FIFA World Cup_semifinals,,36
+FIFA World Cup,,3rd-place-match,FIFA World Cup_3rd-place-match,,25
+FIFA World Cup,,final,FIFA World Cup_final,,40

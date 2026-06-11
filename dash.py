@@ -25,9 +25,9 @@ pd.set_option('future.no_silent_downcasting', True)
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
 sports = ['🏐 Volleyball' , '🏈 Football', '⚾ Baseball', '🏀 Basketball', '🏈 Football', '🏀 Basketball',
-           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis']
+           '🏒 Hockey', '🏀 Basketball', '🏀 Basketball', '🎾 Tennis', '🎾 Tennis', '⚽ Soccer']
 lgs = ['womens-college-volleyball', 'college-football', 'mlb', 'nba', 'nfl', 'wnba',
-        'nhl', 'mens-college-basketball', 'womens-college-basketball' , 'atp', 'wta']
+        'nhl', 'mens-college-basketball', 'womens-college-basketball' , 'atp', 'wta', 'fifa.world']
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV']
@@ -55,6 +55,7 @@ try:
     ncaa = pd.read_csv('ncaa_map.csv')  # NCAA ranks and name mapping
     atp_rank = pd.read_csv('atp_rankings.csv')
     wta_rank = pd.read_csv('wta_rankings.csv')
+    fifa_rank = pd.read_csv('fifa_rank.csv')
     tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
     ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
 except Exception as e:
@@ -493,6 +494,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     if league == 'college-football': league_key = 'ncaaf'
     elif league == 'mens-college-basketball': league_key = 'ncaab'
     elif league == 'womens-college-basketball': league_key = 'wncaab'
+    elif league == 'fifa.world': league_key = 'fifa_world_cup'
     else: league_key = league
 
     tourney_key = 'french_open'
@@ -660,6 +662,15 @@ def fetch_espn_events(sport, league, mode):
                     raw_headline = notes[0].get('headline') or notes[0].get('text') if notes else None
                     clean_headline = raw_headline.rsplit('- ', 1)[-1] if raw_headline else None
 
+                    # Broadcast extractor (to handle different formats for different sports)
+                    espn_broadcast = comp.get('broadcast')
+                    if not espn_broadcast: # If standard string missing or empty
+                        b_names = []
+                        for b_obj in comp.get('broadcasts', []):
+                            b_names.extend(b_obj.get('names', [])) # Grab the list of names from each object
+                        if b_names:
+                            espn_broadcast = "/".join(b_names) # Join them into a clean string
+
                     # Extract live win probabilities (if available)
                     sit = comp.get('situation', {})
                     prob = sit.get('lastPlay', {}).get('probability', {})
@@ -704,7 +715,7 @@ def fetch_espn_events(sport, league, mode):
                         'major': event.get('major', {}),
                         'season_slug': event.get('season', {}).get('slug', None),
                         'startDate': comp.get('startDate'),
-                        'espn_broadcast': comp.get('broadcast'),
+                        'espn_broadcast': espn_broadcast,
                         'Sport': sport,
                         'league': league1,
                         'tourney': tourney,
@@ -848,7 +859,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         'nhl': nhl_rank,
         'nba': nba_rank,
         'atp': atp_rank,
-        'wta': wta_rank
+        'wta': wta_rank,
+        'fifa.world': fifa_rank
     }
 
     if league in rank_map:
@@ -943,6 +955,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['game_per'] = df['period'] / 2
     elif sport_type == 'Tennis': # NEED TO ADJUST POST-MAJORS?
         df['game_per'] = df['period'] / (df['max_periods'] - 1) # view 3rd (WTA / ATP) / 5th (APT Majors) as an OT period
+    elif sport_type == 'Soccer':
+        df['game_per'] = df['period'] / df['max_periods']
     else:
         df['game_per'] = df['period'] / 4
 
@@ -953,6 +967,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['points'] = 2000 if True else 1000 # Fix later for sub-1000 tourneys
         df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
         df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
+    elif 'soccer' in sport.lower():
+        df['league_stage'] = df['league'] + '_' + df['season_slug']
+        df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
     else:
         df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
         df.loc[(df['headline'].str.contains('Game', na=False)) |
@@ -999,7 +1016,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                         df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-    elif league == 'nba':
+    elif (league == 'nba') | (league == 'fifa.world'):
         df['index'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = df['index']
