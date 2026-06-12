@@ -60,17 +60,14 @@ ATP,1000,Round 4,ATP1000_Round 4,4,16
 ATP,1000,Quarterfinal,ATP1000_Quarterfinal,6,24
 ATP,1000,Semifinal,ATP1000_Semifinal,7,28
 ATP,1000,Final,ATP1000_Final,8,32
-ATP,500,Round 1,ATP500_Round 1,1,4
-ATP,500,Round 2,ATP500_Round 2,1.25,5
-ATP,500,Round 3,ATP500_Round 3,1.5,6
-ATP,500,Round 4,ATP500_Round 4,2,8
+ATP,500,Round 1,ATP500_Round 1,1,6
+ATP,500,Round 2,ATP500_Round 2,1.25,8
 ATP,500,Quarterfinal,ATP500_Quarterfinal,3,12
 ATP,500,Semifinal,ATP500_Semifinal,4,16
 ATP,500,Final,ATP500_Final,5,20
-ATP,250,Round 1,ATP250_Round 1,0.5,2
-ATP,250,Round 2,ATP250_Round 2,0.6125,2.5
-ATP,250,Round 3,ATP250_Round 3,0.75,3
-ATP,250,Round 4,ATP250_Round 4,1,4
+ATP,250,Round 1,ATP250_Round 1,0.5,3
+ATP,250,Round 2,ATP250_Round 2,0.6125,4
+ATP,250,Round 3,ATP250_Round 3,0.75,6
 ATP,250,Quarterfinal,ATP250_Quarterfinal,2,8
 ATP,250,Semifinal,ATP250_Semifinal,3,12
 ATP,250,Final,ATP250_Final,4,16
@@ -88,17 +85,15 @@ WTA,1000,Round 4,WTA1000_Round 4,4,16
 WTA,1000,Quarterfinal,WTA1000_Quarterfinal,6,24
 WTA,1000,Semifinal,WTA1000_Semifinal,7,28
 WTA,1000,Final,WTA1000_Final,8,32
-WTA,500,Round 1,WTA500_Round 1,1,4
-WTA,500,Round 2,WTA500_Round 2,1.25,5
-WTA,500,Round 3,WTA500_Round 3,1.5,6
-WTA,500,Round 4,WTA500_Round 4,2,8
+WTA,500,Round 1,WTA500_Round 1,1,6
+WTA,500,Round 2,WTA500_Round 2,1.25,8
+WTA,500,Round 3,WTA500_Round 3,1.5,10
 WTA,500,Quarterfinal,WTA500_Quarterfinal,3,12
 WTA,500,Semifinal,WTA500_Semifinal,4,16
 WTA,500,Final,WTA500_Final,5,20
-WTA,250,Round 1,WTA250_Round 1,0.5,2
-WTA,250,Round 2,WTA250_Round 2,0.6125,2.5
-WTA,250,Round 3,WTA250_Round 3,0.75,3
-WTA,250,Round 4,WTA250_Round 4,1,4
+WTA,250,Round 1,WTA250_Round 1,0.5,3
+WTA,250,Round 2,WTA250_Round 2,0.6125,4
+WTA,250,Round 3,WTA250_Round 3,0.75,6
 WTA,250,Quarterfinal,WTA250_Quarterfinal,2,8
 WTA,250,Semifinal,WTA250_Semifinal,3,12
 WTA,250,Final,WTA250_Final,4,16

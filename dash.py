@@ -752,6 +752,7 @@ def fetch_espn_events(sport, league, mode):
                         row[f'{home_away}_team_rank'] = team_rank
                         row[f'{home_away}_team_score'] = score
                         row[f'{home_away}_serving'] = competitor.get('possession', False)
+                        row[f'{home_away}_winner'] = competitor.get('winner')
 
                         # Grab the linescore array to process below (for tennis primarily)
                         if home_away == 'away':
@@ -834,14 +835,23 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     # Additional filtering for tennis matches
     if 'tennis' in sport.lower():
         df = df[~df['round'].str.contains('Qualifying')]
+        df['tourney_key'] = df['tourney'].apply(normalize_name)
         if 'atp' in league:
             df = df[df['stage'].str.contains("Men's Singles")]
+
+            # Merge with tourney-specific data
+            atp_tourneys = pd.read_csv('atp_tourneys.csv')
+            atp_tourneys['tourney_key'] = atp_tourneys['Tourney Name'].apply(normalize_name)
+            df = df.merge(atp_tourneys[['tourney_key', 'Point Level']], how='left', on='tourney_key')
+
         elif 'wta' in league:
             df = df[df['stage'].str.contains("Women's Singles")]
 
-        wta_tourneys = pd.read_csv('wta_tourneys.csv')
-        df = df.merge(wta_tourneys, how='left', left_on='tourney', right_on='Tourney Name')
-        df = df[df['Point Level'] != 'WTA 125']
+            # Merge with tourney-specific data and filter out WTA 125 matches
+            wta_tourneys = pd.read_csv('wta_tourneys.csv')
+            wta_tourneys['tourney_key'] = wta_tourneys['Tourney Name'].apply(normalize_name)
+            df = df.merge(wta_tourneys[['tourney_key', 'Point Level']], how='left', on='tourney_key')
+            df = df[df['Point Level'] != 'WTA 125']
 
     # Clean top-25 ranking data
     df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
@@ -911,11 +921,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed|Walkover', case=False, na=False)
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
+
     df['Tiebreak_Bonus'] = 0
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
-        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed|walkover', case=False, na=False)
-        # Indicate which players is serving
+        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed|walkover|FT', case=False, na=False)
+
+        # Indicate which player is serving
         away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
         home_serve = np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', '')
         df.loc[is_tennis, 'Score'] = (
@@ -924,6 +936,22 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['Home Score'].astype('Int64').astype(str) + ' ' +
                 home_serve + df['home_abbrev'] + ' (' +
                 df['tennis_score_string'] + ')')
+
+        # Handle tennis retirements
+        is_retired = (df['status_description'].str.contains('Retired|Walkover', case=False, na=False) &
+                      df['Sport'].str.contains('Tennis', case=False, na=False))
+        if is_retired.any():
+            df.loc[is_retired & (df['away_winner'] == True), 'retire_tag'] = '(' + df['home_team_abbrev'].astype(
+                str) + ' Ret.)'
+            df.loc[is_retired & (df['home_winner'] == True), 'retire_tag'] = '(' + df['away_team_abbrev'].astype(
+                str) + ' Ret.)'
+            df.loc[is_retired, 'Score'] = (
+                    df['away_abbrev'] + ' ' +
+                    df['Away Score'].astype('Int64').astype(str) + '-' +
+                    df['Home Score'].astype('Int64').astype(str) + ' ' +
+                    df['home_abbrev'] + ' ' +
+                    df['retire_tag']
+            )
 
         # Create tiebreak excitement bonus for tennis matches
         active_tiebreak = (
@@ -964,7 +992,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     # Merge with multipliers data
     if 'tennis' in sport.lower():
-        df['points'] = 2000 if True else 1000 # Fix later for sub-1000 tourneys
+        tennis_points = {
+            'GRAND SLAM': 2000,
+            'Grand Slam': 2000,
+            'ATP FINALS': 1500,
+            'WTA Finals': 1500,
+            'ATP MASTERS 1000': 1000,
+            'WTA 1000': 1000,
+            'ATP 500': 500,
+            'WTA 500': 500,
+            'ATP 250': 250,
+            'WTA 250': 250,
+        }
+        df['points'] = df['Point Level'].map(tennis_points)
         df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
         df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
     elif 'soccer' in sport.lower():
@@ -1204,7 +1244,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 needs_odds = True # ESPN doesn't include pre-event win probabilities
             else:
                 # Active / live games filter
-                is_live_game = ~df['status_shortDetail'].str.contains('final|finished|postponed|scheduled|EDT|EST|Not started|walkover', case=False, na=False)
+                is_live_game = ~df['status_shortDetail'].str.contains('final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT', case=False, na=False)
 
                 # Only trigger API call if any game is active and missing ESPN win probabilities
                 needs_odds = (df.loc[is_live_game, 'Home_Win_Prob'].isna().any() or
@@ -1440,7 +1480,7 @@ for i, sport in enumerate(sports):
         sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode='Live')
 
         if not sp_df.empty:
-            is_live_mask = (~sp_df['status_description'].str.contains('final|scheduled|EDT|EST', case=False, na=False))
+            is_live_mask = (~sp_df['status_description'].str.contains('final|scheduled|EDT|EST|FT', case=False, na=False))
             sp_df_live = sp_df.loc[is_live_mask] if 'status_description' in sp_df.columns else sp_df
 
             # Determine if we should attempt to pull odds
@@ -1514,13 +1554,15 @@ if not all_df.empty:
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
 
-    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled|walkover', case=False, na=False)
+    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled|walkover|FT', case=False, na=False)
+    is_delayed = all_df['Progress'].str.contains('Delayed|Delay|Rain Delay|Interrupted', case=False, na=False)
     is_unstarted = all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
                 all_df['Start Time (MT)'] > now)
-    is_live = ~is_final & ~is_unstarted
+    is_live = ~is_final & ~is_unstarted & ~is_delayed
 
     all_df_live = all_df.loc[is_live & ((all_df['Live'] >= excitement_cutoff) | all_df['Live'].isna())].sort_values(
         'Live', ascending=False)
+    all_df_delayed = all_df.loc[is_delayed].sort_values('Total', ascending=False)
     all_df_final = all_df.loc[is_final].sort_values('Start Time (MT)', ascending=False)
 
     future_games = all_df.loc[is_unstarted]
@@ -1549,6 +1591,16 @@ if not all_df.empty:
 
     soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
                        'Base_Stakes', 'Quality_Score', 'Closeness_Score']
+    if not all_df_delayed.empty:
+        st.subheader('⏸️ Weather Delay / Paused')
+        all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
+        styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+        st.dataframe(styled, width='stretch', hide_index=True,
+                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+                                                                                       format='h:mm a',
+                                                                                       timezone='US/Mountain'),
+                                    'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
         all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
