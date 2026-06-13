@@ -566,6 +566,15 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             away_prices_per = [col + '_per' for col in away_prices]
             df['h2h_away_avg'] = df[away_prices_per].mean(axis=1)
 
+        home_prices = [col for col in df.columns if col[-10] == 'home_price']
+        if home_prices:
+            for col in home_prices:
+                df.loc[df[col] > 0, col + '_per'] = 100 / (df[col] + 100)
+                df.loc[df[col] <= 0, col + '_per'] = (-df[col] / (-df[col] + 100))
+
+            home_prices_per = [col + '_per' for col in home_prices]
+            df['h2h_home_avg'] = df[home_prices_per].mean(axis=1)
+
         # Format start times and create index for merging
         def strip_accents(s):
             return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
@@ -1267,7 +1276,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # Prioritize Odds API odds only if ESPN probabilities don't exist
         if 'h2h_away_avg' in df.columns:
             df['Away_Win_Prob'] = df['Away_Win_Prob'].fillna(df['h2h_away_avg'])
-            df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(1 - df['h2h_away_avg'])
+        if 'h2h_home_avg' in df.columns:
+            df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(df['h2h_home_avg'])
+            # df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(1 - df['h2h_away_avg'])
 
         if run == 'Pre-Event':
             df['home_odds_pre'] = df['Home_Win_Prob']
