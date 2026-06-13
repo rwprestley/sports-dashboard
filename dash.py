@@ -566,7 +566,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             away_prices_per = [col + '_per' for col in away_prices]
             df['h2h_away_avg'] = df[away_prices_per].mean(axis=1)
 
-        home_prices = [col for col in df.columns if col[-10] == 'home_price']
+        home_prices = [col for col in df.columns if col[-10:] == 'home_price']
         if home_prices:
             for col in home_prices:
                 df.loc[df[col] > 0, col + '_per'] = 100 / (df[col] + 100)
@@ -843,7 +843,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     # Additional filtering for tennis matches
     if 'tennis' in sport.lower():
-        df = df[~df['round'].str.contains('Qualifying')]
+        df = df[~df['round'].astype(str).str.contains('Qualifying')]
         df['tourney_key'] = df['tourney'].apply(normalize_name)
         if 'atp' in league:
             df = df[df['stage'].str.contains("Men's Singles")]
