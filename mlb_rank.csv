@@ -1,31 +1,31 @@
 Team,Team2,Abbrev,Rank,Bonus
 Los Angeles Dodgers,Los Angeles Dodgers,LAD,1,-0.5
-Atlanta Braves,Atlanta Braves,ATL,2,0
-Milwaukee Brewers,Milwaukee Brewers,MIL,3,2
+Milwaukee Brewers,Milwaukee Brewers,MIL,2,2
+Atlanta Braves,Atlanta Braves,ATL,3,0
 New York Yankees,New York Yankees,NYY,4,-0.5
 Seattle Mariners,Seattle Mariners,SEA,5,0
 Pittsburgh Pirates,Pittsburgh Pirates,PIT,6,0
-Texas Rangers,Texas Rangers,TEX,7,0
-Tampa Bay Rays,Tampa Bay Rays,TB,8,0
+Washington Nationals,Washington Nationals,WSH,7,0
+St. Louis Cardinals,St. Louis Cardinals,STL,8,-0.25
 Chicago White Sox,Chicago White Sox,CHW,9,0
-Washington Nationals,Washington Nationals,WSH,10,0
-St. Louis Cardinals,St. Louis Cardinals,STL,11,-0.25
-Chicago Cubs,Chicago Cubs,CHC,12,0
-Cleveland Guardians,Cleveland Guardians,CLE,13,0.25
-New York Mets,New York Mets,NYM,14,-0.25
+Chicago Cubs,Chicago Cubs,CHC,10,0
+Tampa Bay Rays,Tampa Bay Rays,TB,11,0
+Texas Rangers,Texas Rangers,TEX,12,0
+Miami Marlins,Miami Marlins,MIA,13,0
+Cleveland Guardians,Cleveland Guardians,CLE,14,0.25
 Boston Red Sox,Boston Red Sox,BOS,15,0
-Arizona Diamondbacks,Arizona Diamondbacks,ARI,16,0
-Toronto Blue Jays,Toronto Blue Jays,TOR,17,0.25
-San Diego Padres,San Diego Padres,SD,18,0
-Miami Marlins,Miami Marlins,MIA,19,0
-Philadelphia Phillies,Philadelphia Phillies,PHI,20,0
-Detroit Tigers,Detroit Tigers,DET,21,0
-Minnesota Twins,Minnesota Twins,MIN,22,0
-Baltimore Orioles,Baltimore Orioles,BAL,23,0
+San Diego Padres,San Diego Padres,SD,16,0
+New York Mets,New York Mets,NYM,17,-0.25
+Detroit Tigers,Detroit Tigers,DET,18,0
+Arizona Diamondbacks,Arizona Diamondbacks,ARI,19,0
+Toronto Blue Jays,Toronto Blue Jays,TOR,20,0.25
+Philadelphia Phillies,Philadelphia Phillies,PHI,21,0
+Baltimore Orioles,Baltimore Orioles,BAL,22,0
+Los Angeles Angels,Los Angeles Angels,LAA,23,0
 Houston Astros,Houston Astros,HOU,24,0
-Athletics,Athletics,ATH,25,0
-Los Angeles Angels,Los Angeles Angels,LAA,26,0
-Kansas City Royals,Kansas City Royals,KC,27,0
+Minnesota Twins,Minnesota Twins,MIN,25,0
+Kansas City Royals,Kansas City Royals,KC,26,0
+Athletics,Athletics,ATH,27,0
 San Francisco Giants,San Francisco Giants,SF,28,0
 Cincinnati Reds,Cincinnati Reds,CIN,29,0
 Colorado Rockies,Colorado Rockies,COL,30,0
