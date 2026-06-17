@@ -1605,13 +1605,21 @@ if not all_df.empty:
     if not all_df_live.empty:
         st.subheader('🔴 Live Now')
         all_df_live = all_df_live[live_cols]
+        pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
+        for col in pct_cols:
+            if col in all_df_live.columns:
+                all_df_live[col] = all_df_live[col] * 100
         styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
         st.dataframe(styled, width='stretch', hide_index=True,
                      column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
                                                                                        format='h:mm a',
                                                                                        timezone='US/Mountain'),
                                     'Total': st.column_config.NumberColumn('Total', format='%.0f'),
-                                    'Live': st.column_config.NumberColumn('Live', format='%.0f')})
+                                    'Live': st.column_config.NumberColumn('Live', format='%.0f'),
+                                    'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
+                                    'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
+                                    'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
+                                    'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
     else:
         st.write('No live games at this time')
 
