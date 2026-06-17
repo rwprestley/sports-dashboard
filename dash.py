@@ -161,7 +161,7 @@ def normalize_rank_for_contrib(raw_rank, league, rank_map):
         scaled_rank = 1 + (rank - 1) * (29) / (max_rank - 1)
         return round(min(30, max(1, scaled_rank)))
     else:
-        scaled_rank = (np.log10(max(1.1, rank)) / np.log10(max_rank)) * 30
+        scaled_rank = 1 + (np.sqrt(rank) - 1) * 29 / (np.sqrt(max_rank) - 1)
         return round(max(1, min(30, scaled_rank)))
 
 
