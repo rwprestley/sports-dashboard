@@ -619,10 +619,6 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     except Exception as e:
         return pd.DataFrame(), np.nan, np.nan
 
-df = fetch_odds_api('⚽ Soccer', 'fifa.world')
-print(df)
-end
-
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
     print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
