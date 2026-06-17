@@ -535,7 +535,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
                             col_name = f'{book_key}_away_price'
                         else:
                             # fallback in case of mismatch
-                            col_name = f'{book_key}_{team_name}'
+                            col_name = f'{book_key}_{team_name}_price'
 
                         base[col_name] = price
 
@@ -575,6 +575,15 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             home_prices_per = [col + '_per' for col in home_prices]
             df['h2h_home_avg'] = df[home_prices_per].mean(axis=1)
 
+        draw_prices = [col for col in df.columns if col[-10:] == 'Draw_price']
+        if draw_prices:
+            for col in draw_prices:
+                df.loc[df[col] > 0, col + '_per'] = 100 / (df[col] + 100)
+                df.loc[df[col] <= 0, col + '_per'] = (-df[col] / (-df[col] + 100))
+
+            draw_prices_per = [col + '_per' for col in draw_prices]
+            df['h2h_draw_avg'] = df[draw_prices_per].mean(axis=1)
+
         # Format start times and create index for merging
         def strip_accents(s):
             return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
@@ -609,6 +618,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
 
     except Exception as e:
         return pd.DataFrame(), np.nan, np.nan
+
+df = fetch_odds_api('⚽ Soccer', 'fifa.world')
+print(df)
+end
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
@@ -1247,6 +1260,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # Initialize home/away win probability columns if not already created
         if 'Home_Win_Prob' not in df.columns: df['Home_Win_Prob'] = np.nan
         if 'Away_Win_Prob' not in df.columns: df['Away_Win_Prob'] = np.nan
+        if 'Draw_Prob' not in df.columns: df['Draw_Prob'] = np.nan
 
         if run_odds:
             if run == 'Pre-Event':
@@ -1279,6 +1293,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         if 'h2h_home_avg' in df.columns:
             df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(df['h2h_home_avg'])
             # df['Home_Win_Prob'] = df['Home_Win_Prob'].fillna(1 - df['h2h_away_avg'])
+        if 'h2h_draw_avg' in df.columns:
+            df['Draw_Prob'] = df['Draw_Prob'].fillna(df['h2h_draw_avg'])
 
         if run == 'Pre-Event':
             df['home_odds_pre'] = df['Home_Win_Prob']
@@ -1286,6 +1302,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else: # Live
             df['home_odds_live'] = df['Home_Win_Prob']
             df['away_odds_live'] = df['Away_Win_Prob']
+            df['draw_odds_live'] = df['Draw_Prob']
 
         # Static contributions to rank - calculate pre-event
         df['Contribution_home2'] = df.get('Contribution_home2', 0) / 100.0
@@ -1377,11 +1394,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     # Sort and simplify output for display
     show_cols = ['id', 'Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Start Time (MT)']
     if run == 'Pre-Event':
-        show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness'])
+        show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness_Score'])
     if run == 'Live':
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
         df['Home Win %'] = df.get('home_odds_live', np.nan)
-        show_cols.extend(['Live', 'Home Win %', 'Home Win Pre %',
+        df['Away Win %'] = df.get('away_odds_live', np.nan)
+        df['Draw %'] = df.get('draw_odds_live', np.nan)
+        show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %',
                           'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Late_Game_Bonus'])
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
