@@ -152,8 +152,15 @@ def normalize_rank_for_contrib(raw_rank, league, rank_map):
         elif 'Rank' in df_league.columns:
             max_rank = df_league['Rank'].max()
 
+    # Cap mak rank for tennis to avoid over-compression
+    if league in ['atp', 'wta']:
+        max_rank = min(max_rank, 150)
+
     if pd.isna(max_rank) or max_rank <= 1:
         max_rank = 30 # Safe fallback
+
+    # Cap player's actual rank so ranks > max_rank don't break the math
+    rank = min(rank, max_rank)
 
     closed_leagues = ['wnba', 'nfl', 'nba', 'mlb', 'nhl']
 
@@ -1213,6 +1220,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             # df['score_mult'] = 0
             # df['upset'] = 0.5
             df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
+
+            # Handle missing odds / NaN propogation
+            if 'Late_Game_Bonus' in df.columns:
+                df['Late_Game_Bonus'] = df['Late_Game_Bonus'].fillna(0)  # don't assume bonuses
+            if 'Live_Closeness' in df.columns:
+                df['Live_Closeness'] = df['Closeness'].fillna(15) # midpoint
+
             df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
             # df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
             #             1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus'] + df['score_mult']) * (
@@ -1335,6 +1349,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             # Dynamic contributions to excitement rank - calculated pre-event
             df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
             df['Closeness_Score'] = 30 * (1 - (df['per_diff_pre'] ** 0.5))
+            df['Closeness_Score'] = df['Closeness_Score'].fillna(15)
             # df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 * (
             #             1 - df['per_diff_pre']))
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
@@ -1358,7 +1373,6 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
 
                 df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
-                df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
                 # df['upset'] = np.where(df.get('home_odds_pre', 0.5) > 0.5, df['away_odds_live'], df['home_odds_live'])
                 # df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
                 # df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
@@ -1367,7 +1381,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 #             1 - df['per_diff_live']) * (1 + df['upset']))
                 # df['Live'] = ((1 - df['game_per']) * df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
             else:
-                df['Live'] = 0
+                df['Live_Closeness'] = 15
+                df['Late_Game_Bonus'] = 0
+            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
 
     tv_league_map = {'womens-college-volleyball': 'CVB', 'college-football': 'CFB', 'mens-college-basketball': 'MCBB',
                      'womens-college-basketball': 'WCBB'}
@@ -1502,6 +1518,10 @@ force_rebuild = st.session_state.pop('force_rebuild', False)
 for i, sport in enumerate(sports):
     pre_df_date = get_espn_daily_baseline(sport, lgs[i], force_refresh=force_rebuild)
 
+    print(pre_df_date)
+    if lgs[i] == 'mlb':
+        pre_df_date.to_csv('testey_test.csv')
+
     if not pre_df_date.empty:
         sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode='Live')
 
@@ -1582,8 +1602,8 @@ if not all_df.empty:
 
     is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled|walkover|FT', case=False, na=False)
     is_delayed = all_df['Progress'].str.contains('Delayed|Delay|Rain Delay|Interrupted', case=False, na=False)
-    is_unstarted = all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
-                all_df['Start Time (MT)'] > now)
+    is_unstarted = (all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
+                all_df['Start Time (MT)'] > now)) & ~is_delayed
     is_live = ~is_final & ~is_unstarted & ~is_delayed
 
     all_df_live = all_df.loc[is_live & ((all_df['Live'] >= excitement_cutoff) | all_df['Live'].isna())].sort_values(
