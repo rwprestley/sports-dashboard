@@ -504,7 +504,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     elif league == 'fifa.world': league_key = 'fifa_world_cup'
     else: league_key = league
 
-    tourney_key = 'french_open'
+    tourney_key = 'wimbledon'
 
     key = sport_key + '_' + league_key + '_' + tourney_key if 'Tennis' in sport else sport_key + '_' + league_key
     print(key)
