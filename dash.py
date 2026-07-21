@@ -950,7 +950,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df['Tiebreak_Bonus'] = 0
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
-        is_live = ~df['status_shortDetail'].str.contains('final|finished|postponed|walkover|FT', case=False, na=False)
+        is_live = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|walkover|FT)\b', case=False, na=False)
 
         # Indicate which player is serving
         away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
@@ -1277,7 +1277,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 needs_odds = True # ESPN doesn't include pre-event win probabilities
             else:
                 # Active / live games filter
-                is_live_game = ~df['status_shortDetail'].str.contains('final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT', case=False, na=False)
+                is_live_game = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT)\b', case=False, na=False)
 
                 # Only trigger API call if any game is active and missing ESPN win probabilities
                 needs_odds = (df.loc[is_live_game, 'Home_Win_Prob'].isna().any() or
@@ -1526,7 +1526,7 @@ for i, sport in enumerate(sports):
         sp_df = fetch_espn_events(sport=sport, league=lgs[i], mode='Live')
 
         if not sp_df.empty:
-            is_live_mask = (~sp_df['status_description'].str.contains('final|scheduled|EDT|EST|FT', case=False, na=False))
+            is_live_mask = (~sp_df['status_description'].str.contains(r'\b(final|scheduled|EDT|EST|FT)\b', case=False, na=False))
             sp_df_live = sp_df.loc[is_live_mask] if 'status_description' in sp_df.columns else sp_df
 
             # Determine if we should attempt to pull odds
@@ -1600,7 +1600,7 @@ if not all_df.empty:
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
 
-    is_final = all_df['Progress'].str.contains('final|ended|retired|postponed|canceled|walkover|FT', case=False, na=False)
+    is_final = all_df['Progress'].str.contains(r'\b(final|ended|retired|postponed|canceled|walkover|FT)\b', case=False, na=False)
     is_delayed = all_df['Progress'].str.contains('Delayed|Delay|Rain Delay|Interrupted', case=False, na=False)
     is_unstarted = (all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) | (
                 all_df['Start Time (MT)'] > now)) & ~is_delayed
