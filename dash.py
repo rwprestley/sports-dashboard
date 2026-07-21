@@ -1596,6 +1596,15 @@ if not all_df.empty:
 
     all_df = all_df[all_df['League'].isin(selected_leagues)]
 
+    # Tennis next day filtering
+    tennis_next_filter = (
+            (all_df['Sport'].str.contains('Tennis')) &
+            (all_df['Start Time (MT)'].dt.hour == 22) &
+            (all_df['Start Time (MT)'].dt.minute == 0)
+    )
+
+    all_df = all_df[~tennis_next_filter]
+
     # Time boundaries and status filters
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
