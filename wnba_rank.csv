@@ -1,8 +1,8 @@
 Team,Abbrev,Rank,Bonus
 Minnesota Lynx,MIN,1,0
-Golden State Valkyries,GS,2,0
-Las Vegas Aces,LV,3,0
-Indiana Fever,IND,4,0.5
+Indiana Fever,IND,2,0.5
+Golden State Valkyries,GS,3,0
+Las Vegas Aces,LV,4,0
 Dallas Wings,DAL,5,0
 Atlanta Dream,ATL,6,0
 New York Liberty,NY,7,0
@@ -10,7 +10,7 @@ Chicago Sky,CHI,8,0
 Washington Mystics,WSH,9,0
 Phoenix Mercury,PHX,10,0
 Toronto Tempo,TOR,11,0
-Seattle Storm,SEA,12,0
-Los Angeles Sparks,LA,13,0
+Los Angeles Sparks,LA,12,0
+Seattle Storm,SEA,13,0
 Portland Fire,POR,14,0
 Connecticut Sun,CON,15,0
