@@ -1,1001 +1,1001 @@
 ,Rank,Player,Age,Country,Points,Move
 0,1,Aryna Sabalenka,28,BLR,8550,
 1,2,Elena Rybakina,27,KAZ,8056,
-2,3,Jessica Pegula,32,USA,6300,
+2,3,Jessica Pegula,32,USA,6625,
 3,4,Coco Gauff,22,USA,5649,
 4,5,Mirra Andreeva,19,RUS,5293,
 5,6,Karolina Muchova,29,CZE,5168,
 6,7,Linda Noskova,21,CZE,5016,
 7,8,Iga Swiatek,25,POL,4539,
-8,9,Amanda Anisimova,24,USA,4353,
-9,10,Elina Svitolina,31,UKR,4351,
+8,9,Elina Svitolina,31,UKR,4459,+1
+9,10,Amanda Anisimova,24,USA,4353,-1
 10,11,Marta Kostyuk,24,UKR,3925,
 11,12,Victoria Mboko,19,CAN,3520,
-12,13,Naomi Osaka,28,JPN,3086,
+12,13,Naomi Osaka,28,JPN,3281,
 13,14,Belinda Bencic,29,SUI,2845,
 14,15,Jasmine Paolini,30,ITA,2783,
 15,16,Iva Jovic,18,USA,2636,
-16,17,Sorana Cirstea,36,ROU,2502,
-17,18,Diana Shnaider,22,RUS,2458,
+16,17,Diana Shnaider,22,RUS,2593,+1
+17,18,Sorana Cirstea,36,ROU,2502,-1
 18,19,Ekaterina Alexandrova,31,RUS,2301,
-19,20,Anna Kalinskaya,27,RUS,2007,
-20,21,Maja Chwalinska,24,POL,1975,+1
-21,22,Madison Keys,31,USA,1964,+1
-22,23,Elise Mertens,30,BEL,1948,+1
-23,24,Marie Bouzkova,28,CZE,1829,-3
-24,25,Barbora Krejcikova,30,CZE,1776,+1
-25,26,Emma Navarro,25,USA,1674,+1
-26,27,Anastasia Potapova,25,AUT,1667,+1
-27,28,Alexandra Eala,21,PHI,1666,+1
-28,29,Jelena Ostapenko,29,LAT,1592,+2
+19,20,Alexandra Eala,21,PHI,2106,+8
+20,21,Anna Kalinskaya,27,RUS,2083,-1
+21,22,Maja Chwalinska,24,POL,1975,-1
+22,23,Madison Keys,31,USA,1964,-1
+23,24,Elise Mertens,30,BEL,1948,-1
+24,25,Marie Bouzkova,28,CZE,1829,-1
+25,26,Barbora Krejcikova,30,CZE,1776,-1
+26,27,Anastasia Potapova,25,AUT,1726,
+27,28,Emma Navarro,25,USA,1724,-2
+28,29,Jelena Ostapenko,29,LAT,1592,
 29,30,Clara Tauson,23,DEN,1564,
-30,31,Ann Li,26,USA,1541,+1
-31,32,Hailey Baptiste,24,USA,1372,+2
+30,31,Ann Li,26,USA,1541,
+31,32,Hailey Baptiste,24,USA,1372,
 32,33,Maria Sakkari,31,GRE,1355,
-33,34,Leylah Fernandez,23,CAN,1344,-9
-34,35,Donna Vekic,30,CRO,1326,+1
-35,36,Katerina Siniakova,30,CZE,1285,-1
-36,37,Janice Tjen,24,INA,1282,+1
-37,38,Sara Bejlek,20,CZE,1269,+2
-38,39,Jaqueline Cristian,28,ROU,1256,+2
-39,40,Cristina Bucsa,28,ESP,1244,+2
-40,41,Nikola Bartunkova,20,CZE,1231,+3
-41,42,Xinyu Wang,24,CHN,1193,-3
-42,43,Daria Snigur,24,UKR,1172,+11
-43,44,Oleksandra Oliynykova,25,UKR,1171,+1
-44,45,Lilli Tagger,18,AUT,1160,+29
-45,46,Tamara Korpatsch,31,GER,1134,+35
-46,47,Mccartney Kessler,27,USA,1125,-1
-47,48,Magdalena Frech,28,POL,1120,-5
-48,49,Emma Raducanu,23,GBR,1105,-12
-49,50,Mayar Sherif,30,EGY,1105,+5
-50,51,Viktorija Golubic,33,SUI,1088,-4
-51,52,Zeynep Sonmez,24,TUR,1074,-4
-52,53,Petra Marcinko,20,CRO,1074,-4
-53,54,Anhelina Kalinina,29,UKR,1072,+3
-54,55,Antonia Ruzic,23,CRO,1062,-5
-55,56,Camila Osorio,24,COL,1048,-4
-56,57,Shuai Zhang,37,CHN,1020,-1
-57,58,Peyton Stearns,24,USA,1017,
-58,59,Jessica Bouzas Maneiro,23,ESP,1014,+1
-59,60,Diane Parry,23,FRA,1011,+1
-60,61,Daria Kasatkina,29,AUS,1009,+1
-61,62,Yulia Starodubtseva,26,UKR,1008,-3
-62,63,Karolina Pliskova,34,CZE,1006,
-63,64,Tereza Valentova,19,CZE,1003,
-64,65,Magda Linette,34,POL,1001,-14
-65,66,Kimberly Birrell,28,AUS,999,-1
-66,67,Ashlyn Krueger,22,USA,997,-1
-67,68,Alycia Parks,25,USA,989,-1
-68,69,Katie Boulter,29,GBR,987,-1
-69,70,Ludmilla Samsonova,27,RUS,970,
-70,71,Elisabetta Cocciaretto,25,ITA,967,-2
-71,72,Talia Gibson,22,AUS,958,-1
-72,73,Caty McNally,24,USA,954,-20
-73,74,Panna Udvardy,27,HUN,953,-2
-74,75,Elena-Gabriela Ruse,28,ROU,941,-2
-75,76,Maya Joint,20,AUS,936,+1
-76,77,Anna Bondar,29,HUN,936,+20
-77,78,Lanlana Tararudee,22,THA,916,+4
-78,79,Tatjana Maria,38,GER,913,-3
-79,80,Sinja Kraus,24,AUT,907,
-80,81,Yulia Putintseva,31,KAZ,904,-2
-81,82,Kamilla Rakhimova,24,UZB,894,-4
-82,83,Renata Zarazua,28,MEX,894,+2
-83,84,Paula Badosa,28,ESP,885,+9
-84,85,Eva Lys,24,GER,871,+1
-85,86,Solana Sierra,22,ARG,867,+1
-86,87,Dayana Yastremska,26,UKR,867,+1
-87,88,Laura Siegemund,38,GER,852,+1
-88,89,Alina Korneeva,19,RUS,849,-14
-89,90,Simona Waltert,25,SUI,846,+1
-90,91,Hanne Vandewinkel,22,BEL,833,+1
-91,92,Ajla Tomljanovic,33,AUS,815,+2
-92,93,Katie Volynets,24,USA,814,+2
-93,94,Xiyu Wang,25,CHN,808,-4
-94,95,Emiliana Arango,25,COL,808,+1
-95,96,Maria Timofeeva,22,UZB,806,-12
-96,97,Oksana Selekhmeteva,23,ESP,786,+1
-97,98,Elsa Jacquemot,23,FRA,785,+6
-98,99,Varvara Gracheva,25,FRA,778,
-99,100,Veronika Erjavec,26,SLO,775,
-100,101,Anastasia Zakharova,24,RUS,768,+1
-101,102,Ella Seidel,21,GER,767,+1
-102,103,Kaitlin Quevedo,20,ESP,754,-2
-103,104,Anna Blinkova,27,RUS,749,+1
-104,105,Taylor Townsend,30,USA,748,-22
-105,106,Darja Semenistaja,23,LAT,714,+3
-106,107,Moyuka Uchijima,24,JPN,713,+3
-107,108,Polina Kudermetova,23,UZB,708,+3
-108,109,Julia Grabher,30,AUT,708,-2
-109,110,Francesca Jones,25,GBR,703,+3
-110,111,Mananchaya Sawangkaew,24,THA,701,+5
-111,112,Alina Charaeva,24,ARM,700,+5
-112,113,Claire Liu,26,USA,692,+1
-113,114,Darja Vidmanova,23,CZE,691,-8
-114,115,Lulu Sun,25,NZL,689,
-115,116,Sofia Kenin,27,USA,684,-8
-116,117,Leolia Jeanjean,30,FRA,677,-5
-117,118,Lucia Bronzetti,27,ITA,660,+2
-118,119,Taylah Preston,20,AUS,651,-1
-119,120,Victoria Jimenez Kasintseva,20,AND,645,-1
-120,121,Dominika Salkova,22,CZE,632,+6
-121,122,Sonay Kartal,24,GBR,618,
-122,123,Qinwen Zheng,23,CHN,610,
-123,124,Mary Stoiana,23,USA,603,
-124,125,Yue Yuan,27,CHN,602,-4
-125,126,Veronika Kudermetova,29,RUS,601,-1
-126,127,Kayla Day,26,USA,591,-1
-127,128,Jeline Vandromme,18,BEL,589,
-128,129,Lisa Pigato,23,ITA,588,
-129,130,Marina Bassols Ribera,26,ESP,579,
-130,131,Katarzyna Kawa,33,POL,576,
-131,132,Elvina Kalieva,23,USA,568,+6
-132,133,Lin Zhu,32,CHN,566,+2
-133,134,Veronika Podrez,19,UKR,565,+6
-134,135,Marketa Vondrousova,27,CZE,563,+2
-135,136,Aliaksandra Sasnovich,32,BLR,563,-3
-136,137,Noma Noha Akugue,22,GER,561,+7
-137,138,Himeno Sakatsume,24,JPN,559,-6
-138,139,Emerson Jones,18,AUS,557,
-139,140,Marina Stakusic,21,CAN,552,+1
-140,141,Rebecca Sramkova,29,SVK,549,-5
-141,142,Tamara Zidansek,28,SLO,548,-8
-142,143,Harriet Dart,29,GBR,541,
-143,144,Lucrezia Stefanini,28,ITA,539,-2
-144,145,Suzan Lamens,27,NED,535,
-145,146,Teodora Kostovic,19,SRB,529,+25
-146,147,Leyre Romero Gormaz,24,ESP,521,+6
-147,148,Julia Riera,24,ARG,517,+18
-148,149,Polina Iatcenko,22,RUS,517,-3
-149,150,Maddison Inglis,28,AUS,516,-3
-150,151,Tyra Grant,18,ITA,514,-3
-151,152,Beatriz Haddad Maia,30,BRA,507,-3
-152,153,Laura Samson,18,CZE,503,-3
-153,154,Lola Radivojevic,21,SRB,503,
-154,155,Andrea Lazaro Garcia,31,ESP,503,-4
-155,156,Dalma Galfi,27,HUN,500,-4
-156,157,Priscilla Hon,28,AUS,488,+1
-157,158,Sofia Costoulas,21,BEL,486,-3
-158,159,Fiona Ferro,29,FRA,485,+32
-159,160,Jazmin Ortenzi,24,ARG,479,-3
-160,161,Elina Avanesyan,23,ARM,475,+47
-161,162,Carol Lee,24,USA,470,+17
-162,163,Jil Teichmann,29,SUI,466,-4
-163,164,Susan Bandecchi,28,SUI,464,-4
-164,165,Luisina Giovannini,19,ARG,463,-4
-165,166,Rebeka Masarova,26,SUI,460,-4
-166,167,Nuria Brancaccio,26,ITA,455,+22
-167,168,Hanyu Guo,28,CHN,454,-5
-168,169,Kaja Juvan,25,SLO,454,-5
-169,170,Tiantsoa Rakotomanga Rajaonah,20,FRA,452,-5
-170,171,Yeon Woo Ku,23,KOR,452,+17
-171,172,Kayla Cross,21,CAN,449,-4
-172,173,Elizabeth Mandlik,25,USA,448,-4
-173,174,Bianca Andreescu,26,CAN,446,-4
-174,175,Varvara Lepchenko,40,USA,442,
-175,176,Linda Fruhvirtova,21,CZE,437,+4
-176,177,Ekaterine Gorgodze,34,GEO,437,+4
-177,178,Despina Papamichail,33,GRE,435,-6
-178,179,Akasha Urhobo,19,USA,434,-6
-179,180,Storm Hunter,31,AUS,433,-6
-180,181,Tatiana Prozorova,22,RUS,433,-25
-181,182,Greet Minnen,28,BEL,430,-6
-182,183,Julia Avdeeva,24,RUS,429,-6
-183,184,Arantxa Rus,35,NED,428,+3
-184,185,Elena Pridankina,20,RUS,425,-1
-185,186,Alexandra Shubladze,20,RUS,420,-3
-186,187,Martyna Kubka,25,POL,417,-2
-187,188,Elizara Yaneva,19,BUL,413,-2
-188,189,Mai Hontama,26,JPN,412,+14
-189,190,Anastasia Gasanova,27,RUS,404,-8
-190,191,Xiaodi You,30,CHN,397,-1
-191,192,Eva Vedder,26,NED,397,-14
-192,193,Vendula Valdmannova,18,CZE,397,
-193,194,Ye-Xin Ma,27,CHN,395,+1
-194,195,Robin Montgomery,21,USA,394,-1
-195,196,Anastasiya Soboleva,22,UKR,391,+10
-196,197,Whitney Osuigwe,24,USA,388,-1
-197,198,Ayla Aksu,30,TUR,388,+18
-198,199,Joanna Garland,25,TWN,386,-1
-199,200,Carole Monnet,24,FRA,386,-8
-200,201,Harmony Tan,28,FRA,385,-2
-201,202,Katie Swan,27,GBR,385,-2
-202,203,Guiomar Maristany,27,ESP,383,-1
-203,204,Alice Tubello,25,FRA,382,-3
-204,205,Iryna Shymanovich,29,BLR,378,-1
-205,206,Linda Klimovicova,22,POL,376,-1
-206,207,Angela Fita Boluda,27,ESP,375,+3
-207,208,Anouk Koevermans,22,NED,372,-41
-208,209,Erika Andreeva,22,RUS,366,+6
-209,210,Jennifer Ruggeri,23,ITA,365,+11
-210,211,Maria Carle,26,ARG,363,+20
-211,212,Julie Struplova,21,CZE,362,-5
-212,213,Madison Brengle,36,USA,359,-4
-213,214,Sara Sorribes Tormo,29,ESP,357,-2
-214,215,Mona Barthel,36,GER,357,+8
-215,216,Celine Naef,21,SUI,357,-5
-216,217,Gabriela Knutson,29,CZE,356,-4
-217,218,Lina Gjorcheska,31,MKD,353,-4
-218,219,Alevtina Ibragimova,21,RUS,352,+17
-219,220,Aliona Falei,22,BLR,351,-2
-220,221,Polona Hercog,35,SLO,348,-2
-221,222,Hayu Kinoshita,19,JPN,347,-2
-222,223,Kajsa Rinaldo Persson,28,SWE,347,-6
-223,224,Mia Ristic,20,SRB,345,+37
-224,225,Alicia Dudeney,23,GBR,342,-1
-225,226,Nao Hibino,31,JPN,340,-1
-226,227,Lucie Havlickova,21,CZE,338,-1
-227,228,Darya Astakhova,24,RUS,337,-1
-228,229,Kristina Liutova,16,RUS,336,-1
-229,230,Viktoria Hruncakova,28,SVK,334,-1
-230,231,Katherine Sebov,27,CAN,331,-1
-231,232,Francisca Jorge,26,POR,330,-10
-232,233,Jessika Ponchet,29,FRA,322,-36
-233,234,Viktoriya Tomova,31,BUL,314,-2
-234,235,Aoi Ito,22,JPN,313,-2
-235,236,Martina Capurro Taborda,28,ARG,312,+6
-236,237,Justina Mikulskyte,30,LTU,308,+2
-237,238,Anna Siskova,25,CZE,308,+28
-238,239,Laura Pigossi,31,BRA,306,+10
-239,240,Selena Janicijevic,24,FRA,304,-2
-240,241,Sara Saito,19,JPN,302,
-241,242,Han Shi,21,CHN,300,-5
-242,243,Vivian Wolff,27,USA,300,+45
-243,244,Mia Pohankova,17,SVK,299,-1
-244,245,Dayeon Back,24,KOR,299,+11
-245,246,Xinyu Gao,28,CHN,298,-2
-246,247,Zhuoxuan Bai,23,CHN,297,-2
-247,248,Miriam Bulgaru,27,ROU,296,-2
-248,249,Fangran Tian,22,CHN,294,-2
-249,250,Olivia Gadecki,24,AUS,293,-2
-250,251,Francesca Curmi,24,MLT,293,-16
-251,252,Caroline Dolehide,27,USA,291,+8
-252,253,Anna-Lena Friedsam,32,GER,286,-3
-253,254,Cadence Brace,21,CAN,286,-14
-254,255,Carolyn Ansari,25,USA,285,-4
-255,256,Katarina Zavatska,26,UKR,283,-4
-256,257,Kyoka Okamura,30,JPN,283,-4
-257,258,Haruka Kaji,31,JPN,283,-4
-258,259,Mei Yamaguchi,27,JPN,282,-4
-259,260,Alice Rame,28,FRA,280,+5
-260,261,Anastasia Zolotareva,24,RUS,279,-27
-261,262,Caroline Werner,30,GER,278,-4
-262,263,Anastasia Tikhonova,25,RUS,277,-4
-263,264,Olga Danilovic,25,SRB,273,-1
-264,265,Sofya Lansere,25,RUS,273,-1
-265,266,Yasmine Kabbaj,22,MAR,271,+5
-266,267,Tessa Johanna Brockmann,20,GER,270,
-267,268,Elena Ruxandra Bertea,20,ROU,268,
-268,269,Elena Micic,22,AUS,267,
-269,270,Sada Nahimana,25,BDI,267,
-270,271,Katrina Scott,22,USA,267,+1
-271,272,Matilde Jorge,22,POR,266,+1
-272,273,Lea Ma,25,USA,266,+1
-273,274,Fiona Crawley,24,USA,265,+1
-274,275,Caijsa Hennemann,25,SWE,265,-18
-275,276,Federica Urgesi,21,ITA,263,+4
-276,277,Valentina Ryser,25,SUI,260,+7
-277,278,Katarina Kuzmova,24,SVK,260,-2
-278,279,Ayana Akli,25,USA,259,
-279,280,Mika Stojsavljevic,17,GBR,259,-3
-280,281,Eva Guerrero Alvarez,26,ESP,258,-3
-281,282,Xinxin Yao,22,CHN,251,+4
-282,283,Irene Burillo,29,ESP,249,
-283,284,Aurora Zantedeschi,25,ITA,248,-3
-284,285,Yuki Naito,25,JPN,248,+13
-285,286,Vera Zvonareva,41,RUS,247,-1
-286,287,Chloe Paquet,32,FRA,243,+14
-287,288,Anouck Vrancken Peeters,23,NED,242,+7
-288,289,Viktoria Morvayova,25,SVK,241,+1
-289,290,Samira de Stefano,22,ITA,240,+10
-290,291,Ane Mintegi Del Olmo,22,ESP,240,-29
-291,292,Lois Boisson,23,FRA,238,+2
-292,293,Hina Inoue,23,USA,238,-11
-293,294,Gina Feistel,23,POL,237,+2
-294,295,Zongyu Li,23,CHN,236,+2
-295,296,Mina Hodzic,24,GER,236,+24
-296,297,Anastasija Sevastova,36,LAT,235,+2
-297,298,En-shuo Liang,25,TWN,235,-6
-298,299,Lisa Zaar,26,SWE,235,-6
-299,300,Tereza Martincova,31,CZE,234,-13
-300,301,Daria Khomutsianskaya,22,BLR,232,+1
-301,302,Hibah Shaikh,23,USA,232,+1
-302,303,Han-na Chang,28,USA,230,+23
-303,304,Gabriela Ce,33,BRA,228,+25
-304,305,Sohyun Park,24,KOR,228,-14
-305,306,Kathinka von Deichmann,32,LIE,227,-17
-306,307,Lizette Cabrera,28,AUS,225,-3
-307,308,Julieta Pareja,17,USA,224,+8
-308,309,Noemi Basiletti,20,ITA,223,
-309,310,Elena Malygina,26,EST,220,+11
-310,311,Alina Granwehr,23,SUI,220,-3
-311,312,Anna Rogers,28,USA,219,-1
-312,313,Alicia Herrero Linana,27,ESP,218,+37
-313,314,Amandine Monnot,24,FRA,217,-4
-314,315,Martha Matoula,29,GRE,217,+7
-315,316,Eva Bennemann,18,GER,216,-10
-316,317,Savannah Broadus,23,USA,216,+11
-317,318,Martina Trevisan,32,ITA,215,+21
-318,319,Hiromi Abe,26,JPN,214,-7
-319,320,Sloane Stephens,33,USA,213,-7
-320,321,Lea Boskovic,26,CRO,213,-7
-321,322,Ena Koike,19,JPN,213,-7
-322,323,Manon Leonard,25,FRA,210,-5
-323,324,Rina Saigo,25,JPN,210,-7
-324,325,Jessica Pieri,29,ITA,209,+6
-325,326,Deborah Chiesa,30,ITA,209,-7
-326,327,Raluca Serban,29,CYP,209,-3
-327,328,Mell Reasco Gonzalez,24,ECU,207,+13
-328,329,Yufei Ren,20,CHN,205,-6
-329,330,Weronika Falkowska,26,POL,205,-5
-330,331,Oceane Dodin,29,FRA,204,+31
-331,332,Mingge Xu,18,GBR,204,-5
-332,333,Yuriko Miyazaki,30,GBR,201,-3
-333,334,Giorgia Pedone,21,ITA,198,+2
-334,335,Victoria Bosio,31,ARG,198,
-335,336,Lucciana Perez Alarcon,21,PER,195,+39
-336,337,Sakura Hosogi,26,JPN,195,-32
-337,338,Carolina Alves,30,BRA,194,+7
-338,339,Rebecca Marino,35,CAN,193,-6
-339,340,Martina Colmegna,29,ITA,193,+8
-340,341,Dalila Spiteri,29,ITA,193,+14
-341,342,Barbora Palicova,22,CZE,192,-35
-342,343,Sahaja Yamalapalli,25,IND,192,-6
-343,344,Britt Du Pree,19,NED,188,-2
-344,345,Aliona Bolsova,28,ESP,187,-2
-345,346,Antonia Vergara Rivera,19,CHI,187,-6
-346,347,Eryn Cayetano,25,USA,187,-3
-347,348,Radka Zelnickova,23,SVK,186,-10
-348,349,Natalija Senic,23,SRB,186,-2
-349,350,Momoko Kobori,27,JPN,185,-4
-350,351,Rositsa Dencheva,19,BUL,184,-2
-351,352,Dalila Jakupovic,35,SLO,183,-1
-352,353,Berfu Cengiz,26,TUR,182,-1
-353,354,Kira Pavlova,22,RUS,181,-22
-354,355,Clervie Ngounoue,20,USA,180,-21
-355,356,Yafan Wang,32,CHN,180,-2
-356,357,Joelle Steur,22,GER,179,-1
-357,358,Miriana Tona,31,ITA,178,-5
-358,359,Yidi Yang,26,CHN,178,-1
-359,360,Varvara Panshina,20,RUS,178,-1
-360,361,Madison Sieg,23,USA,176,
-361,362,Margaux Rouvroy,25,FRA,174,+10
-362,363,Francesca Pace,20,ITA,174,+20
-363,364,Amelia Honer,23,USA,173,
-364,365,Diletta Cherubini,24,ITA,173,+16
-365,366,Sandra Samir,28,EGY,173,
-366,367,Carlota Martinez Cirez,25,ESP,172,
-367,368,Miho Kuramochi,27,JPN,171,-8
-368,369,Lea Nilsson,18,SWE,171,+113
-369,370,Priska Nugroho,23,INA,169,-2
-370,371,Yasmine Mansouri,25,FRA,169,-2
-371,372,Maria Teixido Garcia,25,ESP,169,-7
-372,373,Eunhye Lee,26,KOR,169,-3
-373,374,Hannah Klugman,17,GBR,168,-3
-374,375,Julia Stusek,18,GER,168,+60
-375,376,Lia Karatancheva,22,BUL,167,+12
-376,377,Camilla Rosatello,31,ITA,166,-1
-377,378,Amarissa Toth,23,HUN,166,+8
-378,379,Naiktha Bains,28,GBR,166,-2
-379,380,Angelina Voloshchuk,19,POR,166,-2
-380,381,Tiphanie Lemaitre,26,FRA,165,-8
-381,382,Vaishnavi Adkar,21,IND,165,
-382,383,Cagla Buyukakcay,36,TUR,164,+27
-383,384,Natsumi Kawaguchi,24,JPN,164,-4
-384,385,Stephanie Visscher,26,NED,164,-11
-385,386,Silvia Ambrosio,29,ITA,163,-29
-386,387,Malaika Rapolu,23,USA,163,+13
-387,388,Alessandra Mazzola,26,ITA,163,-9
-388,389,Julie Belgraver,24,FRA,162,-5
-389,390,Daria Egorova,19,RUS,162,+97
-390,391,Kristiana Sidorova,20,RUS,161,-4
-391,392,Patcharin Cheapchandej,31,THA,160,-29
-392,393,Anastasia Kulikova,26,FIN,159,-4
-393,394,Lucija Ciric Bagaric,22,CRO,159,-4
-394,395,Jiaqi Wang,24,CHN,159,-4
-395,396,Weronika Ewald,20,POL,159,-4
-396,397,Boyoung Jeong,23,KOR,159,-1
-397,398,Lamis Alhussein Abdel Aziz,28,EGY,158,-5
-398,399,Misaki Matsuda,27,JPN,157,-5
-399,400,Aunchisa Chanta,23,THA,157,-3
-400,401,Anastasia Pavlyuchenkova,35,RUS,156,-3
-401,402,Ipek Oz,27,TUR,156,-3
-402,403,Alisa Oktiabreva,18,CZE,156,
-403,404,Reina Goto,18,JPN,156,+9
-404,405,Nina Vargova,20,SVK,156,-4
-405,406,Sijia Wei,22,CHN,155,-4
-406,407,Ariana Arseneault,24,CAN,154,-3
-407,408,Ana Sofia Sanchez,32,MEX,154,+9
-408,409,Eri Shimizu,28,JPN,154,-3
-409,410,Zuzanna Pawlikowska,21,POL,154,-15
-410,411,Laura Hietaranta,22,FIN,154,-4
-411,412,Tina Smith,24,AUS,153,-4
-412,413,Clara Burel,25,FRA,153,+48
-413,414,Tatiana Pieri,27,ITA,153,+9
-414,415,Rada Zolotareva,17,RUS,152,-4
-415,416,Laura Mair,23,ITA,152,-4
-416,417,Jiajing Lu,36,CHN,150,-12
-417,418,Amandine Hesse,33,FRA,150,-4
-418,419,Denislava Glushkova,22,BUL,149,+29
-419,420,Mariam Bolkvadze,28,GEO,148,-5
-420,421,Nastasja Schunk,22,GER,148,-3
-421,422,Justina Gonzalez Daniele,20,ARG,147,+10
-422,423,Beatrise Zeltina,19,LAT,147,+24
-423,424,Haley Giavara,25,USA,146,-5
-424,425,Elena Milovanovic,25,SRB,146,-3
-425,426,Katerina Tsygourova,26,SUI,146,+36
-426,427,Julie Pastikova,18,CZE,145,+44
-427,428,Victoria Rodriguez,31,MEX,144,-4
-428,429,Lucie Nguyen Tan,23,FRA,144,-4
-429,430,Alena Kovackova,18,CZE,144,-45
-430,431,Isabella Shinikova,34,BUL,142,-22
-431,432,Maria Sara Popa,20,ROU,142,-5
-432,433,Vaidehi Chaudhari,26,IND,142,-12
-433,434,Jenny Lim,21,FRA,142,-5
-434,435,Alana Subasic,19,AUS,141,-2
-435,436,Diana Martynov,25,FRA,140,-6
-436,437,Victoria Allen,25,GBR,140,-6
-437,438,Iva Primorac,30,CRO,140,+16
-438,439,Maria Golovina,18,RUS,137,-3
-439,440,Ekaterina Maklakova,22,RUS,136,+5
-440,441,Eva Voracek,27,GER,136,-7
-441,442,Ekaterina Kazionova,27,RUS,135,-3
-442,443,Arina Rodionova,36,AUS,134,-5
-443,444,Sapfo Sakellaridi,23,GRE,134,-4
-444,445,Louisa Chirico,30,USA,133,-4
-445,446,Mio Mushika,21,JPN,133,
-446,447,Tara Wurth,23,CRO,132,-5
-447,448,Lidia Encheva,19,BUL,132,-20
-448,449,Victoria Milovanova,19,RUS,132,+4
-449,450,Yelyzaveta Kotliar,19,UKR,131,-6
-450,451,Astrid Lew Yan Foon,20,FRA,131,+8
-451,452,Yuno Kitahara,20,JPN,131,-3
-452,453,Victoria Azarenka,36,BLR,130,-3
-453,454,Tena Lukas,31,CRO,130,-3
-454,455,Kylie Collins,23,USA,130,-3
-455,456,Ekaterina Reyngold,25,RUS,129,-13
-456,457,Aneta Kucmova,26,CZE,129,+35
-457,458,Fernanda Labrana,27,CHI,129,+35
-458,459,Maria Urrutia,25,ARG,129,-33
-459,460,Ana Candiotto,22,BRA,128,+23
-460,461,Yujia Huang,23,CHN,128,-6
-461,462,Sofia Shapatava,37,GEO,128,-6
-462,463,Kristina Kroitor,19,RUS,128,+5
-463,464,Irina-Camelia Begu,35,ROU,127,-6
-464,465,Hikaru Sato,27,JPN,127,-5
-465,466,Zhibek Kulambayeva,26,KAZ,125,-1
-466,467,Andreea Prisacariu,26,ROU,125,-1
-467,468,Nahia Berecoechea,22,FRA,125,-1
-468,469,Rinko Matsuda,21,JPN,125,+4
-469,470,Elina Nepliy,28,RUS,124,
-470,471,Ekaterina Khayrutdinova,22,RUS,124,+24
-471,472,Victoria Hu,24,USA,123,
-472,473,Maria Martinez Vaquero,24,ESP,123,-53
-473,474,Julia Adams,26,USA,123,-11
-474,475,Heather Watson,34,GBR,122,
-475,476,Carla Markus,20,ARG,122,
-476,477,Katarina Jokic,28,SRB,122,
-477,478,Jasmijn Gimbrere,25,NED,122,
-478,479,Katharina Hobgarski,29,GER,122,
-479,480,Lan Mi,21,CHN,122,
-480,481,Ena Shibahara,28,JPN,121,
-481,482,Luiza Fullana,25,BRA,121,-25
-482,483,Ikumi Yamazaki,24,JPN,120,+1
-483,484,Gina Dittmann,23,GER,119,+2
-484,485,Esther Adeshina,24,GBR,118,+3
-485,486,Reese Brantmeier,21,USA,118,+3
-486,487,Kayo Nishimura,20,JPN,118,+3
-487,488,Martina Okalova,29,SVK,117,+3
-488,489,Chengyiyi Yuan,25,CHN,117,-4
-489,490,Sofia Johnson,22,GBR,117,+13
-490,491,Sofia Cabezas Dominguez,24,VEN,116,+3
-491,492,Vittoria Paganetti,20,ITA,116,+10
-492,493,Luna Vujovic,17,SRB,116,+21
-493,494,Anna Kubareva,25,BLR,116,+2
-494,495,Renata Jamrichova,19,SVK,115,-58
-495,496,Aneta Laboutkova,26,CZE,115,+5
-496,497,Gergana Topalova,26,BUL,115,
-497,498,Camilla Zanolini,23,ITA,115,
-498,499,Alana Smith,26,USA,114,-35
-499,500,Sara Dols,21,ESP,114,
-500,501,Jana Otzipka,21,BEL,114,+40
-501,502,Yaroslava Bartashevich,21,FRA,113,+7
-502,503,Lucia Cortez Llorca,26,ESP,112,+1
-503,504,Viola Turini,20,ITA,111,+83
-504,505,Dana Guzman,23,PER,111,+29
-505,506,Ya Yi Yang,22,TWN,111,+17
-506,507,Marie Vogt,21,GER,111,+21
-507,508,Amelia Rajecki,24,GBR,110,-3
-508,509,Wushuang Zheng,27,CHN,110,-3
-509,510,Carmen Andreea Herea,20,ROU,110,-3
-510,511,Anastasia Abbagnato,22,ITA,110,-1
-511,512,Emily Appleton,26,GBR,110,-4
-512,513,Isabella Serban,20,ITA,110,-39
-513,514,Arianne Hartono,30,NED,108,-98
-514,515,Angella Okutoyi,22,KEN,108,-2
-515,516,Andre Lukosiute,25,LTU,108,-5
-516,517,Erika Sema,37,JPN,107,
-517,518,Jiayi Wang,18,CHN,107,+13
-518,519,Ekaterina Perelygina,19,AUT,106,-1
-519,520,Verena Meliss,29,ITA,106,+6
-520,521,Lina Glushko,26,ISR,106,+1
-521,522,Ekaterina Yashina,32,RUS,105,-1
-522,523,Sofia Rocchetti,23,ITA,105,-4
-523,524,Rasheeda Mcadoo,31,USA,105,+3
-524,525,Jule Niemeier,26,GER,104,+41
-525,526,Shilin Xu,28,CHN,104,-1
-526,527,Valentina Ivanov,25,NZL,104,-11
-527,528,Ella Mcdonald,20,GBR,103,+1
-528,529,Ayano Shimizu,28,JPN,103,-5
-529,530,Adrienn Nagy,25,HUN,103,+2
-530,531,Nadia Podoroska,29,ARG,101,+6
-531,532,Ksenia Zaytseva,21,RUS,101,+1
-532,533,Carolina Kuhl,21,GER,101,+2
-533,534,Ana Grubor,22,CAN,101,+2
-534,535,Anja Stankovic,21,SRB,100,-15
-535,536,Carson Branstine,25,CAN,98,+3
-536,537,Oceane Babel,22,FRA,98,+105
-537,538,Valentina Steiner,20,GER,97,+6
-538,539,Daria Yesypchuk,20,UKR,97,+7
-539,540,Tahlia Kokkinis,17,AUS,96,+12
-540,541,Ekaterina Ovcharenko,25,RUS,96,-1
-541,542,Mara Guth,23,GER,96,+5
-542,543,Elena Korokozidi,23,GRE,96,+5
-543,544,Josy Daems,20,GER,96,-29
-544,545,Arianna Zucchini,23,ITA,96,-3
-545,546,Sarah van Emst,21,NED,95,-16
-546,547,Meiqi Guo,26,CHN,94,-35
-547,548,Thasaporn Naklo,24,THA,94,+1
-548,549,Zeel Desai,27,IND,94,-11
-549,550,Beatrice Ricci,23,ITA,93,+91
-550,551,Antonia Schmidt,25,GER,93,-6
-551,552,Luciana Moyano,20,ARG,93,+11
-552,553,Tamila Gadamauri,21,BEL,93,-3
-553,554,Ann Akasha Ceuca,19,GER,93,-3
-554,555,Jana Kovackova,16,CZE,92,-2
-555,556,Ranah Stoiber,21,GBR,91,-1
-556,557,Valentini Grammatikopoulou,29,GRE,91,-58
-557,558,Pia Lovric,24,SLO,91,+14
-558,559,Maria Fernanda Navarro,30,MEX,90,-3
-559,560,Emily Seibold,26,GER,90,-3
-560,561,Evialina Laskevich,21,BLR,90,-2
-561,562,Ying Zhang,30,CHN,89,-2
-562,563,Cristina Diaz Adrover,20,ESP,89,-20
-563,564,Marie Mettraux,26,SUI,89,-3
-564,565,Adithya Karunaratne,24,HKG,89,-3
-565,566,Oana Georgeta Simion,30,ROU,89,-12
-566,567,Naho Sato,25,JPN,89,+14
-567,568,Saki Imamura,24,JPN,88,-3
-568,569,Thaisa Grana Pedretti,27,BRA,87,-2
-569,570,Dune Vaissaud,19,FRA,87,-2
-570,571,Bella Payne,18,USA,87,-2
-571,572,Valeriya Strakhova,31,UKR,86,-1
-572,573,Briana Szabo,20,ROU,86,
-573,574,Mayuka Aikawa,28,JPN,86,+1
-574,575,Maria Kalyakina,20,RUS,86,+17
-575,576,Ilinca Amariei,23,ROU,85,
-576,577,Isis Louise van Den Broek,20,NED,85,
-577,578,Bianca Barbulescu,22,ROU,85,+1
-578,579,Arina Bulatova,20,RUS,84,+1
-579,580,Maria Garcia Cid,21,ESP,83,+13
-580,581,Angelica Raggi,27,ITA,83,+13
-581,582,Alina Shcherbinina,22,RUS,83,+105
-582,583,Tian Jialin,19,CHN,83,
-583,584,Dunja Maric,20,SRB,83,
-584,585,Thea Frodin,17,USA,82,+1
-585,586,Sarah Rokusek,20,AUS,82,+3
-586,587,Enola Chiesa,26,ITA,82,-29
-587,588,Neus Torner Sensano,18,ESP,82,+23
-588,589,Marie Weckerle,23,LUX,82,+1
-589,590,Ksenia Efremova,17,FRA,81,+1
-590,591,Irina Balus,20,SVK,81,-17
-591,592,Jana Kolodynska,22,BLR,80,+3
-592,593,Daria Lodikova,30,RUS,80,+3
-593,594,Gaia Maduzzi,20,ITA,80,+29
-594,595,Anca Todoni,21,ROU,79,+3
-595,596,Nauhany Vitoria Leme Da Silva,16,BRA,79,+70
-596,597,Destanee Aiava,26,NZL,78,+68
-597,598,Katy Dunne,31,GBR,78,+3
-598,599,Ylena In-Albon,27,SUI,78,+3
-599,600,Alexis Blokhina,21,USA,78,+4
-600,601,Dasha Ivanova,29,USA,78,+16
-601,602,Sara Cakarevic,29,FRA,78,-24
-602,603,Kristina Dmitruk,22,BLR,77,+2
-603,604,Sara Daavettila,28,USA,77,-1
-604,605,Indianna Spink,23,GBR,77,+1
-605,606,Daria Zelinskaya,21,RUS,77,+1
-606,607,Antonia Stoyanov,16,NED,77,+193
-607,608,Natsuki Yoshimoto,23,JPN,77,+25
-608,609,Nicole Fossa Huergo,31,ARG,76,-45
-609,610,Xinran Sun,16,CHN,76,-2
-610,611,Carson Tanguilig,22,USA,76,-2
-611,612,Franziska Sziedat,25,GER,76,+80
-612,613,Michika Ozeki,34,JPN,76,-14
-613,614,Alexandra Vagramov,25,CAN,76,-1
-614,615,Mathilde Lollia,26,FRA,76,-30
-615,616,Sachia Vickery,31,USA,75,-2
-616,617,Cheuk Ying Shek,21,HKG,75,-1
-617,618,Aruzhan Sagandikova,21,KAZ,75,+6
-618,619,Alba Rey Garcia,24,ESP,75,-1
-619,620,Carol Zhao,31,CAN,74,-50
-620,621,Maria Kozyreva,27,RUS,74,-2
-621,622,Nellie Taraba Wallberg,19,SWE,74,
-622,623,Lucie Petruzelova,23,CZE,74,+11
-623,624,Junhan Zhang,19,CHN,74,+7
-624,625,Jana Fett,29,CRO,73,
-625,626,Emina Bektas,33,USA,73,-26
-626,627,Jennifer Brady,31,USA,73,-1
-627,628,Nuria Parrizas Diaz,35,ESP,73,-1
-628,629,Amarni Banks,23,GBR,73,-1
-629,630,Emma Lene,27,FRA,73,-20
-630,631,Loes Ebeling Koning,20,NED,73,-10
-631,632,Anastasiia Firman,19,UKR,73,-2
-632,633,Ruth Roura Llaverias,20,ESP,72,+17
-633,634,Margaux Maquet,25,BEL,72,-5
-634,635,Chelsea Fontenel,22,SUI,72,+2
-635,636,Tessah Andrianjafitrimo,27,FRA,71,-54
-636,637,Irem Kurt,19,TUR,71,-5
-637,638,Iva Ivanova,19,BUL,71,-26
-638,639,Astrid Cirotte,22,FRA,71,+56
-639,640,Shrivalli Bhamidipaty,24,IND,70,-5
-640,641,Alice Gillan,27,GBR,70,-5
-641,642,Berta Bonardi,31,ARG,69,-22
-642,643,Ekaterina Tupitsyna,18,RUS,69,+45
-643,644,Alize Lim,36,FRA,69,-5
-644,645,Federica Sacco,24,ITA,69,-5
-645,646,Ava Markham,26,USA,68,-3
-646,647,Rebecca Munk Mortensen,20,DEN,68,-2
-647,648,Dalayna Hewitt,25,USA,67,-60
-648,649,Ankita Raina,33,IND,67,+35
-649,650,Sae Noguchi,19,JPN,67,-4
-650,651,Luca Udvardy,20,HUN,67,+10
-651,652,Melisa Ercan,20,AUS,67,-5
-652,653,Marcelina Podlinska,27,POL,67,-5
-653,654,Nada Fouad,22,EGY,67,-5
-654,655,Camilla Gennaro,22,ITA,67,+21
-655,656,Cody Wong,24,HKG,66,+92
-656,657,Julia Konishi Camargo Silva,26,BRA,66,+40
-657,658,Gaeul Jang,19,KOR,66,+28
-658,659,Carmen Gallardo Guevara,22,ESP,66,-8
-659,660,Ruien Zhang,18,CHN,65,-8
-660,661,Eliska Tichackova,19,CZE,65,-8
-661,662,Polina Leykina,31,RUS,65,-47
-662,663,Belle Thompson,26,AUS,65,+54
-663,664,Venus Williams,46,USA,64,-195
-664,665,Urszula Radwanska,35,POL,64,-10
-665,666,Su-jeong Jang,31,KOR,64,-10
-666,667,Demi Tran,25,NED,64,-10
-667,668,Linea Bajraliu,19,SWE,64,-10
-668,669,Gabriella Da Silva Fick,25,AUS,64,-10
-669,670,Merna Refaat,21,EGY,64,-10
-670,671,Kisa Yoshioka,25,JPN,64,-9
-671,672,Kailey Evans,23,USA,64,-9
-672,673,Wakana Sonobe,18,JPN,63,-6
-673,674,Denisa Zoldakova,18,CZE,63,-2
-674,675,Jaeda Daniel,26,USA,63,-31
-675,676,Fiona Ganz,25,SUI,63,-2
-676,677,Shannon Lam,18,USA,63,-8
-677,678,Amelie Van Impe,22,BEL,63,-14
-678,679,Valeria Savinykh,35,RUS,62,-9
-679,680,Francesca Gandolfi,19,ITA,62,-9
-680,681,Alina Trynkina,23,RUS,62,+81
-681,682,Draginja Vukovic,26,SRB,62,-9
-682,683,Maria Lazarenko,17,UKR,62,-8
-683,684,Chenting Zhu,18,CHN,61,-46
-684,685,Mary Lewis,27,USA,61,-8
-685,686,Clara Vlasselaer,25,BEL,61,-7
-686,687,Tilwith Di Girolami,22,BEL,61,-6
-687,688,Marta Lombardini,23,ITA,60,+2
-688,689,Gabriela Lee,30,ROU,60,-7
-689,690,Amy Zhu,31,USA,60,-12
-690,691,Shiyu Ye,19,CHN,60,-6
-691,692,Anna Petkovic,21,GER,60,+4
-692,693,Zoziya Kardava,25,GEO,60,-4
-693,694,Noelia Zeballos,32,BOL,59,-11
-694,695,Yuhan Wang,19,CHN,59,-4
-695,696,Salma Ewing,25,USA,59,-3
-696,697,Laia Petretic,22,FRA,59,-3
-697,698,Anastasia Bertacchi,19,ITA,58,-30
-698,699,Maria Sholokhova,22,RUS,58,+13
-699,700,Shiho Akita,36,JPN,58,-1
-700,701,Ema Burgic Bucko,33,BIH,58,-1
-701,702,Petra Sedlackova,24,CZE,58,
-702,703,Jenna Defalco,23,USA,58,+12
-703,704,Anna Hertel,25,POL,58,-24
-704,705,Anna Snigireva,18,RUS,58,-4
-705,706,Jessica Bertoldo,33,ITA,57,
-706,707,Jessica Hinojosa Gomez,28,MEX,56,-2
-707,708,Ivana Sebestova,25,CZE,56,+22
-708,709,Sabine Rutlauka,23,LAT,56,-1
-709,710,Yasmin Ezzat,22,EGY,56,+6
-710,711,Allegra Korpanec Davies,18,GBR,56,-2
-711,712,Danielle Collins,32,USA,55,-9
-712,713,Eleejah Inisan,18,FRA,55,-3
-713,714,Haruna Arakawa,26,JPN,55,-60
-714,715,Yuliya Hatouka,26,BLR,55,-2
-715,716,Raphaelle Lacasse,25,CAN,55,-2
-716,717,Carolina Bohrer Martins,18,BRA,55,+89
-717,718,Noemi Maines,20,ITA,55,
-718,719,Alexis Nguyen,18,USA,54,
-719,720,Mariia Tkacheva,24,RUS,54,
-720,721,Olivia Lincer,21,USA,54,
-721,722,Marianna Argyrokastriti,24,GRE,54,
-722,723,Ksenia Smirnova,18,RUS,54,+20
-723,724,Sophia Biolay,25,FRA,54,-1
-724,725,Noelia Bouzo Zanotti,26,ESP,54,-1
-725,726,Marine Szostak,24,FRA,54,-1
-726,727,Celia Cervino Ruiz,28,ESP,54,
-727,728,Fangzhou Liu,30,CHN,53,
-728,729,Jenny Duerst,27,SUI,53,
-729,730,Elza Tomase,24,LAT,53,+1
-730,731,Milana Zhabrailova,23,RUS,53,-5
-731,732,Karla Popovic,30,CRO,53,
-732,733,Valeriia Artemeva,19,RUS,53,
-733,734,Tatum Evans,20,USA,52,+1
-734,735,Sonja Zhiyenbayeva,20,KAZ,52,+1
-735,736,Ida Wobker,15,GER,52,+57
-736,737,Darja Suvirdjonkova,21,SRB,52,+2
-737,738,Merel Hoedt,26,NED,52,+2
-738,739,Alyssa Reguer,20,FRA,52,+2
-739,740,Kristina Novak,25,SLO,51,+2
-740,741,Gyeong Seo Lee,21,KOR,51,+8
-741,742,Monique Barry,24,NZL,50,+11
-742,743,Ha Eum Lee,18,KOR,50,+8
-743,744,Polina Kuharenko,18,BLR,50,-37
-744,745,Yingqun Sun,20,CHN,50,-7
-745,746,Usue Maitane Arconada,27,USA,49,+1
-746,747,Stefani Webb,21,AUS,49,+9
-747,748,Maya Iyengar,19,USA,49,-14
-748,749,Mia Horvit,29,USA,49,+19
-749,750,Shruti Ahlawat,20,IND,49,
-750,751,Peangtarn Plipuech,33,THA,48,+1
-751,752,Anamaria Oana,19,ROU,48,+2
-752,753,Vlada Mincheva,19,RUS,48,+11
-753,754,Madelief Hageman,23,NED,48,+56
-754,755,Yuliana Lizarazo,33,COL,47,+2
-755,756,Yiming Dang,21,CHN,47,-52
-756,757,Ashley Lahey,26,USA,47,-46
-757,758,Ayumi Koshiishi,25,JPN,47,
-758,759,Ani Amiraghyan,32,ARM,47,
-759,760,Kanon Sawashiro,17,JPN,47,
-760,761,Jimar Gerald Gonzalez,24,CHI,47,-16
-761,762,Mayu Crossley,20,JPN,47,-1
-762,763,Nina Radovanovic,22,FRA,47,+119
-763,764,Valeriya Yushchenko,27,RUS,47,-1
-764,765,Ayumi Miyamoto,25,JPN,47,-19
-765,766,Kateryna Lazarenko,21,UKR,47,-1
-766,767,Rose Marie Nijkamp,20,NED,47,+36
-767,768,Ella Haavisto,24,FIN,47,+6
-768,769,Dasha Plekhanova,22,CAN,46,-3
-769,770,Kristina Penickova,16,USA,46,-3
-770,771,Charo Esquiva Banuls,18,ESP,46,+172
-771,772,Eva Maria Ionescu,19,ROU,46,-3
-772,773,Giulia Safina Popa,16,ROU,46,-3
-773,774,Honoka Kobayashi,26,JPN,46,-3
-774,775,Karine Sarkisova,28,RUS,46,-3
-775,776,Xi Luo,18,CHN,46,-3
-776,777,Caroline Garcia,32,FRA,45,-2
-777,778,Bernarda Pera,31,USA,45,-2
-778,779,Adelina Lachinova,18,LAT,45,-2
-779,780,Lian Tran,24,NED,45,+9
-780,781,Meng Yi Chen,23,CHN,45,-3
-781,782,Kali Supova,16,SVK,45,+142
-782,783,Ulyana Hrabavets,17,BLR,45,-4
-783,784,Coco Bosman,23,NED,45,-4
-784,785,Nagi Hanatani,31,JPN,45,-4
-785,786,Olga Danilova,18,CYP,45,-4
-786,787,Marta Soriano Santiago,20,ESP,45,-4
-787,788,Yushan Shao,17,CHN,44,-4
-788,789,Georgina Garcia Perez,34,ESP,44,+1
-789,790,Maria Fernanda Herazo,29,COL,44,+44
-790,791,Carmen Lopez Martinez,21,ESP,44,-6
-791,792,Alja Senica,18,SLO,44,+6
-792,793,Sarah Iliev,19,FRA,44,-38
-793,794,Shiho Tsujioka,19,JPN,44,-7
-794,795,Riya Bhatia,28,IND,43,-7
-795,796,Mariella Thamm,16,GER,43,-98
-796,797,Deniz Dilek,19,TUR,43,-6
-797,798,Luna Maria Cinalli,18,ARG,43,-6
-798,799,Jo-Yee Chan,22,USA,43,+24
-799,800,Petra Konjikusic,19,SRB,43,+73
-800,801,Laima Vladson,18,UZB,43,-7
-801,802,Isabella Barrera Aguirre,23,USA,43,+13
-802,803,Meiling Wang,26,CHN,42,-8
-803,804,Duru Soke,20,TUR,42,-8
-804,805,Arina Arifullina,20,RUS,42,-8
-805,806,Johanne Svendsen,22,DEN,42,-7
-806,807,Anne Christine Lutkemeyer Obregon,22,USA,42,-70
-807,808,Ava Hrastar,24,USA,42,-7
-808,809,Kamilla Bartone,24,LAT,42,-7
-809,810,Maria Oliver Sanchez,26,ESP,42,-6
-810,811,Diana-Ioana Simionescu,18,ROU,42,-6
-811,812,Lorena Solar Donoso,19,ESP,42,-5
-812,813,Ellie Schoppe,24,USA,41,-5
-813,814,Kamonwan Yodpetch,18,THA,41,+125
-814,815,Sara Mikaca,23,BIH,41,+10
-815,816,Julia Stamatova,33,BUL,41,-7
-816,817,Zarina Diyas,32,KAZ,40,-220
-817,818,Brooke Black,18,GBR,40,-7
-818,819,Tiana Tian Deng,18,SWE,40,-7
-819,820,Aishi Das,18,NZL,40,-2
-820,821,Berta Passola,21,ESP,40,-8
-821,822,Luisa Meyer Auf Der Heide,24,GER,40,-36
-822,823,Lauryn John-Baptiste,27,GBR,40,-9
-823,824,Zuzanna Kolonus,21,POL,40,+37
-824,825,Marjorie Souza,23,BRA,40,+35
-825,826,Ru Xi Wu,17,CHN,39,-10
-826,827,Liv Boulard,18,FRA,39,-10
-827,828,Lavinia Tanasie,22,ROU,39,+106
-828,829,Eliz Maloney,25,GBR,39,-9
-829,830,Amy Stevens,23,AUS,39,-9
-830,831,Maria Toma,27,ROU,39,+13
-831,832,Edda Mamedova,19,RUS,38,-10
-832,833,Ya-Hsuan Lee,31,TWN,38,-9
-833,834,Linda Sevcikova,28,CZE,38,-3
-834,835,Jiangxue Han,24,CHN,38,-3
-835,836,Christasha McNeil,19,USA,37,+68
-836,837,Hiroko Kuwata,35,JPN,37,-4
-837,838,Ilay Yoruk,24,TUR,37,-3
-838,839,Georgia Craciun,27,ROU,37,-3
-839,840,Mia Slama,20,USA,37,-3
-840,841,Francoise Abanda,29,CAN,37,-3
-841,842,Capucine Jauffret,18,USA,37,-3
-842,843,Yuhan Liu,22,CHN,37,-3
-843,844,Salma Drugdova,21,SVK,37,-3
-844,845,Arina Vasilescu,29,ROU,37,-18
-845,846,Amelia Paszun,18,POL,37,-4
-846,847,Meritxell Teixido Garcia,19,ESP,37,-19
-847,848,Ksenia Laskutova,29,RUS,37,-5
-848,849,Laura Svatikova,32,SVK,37,+37
-849,850,Kristina Mladenovic,33,FRA,36,-5
-850,851,Alice Robbe,26,FRA,36,-4
-851,852,Eszter Meri,23,SVK,36,-4
-852,853,Laquisa Khan,23,AUS,36,-3
-853,854,Punnin Kovapitukted,23,THA,36,-35
-854,855,Ariana Geerlings,20,ESP,36,-4
-855,856,Felitsata Dorofeeva-Rybas,16,RUS,36,-4
-856,857,Sara Victoria Balan,17,ROU,36,-4
-857,858,Johanna Silva,28,GER,36,+4
-858,859,Elena Jamshidi,25,DEN,36,-5
-859,860,Marie Villet,29,FRA,36,+3
-860,861,Eugenie Bouchard,32,CAN,35,-6
-861,862,Sayaka Ishii,20,JPN,35,-6
-862,863,Nika Radisic,26,SLO,35,-6
-863,864,Camila Romero,27,ECU,35,-15
-864,865,Marilouise van Zyl,20,RSA,35,+93
-865,866,Jana Hossam Salah,19,EGY,35,-1
-866,867,Aspen Schuman,19,USA,35,+43
-867,868,Lisa Claeys,23,BEL,35,-10
-868,869,Da-bin Kim,29,KOR,35,-10
-869,870,Onyu Choi,19,KOR,35,-44
-870,871,Diana Marcinkevica,33,LAT,35,-42
-871,872,Anita Sahdiieva,22,UKR,35,-42
-872,873,Anna Frey,18,USA,34,-9
-873,874,Michaela Bayerlova,27,CZE,34,+24
-874,875,Suha Lee,17,KOR,34,-9
-875,876,Amelie Hejtmanek,18,CZE,34,-9
-876,877,Angelina Wirges,24,GER,34,-9
-877,878,Eudice Chong,30,HKG,33,-32
-878,879,Nadiya Kolb,33,UKR,33,-10
-879,880,Maria Torres Murcia,23,COL,33,-2
-880,881,Maia Ilinca Burcescu,16,ROU,33,-11
-881,882,Francesca Mattioli,20,ITA,33,+198
-882,883,Chukwumelije Clarke,16,USA,33,-11
-883,884,Amy Sucha,18,CZE,33,+8
-884,885,Carolin Raschdorf,19,GER,33,-11
-885,886,Paula Cembranos,22,SUI,33,-11
-886,887,Astra Sharma,30,AUS,32,-143
-887,888,Jodie Burrage,27,GBR,32,-12
-888,889,Jizelle Sibai,16,AUS,32,-10
-889,890,Victoria Pohle,19,GER,32,-10
-890,891,Janae Preston,15,USA,32,-10
-891,892,Emma Malmkjaer,22,DEN,32,-9
-892,893,Maayan Laron,19,ISR,32,-9
-893,894,Klara Veldman,22,NED,32,-9
-894,895,Stefania Bojica,21,ROU,32,+31
-895,896,Leonie Kung,25,SUI,31,-9
-896,897,Jessica Failla,29,USA,31,-9
-897,898,Valentina Mediorreal Arias,19,COL,31,-21
-898,899,Midori Castillo Meza,22,MEX,31,-9
-899,900,Chloe Noel,22,FRA,31,-9
-900,901,Rachel Gailis,21,USA,31,+34
-901,902,Yujin Kim,21,KOR,31,-9
-902,903,Tina Manescu,16,GER,31,+18
-903,904,Alesia Breaz,18,ROU,31,-10
-904,905,Claudia Ferrer Perez,20,ESP,31,-10
-905,906,Danka Kovinic,31,MNE,30,-10
-906,907,Yuliya Perapekhina,18,BLR,30,+191
-907,908,Aya El Sayed,25,EGY,30,+28
-908,909,Arina Varaksina,19,RUS,30,-10
-909,910,Jaedan Brown,24,USA,30,-10
-910,911,Alyssa Ahn,19,USA,29,-9
-911,912,Elizabeth Coleman,23,USA,29,-7
-912,913,Anna Pircher,16,AUT,29,-7
-913,914,Robin Anderson,33,USA,29,-7
-914,915,Welles Newman,16,USA,29,-7
-915,916,Anastasija Cvetkovic,18,SRB,29,-7
-916,917,Annika Penickova,16,USA,29,-6
-917,918,Misa Malkin,22,USA,29,-6
-918,919,Ruby Cooling,18,GBR,29,-6
-919,920,Kaitlyn Carnicella,21,USA,29,+27
-920,921,Mandegar Farzami,19,IRI,29,-7
-921,922,Ustiniya Lekomtseva,19,RUS,29,-7
-922,923,Maddalena Giordano,23,ITA,29,-7
-923,924,Monika Ekstrand,19,USA,28,-21
-924,925,Daria Kuczer,27,POL,28,-6
-925,926,Emma Jackson,23,USA,28,-6
-926,927,Chiara Fornasieri,22,ITA,28,-5
-927,928,Iveta Dapkute,33,LTU,28,-5
-928,929,Chia Yi Tsao,22,TWN,28,+9
-929,930,Eva Marie Desvignes,18,FRA,28,-3
-930,931,Nanari Katsumi,23,JPN,28,-3
-931,932,Asylzhan Arystanbekova,20,KAZ,28,+9
-932,933,Natalia Sousa Salazar,20,MEX,27,-36
-933,934,Ana Konjuh,28,CRO,27,-5
-934,935,Ana Filipa Santos,30,POR,27,+20
-935,936,Sabastiani Leon,34,MEX,27,-19
-936,937,Sonal Patil,21,IND,27,-7
-937,938,Akanksha Nitture,23,IND,27,-20
-938,939,Selina Dal,24,GER,27,-7
-939,940,Ashleigh Simes,23,AUS,27,-7
-940,941,Emily Sartz-Lunde,20,NOR,27,-70
-941,942,Solymar Colling,26,USA,27,-5
-942,943,Karla Bartel,19,GER,27,+6
-943,944,Stefaniya Pushkar,18,SUI,27,-4
-944,945,Anna Kmiecik,17,POL,27,+32
-945,946,Victoria Osuigwe,19,USA,26,-57
-946,947,Lya Fernandez,19,MEX,26,-5
-947,948,Cristiana Todoni,19,ROU,26,-4
-948,949,Didi Bredberg Canizares,21,ESP,26,-4
-949,950,Teah Chavez,20,CAN,26,-4
-950,951,Kate Mansfield,21,USA,26,-3
-951,952,Abigail Rencheli,24,USA,26,-2
-952,953,Anna Sedysheva,20,RUS,26,+9
-953,954,Lilian Poling,28,USA,26,-3
-954,955,Sevil Yuldasheva,24,UZB,26,-3
-955,956,Lavinia Luciano,19,ITA,26,-3
-956,957,Anja Wildgruber,24,GER,26,-3
-957,958,Diae El Jardi,25,MAR,25,-1
-958,959,Matilde Mariani,24,ITA,25,+12
-959,960,Shihomi Li Xuan Leong,19,MAS,25,
-960,961,Louna Zoppas,19,FRA,25,
-961,962,Adriana Reami,28,USA,25,-61
-962,963,Romane Longueville,20,BEL,25,+12
-963,964,Wozuko Mdlulwa,18,RSA,25,-1
-964,965,Allura Zamarripa,23,USA,24,-1
-965,966,Monika Stankiewicz,19,POL,24,
-966,967,Valentina Losciale,29,ITA,24,
-967,968,Victoria Gomez,22,ESP,24,+1
-968,969,Veronica Miroshnichenko,28,RUS,24,+1
-969,970,Kateryna Diatlova,25,UKR,24,+2
-970,971,Isabel Skoog,18,SWE,24,+2
-971,972,Yanan Hou,21,CHN,24,+2
-972,973,Rikke de Koning,23,NED,24,+67
-973,974,Sina Herrmann,24,GER,24,+13
-974,975,Simona Ogescu,23,ROU,24,+3
-975,976,Victoria Brand,16,GER,23,+218
-976,977,Irina Fetecau,30,ROU,23,+2
-977,978,Amina Anshba,26,RUS,23,-13
-978,979,Selina Atay,24,TUR,23,+1
-979,980,Elyse Tse,22,NZL,23,-12
-980,981,Kate Fakih,19,USA,23,
-981,982,Anastasiya Kuparev,25,GER,23,+1
-982,983,Sera Nishimoto,25,JPN,23,+3
-983,984,Polina Bakhmutkina,27,BEL,23,+6
-984,985,Nicole Gadient,27,SUI,23,+6
-985,986,Isabella Marton,18,CAN,23,+6
-986,987,Victoria Luiza Barros,16,BRA,22,+6
-987,988,Malene Helgø,26,NOR,22,-32
-988,989,Kallista Liu,22,HKG,22,-58
-989,990,Lucie Pawlak,20,FRA,22,+5
-990,991,Valeria Bhunu,31,ZIM,22,-7
-991,992,Sarah Melany Fajmonova,19,CZE,22,+4
-992,993,Agustina Chlpac,29,ARG,22,+4
-993,994,Alicia Smith,29,AUS,22,-6
-994,995,Lourdes Ayala,20,ARG,22,+19
-995,996,Marie Mattel,26,FRA,22,+2
-996,997,Elena-Teodora Cadar,32,ROU,22,+2
-997,998,I Wen Wan,19,TWN,22,+2
-998,999,Pietra Rivoli,18,BRA,21,+383
-999,1000,Federica Trevisan,24,ITA,21,+31
+33,34,Leylah Fernandez,23,CAN,1344,
+34,35,Donna Vekic,30,CRO,1326,
+35,36,Janice Tjen,24,INA,1312,+1
+36,37,Katerina Siniakova,30,CZE,1285,-1
+37,38,Sara Bejlek,20,CZE,1269,
+38,39,Jaqueline Cristian,28,ROU,1256,
+39,40,Cristina Bucsa,28,ESP,1244,
+40,41,Xinyu Wang,24,CHN,1238,+1
+41,42,Nikola Bartunkova,20,CZE,1231,-1
+42,43,Daria Snigur,24,UKR,1172,
+43,44,Oleksandra Oliynykova,25,UKR,1171,
+44,45,Magdalena Frech,28,POL,1160,+3
+45,46,Lilli Tagger,18,AUT,1160,-1
+46,47,Tamara Korpatsch,31,GER,1134,-1
+47,48,Mccartney Kessler,27,USA,1125,-1
+48,49,Emma Raducanu,23,GBR,1105,
+49,50,Mayar Sherif,30,EGY,1105,
+50,51,Viktorija Golubic,33,SUI,1088,
+51,52,Zeynep Sonmez,24,TUR,1077,
+52,53,Petra Marcinko,20,CRO,1074,
+53,54,Anhelina Kalinina,29,UKR,1072,
+54,55,Ludmilla Samsonova,27,RUS,1068,+15
+55,56,Antonia Ruzic,23,CRO,1062,-1
+56,57,Peyton Stearns,24,USA,1061,+1
+57,58,Ashlyn Krueger,22,USA,1055,+9
+58,59,Elisabetta Cocciaretto,25,ITA,1055,+12
+59,60,Camila Osorio,24,COL,1048,-4
+60,61,Daria Kasatkina,29,AUS,1033,
+61,62,Shuai Zhang,37,CHN,1020,-5
+62,63,Jessica Bouzas Maneiro,23,ESP,1014,-4
+63,64,Diane Parry,23,FRA,1011,-4
+64,65,Yulia Starodubtseva,26,UKR,1008,-3
+65,66,Karolina Pliskova,34,CZE,1006,-3
+66,67,Tereza Valentova,19,CZE,1003,-3
+67,68,Magda Linette,34,POL,1001,-3
+68,69,Kimberly Birrell,28,AUS,999,-3
+69,70,Caty McNally,24,USA,990,+3
+70,71,Alycia Parks,25,USA,989,-3
+71,72,Katie Boulter,30,GBR,987,-3
+72,73,Renata Zarazua,28,MEX,971,+10
+73,74,Talia Gibson,22,AUS,958,-2
+74,75,Maya Joint,20,AUS,956,+1
+75,76,Panna Udvardy,27,HUN,953,-2
+76,77,Elena-Gabriela Ruse,28,ROU,941,-2
+77,78,Anna Bondar,29,HUN,936,-1
+78,79,Lanlana Tararudee,22,THA,916,-1
+79,80,Tatjana Maria,38,GER,913,-1
+80,81,Sinja Kraus,24,AUT,907,-1
+81,82,Yulia Putintseva,31,KAZ,904,-1
+82,83,Kamilla Rakhimova,24,UZB,894,-1
+83,84,Paula Badosa,28,ESP,885,
+84,85,Eva Lys,24,GER,871,
+85,86,Solana Sierra,22,ARG,867,
+86,87,Dayana Yastremska,26,UKR,867,
+87,88,Laura Siegemund,38,GER,852,
+88,89,Alina Korneeva,19,RUS,849,
+89,90,Simona Waltert,25,SUI,846,
+90,91,Katie Volynets,24,USA,843,+2
+91,92,Darja Vidmanova,23,CZE,842,+22
+92,93,Hanne Vandewinkel,22,BEL,833,-2
+93,94,Kaitlin Quevedo,20,ESP,819,+9
+94,95,Ajla Tomljanovic,33,AUS,815,-3
+95,96,Xiyu Wang,25,CHN,809,-2
+96,97,Emiliana Arango,25,COL,808,-2
+97,98,Maria Timofeeva,22,UZB,806,-2
+98,99,Anastasia Zakharova,24,RUS,792,+2
+99,100,Oksana Selekhmeteva,23,ESP,786,-3
+100,101,Elsa Jacquemot,23,FRA,785,-3
+101,102,Varvara Gracheva,26,FRA,778,-3
+102,103,Polina Kudermetova,23,UZB,778,+5
+103,104,Veronika Erjavec,26,SLO,775,-4
+104,105,Ella Seidel,21,GER,767,-3
+105,106,Taylah Preston,20,AUS,762,+13
+106,107,Francesca Jones,25,GBR,751,+3
+107,108,Anna Blinkova,27,RUS,749,-4
+108,109,Mananchaya Sawangkaew,24,THA,749,+2
+109,110,Taylor Townsend,30,USA,748,-5
+110,111,Moyuka Uchijima,24,JPN,738,-4
+111,112,Darja Semenistaja,23,LAT,714,-6
+112,113,Julia Grabher,30,AUT,708,-4
+113,114,Alina Charaeva,24,ARM,700,-2
+114,115,Lucia Bronzetti,27,ITA,697,+3
+115,116,Claire Liu,26,USA,692,-3
+116,117,Lulu Sun,25,NZL,689,-2
+117,118,Sofia Kenin,27,USA,684,-2
+118,119,Leolia Jeanjean,30,FRA,677,-2
+119,120,Dominika Salkova,22,CZE,669,+1
+120,121,Elvina Kalieva,23,USA,652,+11
+121,122,Victoria Jimenez Kasintseva,20,AND,645,-2
+122,123,Laura Samson,18,CZE,627,+30
+123,124,Sonay Kartal,24,GBR,618,-2
+124,125,Qinwen Zheng,23,CHN,611,-2
+125,126,Kristina Liutova,16,RUS,604,+103
+126,127,Mary Stoiana,23,USA,603,-3
+127,128,Yue Yuan,27,CHN,602,-3
+128,129,Veronika Kudermetova,29,RUS,601,-3
+129,130,Maddison Inglis,28,AUS,596,+20
+130,131,Kayla Day,26,USA,591,-4
+131,132,Jeline Vandromme,18,BEL,589,-4
+132,133,Lisa Pigato,23,ITA,588,-4
+133,134,Emerson Jones,18,AUS,583,+5
+134,135,Himeno Sakatsume,25,JPN,581,+3
+135,136,Marina Bassols Ribera,26,ESP,579,-6
+136,137,Katarzyna Kawa,33,POL,576,-6
+137,138,Lin Zhu,32,CHN,566,-5
+138,139,Veronika Podrez,19,UKR,565,-5
+139,140,Marketa Vondrousova,27,CZE,563,-5
+140,141,Aliaksandra Sasnovich,32,BLR,563,-5
+141,142,Noma Noha Akugue,22,GER,561,-5
+142,143,Rebecca Sramkova,29,SVK,559,-2
+143,144,Harriet Dart,30,GBR,557,-1
+144,145,Marina Stakusic,21,CAN,552,-5
+145,146,Tamara Zidansek,28,SLO,548,-4
+146,147,Lucrezia Stefanini,28,ITA,539,-3
+147,148,Suzan Lamens,27,NED,535,-3
+148,149,Fiona Ferro,29,FRA,534,+10
+149,150,Teodora Kostovic,19,SRB,529,-4
+150,151,Andrea Lazaro Garcia,31,ESP,523,+4
+151,152,Leyre Romero Gormaz,24,ESP,521,-5
+152,153,Julia Riera,24,ARG,517,-5
+153,154,Polina Iatcenko,22,RUS,517,-5
+154,155,Tyra Grant,18,ITA,514,-4
+155,156,Beatriz Haddad Maia,30,BRA,507,-4
+156,157,Lola Radivojevic,21,SRB,503,-3
+157,158,Priscilla Hon,28,AUS,502,-1
+158,159,Dalma Galfi,27,HUN,500,-3
+159,160,Sofia Costoulas,21,BEL,492,-2
+160,161,Nuria Brancaccio,26,ITA,482,+6
+161,162,Tatiana Prozorova,22,RUS,479,+19
+162,163,Jazmin Ortenzi,24,ARG,479,-3
+163,164,Elina Avanesyan,23,ARM,475,-3
+164,165,Carol Lee,24,USA,470,-3
+165,166,Jil Teichmann,29,SUI,466,-3
+166,167,Susan Bandecchi,28,SUI,464,-3
+167,168,Luisina Giovannini,19,ARG,463,-3
+168,169,Rebeka Masarova,26,SUI,460,-3
+169,170,Hanyu Guo,28,CHN,454,-2
+170,171,Kaja Juvan,25,SLO,454,-2
+171,172,Mai Hontama,26,JPN,452,+17
+172,173,Tiantsoa Rakotomanga Rajaonah,20,FRA,452,-3
+173,174,Yeon Woo Ku,23,KOR,452,-3
+174,175,Storm Hunter,31,AUS,450,+5
+175,176,Varvara Lepchenko,40,USA,449,-1
+176,177,Kayla Cross,21,CAN,449,-5
+177,178,Elizabeth Mandlik,25,USA,448,-5
+178,179,Bianca Andreescu,26,CAN,446,-5
+179,180,Arantxa Rus,35,NED,443,+4
+180,181,Ye-Xin Ma,27,CHN,441,+13
+181,182,Vendula Valdmannova,18,CZE,438,+11
+182,183,Linda Fruhvirtova,21,CZE,437,-7
+183,184,Ekaterine Gorgodze,34,GEO,437,-7
+184,185,Despina Papamichail,33,GRE,435,-7
+185,186,Akasha Urhobo,19,USA,434,-7
+186,187,Greet Minnen,28,BEL,430,-5
+187,188,Julia Avdeeva,24,RUS,429,-5
+188,189,Elena Pridankina,20,RUS,425,-4
+189,190,Iryna Shymanovich,29,BLR,424,+15
+190,191,Alexandra Shubladze,20,RUS,420,-5
+191,192,Martyna Kubka,25,POL,417,-5
+192,193,Elizara Yaneva,19,BUL,413,-5
+193,194,Carole Monnet,24,FRA,412,+6
+194,195,Anastasia Gasanova,27,RUS,404,-5
+195,196,Laura Pigossi,32,BRA,404,+43
+196,197,Anastasiya Soboleva,22,UKR,404,-1
+197,198,Xiaodi You,30,CHN,397,-7
+198,199,Eva Vedder,26,NED,397,-7
+199,200,Robin Montgomery,21,USA,394,-5
+200,201,Whitney Osuigwe,24,USA,388,-4
+201,202,Ayla Aksu,30,TUR,388,-4
+202,203,Joanna Garland,25,TWN,386,-4
+203,204,Harmony Tan,28,FRA,385,-3
+204,205,Katie Swan,27,GBR,385,-3
+205,206,Guiomar Maristany,27,ESP,383,-3
+206,207,Sara Sorribes Tormo,29,ESP,383,+7
+207,208,Alice Tubello,25,FRA,382,-4
+208,209,Angela Fita Boluda,27,ESP,380,-2
+209,210,Linda Klimovicova,22,POL,376,-4
+210,211,Anouk Koevermans,22,NED,372,-3
+211,212,Madison Brengle,36,USA,369,+1
+212,213,Erika Andreeva,22,RUS,366,-4
+213,214,Jennifer Ruggeri,23,ITA,365,-4
+214,215,Mia Ristic,20,SRB,364,+9
+215,216,Maria Carle,26,ARG,363,-5
+216,217,Julie Struplova,21,CZE,362,-5
+217,218,Alevtina Ibragimova,21,RUS,361,+1
+218,219,Gabriela Knutson,29,CZE,360,-2
+219,220,Hayu Kinoshita,19,JPN,358,+2
+220,221,Mona Barthel,36,GER,357,-6
+221,222,Celine Naef,21,SUI,357,-6
+222,223,Lina Gjorcheska,32,MKD,353,-5
+223,224,Nao Hibino,31,JPN,353,+2
+224,225,Aliona Falei,22,BLR,351,-5
+225,226,Viktoria Hruncakova,28,SVK,348,+4
+226,227,Polona Hercog,35,SLO,348,-6
+227,228,Kajsa Rinaldo Persson,28,SWE,348,-5
+228,229,Katherine Sebov,27,CAN,343,+2
+229,230,Alicia Dudeney,23,GBR,342,-5
+230,231,Lucie Havlickova,21,CZE,338,-4
+231,232,Darya Astakhova,24,RUS,337,-4
+232,233,Francisca Jorge,26,POR,330,-1
+233,234,Anna Siskova,25,CZE,328,+4
+234,235,Francesca Curmi,24,MLT,328,+16
+235,236,Aoi Ito,22,JPN,324,-1
+236,237,Jessika Ponchet,29,FRA,322,-4
+237,238,Sara Saito,19,JPN,317,+3
+238,239,Viktoriya Tomova,31,BUL,314,-5
+239,240,Martina Capurro Taborda,28,ARG,312,-4
+240,241,Justina Mikulskyte,30,LTU,308,-4
+241,242,Ayana Akli,25,USA,307,+37
+242,243,Alice Rame,28,FRA,306,+17
+243,244,Selena Janicijevic,24,FRA,304,-4
+244,245,Han Shi,21,CHN,300,-3
+245,246,Mia Pohankova,17,SVK,300,-2
+246,247,Vivian Wolff,27,USA,300,-4
+247,248,Dayeon Back,24,KOR,299,-3
+248,249,Xinyu Gao,28,CHN,298,-3
+249,250,Zhuoxuan Bai,23,CHN,297,-3
+250,251,Anna-Lena Friedsam,32,GER,297,+2
+251,252,Miriam Bulgaru,27,ROU,296,-4
+252,253,Fiona Crawley,24,USA,294,+21
+253,254,Fangran Tian,22,CHN,294,-5
+254,255,Olivia Gadecki,24,AUS,293,-5
+255,256,Caroline Dolehide,27,USA,291,-4
+256,257,Caroline Werner,30,GER,289,+5
+257,258,Cadence Brace,21,CAN,286,-4
+258,259,Anastasia Tikhonova,25,RUS,285,+4
+259,260,Carolyn Ansari,25,USA,285,-5
+260,261,Katarina Zavatska,26,UKR,283,-5
+261,262,Kyoka Okamura,30,JPN,283,-5
+262,263,Haruka Kaji,31,JPN,283,-5
+263,264,Mei Yamaguchi,27,JPN,282,-5
+264,265,Tessa Johanna Brockmann,20,GER,280,+2
+265,266,Anastasia Zolotareva,24,RUS,279,-5
+266,267,Caijsa Hennemann,25,SWE,279,+8
+267,268,Valentina Ryser,25,SUI,279,+9
+268,269,Elena Ruxandra Bertea,20,ROU,277,-1
+269,270,Olga Danilovic,25,SRB,273,-6
+270,271,Sofya Lansere,25,RUS,273,-6
+271,272,Yasmine Kabbaj,22,MAR,271,-6
+272,273,Katrina Scott,22,USA,271,-2
+273,274,Federica Urgesi,21,ITA,268,+2
+274,275,Elena Micic,22,AUS,267,-6
+275,276,Sada Nahimana,25,BDI,267,-6
+276,277,Matilde Jorge,22,POR,266,-5
+277,278,Barbora Palicova,22,CZE,266,+64
+278,279,Lea Ma,25,USA,266,-6
+279,280,Irene Burillo,29,ESP,263,+3
+280,281,Hina Inoue,23,USA,260,+12
+281,282,Katarina Kuzmova,24,SVK,260,-4
+282,283,Mika Stojsavljevic,17,GBR,259,-3
+283,284,Xinxin Yao,22,CHN,259,-2
+284,285,Eva Guerrero Alvarez,26,ESP,258,-4
+285,286,Sloane Stephens,33,USA,255,+21
+286,287,Berfu Cengiz,26,TUR,254,+66
+287,288,Julieta Pareja,17,USA,249,+21
+288,289,Aurora Zantedeschi,25,ITA,248,-5
+289,290,Yuki Naito,25,JPN,248,-5
+290,291,Vera Zvonareva,41,RUS,247,-5
+291,292,Eva Bennemann,18,GER,244,+25
+292,293,Anouck Vrancken Peeters,23,NED,244,-5
+293,294,Chloe Paquet,32,FRA,243,-7
+294,295,Han-na Chang,28,USA,243,+8
+295,296,Ane Mintegi Del Olmo,22,ESP,241,-5
+296,297,Viktoria Morvayova,25,SVK,241,-8
+297,298,Samira de Stefano,22,ITA,240,-8
+298,299,Lois Boisson,23,FRA,238,-7
+299,300,Lizette Cabrera,28,AUS,238,+8
+300,301,Gina Feistel,23,POL,237,-7
+301,302,Zongyu Li,23,CHN,236,-7
+302,303,En-shuo Liang,25,TWN,236,-5
+303,304,Anastasia Kulikova,26,FIN,236,+89
+304,305,Mina Hodzic,24,GER,236,-9
+305,306,Sohyun Park,24,KOR,236,-1
+306,307,Anastasija Sevastova,36,LAT,235,-10
+307,308,Lisa Zaar,26,SWE,235,-9
+308,309,Tereza Martincova,31,CZE,234,-9
+309,310,Daria Khomutsianskaya,22,BLR,232,-9
+310,311,Savannah Broadus,23,USA,232,+7
+311,312,Hibah Shaikh,23,USA,232,-10
+312,313,Gabriela Ce,33,BRA,231,-9
+313,314,Noemi Basiletti,20,ITA,228,-4
+314,315,Kathinka von Deichmann,32,LIE,227,-9
+315,316,Martha Matoula,29,GRE,225,
+316,317,Elena Malygina,26,EST,220,-6
+317,318,Alina Granwehr,23,SUI,220,-6
+318,319,Anna Rogers,28,USA,219,-6
+319,320,Alicia Herrero Linana,27,ESP,218,-6
+320,321,Amandine Monnot,24,FRA,217,-6
+321,322,Martina Trevisan,32,ITA,215,-3
+322,323,Hiromi Abe,26,JPN,214,-3
+323,324,Lea Boskovic,26,CRO,213,-3
+324,325,Ena Koike,19,JPN,213,-3
+325,326,Manon Leonard,25,FRA,210,-3
+326,327,Rina Saigo,25,JPN,210,-3
+327,328,Jessica Pieri,29,ITA,209,-3
+328,329,Deborah Chiesa,30,ITA,209,-3
+329,330,Raluca Serban,29,CYP,209,-3
+330,331,Mell Reasco Gonzalez,24,ECU,207,-3
+331,332,Yufei Ren,20,CHN,205,-3
+332,333,Weronika Falkowska,26,POL,205,-3
+333,334,Oceane Dodin,29,FRA,204,-3
+334,335,Mingge Xu,18,GBR,204,-3
+335,336,Malaika Rapolu,23,USA,202,+51
+336,337,Yuriko Miyazaki,30,GBR,201,-4
+337,338,Giorgia Pedone,21,ITA,198,-4
+338,339,Victoria Bosio,31,ARG,198,-4
+339,340,Britt Du Pree,19,NED,198,+4
+340,341,Lucciana Perez Alarcon,21,PER,195,-5
+341,342,Sakura Hosogi,26,JPN,195,-5
+342,343,Margaux Rouvroy,25,FRA,194,+19
+343,344,Carolina Alves,30,BRA,194,-6
+344,345,Rebecca Marino,35,CAN,193,-6
+345,346,Martina Colmegna,29,ITA,193,-6
+346,347,Dalila Spiteri,29,ITA,193,-6
+347,348,Sahaja Yamalapalli,25,IND,192,-5
+348,349,Aliona Bolsova,28,ESP,187,-4
+349,350,Antonia Vergara Rivera,19,CHI,187,-4
+350,351,Eryn Cayetano,25,USA,187,-4
+351,352,Ariana Arseneault,24,CAN,186,+55
+352,353,Radka Zelnickova,23,SVK,186,-5
+353,354,Natalija Senic,23,SRB,186,-5
+354,355,Momoko Kobori,27,JPN,185,-5
+355,356,Francesca Pace,21,ITA,185,+7
+356,357,Eunhye Lee,26,KOR,184,+16
+357,358,Rositsa Dencheva,19,BUL,184,-7
+358,359,Miriana Tona,31,ITA,183,-1
+359,360,Dalila Jakupovic,35,SLO,183,-8
+360,361,Joelle Steur,22,GER,183,-4
+361,362,Clervie Ngounoue,20,USA,181,-7
+362,363,Miho Kuramochi,27,JPN,181,+5
+363,364,Kira Pavlova,22,RUS,181,-10
+364,365,Yafan Wang,32,CHN,180,-9
+365,366,Maria Teixido Garcia,25,ESP,180,+6
+366,367,Lucija Ciric Bagaric,22,CRO,179,+27
+367,368,Yidi Yang,26,CHN,178,-9
+368,369,Varvara Panshina,20,RUS,178,-9
+369,370,Julia Stusek,18,GER,177,+5
+370,371,Angelina Voloshchuk,19,POR,177,+9
+371,372,Madison Sieg,23,USA,176,-11
+372,373,Amelia Honer,23,USA,173,-9
+373,374,Diletta Cherubini,24,ITA,173,-9
+374,375,Jiajing Lu,36,CHN,173,+42
+375,376,Sandra Samir,28,EGY,173,-10
+376,377,Carlota Martinez Cirez,25,ESP,172,-10
+377,378,Lea Nilsson,18,SWE,171,-9
+378,379,Laura Hietaranta,22,FIN,170,+32
+379,380,Priska Nugroho,23,INA,169,-10
+380,381,Yasmine Mansouri,25,FRA,169,-10
+381,382,Hannah Klugman,17,GBR,168,-8
+382,383,Lia Karatancheva,22,BUL,167,-7
+383,384,Camilla Rosatello,31,ITA,166,-7
+384,385,Amarissa Toth,23,HUN,166,-7
+385,386,Naiktha Bains,28,GBR,166,-7
+386,387,Tiphanie Lemaitre,26,FRA,165,-6
+387,388,Vaishnavi Adkar,21,IND,165,-6
+388,389,Cagla Buyukakcay,36,TUR,164,-6
+389,390,Nastasja Schunk,22,GER,164,+31
+390,391,Weronika Ewald,20,POL,164,+5
+391,392,Natsumi Kawaguchi,24,JPN,164,-8
+392,393,Stephanie Visscher,26,NED,164,-8
+393,394,Silvia Ambrosio,29,ITA,163,-8
+394,395,Alessandra Mazzola,26,ITA,163,-7
+395,396,Julie Belgraver,24,FRA,162,-7
+396,397,Daria Egorova,19,RUS,162,-7
+397,398,Katerina Tsygourova,26,SUI,162,+28
+398,399,Kristiana Sidorova,20,RUS,161,-8
+399,400,Jenny Lim,21,FRA,161,+34
+400,401,Patcharin Cheapchandej,31,THA,160,-9
+401,402,Sijia Wei,22,CHN,159,+4
+402,403,Jiaqi Wang,24,CHN,159,-8
+403,404,Zuzanna Pawlikowska,21,POL,159,+6
+404,405,Boyoung Jeong,23,KOR,159,-8
+405,406,Lamis Alhussein Abdel Aziz,28,EGY,158,-8
+406,407,Misaki Matsuda,27,JPN,157,-8
+407,408,Aunchisa Chanta,23,THA,157,-8
+408,409,Anastasia Pavlyuchenkova,35,RUS,156,-8
+409,410,Ipek Oz,27,TUR,156,-8
+410,411,Alisa Oktiabreva,18,CZE,156,-8
+411,412,Kylie Collins,23,USA,156,+43
+412,413,Nina Vargova,20,SVK,156,-8
+413,414,Reina Goto,18,JPN,156,-10
+414,415,Jule Niemeier,26,GER,155,+110
+415,416,Ana Sofia Sanchez,32,MEX,154,-8
+416,417,Eri Shimizu,28,JPN,154,-8
+417,418,Laura Mair,23,ITA,154,-2
+418,419,Tina Smith,24,AUS,153,-7
+419,420,Clara Burel,25,FRA,153,-7
+420,421,Tatiana Pieri,27,ITA,153,-7
+421,422,Rada Zolotareva,17,RUS,152,-7
+422,423,Yelyzaveta Kotliar,19,UKR,150,+27
+423,424,Amandine Hesse,33,FRA,150,-6
+424,425,Victoria Allen,25,GBR,150,+12
+425,426,Mariam Bolkvadze,28,GEO,149,-6
+426,427,Denislava Glushkova,22,BUL,149,-8
+427,428,Tena Lukas,31,CRO,148,+26
+428,429,Elena Milovanovic,25,SRB,148,-4
+429,430,Justina Gonzalez Daniele,20,ARG,147,-8
+430,431,Beatrise Zeltina,19,LAT,147,-8
+431,432,Haley Giavara,25,USA,146,-8
+432,433,Lucia Cortez Llorca,26,ESP,146,+70
+433,434,Maria Sara Popa,21,ROU,145,-2
+434,435,Julie Pastikova,18,CZE,145,-8
+435,436,Victoria Rodriguez,31,MEX,144,-8
+436,437,Astrid Lew Yan Foon,20,FRA,144,+14
+437,438,Lucie Nguyen Tan,23,FRA,144,-9
+438,439,Alena Kovackova,18,CZE,144,-9
+439,440,Amelia Rajecki,24,GBR,142,+68
+440,441,Diana Martynov,25,FRA,142,-5
+441,442,Isabella Shinikova,34,BUL,142,-11
+442,443,Vaidehi Chaudhari,26,IND,142,-10
+443,444,Alana Subasic,19,AUS,141,-9
+444,445,Iva Primorac,30,CRO,140,-7
+445,446,Ekaterina Kazionova,27,RUS,138,-4
+446,447,Maria Golovina,19,RUS,137,-8
+447,448,Ekaterina Maklakova,22,RUS,136,-8
+448,449,Eva Voracek,27,GER,136,-8
+449,450,Heather Watson,34,GBR,135,+25
+450,451,Arina Rodionova,36,AUS,134,-8
+451,452,Sapfo Sakellaridi,23,GRE,134,-8
+452,453,Louisa Chirico,30,USA,133,-8
+453,454,Mio Mushika,21,JPN,133,-8
+454,455,Tara Wurth,23,CRO,132,-8
+455,456,Lidia Encheva,20,BUL,132,-8
+456,457,Victoria Milovanova,19,RUS,132,-8
+457,458,Yuno Kitahara,20,JPN,131,-6
+458,459,Victoria Azarenka,37,BLR,130,-6
+459,460,Ekaterina Reyngold,25,RUS,129,-4
+460,461,Aneta Kucmova,26,CZE,129,-4
+461,462,Sofia Johnson,22,GBR,129,+28
+462,463,Fernanda Labrana,27,CHI,129,-5
+463,464,Maria Urrutia,25,ARG,129,-5
+464,465,Esther Adeshina,24,GBR,128,+20
+465,466,Ana Candiotto,22,BRA,128,-6
+466,467,Andreea Prisacariu,26,ROU,128,
+467,468,Yujia Huang,23,CHN,128,-7
+468,469,Sofia Shapatava,37,GEO,128,-7
+469,470,Ekaterina Khayrutdinova,22,RUS,128,+1
+470,471,Kristina Kroitor,19,RUS,128,-8
+471,472,Irina-Camelia Begu,35,ROU,127,-8
+472,473,Hikaru Sato,27,JPN,127,-8
+473,474,Isabella Serban,20,ITA,126,+39
+474,475,Alana Smith,26,USA,125,+24
+475,476,Zhibek Kulambayeva,26,KAZ,125,-10
+476,477,Nahia Berecoechea,22,FRA,125,-9
+477,478,Rinko Matsuda,21,JPN,125,-9
+478,479,Dana Guzman,23,PER,125,+26
+479,480,Elina Nepliy,28,RUS,124,-10
+480,481,Victoria Hu,24,USA,123,-9
+481,482,Gina Dittmann,23,GER,123,+2
+482,483,Maria Martinez Vaquero,24,ESP,123,-10
+483,484,Julia Adams,26,USA,123,-10
+484,485,Ena Shibahara,28,JPN,122,-4
+485,486,Carla Markus,20,ARG,122,-10
+486,487,Katarina Jokic,28,SRB,122,-10
+487,488,Jasmijn Gimbrere,25,NED,122,-10
+488,489,Katharina Hobgarski,29,GER,122,-10
+489,490,Luna Vujovic,17,SRB,122,+3
+490,491,Lan Mi,21,CHN,122,-11
+491,492,Luiza Fullana,25,BRA,121,-10
+492,493,Yaroslava Bartashevich,21,FRA,120,+9
+493,494,Ikumi Yamazaki,24,JPN,120,-11
+494,495,Reese Brantmeier,21,USA,119,-9
+495,496,Valentina Ivanov,25,NZL,119,+31
+496,497,Kayo Nishimura,20,JPN,118,-10
+497,498,Martina Okalova,29,SVK,117,-10
+498,499,Chengyiyi Yuan,25,CHN,117,-10
+499,500,Camilla Zanolini,23,ITA,117,-2
+500,501,Erika Sema,37,JPN,117,+16
+501,502,Sofia Cabezas Dominguez,24,VEN,116,-11
+502,503,Vittoria Paganetti,20,ITA,116,-11
+503,504,Irina Balus,20,SVK,116,+87
+504,505,Anna Kubareva,25,BLR,116,-11
+505,506,Renata Jamrichova,19,SVK,115,-11
+506,507,Aneta Laboutkova,26,CZE,115,-11
+507,508,Gergana Topalova,26,BUL,115,-11
+508,509,Sarah van Emst,21,NED,115,+37
+509,510,Sara Dols,21,ESP,114,-10
+510,511,Ya Yi Yang,22,TWN,114,-5
+511,512,Marie Vogt,21,GER,114,-5
+512,513,Jana Otzipka,21,BEL,114,-12
+513,514,Nadia Podoroska,29,ARG,113,+17
+514,515,Viola Turini,20,ITA,111,-11
+515,516,Wushuang Zheng,27,CHN,110,-7
+516,517,Carmen Andreea Herea,20,ROU,110,-7
+517,518,Anastasia Abbagnato,22,ITA,110,-7
+518,519,Emily Appleton,26,GBR,110,-7
+519,520,Daria Yesypchuk,20,UKR,109,+19
+520,521,Arianne Hartono,30,NED,108,-7
+521,522,Angella Okutoyi,22,KEN,108,-7
+522,523,Andre Lukosiute,25,LTU,108,-7
+523,524,Sofia Rocchetti,23,ITA,107,-1
+524,525,Jiayi Wang,18,CHN,107,-7
+525,526,Ekaterina Perelygina,19,AUT,106,-7
+526,527,Verena Meliss,29,ITA,106,-7
+527,528,Lina Glushko,26,ISR,106,-7
+528,529,Ekaterina Yashina,32,RUS,105,-7
+529,530,Rasheeda Mcadoo,31,USA,105,-6
+530,531,Ella Mcdonald,21,GBR,104,-3
+531,532,Shilin Xu,28,CHN,104,-6
+532,533,Ayano Shimizu,28,JPN,103,-4
+533,534,Ana Grubor,22,CAN,103,
+534,535,Adrienn Nagy,25,HUN,103,-5
+535,536,Emma Lene,27,FRA,102,+94
+536,537,Carolina Kuhl,21,GER,102,-4
+537,538,Ksenia Zaytseva,21,RUS,101,-6
+538,539,Anja Stankovic,21,SRB,101,-4
+539,540,Mara Guth,23,GER,101,+2
+540,541,Ilinca Amariei,24,ROU,100,+35
+541,542,Carson Branstine,25,CAN,98,-6
+542,543,Oceane Babel,22,FRA,98,-6
+543,544,Valentina Steiner,20,GER,97,-6
+544,545,Tahlia Kokkinis,17,AUS,96,-5
+545,546,Ekaterina Ovcharenko,25,RUS,96,-5
+546,547,Elena Korokozidi,23,GRE,96,-4
+547,548,Josy Daems,20,GER,96,-4
+548,549,Arianna Zucchini,23,ITA,96,-4
+549,550,Maria Garcia Cid,21,ESP,95,+30
+550,551,Marie Mettraux,26,SUI,95,+13
+551,552,Meiqi Guo,26,CHN,94,-5
+552,553,Thasaporn Naklo,24,THA,94,-5
+553,554,Zeel Desai,27,IND,94,-5
+554,555,Destanee Aiava,26,NZL,93,+42
+555,556,Beatrice Ricci,23,ITA,93,-6
+556,557,Antonia Schmidt,25,GER,93,-6
+557,558,Luciana Moyano,20,ARG,93,-6
+558,559,Tamila Gadamauri,21,BEL,93,-6
+559,560,Ann Akasha Ceuca,19,GER,93,-6
+560,561,Jana Kovackova,16,CZE,92,-6
+561,562,Ranah Stoiber,21,GBR,91,-6
+562,563,Valentini Grammatikopoulou,29,GRE,91,-6
+563,564,Carmen Gallardo Guevara,22,ESP,91,+95
+564,565,Pia Lovric,24,SLO,91,-7
+565,566,Isis Louise van Den Broek,20,NED,91,+11
+566,567,Maria Fernanda Navarro,30,MEX,90,-8
+567,568,Emily Seibold,26,GER,90,-8
+568,569,Evialina Laskevich,21,BLR,90,-8
+569,570,Ying Zhang,30,CHN,89,-8
+570,571,Cristina Diaz Adrover,20,ESP,89,-8
+571,572,Briana Szabo,20,ROU,89,+1
+572,573,Adithya Karunaratne,24,HKG,89,-8
+573,574,Oana Georgeta Simion,30,ROU,89,-8
+574,575,Naho Sato,25,JPN,89,-8
+575,576,Saki Imamura,24,JPN,88,-8
+576,577,Bella Payne,18,USA,88,-6
+577,578,Thaisa Grana Pedretti,27,BRA,87,-9
+578,579,Linea Bajraliu,19,SWE,87,+89
+579,580,Dune Vaissaud,19,FRA,87,-10
+580,581,Maria Kozyreva,27,RUS,86,+40
+581,582,Valeriya Strakhova,31,UKR,86,-10
+582,583,Alina Shcherbinina,22,RUS,86,-1
+583,584,Mayuka Aikawa,28,JPN,86,-10
+584,585,Maria Kalyakina,20,RUS,86,-10
+585,586,Sara Cakarevic,29,FRA,85,+16
+586,587,Bianca Barbulescu,22,ROU,85,-9
+587,588,Arina Bulatova,20,RUS,84,-9
+588,589,Thea Frodin,17,USA,83,-4
+589,590,Angelica Raggi,27,ITA,83,-9
+590,591,Natsuki Yoshimoto,23,JPN,83,+17
+591,592,Margaux Maquet,25,BEL,83,+42
+592,593,Tian Jialin,19,CHN,83,-10
+593,594,Dunja Maric,20,SRB,83,-10
+594,595,Marie Weckerle,23,LUX,83,-6
+595,596,Sarah Rokusek,20,AUS,82,-10
+596,597,Enola Chiesa,26,ITA,82,-10
+597,598,Nellie Taraba Wallberg,19,SWE,82,+24
+598,599,Neus Torner Sensano,18,ESP,82,-11
+599,600,Ksenia Efremova,17,FRA,81,-10
+600,601,Loes Ebeling Koning,20,NED,81,+30
+601,602,Jana Kolodynska,22,BLR,80,-10
+602,603,Daria Lodikova,30,RUS,80,-10
+603,604,Gaia Maduzzi,20,ITA,80,-10
+604,605,Anastasiia Firman,19,UKR,80,+27
+605,606,Anca Todoni,21,ROU,79,-11
+606,607,Nauhany Vitoria Leme Da Silva,16,BRA,79,-11
+607,608,Ankita Raina,33,IND,79,+41
+608,609,Dasha Ivanova,29,USA,79,-8
+609,610,Katy Dunne,31,GBR,78,-12
+610,611,Ylena In-Albon,27,SUI,78,-12
+611,612,Alexis Blokhina,21,USA,78,-12
+612,613,Kristina Dmitruk,22,BLR,77,-10
+613,614,Sara Daavettila,28,USA,77,-10
+614,615,Indianna Spink,23,GBR,77,-10
+615,616,Alexandra Vagramov,25,CAN,77,-2
+616,617,Daria Zelinskaya,21,RUS,77,-11
+617,618,Antonia Stoyanov,16,NED,77,-11
+618,619,Nicole Fossa Huergo,31,ARG,76,-10
+619,620,Xinran Sun,16,CHN,76,-10
+620,621,Dalayna Hewitt,25,USA,76,+27
+621,622,Carson Tanguilig,23,USA,76,-11
+622,623,Franziska Sziedat,25,GER,76,-11
+623,624,Michika Ozeki,34,JPN,76,-11
+624,625,Rebecca Munk Mortensen,20,DEN,76,+22
+625,626,Mathilde Lollia,26,FRA,76,-11
+626,627,Carol Zhao,31,CAN,75,-7
+627,628,Sachia Vickery,31,USA,75,-12
+628,629,Cheuk Ying Shek,21,HKG,75,-12
+629,630,Aruzhan Sagandikova,21,KAZ,75,-12
+630,631,Alba Rey Garcia,24,ESP,75,-12
+631,632,Lucie Petruzelova,23,CZE,74,-9
+632,633,Federica Sacco,24,ITA,74,+12
+633,634,Junhan Zhang,19,CHN,74,-10
+634,635,Jana Fett,29,CRO,73,-10
+635,636,Emina Bektas,33,USA,73,-10
+636,637,Jennifer Brady,31,USA,73,-10
+637,638,Nuria Parrizas Diaz,35,ESP,73,-10
+638,639,Amarni Banks,23,GBR,73,-10
+639,640,Chelsea Fontenel,22,SUI,73,-5
+640,641,Ruth Roura Llaverias,20,ESP,72,-8
+641,642,Cody Wong,24,HKG,72,+14
+642,643,Astrid Cirotte,22,FRA,72,-4
+643,644,Tessah Andrianjafitrimo,27,FRA,71,-8
+644,645,Irem Kurt,19,TUR,71,-8
+645,646,Iva Ivanova,19,BUL,71,-8
+646,647,Shrivalli Bhamidipaty,24,IND,70,-7
+647,648,Urszula Radwanska,35,POL,70,+17
+648,649,Alice Gillan,27,GBR,70,-8
+649,650,Berta Bonardi,31,ARG,69,-8
+650,651,Ekaterina Tupitsyna,18,RUS,69,-8
+651,652,Alize Lim,36,FRA,69,-8
+652,653,Shannon Lam,18,USA,69,+24
+653,654,Tilwith Di Girolami,22,BEL,69,+33
+654,655,Ava Markham,26,USA,68,-9
+655,656,Marcelina Podlinska,27,POL,68,-3
+656,657,Sae Noguchi,19,JPN,67,-7
+657,658,Luca Udvardy,20,HUN,67,-7
+658,659,Melisa Ercan,20,AUS,67,-7
+659,660,Nada Fouad,22,EGY,67,-6
+660,661,Camilla Gennaro,22,ITA,67,-6
+661,662,Julia Konishi Camargo Silva,26,BRA,66,-5
+662,663,Valeria Savinykh,35,RUS,66,+16
+663,664,Demi Tran,25,NED,66,+3
+664,665,Gaeul Jang,19,KOR,66,-7
+665,666,Maria Lazarenko,17,UKR,66,+17
+666,667,Venus Williams,46,USA,65,-3
+667,668,Ruien Zhang,18,CHN,65,-8
+668,669,Eliska Tichackova,19,CZE,65,-8
+669,670,Polina Leykina,31,RUS,65,-8
+670,671,Amelie Van Impe,22,BEL,65,+7
+671,672,Belle Thompson,26,AUS,65,-9
+672,673,Su-jeong Jang,31,KOR,64,-7
+673,674,Gabriella Da Silva Fick,25,AUS,64,-5
+674,675,Merna Refaat,21,EGY,64,-5
+675,676,Kisa Yoshioka,25,JPN,64,-5
+676,677,Kailey Evans,23,USA,64,-5
+677,678,Wakana Sonobe,18,JPN,63,-5
+678,679,Denisa Zoldakova,18,CZE,63,-5
+679,680,Olivia Lincer,21,USA,63,+41
+680,681,Jaeda Daniel,27,USA,63,-6
+681,682,Fiona Ganz,25,SUI,63,-6
+682,683,Teah Chavez,20,CAN,62,+267
+683,684,Francesca Gandolfi,19,ITA,62,-4
+684,685,Alina Trynkina,23,RUS,62,-4
+685,686,Draginja Vukovic,26,SRB,62,-4
+686,687,Chenting Zhu,18,CHN,61,-3
+687,688,Mary Lewis,27,USA,61,-3
+688,689,Clara Vlasselaer,25,BEL,61,-3
+689,690,Marta Lombardini,23,ITA,60,-2
+690,691,Gabriela Lee,30,ROU,60,-2
+691,692,Amy Zhu,31,USA,60,-2
+692,693,Kristina Novak,26,SLO,60,+47
+693,694,Shiyu Ye,19,CHN,60,-3
+694,695,Anna Petkovic,21,GER,60,-3
+695,696,Laia Petretic,22,FRA,60,+1
+696,697,Zoziya Kardava,25,GEO,60,-4
+697,698,Noemi Maines,20,ITA,60,+20
+698,699,Noelia Zeballos,32,BOL,59,-5
+699,700,Yuhan Wang,19,CHN,59,-5
+700,701,Salma Ewing,25,USA,59,-5
+701,702,Jenna Defalco,23,USA,59,+1
+702,703,Anastasia Bertacchi,19,ITA,58,-5
+703,704,Maria Sholokhova,22,RUS,58,-5
+704,705,Shiho Akita,36,JPN,58,-5
+705,706,Ema Burgic Bucko,33,BIH,58,-5
+706,707,Petra Sedlackova,24,CZE,58,-5
+707,708,Sophia Biolay,25,FRA,58,+16
+708,709,Anna Hertel,25,POL,58,-5
+709,710,Anna Snigireva,18,RUS,58,-5
+710,711,Jessica Bertoldo,33,ITA,57,-5
+711,712,Marianna Argyrokastriti,24,GRE,57,+10
+712,713,Nina Radovanovic,22,FRA,57,+50
+713,714,Merel Hoedt,26,NED,57,+24
+714,715,Eleejah Inisan,18,FRA,56,-2
+715,716,Jessica Hinojosa Gomez,28,MEX,56,-9
+716,717,Tatum Evans,20,USA,56,+17
+717,718,Johanne Svendsen,22,DEN,56,+88
+718,719,Ivana Sebestova,25,CZE,56,-11
+719,720,Sabine Rutlauka,23,LAT,56,-11
+720,721,Yasmin Ezzat,22,EGY,56,-11
+721,722,Allegra Korpanec Davies,18,GBR,56,-11
+722,723,Danielle Collins,32,USA,55,-11
+723,724,Mayu Crossley,20,JPN,55,+38
+724,725,Haruna Arakawa,26,JPN,55,-11
+725,726,Yuliya Hatouka,26,BLR,55,-11
+726,727,Ida Wobker,15,GER,55,+9
+727,728,Raphaelle Lacasse,25,CAN,55,-12
+728,729,Carolina Bohrer Martins,18,BRA,55,-12
+729,730,Alexis Nguyen,18,USA,54,-11
+730,731,Mariia Tkacheva,24,RUS,54,-11
+731,732,Ksenia Smirnova,18,RUS,54,-9
+732,733,Noelia Bouzo Zanotti,26,ESP,54,-8
+733,734,Marine Szostak,24,FRA,54,-8
+734,735,Rose Marie Nijkamp,20,NED,54,+32
+735,736,Celia Cervino Ruiz,28,ESP,54,-9
+736,737,Fangzhou Liu,30,CHN,53,-9
+737,738,Sonja Zhiyenbayeva,20,KAZ,53,-3
+738,739,Jenny Duerst,27,SUI,53,-10
+739,740,Elza Tomase,24,LAT,53,-10
+740,741,Milana Zhabrailova,23,RUS,53,-10
+741,742,Karla Popovic,30,CRO,53,-10
+742,743,Valeriia Artemeva,19,RUS,53,-10
+743,744,Darja Suvirdjonkova,21,SRB,52,-7
+744,745,Alyssa Reguer,20,FRA,52,-6
+745,746,Dasha Plekhanova,22,CAN,51,+23
+746,747,Ariana Geerlings,20,ESP,51,+108
+747,748,Gyeong Seo Lee,21,KOR,51,-7
+748,749,Monique Barry,24,NZL,50,-7
+749,750,Ha Eum Lee,18,KOR,50,-7
+750,751,Polina Kuharenko,18,BLR,50,-7
+751,752,Yingqun Sun,20,CHN,50,-7
+752,753,Usue Maitane Arconada,27,USA,49,-7
+753,754,Stefani Webb,21,AUS,49,-7
+754,755,Maya Iyengar,19,USA,49,-7
+755,756,Mia Horvit,29,USA,49,-7
+756,757,Shruti Ahlawat,20,IND,49,-7
+757,758,Peangtarn Plipuech,33,THA,48,-7
+758,759,Anamaria Oana,19,ROU,48,-7
+759,760,Vlada Mincheva,19,RUS,48,-7
+760,761,Nagi Hanatani,31,JPN,48,+24
+761,762,Madelief Hageman,23,NED,48,-8
+762,763,Yuliana Lizarazo,33,COL,47,-8
+763,764,Yiming Dang,21,CHN,47,-8
+764,765,Ellie Schoppe,24,USA,47,+48
+765,766,Ashley Lahey,26,USA,47,-9
+766,767,Ayumi Koshiishi,26,JPN,47,-9
+767,768,Ani Amiraghyan,32,ARM,47,-9
+768,769,Kanon Sawashiro,18,JPN,47,-9
+769,770,Jimar Gerald Gonzalez,24,CHI,47,-9
+770,771,Valeriya Yushchenko,27,RUS,47,-7
+771,772,Giulia Safina Popa,16,ROU,47,+1
+772,773,Ayumi Miyamoto,25,JPN,47,-8
+773,774,Jo-Yee Chan,22,USA,47,+25
+774,775,Kateryna Lazarenko,21,UKR,47,-9
+775,776,Sarah Iliev,19,FRA,47,+17
+776,777,Ella Haavisto,24,FIN,47,-9
+777,778,Kristina Penickova,16,USA,46,-8
+778,779,Charo Esquiva Banuls,18,ESP,46,-8
+779,780,Eva Maria Ionescu,19,ROU,46,-8
+780,781,Ulyana Hrabavets,17,BLR,46,+2
+781,782,Honoka Kobayashi,26,JPN,46,-8
+782,783,Karine Sarkisova,28,RUS,46,-8
+783,784,Xi Luo,18,CHN,46,-8
+784,785,Coco Bosman,23,NED,46,-1
+785,786,Marta Soriano Santiago,20,ESP,46,+1
+786,787,Caroline Garcia,32,FRA,45,-10
+787,788,Bernarda Pera,31,USA,45,-10
+788,789,Adelina Lachinova,18,LAT,45,-10
+789,790,Lian Tran,24,NED,45,-10
+790,791,Meng Yi Chen,23,CHN,45,-10
+791,792,Kali Supova,17,SVK,45,-10
+792,793,Olga Danilova,18,CYP,45,-7
+793,794,Lorena Solar Donoso,19,ESP,45,+18
+794,795,Laima Vladson,18,UZB,45,+6
+795,796,Yushan Shao,17,CHN,44,-8
+796,797,Georgina Garcia Perez,34,ESP,44,-8
+797,798,Maria Fernanda Herazo,29,COL,44,-8
+798,799,Carmen Lopez Martinez,21,ESP,44,-8
+799,800,Alja Senica,18,SLO,44,-8
+800,801,Chloe Noel,22,FRA,44,+99
+801,802,Shiho Tsujioka,19,JPN,44,-8
+802,803,Riya Bhatia,28,IND,43,-8
+803,804,Mariella Thamm,16,GER,43,-8
+804,805,Deniz Dilek,19,TUR,43,-8
+805,806,Luna Maria Cinalli,18,ARG,43,-8
+806,807,Petra Konjikusic,19,SRB,43,-7
+807,808,Isabella Barrera Aguirre,23,USA,43,-6
+808,809,Meiling Wang,26,CHN,42,-6
+809,810,Duru Soke,20,TUR,42,-6
+810,811,Arina Arifullina,20,RUS,42,-6
+811,812,Anne Christine Lutkemeyer Obregon,22,USA,42,-5
+812,813,Ava Hrastar,24,USA,42,-5
+813,814,Sara Victoria Balan,17,ROU,42,+43
+814,815,Kamilla Bartone,24,LAT,42,-6
+815,816,Maria Oliver Sanchez,26,ESP,42,-6
+816,817,Diana-Ioana Simionescu,19,ROU,42,-6
+817,818,Aishi Das,18,NZL,41,+2
+818,819,Janae Preston,15,USA,41,+72
+819,820,Eliz Maloney,25,GBR,41,+9
+820,821,Kamonwan Yodpetch,18,THA,41,-7
+821,822,Sara Mikaca,23,BIH,41,-7
+822,823,Julia Stamatova,33,BUL,41,-7
+823,824,Jodie Burrage,27,GBR,40,+64
+824,825,Zarina Diyas,32,KAZ,40,-8
+825,826,Liv Boulard,18,FRA,40,+1
+826,827,Brooke Black,18,GBR,40,-9
+827,828,Tiana Tian Deng,18,SWE,40,-9
+828,829,Berta Passola,21,ESP,40,-8
+829,830,Georgia Craciun,27,ROU,40,+9
+830,831,Amy Stevens,23,AUS,40,-1
+831,832,Luisa Meyer Auf Der Heide,24,GER,40,-10
+832,833,Lauryn John-Baptiste,27,GBR,40,-10
+833,834,Zuzanna Kolonus,21,POL,40,-10
+834,835,Marjorie Souza,23,BRA,40,-10
+835,836,Ru Xi Wu,18,CHN,39,-10
+836,837,Lavinia Tanasie,22,ROU,39,-9
+837,838,Arina Vasilescu,29,ROU,39,+7
+838,839,Meritxell Teixido Garcia,19,ESP,39,+8
+839,840,Maria Toma,27,ROU,39,-9
+840,841,Hiroko Kuwata,35,JPN,38,-4
+841,842,Edda Mamedova,19,RUS,38,-10
+842,843,Mia Slama,20,USA,38,-3
+843,844,Ya-Hsuan Lee,31,TWN,38,-11
+844,845,Linda Sevcikova,28,CZE,38,-11
+845,846,Jiangxue Han,24,CHN,38,-11
+846,847,Alyssa Ahn,19,USA,37,+64
+847,848,Christasha McNeil,19,USA,37,-12
+848,849,Ilay Yoruk,24,TUR,37,-11
+849,850,Kallista Liu,22,HKG,37,+139
+850,851,Francoise Abanda,29,CAN,37,-10
+851,852,Capucine Jauffret,18,USA,37,-10
+852,853,Agustina Chlpac,29,ARG,37,+140
+853,854,Yuhan Liu,22,CHN,37,-11
+854,855,Salma Drugdova,21,SVK,37,-11
+855,856,Amelia Paszun,18,POL,37,-10
+856,857,Ksenia Laskutova,29,RUS,37,-9
+857,858,Laura Svatikova,32,SVK,37,-9
+858,859,Diana Marcinkevica,34,LAT,37,+12
+859,860,Kristina Mladenovic,33,FRA,36,-10
+860,861,Alice Robbe,26,FRA,36,-10
+861,862,Eszter Meri,23,SVK,36,-10
+862,863,Laquisa Khan,23,AUS,36,-10
+863,864,Punnin Kovapitukted,23,THA,36,-10
+864,865,Felitsata Dorofeeva-Rybas,16,RUS,36,-9
+865,866,Lisa Claeys,23,BEL,36,+2
+866,867,Johanna Silva,28,GER,36,-9
+867,868,Elena Jamshidi,25,DEN,36,-9
+868,869,Marie Villet,29,FRA,36,-9
+869,870,Paula Cembranos,22,SUI,36,+16
+870,871,Eugenie Bouchard,32,CAN,35,-10
+871,872,Sayaka Ishii,20,JPN,35,-10
+872,873,Anna Frey,18,USA,35,
+873,874,Nika Radisic,26,SLO,35,-11
+874,875,Camila Romero,27,ECU,35,-11
+875,876,Marilouise van Zyl,20,RSA,35,-11
+876,877,Jana Hossam Salah,19,EGY,35,-11
+877,878,Aspen Schuman,19,USA,35,-11
+878,879,Da-bin Kim,29,KOR,35,-10
+879,880,Misa Malkin,23,USA,35,+38
+880,881,Onyu Choi,19,KOR,35,-11
+881,882,Anita Sahdiieva,22,UKR,35,-10
+882,883,Carolin Raschdorf,19,GER,35,+2
+883,884,Amelie Hejtmanek,18,CZE,35,-8
+884,885,Maia Ilinca Burcescu,16,ROU,34,-4
+885,886,Michaela Bayerlova,27,CZE,34,-12
+886,887,Suha Lee,17,KOR,34,-12
+887,888,Chia Yi Tsao,22,TWN,34,+41
+888,889,Angelina Wirges,24,GER,34,-12
+889,890,Astra Sharma,30,AUS,33,-3
+890,891,Eudice Chong,30,HKG,33,-13
+891,892,Nadiya Kolb,33,UKR,33,-13
+892,893,Maria Torres Murcia,23,COL,33,-13
+893,894,Victoria Pohle,19,GER,33,-4
+894,895,Francesca Mattioli,20,ITA,33,-13
+895,896,Chukwumelije Clarke,16,USA,33,-13
+896,897,Amy Sucha,18,CZE,33,-13
+897,898,Emma Dong,19,CAN,32,
+898,899,Jizelle Sibai,16,AUS,32,-10
+899,900,Rachel Gailis,21,USA,32,+1
+900,901,Alesia Breaz,18,ROU,32,+3
+901,902,Emma Malmkjaer,22,DEN,32,-10
+902,903,Maayan Laron,19,ISR,32,-10
+903,904,Klara Veldman,22,NED,32,-10
+904,905,Stefania Bojica,21,ROU,32,-10
+905,906,Leonie Kung,25,SUI,31,-10
+906,907,Jessica Failla,29,USA,31,-10
+907,908,Valentina Mediorreal Arias,19,COL,31,-10
+908,909,Midori Castillo Meza,22,MEX,31,-10
+909,910,Kate Fakih,19,USA,31,+71
+910,911,Yujin Kim,21,KOR,31,-9
+911,912,Tina Manescu,16,GER,31,-9
+912,913,Claudia Ferrer Perez,20,ESP,31,-8
+913,914,Isabella Marton,18,CAN,31,+72
+914,915,Danka Kovinic,31,MNE,30,-9
+915,916,Daphnee Mpetshi Perricard,17,FRA,30,+93
+916,917,Yuliya Perapekhina,18,BLR,30,-10
+917,918,Kateryna Diatlova,25,UKR,30,+52
+918,919,Aya El Sayed,25,EGY,30,-11
+919,920,Arina Varaksina,19,RUS,30,-11
+920,921,Jaedan Brown,24,USA,30,-11
+921,922,Lilian Poling,28,USA,30,+32
+922,923,Elizabeth Coleman,23,USA,29,-11
+923,924,Anna Pircher,16,AUT,29,-11
+924,925,Robin Anderson,33,USA,29,-11
+925,926,Welles Newman,16,USA,29,-11
+926,927,Anastasija Cvetkovic,18,SRB,29,-11
+927,928,Annika Penickova,16,USA,29,-11
+928,929,Ruby Cooling,18,GBR,29,-10
+929,930,Kaitlyn Carnicella,21,USA,29,-10
+930,931,Isabel Skoog,18,SWE,29,+40
+931,932,Mandegar Farzami,19,IRI,29,-11
+932,933,Nanari Katsumi,23,JPN,29,-2
+933,934,Ustiniya Lekomtseva,19,RUS,29,-12
+934,935,Maddalena Giordano,23,ITA,29,-12
+935,936,Monika Ekstrand,19,USA,28,-12
+936,937,Kennedy Drenser-Hagmann,17,USA,28,+139
+937,938,Sabastiani Leon,34,MEX,28,-2
+938,939,Lexington Reed,20,USA,28,+137
+939,940,Daria Kuczer,27,POL,28,-15
+940,941,Emma Jackson,23,USA,28,-15
+941,942,Chiara Fornasieri,22,ITA,28,-15
+942,943,Iveta Dapkute,33,LTU,28,-15
+943,944,Natsuho Arakawa,28,JPN,28,+102
+944,945,Eva Marie Desvignes,18,FRA,28,-15
+945,946,Asylzhan Arystanbekova,20,KAZ,28,-14
+946,947,Natalia Sousa Salazar,20,MEX,27,-14
+947,948,Ana Konjuh,28,CRO,27,-14
+948,949,Ana Filipa Santos,30,POR,27,-14
+949,950,Sonal Patil,21,IND,27,-13
+950,951,Akanksha Nitture,23,IND,27,-13
+951,952,Diae El Jardi,25,MAR,27,+6
+952,953,Selina Dal,24,GER,27,-14
+953,954,Ashleigh Simes,23,AUS,27,-14
+954,955,Emily Sartz-Lunde,20,NOR,27,-14
+955,956,Solymar Colling,26,USA,27,-14
+956,957,Karla Bartel,19,GER,27,-14
+957,958,Stefaniya Pushkar,18,SUI,27,-14
+958,959,Rikke de Koning,23,NED,27,+14
+959,960,Anna Kmiecik,17,POL,27,-15
+960,961,Anja Wildgruber,24,GER,27,-4
+961,962,Victoria Osuigwe,19,USA,26,-16
+962,963,Lya Fernandez,19,MEX,26,-16
+963,964,Cristiana Todoni,19,ROU,26,-16
+964,965,Didi Bredberg Canizares,22,ESP,26,-16
+965,966,Kate Mansfield,21,USA,26,-15
+966,967,Abigail Rencheli,24,USA,26,-15
+967,968,Anna Sedysheva,20,RUS,26,-15
+968,969,Sevil Yuldasheva,24,UZB,26,-14
+969,970,Wozuko Mdlulwa,18,RSA,26,-6
+970,971,Lavinia Luciano,19,ITA,26,-15
+971,972,Victoria Gomez,22,ESP,25,-4
+972,973,Matilde Mariani,24,ITA,25,-14
+973,974,Shihomi Li Xuan Leong,19,MAS,25,-14
+974,975,Mika Buchnik,19,ISR,25,+128
+975,976,Louna Zoppas,19,FRA,25,-15
+976,977,Adriana Reami,28,USA,25,-15
+977,978,Romane Longueville,20,BEL,25,-15
+978,979,Simona Ogescu,23,ROU,25,-4
+979,980,I Wen Wan,19,TWN,25,+18
+980,981,Irina Fetecau,30,ROU,24,-4
+981,982,Allura Zamarripa,23,USA,24,-17
+982,983,Monika Stankiewicz,19,POL,24,-17
+983,984,Valentina Losciale,29,ITA,24,-17
+984,985,Krisha Mahendran,19,IND,24,+91
+985,986,Veronica Miroshnichenko,28,RUS,24,-17
+986,987,Yanan Hou,21,CHN,24,-15
+987,988,Kolie Allen,26,USA,24,+54
+988,989,Sina Herrmann,24,GER,24,-15
+989,990,Marie Mattel,26,FRA,24,+6
+990,991,Nicole Gadient,27,SUI,24,-6
+991,992,Victoria Brand,16,GER,23,-16
+992,993,Amina Anshba,26,RUS,23,-15
+993,994,Selina Atay,24,TUR,23,-15
+994,995,Elyse Tse,22,NZL,23,-15
+995,996,Thara Gowda,17,USA,23,+43
+996,997,Anastasiya Kuparev,25,GER,23,-15
+997,998,Sera Nishimoto,25,JPN,23,-15
+998,999,Polina Bakhmutkina,27,BEL,23,-15
+999,1000,Victoria Luiza Barros,16,BRA,22,-13
