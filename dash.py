@@ -647,7 +647,7 @@ def fetch_espn_events(sport, league, mode):
             url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_parse}/{league}/scoreboard?dates={date}'
 
         try:
-            r = requests.get(url, timeout=10)
+            r = requests.get(url, impersonate="chrome110", timeout=10)
             r.raise_for_status()
             events_json = r.json()
             # Grab league name
