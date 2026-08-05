@@ -83,6 +83,12 @@ def build_coarse_table(exact_df, best_of_col='Best of', key_col='score_key',
 atp_coarse = build_coarse_table(atp_winprob)
 wta_coarse = build_coarse_table(wta_winprob)
 
+# Manual corrections for ATP and WTA player names (to match ESPN data)
+atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp'}
+wta_dict = {'Caty McNally': 'Catherine McNally', 'Ludmilla Samsonova': 'Liudmila Samsonova'}
+atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
+wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
+
 #======================================================================================================================#
 #  FUNCTIONS
 #======================================================================================================================#
