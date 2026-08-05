@@ -58,8 +58,30 @@ try:
     fifa_rank = pd.read_csv('fifa_rank.csv')
     tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
     ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
+    atp_winprob = pd.read_csv('tennis_wp\\atp_2020s_wp_matrix.csv')
+    wta_winprob = pd.read_csv('tennis_wp\\wta_2020s_wp_matrix.csv')
 except Exception as e:
     st.warning(f"Warning: Could not load one or more configuration CSVs. Error: {e}")
+
+# Calculate "coarse" table for ATP and WTA winprobs
+def build_coarse_table(exact_df, best_of_col='Best of', key_col='score_key',
+                        wins_col='wins', n_col='total_matches'):
+    coarse = exact_df.copy()
+    # Drop only the trailing serve/receive flag (last underscore-token).
+    # Works identically whether the key is 5 parts (sets/games) or
+    # 7 parts (sets/games/tiebreak-score) -- everything before the last
+    # token is preserved either way.
+    coarse['coarse_key'] = coarse[key_col].str.rsplit('_', n=1).str[0]
+
+    grouped = coarse.groupby([best_of_col, 'coarse_key'], as_index=False).agg(
+        wins=(wins_col, 'sum'), n=(n_col, 'sum'))
+    grouped['win_prob'] = grouped['wins'] / grouped['n']
+    grouped['lookup_key'] = grouped[best_of_col].astype(str) + '_' + grouped['coarse_key']
+    return grouped.set_index('lookup_key')['win_prob']
+
+# at load time, once, next to atp_winprob / wta_winprob:
+atp_coarse = build_coarse_table(atp_winprob)
+wta_coarse = build_coarse_table(wta_winprob)
 
 #======================================================================================================================#
 #  FUNCTIONS
@@ -800,26 +822,34 @@ def fetch_espn_events(sport, league, mode):
                             row['away_team_score'] = away_sets_won
                             row['home_team_score'] = home_sets_won
 
+                            total_games = 0
                             for idx in range(max(len(away_ls), len(home_ls))):
                                 a_set = away_ls[idx] if idx < len(away_ls) else {}
                                 h_set = home_ls[idx] if idx < len(home_ls) else {}
 
                                 a_val = int(a_set.get('value', 0))
                                 h_val = int(h_set.get('value', 0))
+                                total_games += a_val + h_val
 
                                 a_tb = a_set.get('tiebreak')
                                 h_tb = h_set.get('tiebreak')
 
                                 set_score = f'{a_val}-{h_val}'
 
-                                tb_val = None
+                                a_tb_val, h_tb_val = [None, None]
                                 if a_tb is not None and h_tb is not None:
                                     a_tb_val = int(a_tb) if a_tb is not None else 0
                                     h_tb_val = int(h_tb) if h_tb is not None else 0
                                     set_score += f' [{a_tb_val}-{h_tb_val}]'
 
                                 sets.append(set_score)
+
+                                row['current_set_games_away'] = a_val
+                                row['current_set_games_home'] = h_val
+                                row['current_tb_away'] = a_tb_val
+                                row['current_tb_home'] = h_tb_val
                             row['tennis_score_string'] = " ".join(sets)
+                            row['total_games'] = total_games
 
                         rows.append(row)
 
@@ -952,7 +982,18 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
         is_live = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|walkover|FT)\b', case=False, na=False)
 
-        # Indicate which player is serving
+        # Determine server from live flags -- exactly one flag True, else ambiguous
+        home_flag = df.get('home_serving', False)
+        away_flag = df.get('away_serving', False)
+
+        server_conditions = [
+            is_tennis & (home_flag == True) & (away_flag != True),
+            is_tennis & (away_flag == True) & (home_flag != True),
+        ]
+        server_choices = ['home', 'away']
+        df['server'] = np.select(server_conditions, server_choices, default=None)
+        df['home_is_serving'] = df['server'].map({'home': True, 'away': False}) # for lookup
+
         away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
         home_serve = np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', '')
         df.loc[is_tennis, 'Score'] = (
@@ -980,7 +1021,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         # Create tiebreak excitement bonus for tennis matches
         active_tiebreak = (
-                df['tennis_score_string'].str.contains(r'6-6\(\d+-\d+\)$', na=False) &
+                df['tennis_score_string'].str.contains(r'6-6 \[\d+-\d+\]$', na=False) &
                 (df['Sport'].str.contains('Tennis', case=False, na=False)) &
                 is_live
         )
@@ -1030,6 +1071,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             'WTA 250': 250,
         }
         df['points'] = df['Point Level'].map(tennis_points)
+        df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
+        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
         df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
         df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
     elif 'soccer' in sport.lower():
@@ -1233,6 +1276,110 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             #                           (1 - df['per_diff_live']) * df['game_per']) * (
             #                           (1 + (df['upset'] - 0.5)) * df['game_per']))
 
+    elif 'tennis' in sport.lower():
+        # Compress ranks onto 1-30 scale
+        if 'Rank_away2' in df.columns:
+            df['Rank_away2'] = df['Rank_away2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_home2' in df.columns:
+            df['Rank_home2'] = df['Rank_home2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+
+        # Merge with rank contribution data
+        df = pd.merge(df, contrib, how='left', left_on='Rank_away', right_on='Rank')
+        df = pd.merge(df, contrib, how='left', left_on='Rank_home', right_on='Rank',
+                      suffixes=('_away2', '_home2'))
+
+        # Merge with historic win percentage data, by league
+        mask = ~df['current_tb_away'].isna()
+        df.loc[mask, 'tb_format'] = (
+                df.loc[mask, 'current_tb_home'].astype(int).astype(str) + '_' +
+                df.loc[mask, 'current_tb_away'].astype(int).astype(str) + '_')
+        df.loc[~mask, 'tb_format'] = ''
+
+        is_live = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|walkover|FT)\b', case=False,
+                                                         na=False)
+        df.loc[is_live, 'score_index'] = (
+                df['best_of'].astype('Int64').astype(str) + '_' +
+                df['home_team_score'].astype('Int64').astype(str) + '_' +
+                df['away_team_score'].astype('Int64').astype(str) + '_' +
+                df['current_set_games_home'].astype('Int64').astype(str) + '_' +
+                df['current_set_games_away'].astype('Int64').astype(str) + '_' +
+                df['tb_format'] +
+                df['home_serving'].map({True: '1', False: '0'}))
+
+        if 'atp' in league.lower():
+            atp_winprob['score_index'] = (atp_winprob['Best of'].astype(int).astype(str) + '_' +
+                                             atp_winprob['score_key'])
+            df = pd.merge(df, atp_winprob[['score_index', 'win_probability']], how='left', on='score_index')
+
+        elif 'wta' in league.lower():
+            wta_winprob['score_index'] = (wta_winprob['Best of'].astype(int).astype(str) + '_' +
+                                             wta_winprob['score_key'])
+            df = pd.merge(df, wta_winprob[['score_index', 'win_probability']], how='left', on='score_index')
+
+        # Coarse lookup - if server ambiguous
+        # coarse_index = everything except the trailing serve digit
+        df.loc[is_live, 'coarse_index'] = df.loc[is_live, 'score_index'].str.rsplit('_', n=1).str[0]
+
+        coarse_table = atp_coarse if 'atp' in league.lower() else wta_coarse  # built earlier via build_coarse_table
+        coarse_lookup = coarse_table.reset_index().rename(columns={'lookup_key': 'coarse_index',
+                                                                   'win_prob': 'coarse_win_prob'})
+        df = pd.merge(df, coarse_lookup, how='left', on='coarse_index')
+
+        df['win_probability'] = df['win_probability'].fillna(df['coarse_win_prob'])
+
+        # Calculate excitement ranking
+        df['Contribution_home2'] = df.get('Contribution_home2', 0) / 100.0
+        df['Contribution_away2'] = df.get('Contribution_away2', 0) / 100.0
+        df['rank_contrib_total'] = df['Contribution_home2'] + df['Contribution_away2']
+
+        # Establish player bonuses
+        bonus_map = {'carlos alcaraz': 1.5, 'coco gauff': 1.5, 'novak djokovic': 1.25, 'naomi osaka': 1.25,
+                     'frances tiafoe': 0.75, 'alexandra eala': 1, 'ben shelton': 1, 'jasmine paolini': 0.75,
+                     'joao fonseca': 0.75, 'taylor fritz': 0.5, 'jessica pegula': 0.5, 'danielle collins': 0.5,
+                     'madison keys': 0.5, 'taylor townsend': 0.5, 'learner tien': 0.5, 'karolina muchova': 0.25,
+                     'elina svitolina': 0.25, 'victoria azarenka': -0.25, 'aryna sabalenka': -0.25,
+                     'jannik sinner': -0.25, 'andrey rublev': -0.8}
+        df['bonus_home'] = df['Player_home_index'].map(bonus_map)
+        df['bonus_away'] = df['Player_away_index'].map(bonus_map)
+        df['bonus_home'] = df['bonus_home'].fillna(0)
+        df['bonus_away'] = df['bonus_away'].fillna(0)
+        df['bonus'] = df['bonus_home'] + df['bonus_away']
+
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
+        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
+
+        if run == 'Pre-Event':
+            df['Closeness_Score'] = 15 # assume mid-point since we don't have pre-event odds
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
+        else: # Live
+            # Dynamic contributions to excitement rank - needed for live calculation
+            df['away_win_prob'] = 1 - df.get('win_probability', 0.5)
+            df['per_diff_live'] = abs(df.get('win_probability', 0.5) - df['away_win_prob'])
+
+            # Output variables
+            df['home_odds_live'] = df['win_probability']
+            df['away_odds_live'] = df['away_win_prob']
+
+            # Map game completion statuses to late-game excitement bonuses
+            conditions = [
+                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
+                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
+                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
+            ]
+
+            choices = [20, 15, 8]
+            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
+            # df['score_mult'] = 0
+            # df['upset'] = 0.5
+            df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
+
+            # Handle missing odds / NaN propogation
+            if 'Late_Game_Bonus' in df.columns:
+                df['Late_Game_Bonus'] = df['Late_Game_Bonus'].fillna(0)  # don't assume bonuses
+            if 'Live_Closeness' in df.columns:
+                df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
+
+            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
 
     else:
         # Compress ranks dynamically onto 1-30 scale
@@ -1326,19 +1473,6 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['bonus'] = df.get('like_dislike_mbb_home', 0) + df.get('like_dislike_mbb_away', 0)
         elif league == 'womens-college-basketball':
             df['bonus'] = df.get('like_dislike_wbb_home', 0) + df.get('like_dislike_wbb_away', 0)
-        elif 'tennis' in sport.lower():
-            # Establish player bonuses
-            bonus_map = {'carlos alcaraz': 1.5, 'coco gauff': 1.5, 'novak djokovic': 1.25, 'naomi osaka': 1.25,
-                         'frances tiafoe': 0.75, 'alexandra eala': 1, 'ben shelton': 1, 'jasmine paolini': 0.75,
-                         'joao fonseca': 0.75, 'taylor fritz': 0.5, 'jessica pegula': 0.5, 'danielle collins': 0.5,
-                         'madison keys': 0.5, 'taylor townsend': 0.5, 'learner tien': 0.5, 'karolina muchova': 0.25,
-                         'elina svitolina': 0.25, 'victoria azarenka': -0.25, 'aryna sabalenka': -0.25,
-                         'jannik sinner': -0.25, 'andrey rublev': -0.8}
-            df['bonus_home'] = df['Player_home_index'].map(bonus_map)
-            df['bonus_away'] = df['Player_away_index'].map(bonus_map)
-            df['bonus_home'] = df['bonus_home'].fillna(0)
-            df['bonus_away'] = df['bonus_away'].fillna(0)
-            df['bonus'] = df['bonus_home'] + df['bonus_away']
         else:
             df['bonus'] = df.get('Bonus_home', 0) + df.get('Bonus_away', 0)
 
