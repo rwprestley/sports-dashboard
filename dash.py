@@ -45,6 +45,10 @@ non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra',
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
                        'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops']
 
+TOURNEY_MAP = {
+    'National Bank Open presented by Rogers': 'Canadian Open'
+}
+
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
 MARKETS = 'h2h'  # h2h | spreads | totals. Multiple can be specified if comma-delimited
@@ -673,9 +677,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     df['Score'] = (df['away_abbrev'] + ' ' + df['Away Score'].astype('Int64').astype(str) + '-' +
                    df['Home Score'].astype('Int64').astype(str) + ' ' + df['home_abbrev'])
+    df['Score_Compact'] = (df['Away Score'].astype('Int64').astype(str) + '-' +
+                           df['Home Score'].astype('Int64').astype(str))
     is_abnormal = df['status_description'].str.contains('Postponed|Canceled|Delayed|Walkover', case=False, na=False)
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
+    df.loc[is_abnormal, 'Score_Compact'] = df['status_description']
 
     # Merge with multipliers data
     if 'tennis' in sport.lower():
@@ -695,6 +702,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
         df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
         df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
+        df['tourney'] = df['tourney'].replace(TOURNEY_MAP)
         df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
     elif 'soccer' in sport.lower():
         df['league_stage'] = df['league'] + '_' + df['season_slug']
@@ -746,6 +754,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['Home Score'].astype('Int64').astype(str) + ' ' +
                 home_serve + df['home_abbrev'] + ' (' +
                 df['tennis_score_string'] + ')')
+        df.loc[is_tennis, 'Score_Compact'] = (
+                away_serve + ' ' +
+                df['Away Score'].astype('Int64').astype(str) + '-' +
+                df['Home Score'].astype('Int64').astype(str) +
+                home_serve +  ' (' +
+                df['tennis_score_string'] + ')')
 
         # Handle tennis retirements
         is_retired = (df['status_description'].str.contains('Retired|Walkover', case=False, na=False) &
@@ -762,6 +776,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     df['home_abbrev'] + ' ' +
                     df['retire_tag']
             )
+            df.loc[is_retired, 'Score_Compact'] = (
+                    df['Away Score'].astype('Int64').astype(str) + '-' +
+                    df['Home Score'].astype('Int64').astype(str) + ' ' + df['retire_tag'])
 
         # Create tiebreak excitement bonus for tennis matches
         active_tiebreak = (
@@ -1261,7 +1278,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df['League'] = df['league']
 
     # Sort and simplify output for display
-    show_cols = ['id', 'Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total', 'Start Time (MT)']
+    show_cols = ['id', 'Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total',
+                 'Start Time (MT)', 'Score_Compact', 'home_winner', 'away_winner', 'Away Score', 'Home Score',
+                 'tennis_score_string']
     if run == 'Pre-Event':
         show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness_Score'])
     if run == 'Live':
@@ -1446,6 +1465,192 @@ with ThreadPoolExecutor(max_workers=6) as executor:
 # ------------------------------------------
 # Filter and categorize view
 # ------------------------------------------
+@st.dialog("Game details")
+def show_game_detail(row):
+    st.markdown(f"**{row['Game']}**")
+    if pd.notna(row.get('Stage')):
+        st.caption(row['Stage'])
+    score_val = row.get('Score_Compact', row.get('Score'))
+    if pd.notna(score_val):
+        st.write(score_val)
+
+    st.divider()
+    st.markdown("**Win probability**")
+    if pd.notna(row.get('Home Win %')) or pd.notna(row.get('Away Win %')):
+        col1, col2 = st.columns(2)
+        if pd.notna(row.get('Home Win %')):
+            col1.metric("Home", f"{row['Home Win %']*100:.0f}%")
+        if pd.notna(row.get('Away Win %')):
+            col2.metric("Away", f"{row['Away Win %']*100:.0f}%")
+        if pd.notna(row.get('Draw %')):
+            st.metric("Draw", f"{row['Draw %']*100:.0f}%")
+        if pd.notna(row.get('Home Win Pre %')):
+            st.caption(f"Pre-game home win: {row['Home Win Pre %']*100:.0f}%")
+    else:
+        st.caption("No win probability data available.")
+
+    st.divider()
+    st.markdown("**Excitement index breakdown**")
+    components = [
+        ('Base stakes', row.get('Base_Stakes')),
+        ('Quality score', row.get('Quality_Score')),
+        ('Live closeness', row.get('Live_Closeness')),
+        ('Late-game bonus', row.get('Late_Game_Bonus')),
+    ]
+    for label, val in components:
+        if pd.notna(val):
+            st.write(f"{label}: {val:.1f}")
+
+def excitement_color(value, vmin=0, vmax=100):
+    """Interpolate background color from white (low) to red (high)."""
+    t = max(0, min(1, (value - vmin) / (vmax - vmin)))
+    r1, g1, b1 = 255, 255, 255   # white
+    r2, g2, b2 = 200, 40, 40     # red
+    r = int(r1 + (r2 - r1) * t)
+    g = int(g1 + (g2 - g1) * t)
+    b = int(b1 + (b2 - b1) * t)
+    return r, g, b
+
+def text_color_for_bg(r, g, b):
+    """Pick dark or light text based on background luminance."""
+    luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+    return '#1a1a1a' if luminance > 0.6 else '#ffffff'
+
+def get_finished_score_display(row):
+    away_score, home_score = row.get('Away Score'), row.get('Home Score')
+    tennis_str = row.get('tennis_score_string')
+
+    if pd.isna(away_score) or pd.isna(home_score):
+        return row.get('Score_Compact')  # fallback for postponed/abnormal statuses
+
+    if row.get('home_winner') == True:
+        result = f"{int(home_score)}-{int(away_score)}"
+        if pd.notna(tennis_str) and tennis_str != '':
+            flipped_sets = re.sub(r'(\d+)-(\d+)', lambda m: f"{m.group(2)}-{m.group(1)}", tennis_str)
+            result += f" ({flipped_sets})"
+    else:
+        result = f"{int(away_score)}-{int(home_score)}"
+        if pd.notna(tennis_str) and tennis_str != '':
+            result += f" ({tennis_str})"
+
+    return result
+
+def render_game_card(row, index_col='Live', show_score=True,
+                     use_start_time_label=False, is_live=False, show_details=True):
+    idx_val = row.get(index_col)
+
+    if is_live:
+        border_color = '#c82828'
+        border_width = '2px'
+    else:
+        border_color = 'rgba(128,128,128,0.4)'
+        border_width = '1px'
+
+    if use_start_time_label:
+        start_time = row.get('Start Time (MT)')
+        progress = start_time.strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
+    else:
+        progress = row.get('Progress', '')
+        if pd.notna(progress) and 'Tennis' in str(row.get('Sport', '')):
+            if re.match(r'^\d+(st|nd|rd|th)$', str(progress).strip()):
+                progress = f"{progress} Set"
+
+    if is_live:
+        live_badge = ("<span style='display:inline-flex;align-items:center;gap:4px;'>"
+                      "<span style='width:6px;height:6px;border-radius:50%;background:#c82828;"
+                      "display:inline-block;'></span><span>Live</span></span>")
+        top_right_html = f"{live_badge} · {progress}" if progress else live_badge
+    else:
+        top_right_html = progress
+
+    top_left_text = f"{row['Sport']} · {row['League']}"
+    if pd.notna(row.get('Stage')):
+        top_left_text += f" · {row['Stage']}"
+
+    broadcast_html = (f"<span style='font-size:12px;background:rgba(59,130,246,0.18);color:#3b82f6;"
+                      f"padding:3px 8px;border-radius:6px;display:inline-block;font-weight:500;'>{row['Broadcast']}</span>"
+                      if pd.notna(row.get('Broadcast')) else '')
+    score_html = (f"<div style='font-size:17px;font-weight:500;color:var(--text-color);margin-top:4px;'>{row['Score_Compact']}</div>"
+                  if show_score and pd.notna(row.get('Score_Compact')) else '')
+
+    index_html = ''
+    if pd.notna(idx_val):
+        r, g, b = excitement_color(idx_val)
+        txt_color = text_color_for_bg(r, g, b)
+        index_html = (f"<span style='background:rgb({r},{g},{b});color:{txt_color};"
+                      f"font-size:22px;font-weight:700;padding:4px 14px;border-radius:8px;"
+                      f"display:inline-block;'>{idx_val:.0f}</span>")
+
+    card_html = (
+        f"<div style='border:{border_width} solid {border_color};border-radius:12px;padding:14px 18px 18px;margin-bottom:12px;'>"
+        f"<div style='display:flex;justify-content:space-between;align-items:center;width:100%;'>"
+        f"<span style='font-size:13px;color:var(--text-color);opacity:0.6;'>{top_left_text}</span>"
+        f"<span style='font-size:12px;color:var(--text-color);opacity:0.6;text-align:right;'>{top_right_html}</span>"
+        f"</div>"
+        f"<div style='font-weight:600;font-size:15px;color:var(--text-color);margin-top:6px;'>{row['Game']}</div>"
+        f"{score_html}"
+        f"<div style='display:flex;justify-content:space-between;align-items:center;margin-top:10px;margin-bottom:6px;'>"
+        f"<span>{broadcast_html}</span>"
+        f"<span style='margin-top:-4px;'>{index_html}</span>"
+        f"</div>"
+        f"</div>"
+    )
+
+    st.markdown(card_html, unsafe_allow_html=True)
+
+    if show_details:
+        if st.button("Details", key=f"details_{row['id']}", width='stretch'):
+            show_game_detail(row)
+
+
+def render_card_grid(df, index_col='Live', n_cols=3, show_score=True,
+                     use_start_time_label=False, is_live=False, show_details=True):
+    cols = st.columns(n_cols)
+    for i, (_, row) in enumerate(df.iterrows()):
+        with cols[i % n_cols]:
+            render_game_card(row, index_col=index_col, show_score=show_score,
+                            use_start_time_label=use_start_time_label, is_live=is_live, show_details=True)
+
+def render_finished_card(row):
+    away_name, home_name = row['Game'].split(' @ ', 1) if ' @ ' in row['Game'] else (row['Game'], '')
+
+    if row.get('away_winner') == True:
+        game_html = (f"<span style='font-weight:600;color:var(--text-color);'>{away_name}</span> "
+                    f"<span style='opacity:0.5;font-size:12px;'>defeated</span> "
+                    f"<span style='opacity:0.55;color:var(--text-color);'>{home_name}</span>")
+    elif row.get('home_winner') == True:
+        game_html = (f"<span style='font-weight:600;color:var(--text-color);'>{home_name}</span> "
+                    f"<span style='opacity:0.5;font-size:12px;'>defeated</span> "
+                    f"<span style='opacity:0.55;color:var(--text-color);'>{away_name}</span>")
+    else:
+        game_html = f"<span style='color:var(--text-color);'>{away_name}</span> <span style='opacity:0.5;'>vs</span> <span style='color:var(--text-color);'>{home_name}</span>"
+
+    score_text = get_finished_score_display(row)
+    score_html = (
+        f"<div style='font-size:15px;font-weight:500;color:var(--text-color);margin-top:4px;'>{score_text}</div>"
+        if pd.notna(score_text) else '')
+    start_time = row.get('Start Time (MT)')
+    time_str = start_time.strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
+
+    card_html = (
+        f"<div style='border:1px solid rgba(128,128,128,0.25);border-radius:12px;padding:10px 16px;margin-bottom:10px;opacity:0.7;'>"
+        f"<div style='display:flex;justify-content:space-between;align-items:center;width:100%;'>"
+        f"<span style='font-size:12px;color:var(--text-color);opacity:0.6;'>{time_str}</span>"
+        f"<span style='font-size:11px;color:var(--text-color);opacity:0.5;text-transform:uppercase;letter-spacing:0.03em;'>Final</span>"
+        f"</div>"
+        f"<div style='font-size:14px;margin-top:4px;'>{game_html}</div>"
+        f"{score_html}"
+        f"</div>"
+    )
+    st.markdown(card_html, unsafe_allow_html=True)
+
+
+def render_finished_card_grid(df, n_cols=4):
+    cols = st.columns(n_cols)
+    for i, (_, row) in enumerate(df.iterrows()):
+        with cols[i % n_cols]:
+            render_finished_card(row)
+
 if not all_df.empty:
     all_df = all_df.reset_index(drop=True)
     with col3:
@@ -1501,8 +1706,9 @@ if not all_df.empty:
 
     is_final = all_df['Progress'].str.contains(r'\b(final|ended|retired|postponed|canceled|walkover|FT)\b',
                                                case=False, na=False)
-    is_delayed = all_df['Progress'].str.contains('Delayed|Delay|Rain Delay|Interrupted|Suspended',
-                                                 case=False, na=False)
+    is_delayed = ((all_df['Progress'].str.contains(
+        'Delayed|Delay|Rain Delay|Interrupted|Suspended', case=False, na=False)) &
+                  (all_df['Start Time (MT)'] <= now))
     is_unstarted = (all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) |
                     (all_df['Start Time (MT)'] > now)) & ~is_delayed
     is_live = ~is_final & ~is_unstarted & ~is_delayed
@@ -1522,57 +1728,63 @@ if not all_df.empty:
     colors = ['dimgray', 'darkgreen']
     gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
-    live_cols = [col for col in all_df_live.columns if col != 'id']
+    # live_cols = [col for col in all_df_live.columns if col != 'id']
     if not all_df_live.empty:
         st.subheader('🔴 Live Now')
-        all_df_live = all_df_live[live_cols]
-        pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
-        for col in pct_cols:
-            if col in all_df_live.columns:
-                all_df_live[col] = all_df_live[col] * 100
-        styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
-        st.dataframe(styled, width='stretch', hide_index=True,
-                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-                                                                                       format='h:mm a',
-                                                                                       timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.0f'),
-                                    'Live': st.column_config.NumberColumn('Live', format='%.0f'),
-                                    'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
-                                    'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
-                                    'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
-                                    'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
+        # all_df_live = all_df_live[live_cols]
+        render_card_grid(all_df_live, index_col='Live', n_cols=4, is_live=True, show_details=True)
+        # pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
+        # for col in pct_cols:
+        #     if col in all_df_live.columns:
+        #         all_df_live[col] = all_df_live[col] * 100
+        # styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
+        # st.dataframe(styled, width='stretch', hide_index=True,
+        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+        #                                                                                format='h:mm a',
+        #                                                                                timezone='US/Mountain'),
+        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f'),
+        #                             'Live': st.column_config.NumberColumn('Live', format='%.0f'),
+        #                             'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
+        #                             'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
+        #                             'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
+        #                             'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
     else:
         st.write('No live games at this time')
 
-    soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
-                       'Base_Stakes', 'Quality_Score', 'Closeness_Score']
+    # soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
+    #                    'Base_Stakes', 'Quality_Score', 'Closeness_Score']
     if not all_df_delayed.empty:
         st.subheader('⏸️ Weather Delay / Paused')
-        all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
-        styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        st.dataframe(styled, width='stretch', hide_index=True,
-                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-                                                                                       format='h:mm a',
-                                                                                       timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+        # all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
+        render_card_grid(all_df_delayed, index_col='Total', n_cols=4, show_details=True)
+        # styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+        # st.dataframe(styled, width='stretch', hide_index=True,
+        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+        #                                                                                format='h:mm a',
+        #                                                                                timezone='US/Mountain'),
+        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
     if not all_df_soon.empty:
         st.subheader('⏳ Starting in the next hour')
-        all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
-        styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        st.dataframe(styled, width='stretch', hide_index=True,
-                     column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
-                                                                                       format='h:mm a',
-                                                                                       timezone='US/Mountain'),
-                                    'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+        # all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
+        render_card_grid(all_df_soon, index_col='Total', n_cols=3, show_score=False,
+                         use_start_time_label=True, show_details=True)
+        # styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+        # st.dataframe(styled, width='stretch', hide_index=True,
+        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
+        #                                                                                format='h:mm a',
+        #                                                                                timezone='US/Mountain'),
+        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
     if not all_df_later.empty:
         st.subheader('📅 Later Today')
-        all_df_later = all_df_later[[col for col in soon_later_cols if col in all_df_later.columns]]
-        styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        st.dataframe(styled, width='stretch', hide_index=True, column_config={
-            'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
-        'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+        # all_df_later = all_df_later[[col for col in soon_later_cols if col in all_df_later.columns]]
+        render_card_grid(all_df_later, index_col='Total', n_cols=3, show_score=False,
+                         use_start_time_label=True, show_details=True)
+        # styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+        # st.dataframe(styled, width='stretch', hide_index=True, column_config={
+        #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
+        # 'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
     if not all_df_final.empty:
         st.subheader('✅ Finished')
@@ -1593,20 +1805,21 @@ if not all_df.empty:
 
                     st.markdown(f'### {lg_trny}')
                     trny_df = trny_df.sort_values('Start Time (MT)', ascending=False)
-                    trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-                    st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
-                        'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+                    render_finished_card_grid(trny_df)
+                    # trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                    # st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
+                    #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
             else:
                 st.markdown(f'### {lg}')
-    
                 lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
+                render_finished_card_grid(lg_df)
                 # if (lg == 'ATP') or (lg == 'WTA'):
-                lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                # lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
                 # else:
                 #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
 
-                st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
-                    'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+                # st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
+                #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
 
     remaining = [x for x in remaining if not np.isnan(x)]
     used = [x for x in used if not np.isnan(x)]
