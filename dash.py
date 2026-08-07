@@ -746,8 +746,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['server'] = np.select(server_conditions, server_choices, default=None)
         df['home_is_serving'] = df['server'].map({'home': True, 'away': False}) # for lookup
 
-        away_serve = np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', '')
-        home_serve = np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', '')
+        away_serve = pd.Series(np.where((df.get('away_serving', False) == True) & is_live, ' 🔴', ''), index=df.index,
+                               dtype=object)
+        home_serve = pd.Series(np.where((df.get('home_serving', False) == True) & is_live, ' 🔴', ''), index=df.index,
+                               dtype=object)
         df.loc[is_tennis, 'Score'] = (
                 df['away_abbrev'] + away_serve + ' ' +
                 df['Away Score'].astype('Int64').astype(str) + '-' +
