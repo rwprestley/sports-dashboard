@@ -1025,6 +1025,25 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     df['retire_tag']
             )
 
+        # Merge with multipliers data
+        tennis_points = {
+            'GRAND SLAM': 2000,
+            'Grand Slam': 2000,
+            'ATP FINALS': 1500,
+            'WTA Finals': 1500,
+            'ATP MASTERS 1000': 1000,
+            'WTA 1000': 1000,
+            'ATP 500': 500,
+            'WTA 500': 500,
+            'ATP 250': 250,
+            'WTA 250': 250,
+        }
+        df['points'] = df['Point Level'].map(tennis_points)
+        df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
+        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
+        df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
+        df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
+
         # Create tiebreak excitement bonus for tennis matches
         active_tiebreak = (
                 df['tennis_score_string'].str.contains(r'6-6 \[\d+-\d+\]$', na=False) &
@@ -1054,7 +1073,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         # period_mults = {1: 0.5, 2: 1, 3: 1.25, 4: 1.5, 5: 1.75, 6: 2, 7: 2, 8: 2}
         df['game_per'] = df['period'] / 2
     elif sport_type == 'Tennis': # NEED TO ADJUST POST-MAJORS?
-        df['game_per'] = df['period'] / (df['max_periods'] - 1) # view 3rd (WTA / ATP) / 5th (APT Majors) as an OT period
+        df['game_per'] = df['period'] / (df['best_of'] - 1) # view 3rd (WTA / ATP) / 5th (APT Majors) as an OT period
     elif sport_type == 'Soccer':
         df['game_per'] = df['period'] / df['max_periods']
     else:
@@ -1063,25 +1082,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     # df['game_per'] = df['period'].map(period_mults).fillna(1)
 
     # Merge with multipliers data
-    if 'tennis' in sport.lower():
-        tennis_points = {
-            'GRAND SLAM': 2000,
-            'Grand Slam': 2000,
-            'ATP FINALS': 1500,
-            'WTA Finals': 1500,
-            'ATP MASTERS 1000': 1000,
-            'WTA 1000': 1000,
-            'ATP 500': 500,
-            'WTA 500': 500,
-            'ATP 250': 250,
-            'WTA 250': 250,
-        }
-        df['points'] = df['Point Level'].map(tennis_points)
-        df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
-        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
-        df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
-        df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
-    elif 'soccer' in sport.lower():
+    if 'soccer' in sport.lower():
         df['league_stage'] = df['league'] + '_' + df['season_slug']
         df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
     else:
