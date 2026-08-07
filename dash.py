@@ -1558,39 +1558,40 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
 def get_espn_daily_baseline(sport, league, force_refresh=False):
-    jsonbin_url = f'https://api.jsonbin.io/v3/b/{st.secrets['jsonbin']['bin_id']}'
+    # Setup GitHub Gist variables
+    gist_id = st.secrets['github']['gist_id']
+    github_token = st.secrets['github']['token']
+
+    gist_url = f'https://api.github.com/gists/{gist_id}'
     headers = {
-        'X-Master-Key': st.secrets['jsonbin']['api_key'],
-        'Content Type': 'application/json'
+        'Authorization': f'token {github_token}',
+        'Accept': 'application/vnd.github.v3+json'
     }
+    filename = 'sports_cache.json'
 
     mountain = pytz.timezone('US/Mountain')
     today_str = datetime.now(mountain).strftime('%Y-%m-%d')
     league_key = f'{sport}_{league}'
 
-    # Check database first (skip if forced)
-    if not force_refresh:
-        try:
-            req = requests.get(jsonbin_url, headers=headers, timeout=10)
-            req.raise_for_status()
-            db_data = req.json().get('record', {})
+    db_data = {}
 
-            # If tody's data is already in the database, return immediately
-            if league_key in db_data:
-                if db_data[league_key].get('date') == today_str:
-                    return pd.DataFrame(db_data[league_key]['data'])
+    # Fetch current Gist data
+    try:
+        req = requests.get(gist_url, headers=headers, timeout=10)
+        req.raise_for_status()
+        gist_content = req.json()
 
-        except Exception as e:
-            print(f'Failed to read cached data: {e}')
-            db_data = {}
+        # Extract the specific file's content
+        if filename in gist_content.get('files', {}):
+            file_content = gist_content['files'][filename].get('content', '{}')
+            db_data = json.loads(file_content)
+    except Exception as e:
+        print(f'Failed to read cached data: {e}')
 
-    else:
-        # If we are forcing a refresh, we still need to grab the current db_data
-        # so we don't accidentally delete other leagues when we PUT the new data.
-        try:
-            db_data = requests.get(jsonbin_url, headers=headers, timeout=10).json().get('record', {})
-        except:
-            db_data = {}
+    # Check if there is valid, fresh data for this league
+    if not force_refresh and league_key in db_data:
+        if db_data[league_key].get('date') == today_str:
+            return pd.DataFrame(db_data[league_key]['data'])
 
     # If stale or missing, fetch new baseline
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
@@ -1606,19 +1607,27 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     # Filter for today
     today_df = sp_df_pre.loc[sp_df_pre['Date'] == today_str]
 
-    # Save fresh data back to the database
+    # Save fresh data back to the Gist
     if not today_df.empty:
-        # Use pandas to sfely serialize Timestamps, then load back to dict
+        # Use pandas to safely serialize Timestamps, then load back to dict
         safe_data = json.loads(today_df.to_json(orient='records', date_format='iso'))
-        # Store dataframe as list of dictionaries
         db_data[league_key] = {
             'date': today_str,
             'data': safe_data
         }
+
+        # Format payload specifically for Github Gist API (using PATCH to update)
+        payload = {
+            "files": {
+                filename: {
+                    "content": json.dumps(db_data, indent=2)
+                }
+            }
+        }
         try:
-            requests.put(jsonbin_url, json=db_data, headers=headers)
+            requests.patch(gist_url, json=payload, headers=headers, timeout=10)
         except Exception as e:
-            print(f'Failed to save to cache: {e}')
+            print(f'Failed to save to GitHub cache: {e}')
 
     return today_df
 
