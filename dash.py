@@ -1565,7 +1565,8 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     gist_url = f'https://api.github.com/gists/{gist_id}'
     headers = {
         'Authorization': f'token {github_token}',
-        'Accept': 'application/vnd.github.v3+json'
+        'Accept': 'application/vnd.github.v3+json',
+        'User-Agent': 'UnifiedSportsDashboard/1.0'
     }
     filename = 'sports_cache.json'
 
