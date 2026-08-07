@@ -1587,7 +1587,8 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
             file_content = gist_content['files'][filename].get('content', '{}')
             db_data = json.loads(file_content)
     except Exception as e:
-        print(f'Failed to read cached data: {e}')
+        print(f'Failed to read cached data: {e.response.status_code}')
+        print(e.response.text)
 
     # Check if there is valid, fresh data for this league
     if not force_refresh and league_key in db_data:
