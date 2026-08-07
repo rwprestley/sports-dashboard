@@ -983,6 +983,50 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df.loc[is_abnormal, 'Score'] = df['away_abbrev'] + ' vs ' + df['home_abbrev'] + ' (' + df[
         'status_description'] + ')'
 
+    # Merge with multipliers data
+    if 'tennis' in sport.lower():
+        tennis_points = {
+            'GRAND SLAM': 2000,
+            'Grand Slam': 2000,
+            'ATP FINALS': 1500,
+            'WTA Finals': 1500,
+            'ATP MASTERS 1000': 1000,
+            'WTA 1000': 1000,
+            'ATP 500': 500,
+            'WTA 500': 500,
+            'ATP 250': 250,
+            'WTA 250': 250,
+        }
+        df['points'] = df['Point Level'].map(tennis_points)
+        df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
+        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
+        df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
+        df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
+    elif 'soccer' in sport.lower():
+        df['league_stage'] = df['league'] + '_' + df['season_slug']
+        df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
+    else:
+        df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
+        df.loc[(df['headline'].str.contains('Game', na=False)) |
+               (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
+        df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
+        df['Stage'] = df['headline'].fillna(df['stage'])
+
+    # Safely merge the series summary without duplicating text
+    def format_stage(row):
+        stage = str(row['Stage']) if pd.notna(row['Stage']) else ''
+        summary = str(row['series_summary']) if pd.notna(row['series_summary']) else ''
+
+        # If there's a summary and it isn't already part of the headline
+        if summary and summary not in stage:
+            return f'{stage} ({summary})' if stage else summary
+        return stage
+
+    df['Stage'] = df.apply(format_stage, axis=1)
+    df.loc[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
+    df = pd.merge(df, mults[['league_stage', 'mult_new']], how='left', on='league_stage')
+    df['Base_Stakes'] = df['mult_new']
+
     df['Tiebreak_Bonus'] = 0
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
@@ -1025,25 +1069,6 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     df['retire_tag']
             )
 
-        # Merge with multipliers data
-        tennis_points = {
-            'GRAND SLAM': 2000,
-            'Grand Slam': 2000,
-            'ATP FINALS': 1500,
-            'WTA Finals': 1500,
-            'ATP MASTERS 1000': 1000,
-            'WTA 1000': 1000,
-            'ATP 500': 500,
-            'WTA 500': 500,
-            'ATP 250': 250,
-            'WTA 250': 250,
-        }
-        df['points'] = df['Point Level'].map(tennis_points)
-        df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
-        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
-        df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
-        df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
-
         # Create tiebreak excitement bonus for tennis matches
         active_tiebreak = (
                 df['tennis_score_string'].str.contains(r'6-6 \[\d+-\d+\]$', na=False) &
@@ -1080,32 +1105,6 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['game_per'] = df['period'] / 4
 
     # df['game_per'] = df['period'].map(period_mults).fillna(1)
-
-    # Merge with multipliers data
-    if 'soccer' in sport.lower():
-        df['league_stage'] = df['league'] + '_' + df['season_slug']
-        df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
-    else:
-        df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
-        df.loc[(df['headline'].str.contains('Game', na=False)) |
-               (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
-        df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
-        df['Stage'] = df['headline'].fillna(df['stage'])
-
-    # Safely merge the series summary without duplicating text
-    def format_stage(row):
-        stage = str(row['Stage']) if pd.notna(row['Stage']) else ''
-        summary = str(row['series_summary']) if pd.notna(row['series_summary']) else ''
-
-        # If there's a summary and it isn't already part of the headline
-        if summary and summary not in stage:
-            return f'{stage} ({summary})' if stage else summary
-        return stage
-
-    df['Stage'] = df.apply(format_stage, axis=1)
-    df.loc[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
-    df = pd.merge(df, mults[['league_stage', 'mult_new']], how='left', on='league_stage')
-    df['Base_Stakes'] = df['mult_new']
 
     # Create indices to merge broadcast and odds data
     if league == 'mlb':
