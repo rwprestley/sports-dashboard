@@ -1454,6 +1454,7 @@ with ThreadPoolExecutor(max_workers=6) as executor:
             result = future.result()
         except Exception as e:
             st.warning(f"Failed to process {sport} ({league}): {e}")
+            st.code(traceback.format_exc())
             continue
         if result is None:
             continue
