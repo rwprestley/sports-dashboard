@@ -1609,11 +1609,15 @@ def render_game_card(row, index_col='Live', show_score=True,
 
 def render_card_grid(df, index_col='Live', n_cols=3, show_score=True,
                      use_start_time_label=False, is_live=False, show_details=True):
-    cols = st.columns(n_cols)
-    for i, (_, row) in enumerate(df.iterrows()):
-        with cols[i % n_cols]:
-            render_game_card(row, index_col=index_col, show_score=show_score,
-                            use_start_time_label=use_start_time_label, is_live=is_live, show_details=True)
+    rows = list(df.iterrows())
+    for row_start in range(0, len(rows), n_cols):
+        row_chunk = rows[row_start:row_start + n_cols]
+        cols = st.columns(n_cols)
+        for col, (_, row) in zip(cols, row_chunk):
+            with col:
+                render_game_card(row, index_col=index_col, show_score=show_score,
+                                 use_start_time_label=use_start_time_label, is_live=is_live,
+                                 show_details=show_details)
 
 def render_finished_card(row):
     away_name, home_name = row['Game'].split(' @ ', 1) if ' @ ' in row['Game'] else (row['Game'], '')
@@ -1650,10 +1654,13 @@ def render_finished_card(row):
 
 
 def render_finished_card_grid(df, n_cols=4):
-    cols = st.columns(n_cols)
-    for i, (_, row) in enumerate(df.iterrows()):
-        with cols[i % n_cols]:
-            render_finished_card(row)
+    rows = list(df.iterrows())
+    for row_start in range(0, len(rows), n_cols):
+        row_chunk = rows[row_start:row_start + n_cols]
+        cols = st.columns(n_cols)
+        for col, (_, row) in zip(cols, row_chunk):
+            with col:
+                render_finished_card(row)
 
 if not all_df.empty:
     all_df = all_df.reset_index(drop=True)
