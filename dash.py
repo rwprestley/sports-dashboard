@@ -99,8 +99,14 @@ atp_coarse = build_coarse_table(atp_winprob)
 wta_coarse = build_coarse_table(wta_winprob)
 
 # Manual corrections for ATP and WTA player names (to match ESPN data)
-atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp'}
-wta_dict = {'Caty McNally': 'Catherine McNally', 'Ludmilla Samsonova': 'Liudmila Samsonova'}
+atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp',
+            'Coleman Wong': 'Chak Lam Coleman Wong',
+            'Juncheng Shang': 'Shang Juncheng'}
+wta_dict = {'Caty McNally': 'Catherine McNally',
+            'Ludmilla Samsonova': 'Liudmila Samsonova',
+            'Yulia Starodubtseva': 'Yuliia Starodubtseva',
+            'Xinyu Wang': 'Wang Xinyu',
+            'Xiyu Wang': 'Wang Xiyu'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
 
@@ -231,7 +237,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     elif league == 'fifa.world': league_key = 'fifa_world_cup'
     else: league_key = league
 
-    tourney_key = 'wimbledon'
+    tourney_key = 'cincinnati_open'
 
     key = sport_key + '_' + league_key + '_' + tourney_key if 'Tennis' in sport else sport_key + '_' + league_key
 
