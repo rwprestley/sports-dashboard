@@ -11,6 +11,7 @@ import os
 import re
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import threading
 
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -55,6 +56,7 @@ MARKETS = 'h2h'  # h2h | spreads | totals. Multiple can be specified if comma-de
 ODDS_FORMAT = 'american'  # decimal | american
 DATE_FORMAT = 'iso'  # iso | unix
 LIVE_CACHE_TTL_SECONDS = 60 # 1 minute for live ESPN events
+ODDS_API_SEMAPHORE = threading.Semaphore(2) # cap concurrent Odds API requests
 #======================================================================================================================#
 # Read in data
 try:
@@ -221,6 +223,21 @@ def normalize_rank_for_contrib(raw_rank, league, rank_map):
         return round(max(1, min(30, scaled_rank)))
 
 @st.cache_data
+def fetch_active_tennis_keys(tour: str):
+    """tour = 'atp' or 'wta'. Returns odds-api sport_keys for currently active tournaments on that tour."""
+    if not API_KEY:
+        return []
+    try:
+        r = requests.get('https://api.the-odds-api.com/v4/sports/', params={'apiKey': API_KEY}, timeout=15)
+        r.raise_for_status()
+        sports = r.json()
+        prefix = f'tennis_{tour}_'
+        return [s['key'] for s in sports if s.get('key', '').startswith(prefix) and s.get('active')]
+    except Exception as e:
+        print(f"[fetch_active_tennis_keys] {tour} failed: {type(e).__name__}: {e}")
+        return []
+
+@st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
     if not API_KEY:
         st.warning('Odds API key not found in .streamlit/secrets.toml')
@@ -237,9 +254,12 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
     elif league == 'fifa.world': league_key = 'fifa_world_cup'
     else: league_key = league
 
-    tourney_key = 'cincinnati_open'
-
-    key = sport_key + '_' + league_key + '_' + tourney_key if 'Tennis' in sport else sport_key + '_' + league_key
+    if 'Tennis' in sport:
+        keys = fetch_active_tennis_keys(league)  # league is 'atp' or 'wta' here
+        if not keys:
+            return pd.DataFrame(), np.nan, np.nan
+    else:
+        keys = [sport_key + '_' + league_key]
 
     def flatten_odds(api_data: list):
         rows = []
@@ -283,19 +303,34 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         return pd.DataFrame(rows)
 
     try:
-        url = f'https://api.the-odds-api.com/v4/sports/{key}/odds'
-        params = {
-            'api_key': API_KEY,
-            'regions': REGIONS,
-            'markets': MARKETS,
-            'oddsFormat': ODDS_FORMAT,
-            'dateFormat': DATE_FORMAT,
-        }
-        r = requests.get(url, params=params, timeout=15)
-        r.raise_for_status()
-        odds_json = r.json()
+        all_rows = []
+        r_remain, r_used = np.nan, np.nan
+
+        for key in keys:
+            url = f'https://api.the-odds-api.com/v4/sports/{key}/odds'
+            params = {
+                'api_key': API_KEY,
+                'regions': REGIONS,
+                'markets': MARKETS,
+                'oddsFormat': ODDS_FORMAT,
+                'dateFormat': DATE_FORMAT,
+            }
+            with ODDS_API_SEMAPHORE:
+                r = requests.get(url, params=params, timeout=15)
+                r.raise_for_status()
+                odds_json = r.json()
+
+            all_rows.extend(odds_json)
+
+            this_remain = float(r.headers['x-requests-remaining'])
+            this_used = float(r.headers['x-requests-used'])
+            r_remain = this_remain if pd.isna(r_remain) else min(r_remain, this_remain)
+            r_used = this_used if pd.isna(r_used) else max(r_used, this_used)
 
         df = flatten_odds(odds_json)
+        if df.empty:
+            return df, r_remain, r_used
+
         away_prices = [col for col in df.columns if col[-10:] == 'away_price']
         if away_prices:
             for col in away_prices:
@@ -346,13 +381,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
                 lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         # df.to_csv('odds_api_output_' + key + '.csv')
 
-        # Format headers to note rate limit progress
-        r_remain = float(r.headers['x-requests-remaining'])
-        r_used = float(r.headers['x-requests-used'])
-
         return df, r_remain, r_used
 
     except Exception as e:
+        print(f"[fetch_odds_api] {sport}/{league} failed: {type(e).__name__}: {e}")
         return pd.DataFrame(), np.nan, np.nan
 
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
@@ -968,8 +1000,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
 
         if run == 'Pre-Event':
-            df['Closeness_Score'] = 15 # assume mid-point since we don't have pre-event odds
-            # df['Total'] = (df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * 0.6
+            df['Closeness_Score'] = 15  # assume mid-point since we don't have pre-event odds
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
         else: # Live
             # Dynamic contributions to excitement rank - needed for live calculation
@@ -1095,7 +1126,18 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
 
         if run == 'Pre-Event':
-            df['Closeness_Score'] = 15 # assume mid-point since we don't have pre-event odds
+            odds, rem, use = fetch_odds_api(sport=sport, league=league)
+            if not odds.empty:
+                odds = odds.drop(columns=['id'], errors='ignore')
+                df = pd.merge(df, odds, how='left', on='index2')
+
+            home_pre = pd.to_numeric(df.get('h2h_home_avg'), errors='coerce')
+            away_pre = pd.to_numeric(df.get('h2h_away_avg'), errors='coerce')
+            df['home_odds_pre'] = home_pre
+            df['away_odds_pre'] = away_pre
+            per_diff_pre = abs(home_pre - away_pre)
+
+            df['Closeness_Score'] = (30 * (1 - (per_diff_pre ** 0.5))).fillna(15)
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
         else: # Live
             # Dynamic contributions to excitement rank - needed for live calculation
@@ -1238,31 +1280,24 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             # Calculate total game score component of excitement index
             # df['score_mult'] = df['Total Score'] / 50 if league == 'college-football' else 0
 
-            if 'away_odds_live' in df.columns and not df['away_odds_live'].isna().all():
-                # Dynamic contributions to excitement rank - needed for live calculation
-                df['per_diff_live'] = abs(df['home_odds_live'] - df['away_odds_live'])
+            df['per_diff_live'] = abs(df.get('home_odds_live') - df.get('away_odds_live'))
 
-                # Map game completion statuses to late-game excitement bonuses
-                conditions = [
-                    (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
-                    (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
-                    (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
-                ]
+            home_pre = pd.to_numeric(df.get('home_odds_pre'), errors='coerce')
+            away_pre = pd.to_numeric(df.get('away_odds_pre'), errors='coerce')
+            per_diff_pre_fallback = abs(home_pre - away_pre)
 
-                choices = [20, 15, 8]
-                df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
+            per_diff_final = df['per_diff_live'].fillna(per_diff_pre_fallback)
+            df['Live_Closeness'] = (30 * (1 - (per_diff_final ** 0.5))).fillna(15)
 
-                df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
-                # df['upset'] = np.where(df.get('home_odds_pre', 0.5) > 0.5, df['away_odds_live'], df['home_odds_live'])
-                # df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
-                # df['pre'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
-                #             1 - df['per_diff_pre']))
-                # df['lve'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) * (
-                #             1 - df['per_diff_live']) * (1 + df['upset']))
-                # df['Live'] = ((1 - df['game_per']) * df['pre']) + (df['game_per'] * df['lve']) + df['score_mult']
-            else:
-                df['Live_Closeness'] = 15
-                df['Late_Game_Bonus'] = 0
+            # Map game completion statuses to late-game excitement bonuses
+            conditions = [
+                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
+                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
+                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
+            ]
+            choices = [20, 15, 8]
+            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
+
             df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
 
     tv_league_map = {'womens-college-volleyball': 'CVB', 'college-football': 'CFB', 'mens-college-basketball': 'MCBB',
@@ -1293,11 +1328,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness_Score'])
     if run == 'Live':
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
+        df['Away Win Pre %'] = df.get('away_odds_pre', np.nan)
         df['Home Win %'] = df.get('home_odds_live', np.nan)
         df['Away Win %'] = df.get('away_odds_live', np.nan)
         df['Draw %'] = df.get('draw_odds_live', np.nan)
-        show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %',
-                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Late_Game_Bonus'])
+        show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %', 'Away Win Pre %',
+                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Closeness_Score', 'Late_Game_Bonus'])
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
@@ -1431,6 +1467,7 @@ def process_one_league(sport, league, force_rebuild):
     # Setup base data for merge
     merge_cols = ['id', 'Total']
     if 'home_odds_pre' in pre_df_date.columns: merge_cols.extend(['home_odds_pre', 'away_odds_pre'])
+    if 'Closeness_Score' in pre_df_date.columns: merge_cols.append('Closeness_Score')
     live_df = pd.merge(sp_df, pre_df_date[merge_cols], on='id', suffixes=(None, '_pre'))
 
     # Call processing function, setting run_odds based on whether the sport has live games
@@ -1496,15 +1533,31 @@ def show_game_detail(row):
             st.metric("Draw", f"{row['Draw %']*100:.0f}%")
         if pd.notna(row.get('Home Win Pre %')):
             st.caption(f"Pre-game home win: {row['Home Win Pre %']*100:.0f}%")
+    elif pd.notna(row.get('Home Win Pre %')) or pd.notna(row.get('Away Win Pre %')):
+        col1, col2 = st.columns(2)
+        if pd.notna(row.get('Home Win Pre %')):
+            col1.metric("Home (pre-game)", f"{row['Home Win Pre %'] * 100:.0f}%")
+        if pd.notna(row.get('Away Win Pre %')):
+            col2.metric("Away (pre-game)", f"{row['Away Win Pre %'] * 100:.0f}%")
     else:
         st.caption("No win probability data available.")
 
     st.divider()
     st.markdown("**Excitement index breakdown**")
+    progress_str = str(row.get('Progress', ''))
+    is_delayed = bool(re.search(r'Delayed|Delay|Rain Delay|Interrupted|Suspended', progress_str, re.IGNORECASE))
+    start_time = row.get('Start Time (MT)')
+    is_pregame = (
+                         bool(re.search(r'EST|EDT|Scheduled|Not started', progress_str, re.IGNORECASE)) or
+                         (pd.notna(start_time) and start_time > pd.Timestamp.now(tz='US/Mountain'))
+                 ) and not is_delayed
+
+    closeness_label = 'Pre-game closeness' if is_pregame else 'Live closeness'
+    closeness_val = row.get('Closeness_Score') if is_pregame else row.get('Live_Closeness')
     components = [
         ('Base stakes', row.get('Base_Stakes')),
         ('Quality score', row.get('Quality_Score')),
-        ('Live closeness', row.get('Live_Closeness')),
+        (closeness_label, closeness_val),
         ('Late-game bonus', row.get('Late_Game_Bonus')),
     ]
     for label, val in components:

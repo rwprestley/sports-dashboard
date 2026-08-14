@@ -1,8 +1,8 @@
 *.log
 *.gsheet
-test*.csv
+*.xlsx
+*test*
 *_pre.csv
-test.py
 odds_api_output*.csv
 ncaa_vb_pbp*.py
 ncaa_volleyball_2025_pbp.csv
@@ -10,3 +10,5 @@ ncaa_volleyball_2025
 pbp_6482612.csv
 ncaavb_set_winprob.csv
 .streamlit/secrets.toml
+tennis_wp/charting*
+tennis_wp/wp_parse.py
