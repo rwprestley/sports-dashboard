@@ -12,6 +12,7 @@ import re
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
+import logging
 
 # Limit OpenMP/BLAS threads to avoid C-level thread explosion
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -22,6 +23,7 @@ os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 from pandas import DataFrame
 
 pd.set_option('future.no_silent_downcasting', True)
+logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
@@ -236,6 +238,19 @@ def fetch_active_tennis_keys(tour: str):
     except Exception as e:
         print(f"[fetch_active_tennis_keys] {tour} failed: {type(e).__name__}: {e}")
         return []
+
+@st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
+def fetch_odds_api_quota():
+    """Free quota check - hits /v4/sports just to read rate-limit headers, no cost."""
+    if not API_KEY:
+        return np.nan, np.nan
+    try:
+        r = requests.get('https://api.the-odds-api.com/v4/sports/', params={'apiKey': API_KEY}, timeout=10)
+        r.raise_for_status()
+        return float(r.headers.get('x-requests-remaining', np.nan)), float(r.headers.get('x-requests-used', np.nan))
+    except Exception as e:
+        print(f"[fetch_odds_api_quota] failed: {type(e).__name__}: {e}")
+        return np.nan, np.nan
 
 @st.cache_data
 def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str, str]:
@@ -770,7 +785,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df['Tiebreak_Bonus'] = 0
     if 'tennis_score_string' in df.columns: # Overwrite for tennis scores (pre-calculated when fetched)
         is_tennis = df['tennis_score_string'].notna() & (df['tennis_score_string'] != '')
-        is_live = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|walkover|FT)\b', case=False, na=False)
+        is_live = ~df['status_shortDetail'].str.contains(r'\b(?:final|finished|postponed|walkover|FT)\b', case=False, na=False)
 
         # Determine server from live flags -- exactly one flag True, else ambiguous
         home_flag = df.get('home_serving', False)
@@ -1051,7 +1066,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df.loc[mask, 'current_tb_away'].astype(int).astype(str) + '_')
         df.loc[~mask, 'tb_format'] = ''
 
-        is_live = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|walkover|FT)\b', case=False,
+        is_live = ~df['status_shortDetail'].str.contains(r'\b(?:final|finished|postponed|walkover|FT)\b', case=False,
                                                          na=False)
 
         # Fix set score not updating at set conclusion
@@ -1212,7 +1227,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 needs_odds = True # ESPN doesn't include pre-event win probabilities
             else:
                 # Active / live games filter
-                is_live_game = ~df['status_shortDetail'].str.contains(r'\b(final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT)\b', case=False, na=False)
+                is_live_game = ~df['status_shortDetail'].str.contains(r'\b(?:final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT)\b', case=False, na=False)
 
                 # Only trigger API call if any game is active and missing ESPN win probabilities
                 needs_odds = (df.loc[is_live_game, 'Home_Win_Prob'].isna().any() or
@@ -1456,7 +1471,7 @@ def process_one_league(sport, league, force_rebuild):
         return None
 
     is_live_mask = (
-        ~sp_df['status_description'].str.contains(r'\b(final|scheduled|EDT|EST|FT)\b', case=False, na=False))
+        ~sp_df['status_description'].str.contains(r'\b(?:final|scheduled|EDT|EST|FT)\b', case=False, na=False))
     sp_df_live = sp_df.loc[is_live_mask] if 'status_description' in sp_df.columns else sp_df
 
     # Determine if we should attempt to pull odds
@@ -1505,7 +1520,7 @@ with ThreadPoolExecutor(max_workers=6) as executor:
         if result is None:
             continue
         live_sp_df, usage = result
-        all_df = pd.concat([all_df, live_sp_df])
+        all_df = live_sp_df.copy() if all_df.empty else pd.concat([all_df, live_sp_df])
         if usage:
             remaining.append(usage[0])
             used.append(usage[1])
@@ -1749,7 +1764,7 @@ if not all_df.empty:
                                             min_value=0.0, max_value=100.0, value=0.0, step=1.0)
 
     # Apply global filters - but exempt completed games, which should always display
-    is_final_pre = all_df['Progress'].str.contains(r'\b(final|ended|retired|postponed|canceled|walkover|FT)\b',
+    is_final_pre = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
                                                    case=False, na=False)
 
     if st.session_state['filter_unavailable']:
@@ -1774,7 +1789,7 @@ if not all_df.empty:
     now = pd.Timestamp.now(tz='US/Mountain')
     one_hour_later = now + pd.Timedelta(hours=1)
 
-    is_final = all_df['Progress'].str.contains(r'\b(final|ended|retired|postponed|canceled|walkover|FT)\b',
+    is_final = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
                                                case=False, na=False)
     is_delayed = ((all_df['Progress'].str.contains(
         'Delayed|Delay|Rain Delay|Interrupted|Suspended', case=False, na=False)) &
@@ -1891,11 +1906,9 @@ if not all_df.empty:
                 # st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
                 #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
 
-    remaining = [x for x in remaining if not np.isnan(x)]
-    used = [x for x in used if not np.isnan(x)]
-    if remaining: st.caption(f"Odds API Requests Remaining: {min(remaining)}")
-    if used:
-        st.caption(f"Odds API Requests Used: {max(used)}")
+    quota_remain, quota_used = fetch_odds_api_quota()
+    if not np.isnan(quota_remain):
+        st.caption(f"Odds API Requests Remaining: {quota_remain:.0f} (used: {quota_used:.0f})")
 
 else:
     st.write('No games scheduled for today (or waiting for baseline to cache)')
