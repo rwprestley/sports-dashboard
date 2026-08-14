@@ -44,9 +44,10 @@ SPORT_LEAGUES = [
 ]
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV', 'TC+']
+                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV', 'TC+',
+                    'ESPN Unlmtd', 'WUSA9/CBS Miami']
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
-                       'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops']
+                       'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops', 'WUSA9/CBS Miami']
 
 TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open'
@@ -778,7 +779,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         return stage
 
     df['Stage'] = df.apply(format_stage, axis=1)
-    df.loc[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
+    if league == 'nfl' and 'season_slug' in df.columns:
+        df.loc[(df['league_stage'] == 'NFL_STD') & (df['season_slug'] == 'preseason'), 'Stage'] = 'Preseason'
+        df.loc[(df['league_stage'] == 'NFL_STD') & (df['season_slug'] == 'preseason'), 'league_stage'] = 'NFL_PRE'
+        df.loc[(df['league_stage'] == 'NFL_STD') & (df['season_slug'] != 'preseason'), 'Stage'] = 'Regular Season'
+    else:
+        df.loc[df['Stage'] == 'STD', 'Stage'] = 'Regular Season'
     df = pd.merge(df, mults[['league_stage', 'mult_new']], how='left', on='league_stage')
     df['Base_Stakes'] = df['mult_new']
 
