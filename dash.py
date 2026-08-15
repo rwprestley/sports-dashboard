@@ -110,7 +110,8 @@ wta_coarse = build_coarse_table(wta_winprob)
 # Manual corrections for ATP and WTA player names (to match ESPN data)
 atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp',
             'Coleman Wong': 'Chak Lam Coleman Wong',
-            'Juncheng Shang': 'Shang Juncheng'}
+            'Juncheng Shang': 'Shang Juncheng',
+            'Jan Lennard Struff': 'Jan-Lennard Struff'}
 wta_dict = {'Caty McNally': 'Catherine McNally',
             'Ludmilla Samsonova': 'Liudmila Samsonova',
             'Yulia Starodubtseva': 'Yuliia Starodubtseva',
