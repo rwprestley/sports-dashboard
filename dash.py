@@ -1610,24 +1610,24 @@ def show_game_detail(row):
     if bool(row.get('serve_ambiguous')) and pd.notna(row.get('Home_Win_Pct_low')):
         st.caption("Server unclear — showing range across both scenarios")
         col1, col2 = st.columns(2)
-        col1.metric("Home", f"{row['Home_Win_Pct_low'] * 100:.0f}–{row['Home_Win_Pct_high'] * 100:.0f}%")
-        col2.metric("Away", f"{row['Away_Win_Pct_low'] * 100:.0f}–{row['Away_Win_Pct_high'] * 100:.0f}%")
+        col1.metric("Away", f"{row['Away_Win_Pct_low'] * 100:.0f}–{row['Away_Win_Pct_high'] * 100:.0f}%")
+        col2.metric("Home", f"{row['Home_Win_Pct_low'] * 100:.0f}–{row['Home_Win_Pct_high'] * 100:.0f}%")
     elif pd.notna(row.get('Home Win %')) or pd.notna(row.get('Away Win %')):
         col1, col2 = st.columns(2)
-        if pd.notna(row.get('Home Win %')):
-            col1.metric("Home", f"{row['Home Win %'] * 100:.0f}%")
         if pd.notna(row.get('Away Win %')):
-            col2.metric("Away", f"{row['Away Win %'] * 100:.0f}%")
+            col1.metric("Away", f"{row['Away Win %'] * 100:.0f}%")
+        if pd.notna(row.get('Home Win %')):
+            col2.metric("Home", f"{row['Home Win %'] * 100:.0f}%")
         if pd.notna(row.get('Draw %')):
             st.metric("Draw", f"{row['Draw %'] * 100:.0f}%")
         if pd.notna(row.get('Home Win Pre %')):
             st.caption(f"Pre-game home win: {row['Home Win Pre %'] * 100:.0f}%")
     elif pd.notna(row.get('Home Win Pre %')) or pd.notna(row.get('Away Win Pre %')):
         col1, col2 = st.columns(2)
-        if pd.notna(row.get('Home Win Pre %')):
-            col1.metric("Home (pre-game)", f"{row['Home Win Pre %'] * 100:.0f}%")
         if pd.notna(row.get('Away Win Pre %')):
-            col2.metric("Away (pre-game)", f"{row['Away Win Pre %'] * 100:.0f}%")
+            col1.metric("Away (pre-game)", f"{row['Away Win Pre %'] * 100:.0f}%")
+        if pd.notna(row.get('Home Win Pre %')):
+            col2.metric("Home (pre-game)", f"{row['Home Win Pre %'] * 100:.0f}%")
     else:
         st.caption("No win probability data available.")
 
