@@ -45,9 +45,13 @@ SPORT_LEAGUES = [
 non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
                     'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV', 'TC+',
-                    'ESPN Unlmtd', 'WUSA9/CBS Miami']
+                    'ESPN Unlmtd', 'WUSA9/CBS Miami', 'WIVB/WSOC-TV Channel 9',
+                    'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
+                    'WNBA League Pass/Spectrum Sports Net/MNMT']
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
-                       'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops', 'WUSA9/CBS Miami']
+                       'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops', 'WUSA9/CBS Miami',
+                       'WIVB/WSOC-TV Channel 9', 'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
+                       'WNBA League Pass/Spectrum Sports Net/MNMT']
 
 TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open'
@@ -111,7 +115,8 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Ludmilla Samsonova': 'Liudmila Samsonova',
             'Yulia Starodubtseva': 'Yuliia Starodubtseva',
             'Xinyu Wang': 'Wang Xinyu',
-            'Xiyu Wang': 'Wang Xiyu'}
+            'Xiyu Wang': 'Wang Xiyu',
+            'Shuai Zhang': 'Zhang Shuai'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
 
