@@ -1075,6 +1075,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         is_live = ~df['status_shortDetail'].str.contains(r'\b(?:final|finished|postponed|walkover|FT)\b', case=False,
                                                          na=False)
 
+        # True when ESPN gave us neither flag -- the case we actually want to treat as ambiguous
+        is_in_progress = ~df['status_shortDetail'].str.contains(
+            r'\b(?:final|finished|postponed|walkover|FT|scheduled|EDT|EST|Not started)\b',
+            case=False, na=False)
+
+        serve_known = df.get('home_serving', False).fillna(False) | df.get('away_serving', False).fillna(False)
+        df['serve_ambiguous'] = is_in_progress & ~serve_known
+
         # Fix set score not updating at set conclusion
         def fix_stale_set_score(row):
             games_h, games_a = row.get('current_set_games_home'), row.get('current_set_games_away')
@@ -1095,14 +1103,20 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df = df.apply(fix_stale_set_score, axis=1)
 
         # Build score indices for merge with win prob data
-        df.loc[is_live, 'score_index'] = (
+        base_index = (
                 df['best_of'].astype('Int64').astype(str) + '_' +
                 df['home_team_score'].astype('Int64').astype(str) + '_' +
                 df['away_team_score'].astype('Int64').astype(str) + '_' +
                 df['current_set_games_home'].astype('Int64').astype(str) + '_' +
                 df['current_set_games_away'].astype('Int64').astype(str) + '_' +
-                df['tb_format'] +
-                df['home_serving'].map({True: '1', False: '0'}))
+                df['tb_format']
+        )
+
+        df.loc[is_live, 'score_index_home_serve'] = base_index + '1'
+        df.loc[is_live, 'score_index_away_serve'] = base_index + '0'
+        # keep the "real" index for rows where we actually know who's serving
+        serve_digit = df['home_serving'].fillna(False).map({True: '1', False: '0'})
+        df.loc[is_live, 'score_index'] = (base_index + serve_digit)[is_live]
 
         if 'atp' in league.lower():
             atp_winprob['score_index'] = (atp_winprob['Best of'].astype(int).astype(str) + '_' +
@@ -1114,6 +1128,15 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                                              wta_winprob['score_key'])
             df = pd.merge(df, wta_winprob[['score_index', 'win_probability']], how='left', on='score_index')
 
+        winprob_table = atp_winprob if 'atp' in league.lower() else wta_winprob
+
+        df = pd.merge(df, winprob_table[['score_index', 'win_probability']].rename(
+            columns={'score_index': 'score_index_home_serve', 'win_probability': 'win_prob_if_home_serves'}),
+                      how='left', on='score_index_home_serve')
+        df = pd.merge(df, winprob_table[['score_index', 'win_probability']].rename(
+            columns={'score_index': 'score_index_away_serve', 'win_probability': 'win_prob_if_away_serves'}),
+                      how='left', on='score_index_away_serve')
+
         # Coarse lookup - if server ambiguous
         # coarse_index = everything except the trailing serve digit
         df.loc[is_live, 'coarse_index'] = df.loc[is_live, 'score_index'].str.rsplit('_', n=1).str[0]
@@ -1122,6 +1145,11 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         coarse_lookup = coarse_table.reset_index().rename(columns={'lookup_key': 'coarse_index',
                                                                    'win_prob': 'coarse_win_prob'})
         df = pd.merge(df, coarse_lookup, how='left', on='coarse_index')
+
+        df.loc[df['serve_ambiguous'], 'win_prob_if_home_serves'] = df['win_prob_if_home_serves'].fillna(
+            df['coarse_win_prob'])
+        df.loc[df['serve_ambiguous'], 'win_prob_if_away_serves'] = df['win_prob_if_away_serves'].fillna(
+            df['coarse_win_prob'])
 
         df['win_probability'] = df['win_probability'].fillna(df['coarse_win_prob'])
 
@@ -1189,6 +1217,32 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
             df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+
+            for label, wp_col in [('home_serve', 'win_prob_if_home_serves'), ('away_serve', 'win_prob_if_away_serves')]:
+                per_diff = abs(df[wp_col] - (1 - df[wp_col]))
+                df[f'Live_Closeness_{label}'] = (30 * (1 - (per_diff ** 0.5))).fillna(15)
+
+                conditions = [
+                    (df['game_per'] > 1) & (per_diff <= 0.20),
+                    (df['game_per'] >= 1) & (per_diff <= 0.20),
+                    (df['game_per'] >= 0.75) & (per_diff <= 0.20)
+                ]
+                df[f'Late_Game_Bonus_{label}'] = np.select(conditions, [20, 15, 8], default=0) + df[
+                    'Tiebreak_Bonus'].fillna(0)
+
+                df[f'Live_{label}'] = df['Base_Stakes'] + df['Quality_Score'] + df[f'Live_Closeness_{label}'] + df[
+                    f'Late_Game_Bonus_{label}']
+
+            df['Live_low'] = df[['Live_home_serve', 'Live_away_serve']].min(axis=1)
+            df['Live_high'] = df[['Live_home_serve', 'Live_away_serve']].max(axis=1)
+            df['Live_Closeness_low'] = df[['Live_Closeness_home_serve', 'Live_Closeness_away_serve']].min(axis=1)
+            df['Live_Closeness_high'] = df[['Live_Closeness_home_serve', 'Live_Closeness_away_serve']].max(axis=1)
+            df['Late_Game_Bonus_low'] = df[['Late_Game_Bonus_home_serve', 'Late_Game_Bonus_away_serve']].min(axis=1)
+            df['Late_Game_Bonus_high'] = df[['Late_Game_Bonus_home_serve', 'Late_Game_Bonus_away_serve']].max(axis=1)
+            df['Home_Win_Pct_low'] = df[['win_prob_if_home_serves', 'win_prob_if_away_serves']].min(axis=1)
+            df['Home_Win_Pct_high'] = df[['win_prob_if_home_serves', 'win_prob_if_away_serves']].max(axis=1)
+            df['Away_Win_Pct_low'] = 1 - df['Home_Win_Pct_high']
+            df['Away_Win_Pct_high'] = 1 - df['Home_Win_Pct_low']
 
     else:
         # Compress ranks dynamically onto 1-30 scale
@@ -1354,7 +1408,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Away Win %'] = df.get('away_odds_live', np.nan)
         df['Draw %'] = df.get('draw_odds_live', np.nan)
         show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %', 'Away Win Pre %',
-                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Closeness_Score', 'Late_Game_Bonus'])
+                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Closeness_Score', 'Late_Game_Bonus',
+                          'serve_ambiguous', 'Live_low', 'Live_high',
+                          'Live_Closeness_low', 'Live_Closeness_high', 'Late_Game_Bonus_low', 'Late_Game_Bonus_high',
+                          'Home_Win_Pct_low', 'Home_Win_Pct_high', 'Away_Win_Pct_low', 'Away_Win_Pct_high'])
 
     return df[[col for col in show_cols if col in df.columns]], rem, use
 
@@ -1544,16 +1601,21 @@ def show_game_detail(row):
 
     st.divider()
     st.markdown("**Win probability**")
-    if pd.notna(row.get('Home Win %')) or pd.notna(row.get('Away Win %')):
+    if bool(row.get('serve_ambiguous')) and pd.notna(row.get('Home_Win_Pct_low')):
+        st.caption("Server unclear — showing range across both scenarios")
+        col1, col2 = st.columns(2)
+        col1.metric("Home", f"{row['Home_Win_Pct_low'] * 100:.0f}–{row['Home_Win_Pct_high'] * 100:.0f}%")
+        col2.metric("Away", f"{row['Away_Win_Pct_low'] * 100:.0f}–{row['Away_Win_Pct_high'] * 100:.0f}%")
+    elif pd.notna(row.get('Home Win %')) or pd.notna(row.get('Away Win %')):
         col1, col2 = st.columns(2)
         if pd.notna(row.get('Home Win %')):
-            col1.metric("Home", f"{row['Home Win %']*100:.0f}%")
+            col1.metric("Home", f"{row['Home Win %'] * 100:.0f}%")
         if pd.notna(row.get('Away Win %')):
-            col2.metric("Away", f"{row['Away Win %']*100:.0f}%")
+            col2.metric("Away", f"{row['Away Win %'] * 100:.0f}%")
         if pd.notna(row.get('Draw %')):
-            st.metric("Draw", f"{row['Draw %']*100:.0f}%")
+            st.metric("Draw", f"{row['Draw %'] * 100:.0f}%")
         if pd.notna(row.get('Home Win Pre %')):
-            st.caption(f"Pre-game home win: {row['Home Win Pre %']*100:.0f}%")
+            st.caption(f"Pre-game home win: {row['Home Win Pre %'] * 100:.0f}%")
     elif pd.notna(row.get('Home Win Pre %')) or pd.notna(row.get('Away Win Pre %')):
         col1, col2 = st.columns(2)
         if pd.notna(row.get('Home Win Pre %')):
@@ -1575,15 +1637,30 @@ def show_game_detail(row):
 
     closeness_label = 'Pre-game closeness' if is_pregame else 'Live closeness'
     closeness_val = row.get('Closeness_Score') if is_pregame else row.get('Live_Closeness')
-    components = [
-        ('Base stakes', row.get('Base_Stakes')),
-        ('Quality score', row.get('Quality_Score')),
-        (closeness_label, closeness_val),
-        ('Late-game bonus', row.get('Late_Game_Bonus')),
-    ]
-    for label, val in components:
-        if pd.notna(val):
-            st.write(f"{label}: {val:.1f}")
+    if bool(row.get('serve_ambiguous')) and pd.notna(row.get('Live_low')):
+        st.caption("Server unclear — showing range across both scenarios")
+        components = [
+            ('Base stakes', row.get('Base_Stakes'), row.get('Base_Stakes')),
+            ('Quality score', row.get('Quality_Score'), row.get('Quality_Score')),
+            ('Live closeness', row.get('Live_Closeness_low'), row.get('Live_Closeness_high')),
+            ('Late-game bonus', row.get('Late_Game_Bonus_low'), row.get('Late_Game_Bonus_high')),
+        ]
+        for label, low, high in components:
+            if pd.notna(low) and pd.notna(high):
+                if abs(high - low) < 0.05:
+                    st.write(f"{label}: {low:.1f}")
+                else:
+                    st.write(f"{label}: {low:.1f}–{high:.1f}")
+    else:
+        components = [
+            ('Base stakes', row.get('Base_Stakes')),
+            ('Quality score', row.get('Quality_Score')),
+            (closeness_label, closeness_val),
+            ('Late-game bonus', row.get('Late_Game_Bonus')),
+        ]
+        for label, val in components:
+            if pd.notna(val):
+                st.write(f"{label}: {val:.1f}")
 
 def excitement_color(value, vmin=0, vmax=100):
     """Interpolate background color from white (low) to red (high)."""
@@ -1658,7 +1735,20 @@ def render_game_card(row, index_col='Live', show_score=True,
                   if show_score and pd.notna(row.get('Score_Compact')) else '')
 
     index_html = ''
-    if pd.notna(idx_val):
+    is_ambiguous = (
+            bool(row.get('serve_ambiguous')) and
+            pd.notna(row.get('Live_low')) and pd.notna(row.get('Live_high'))
+    )
+
+    if is_ambiguous:
+        low, high = row['Live_low'], row['Live_high']
+        r, g, b = excitement_color((low + high) / 2)  # color by midpoint
+        txt_color = text_color_for_bg(r, g, b)
+        index_html = (f"<span title='Server unclear \u2014 range across both scenarios' "
+                      f"style='background:rgb({r},{g},{b});color:{txt_color};"
+                      f"font-size:20px;font-weight:700;padding:4px 12px;border-radius:8px;"
+                      f"display:inline-block;'>{low:.0f}\u2013{high:.0f}</span>")
+    elif pd.notna(idx_val):
         r, g, b = excitement_color(idx_val)
         txt_color = text_color_for_bg(r, g, b)
         index_html = (f"<span style='background:rgb({r},{g},{b});color:{txt_color};"
@@ -1761,13 +1851,23 @@ if not all_df.empty:
             st.rerun()
 
     available_leagues = sorted(all_df['League'].dropna().unique().tolist())
+
+    if 'leagues_filter_stored' not in st.session_state:
+        st.session_state['leagues_filter_stored'] = available_leagues
+
+    # Reconcile against what's actually present right now, so a stale entry
+    # never gets passed as an invalid default
+    stored_selection = [lg for lg in st.session_state['leagues_filter_stored'] if lg in available_leagues]
+
     with col4:
         selected_leagues = st.multiselect("Filter by League",
                                           options=available_leagues,
-                                          default=available_leagues)
+                                          default=stored_selection)
 
         excitement_cutoff = st.number_input("Minimum Excitement Index",
                                             min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+
+    st.session_state['leagues_filter_stored'] = selected_leagues
 
     # Apply global filters - but exempt completed games, which should always display
     is_final_pre = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
