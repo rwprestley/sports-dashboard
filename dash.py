@@ -47,11 +47,12 @@ non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra',
                     'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV', 'TC+',
                     'ESPN Unlmtd', 'WUSA9/CBS Miami', 'WIVB/WSOC-TV Channel 9',
                     'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
+                    'WNBA League Pass/NBC Sports BO/Vegas 34'
                     'WNBA League Pass/Spectrum Sports Net/MNMT']
 non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
                        'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops', 'WUSA9/CBS Miami',
                        'WIVB/WSOC-TV Channel 9', 'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
-                       'WNBA League Pass/Spectrum Sports Net/MNMT']
+                       'WNBA League Pass/Spectrum Sports Net/MNMT', 'WNBA League Pass/NBC Sports/BO/Vegas 34']
 
 TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open'
@@ -215,6 +216,8 @@ def normalize_rank_for_contrib(raw_rank, league, rank_map):
     # Cap mak rank for tennis to avoid over-compression
     if league in ['atp', 'wta']:
         max_rank = min(max_rank, 150)
+    if league in ['womens-college-volleyball']:
+        max_rank = min(max_rank, 100)
 
     if pd.isna(max_rank) or max_rank <= 1:
         max_rank = 30 # Safe fallback
@@ -700,6 +703,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df = pd.merge(df, rank_df, how='left', left_on=f'home_team_{left_merge_stem}', right_on=right_merge_col,
                       suffixes=('_away', '_home'))
 
+    if 'volleyball' in sport.lower():
+        # Merge with NCAA data
+        df = pd.merge(df, ncaa, how='left', left_on=f'away_team_abbrev', right_on='Team')
+        df = pd.merge(df, ncaa, how='left', left_on=f'home_team_abbrev', right_on='Team',
+                      suffixes=('_away2', '_home2'))
+
     # Clean up team and game names - add rankings in brackets
     if 'college' in league:
         df['Away'] = df.get('Team (Full)_away', df['away_team_displayName'])
@@ -770,7 +779,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     else:
         df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
         df.loc[(df['headline'].str.contains('Game', na=False)) |
-               (df['headline'].str.contains('Makeup from', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
+               (df['headline'].str.contains('Makeup from', na=False)) |
+               (df['headline'].str.contains('AVCA First Serve', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
         df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
         df['Stage'] = df['headline'].fillna(df['stage'])
 
@@ -891,18 +901,23 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['index2'] = (df['Team_away'] + df['Team_home'] +
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif 'college' in league:
-        df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        if 'basketball' in league:
-            df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
-                                                                    'Team (Odds API BB)_away',
-                                                                    'Team (Odds API BB)_home'), axis=1) +
-                            df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-                # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
-                #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        if 'volleyball' in sport.lower():
+            df['index'] = (df['Team (Full)_away2'] + df['Team (Full)_home2'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            df['index2'] = np.nan
         else:
-            df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            if 'basketball' in league:
+                df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                        'Team (Odds API BB)_away',
+                                                                        'Team (Odds API BB)_home'), axis=1) +
+                                df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                    # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
+                    #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            else:
+                df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
+                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif league == 'nhl':
         df['index'] = (df['Team_away'] + df['Team_home'] +
                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
@@ -930,19 +945,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     if league == 'womens-college-volleyball':
         # Merge with Massey VB ranking data
-        df = pd.merge(df, vb_ranks, how='left', left_on='Team (Massey VB)_away', right_on='Team')
-        df = pd.merge(df, vb_ranks, how='left', left_on='Team (Massey VB)_home', right_on='Team',
-                      suffixes=('_away2', '_home2'))
+        df = pd.merge(df, vb_ranks, how='left', left_on='Team (Massey VB)_away2', right_on='Team')
+        df = pd.merge(df, vb_ranks, how='left', left_on='Team (Massey VB)_home2', right_on='Team',
+                      suffixes=('_away3', '_home3'))
 
         # Compress ranks onto 1-30 scale
-        if 'Rank_away2' in df.columns:
-            df['Rank_away2'] = df['Rank_away2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
-        if 'Rank_home2' in df.columns:
-            df['Rank_home2'] = df['Rank_home2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_away3' in df.columns:
+            df['Rank_away3'] = df['Rank_away3'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_home3' in df.columns:
+            df['Rank_home3'] = df['Rank_home3'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
 
         # Merge with rank contribution data
-        df = pd.merge(df, contrib, how='left', left_on='Rank_away2', right_on='Rank')
-        df = pd.merge(df, contrib, how='left', left_on='Rank_home2', right_on='Rank', suffixes=('_away3', '_home3'))
+        df = pd.merge(df, contrib, how='left', left_on='Rank_away3', right_on='Rank')
+        df = pd.merge(df, contrib, how='left', left_on='Rank_home3', right_on='Rank', suffixes=('_away4', '_home4'))
 
         # Filter - only include matchups involving at least one Top 25 team or PSU
         df = df.loc[(df['home_team_rank'] <= 25) | (df['away_team_rank'] <= 25) |
@@ -1018,11 +1033,11 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Score'] = df['Score'] + ' (' + df['set_summary'] + ')'
 
         # Calculate excitement ranking
-        df['Contribution_home3'] = df.get('Contribution_home3', 0) / 100.0
-        df['Contribution_away3'] = df.get('Contribution_away3', 0) / 100.0
-        df['rank_contrib_total'] = df['Contribution_home3'] + df['Contribution_away3']
+        df['Contribution_home4'] = df.get('Contribution_home4', 0) / 100.0
+        df['Contribution_away4'] = df.get('Contribution_away4', 0) / 100.0
+        df['rank_contrib_total'] = df['Contribution_home4'] + df['Contribution_away4']
         # df['rank_contrib_diff'] = 1 - abs(df['Contribution_home3'] - df['Contribution_away3'])
-        df['bonus'] = df.get('like_dislike_vb_home', 0) + df.get('like_dislike_vb_away', 0)
+        df['bonus'] = df.get('like_dislike_vb_home2', 0) + df.get('like_dislike_vb_away2', 0)
         df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
         df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
 
