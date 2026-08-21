@@ -420,6 +420,9 @@ def fetch_espn_events(sport, league, mode):
     if mode == 'Pre-Event':
         seven_days = today + timedelta(days=1)
         dates = pd.date_range(today, seven_days, freq='d').strftime('%Y%m%d')
+    elif mode == 'Look-Back':
+        yesterday = today - timedelta(days=1)
+        dates = [yesterday.strftime('%Y%m%d')]
     else:
         dates = [today.strftime('%Y%m%d')]
 
@@ -1004,6 +1007,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         df = df.apply(fix_nan_set_transition, axis=1)
 
+        df = df.copy()
         df['score_index'] = (df['home_team_score'].astype(int).astype(str) + '_' +
                              df['away_team_score'].astype(int).astype(str) + '_' +
                              df['home_team_points'].astype(int).astype(str) + '_' +
@@ -1066,7 +1070,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if 'Late_Game_Bonus' in df.columns:
                 df['Late_Game_Bonus'] = df['Late_Game_Bonus'].fillna(0)  # don't assume bonuses
             if 'Live_Closeness' in df.columns:
-                df['Live_Closeness'] = df['Closeness'].fillna(15) # midpoint
+                df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
             df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
             # df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
@@ -1512,35 +1516,6 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
     return today_df
 
-#======================================================================================================================#
-#  MAIN EXECUTION AND UI
-#======================================================================================================================#
-st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
-st.title('Unified Sports Dashboard')
-
-if 'filter_nonnational' not in st.session_state: st.session_state['filter_nonnational'] = False
-if 'filter_unavailable' not in st.session_state: st.session_state['filter_unavailable'] = False
-
-col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
-with col1:
-    filter_unavailable = st.checkbox('🚫 Show Only Accessible Games', value=st.session_state.get('filter_unavailable'))
-    st.session_state['filter_unavailable'] = filter_unavailable
-    filter_nonnational = st.checkbox('🎥 Show Only National Games', value=st.session_state.get('filter_nonnational'))
-    st.session_state['filter_nonnational'] = filter_nonnational
-with col2:
-    if st.button('🔄 Refresh Game Data'):
-        fetch_espn_events.clear()
-        st.rerun()
-    if st.button('⚠️ Rebuild Daily Baseline'):
-        # Clean the odds API cache just in case the nulls are stuck there
-        fetch_odds_api.clear()
-        # Set a flag to trigger the rebuild on the next rerun
-        st.session_state['force_rebuild'] = True
-        st.rerun()
-
-# Catch the rebuild flag (defaults to False, resets to False after popping)
-force_rebuild = st.session_state.pop('force_rebuild', False)
-
 # Process league data in parallel to boost speed efficiency
 def process_one_league(sport, league, force_rebuild):
     """Body of the old per-iteration for-loop, for a single sport-league"""
@@ -1584,33 +1559,30 @@ def process_one_league(sport, league, force_rebuild):
 
     return live_sp_df, usage
 
-all_df = pd.DataFrame()
-remaining, used = [], []
+def process_yesterday_league(sport, league):
+    sp_df = fetch_espn_events(sport=sport, league=league, mode='Look-Back')
+    if sp_df.empty:
+        return None
+    df, _, _ = process_espn_events(sp_df, sport=sport, league=league, run='Live', run_odds=False)
+    if df.empty:
+        return None
+    is_final = df['Progress'].str.contains(
+        r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b', case=False, na=False)
+    return df.loc[is_final]
 
-with ThreadPoolExecutor(max_workers=6) as executor:
-    futures = {
-        executor.submit(process_one_league, sport, league, force_rebuild): (sport, league)
-        for sport, league in SPORT_LEAGUES
-    }
-    for future in as_completed(futures):
-        sport, league = futures[future]
-        try:
-            result = future.result()
-        except Exception as e:
-            import traceback
-            st.warning(f"Failed to process {sport} ({league}): {e}")
-            st.code(traceback.format_exc())
-            continue
-        if result is None:
-            continue
-        live_sp_df, usage = result
-        all_df = live_sp_df.copy() if all_df.empty else pd.concat([all_df, live_sp_df])
-        if usage:
-            remaining.append(usage[0])
-            used.append(usage[1])
-# ------------------------------------------
-# Filter and categorize view
-# ------------------------------------------
+def process_tomorrow_league(sport, league):
+    sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
+    if sp_df.empty:
+        return None
+    df, _, _ = process_espn_events(sp_df, sport=sport, league=league, run='Pre-Event', run_odds=False)
+    if df.empty:
+        return None
+    dates_utc = pd.to_datetime(sp_df.drop_duplicates('id').set_index('id')['startDate'], utc=True)
+    mountain = pytz.timezone('US/Mountain')
+    df['Date'] = df['id'].map(dates_utc).dt.tz_convert(mountain).dt.strftime('%Y-%m-%d')
+    tomorrow_str = (datetime.now(mountain) + timedelta(days=1)).strftime('%Y-%m-%d')
+    return df.loc[df['Date'] == tomorrow_str]
+
 @st.dialog("Game details")
 def show_game_detail(row):
     st.markdown(f"**{row['Game']}**")
@@ -1853,189 +1825,383 @@ def render_finished_card_grid(df, n_cols=4):
             with col:
                 render_finished_card(row)
 
-if not all_df.empty:
-    all_df = all_df.reset_index(drop=True)
-    with col3:
-        # Use a radio button to select the scope of the odds refresh
-        refresh_scope = st.radio(
-            "Odds Refresh Scope",
-            ('Live & Accessible Sports', 'All Sports (Today)'),
-            index=0,  # Default to the more efficient 'Live Sports'
-            key='odds_refresh_scope'
+#======================================================================================================================#
+#  MAIN EXECUTION AND UI
+#======================================================================================================================#
+st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
+st.title('Unified Sports Dashboard')
+
+if 'filter_nonnational' not in st.session_state: st.session_state['filter_nonnational'] = False
+if 'filter_unavailable' not in st.session_state: st.session_state['filter_unavailable'] = False
+
+if 'day_selector' not in st.session_state:
+    now_mt = datetime.now(pytz.timezone('US/Mountain'))
+    st.session_state['day_selector'] = 'Yesterday' if now_mt.hour < 9 else 'Today'
+
+DAYS = ['Yesterday', 'Today', 'Tomorrow']
+
+def step_day(delta):
+    current = st.session_state.get('day_selector', 'Today')
+    idx = DAYS.index(current)
+    st.session_state['day_selector'] = DAYS[max(0, min(2, idx + delta))]
+
+idx = DAYS.index(st.session_state['day_selector'])
+prev_day = DAYS[idx - 1] if idx > 0 else None
+next_day = DAYS[idx + 1] if idx < len(DAYS) - 1 else None
+
+col_l, col_mid, col_r = st.columns([1, 2, 1])
+with col_l:
+    if prev_day:
+        st.button(f'⬅️ {prev_day}', on_click=step_day, args=(-1,), width='stretch')
+with col_mid:
+    st.markdown(f"<h3 style='text-align:center;'>{st.session_state['day_selector']}</h3>", unsafe_allow_html=True)
+with col_r:
+    if next_day:
+        st.button(f'{next_day} ➡️', on_click=step_day, args=(1,), width='stretch')
+
+st.divider()
+col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
+with col1:
+    filter_unavailable = st.checkbox('🚫 Show Only Accessible Games', value=st.session_state.get('filter_unavailable'))
+    st.session_state['filter_unavailable'] = filter_unavailable
+    filter_nonnational = st.checkbox('🎥 Show Only National Games', value=st.session_state.get('filter_nonnational'))
+    st.session_state['filter_nonnational'] = filter_nonnational
+with col2:
+    if st.button('🔄 Refresh Game Data'):
+        fetch_espn_events.clear()
+        st.rerun()
+    if st.button('⚠️ Rebuild Daily Baseline'):
+        # Clean the odds API cache just in case the nulls are stuck there
+        fetch_odds_api.clear()
+        # Set a flag to trigger the rebuild on the next rerun
+        st.session_state['force_rebuild'] = True
+        st.rerun()
+
+selected_day = st.session_state['day_selector']
+if selected_day == 'Today':
+    # Catch the rebuild flag (defaults to False, resets to False after popping)
+    force_rebuild = st.session_state.pop('force_rebuild', False)
+
+    # Process today's games/matches
+    all_df = pd.DataFrame()
+    remaining, used = [], []
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        futures = {
+            executor.submit(process_one_league, sport, league, force_rebuild): (sport, league)
+            for sport, league in SPORT_LEAGUES
+        }
+        for future in as_completed(futures):
+            sport, league = futures[future]
+            try:
+                result = future.result()
+            except Exception as e:
+                import traceback
+                st.warning(f"Failed to process {sport} ({league}): {e}")
+                st.code(traceback.format_exc())
+                continue
+            if result is None:
+                continue
+            live_sp_df, usage = result
+            all_df = live_sp_df.copy() if all_df.empty else pd.concat([all_df, live_sp_df])
+            if usage:
+                remaining.append(usage[0])
+                used.append(usage[1])
+
+    # ------------------------------------------
+    # Filter and categorize view
+    # ------------------------------------------
+    if not all_df.empty:
+        all_df = all_df.reset_index(drop=True)
+        with col3:
+            # Use a radio button to select the scope of the odds refresh
+            refresh_scope = st.radio(
+                "Odds Refresh Scope",
+                ('Live & Accessible Sports', 'All Sports (Today)'),
+                index=0,  # Default to the more efficient 'Live Sports'
+                key='odds_refresh_scope'
+            )
+
+            if st.button('🔄 Refresh Odds'):
+                # Only clear and fetch odds for sports currently identified as having live events
+                refresh_targets = [(s, lg) for s, lg in SPORT_LEAGUES if s != '🏐 Volleyball']
+                for sport_to_refresh, league_to_refresh in refresh_targets:
+                    fetch_odds_api.clear(sport_to_refresh, league_to_refresh)
+                st.rerun()
+
+        available_leagues = sorted(all_df['League'].dropna().unique().tolist())
+
+        if 'leagues_filter_stored' not in st.session_state:
+            st.session_state['leagues_filter_stored'] = available_leagues
+
+        # Reconcile against what's actually present right now, so a stale entry
+        # never gets passed as an invalid default
+        stored_selection = [lg for lg in st.session_state['leagues_filter_stored'] if lg in available_leagues]
+
+        with col4:
+            selected_leagues = st.multiselect("Filter by League",
+                                              options=available_leagues,
+                                              default=stored_selection)
+
+            excitement_cutoff = st.number_input("Minimum Excitement Index",
+                                                min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+
+        st.session_state['leagues_filter_stored'] = selected_leagues
+
+        # Apply global filters - but exempt completed games, which should always display
+        is_final_pre = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
+                                                       case=False, na=False)
+
+        if st.session_state['filter_unavailable']:
+            all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_access_networks)) &
+                                            (all_df['Broadcast'].notna()))]
+        if st.session_state['filter_nonnational']:
+            all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_nat_networks)) &
+                                            (all_df['Broadcast'].notna()))]
+
+        all_df = all_df[all_df['League'].isin(selected_leagues)]
+
+        # Tennis next day filtering
+        tennis_next_filter = (
+                (all_df['Sport'].str.contains('Tennis')) &
+                (all_df['Start Time (MT)'].dt.hour == 22) &
+                (all_df['Start Time (MT)'].dt.minute == 0)
         )
 
-        if st.button('🔄 Refresh Odds'):
-            # Only clear and fetch odds for sports currently identified as having live events
-            refresh_targets = [(s, lg) for s, lg in SPORT_LEAGUES if s != '🏐 Volleyball']
-            for sport_to_refresh, league_to_refresh in refresh_targets:
-                fetch_odds_api.clear(sport_to_refresh, league_to_refresh)
-            st.rerun()
+        all_df = all_df[~tennis_next_filter]
 
-    available_leagues = sorted(all_df['League'].dropna().unique().tolist())
+        # Time boundaries and status filters
+        now = pd.Timestamp.now(tz='US/Mountain')
+        one_hour_later = now + pd.Timedelta(hours=1)
 
-    if 'leagues_filter_stored' not in st.session_state:
-        st.session_state['leagues_filter_stored'] = available_leagues
-
-    # Reconcile against what's actually present right now, so a stale entry
-    # never gets passed as an invalid default
-    stored_selection = [lg for lg in st.session_state['leagues_filter_stored'] if lg in available_leagues]
-
-    with col4:
-        selected_leagues = st.multiselect("Filter by League",
-                                          options=available_leagues,
-                                          default=stored_selection)
-
-        excitement_cutoff = st.number_input("Minimum Excitement Index",
-                                            min_value=0.0, max_value=100.0, value=0.0, step=1.0)
-
-    st.session_state['leagues_filter_stored'] = selected_leagues
-
-    # Apply global filters - but exempt completed games, which should always display
-    is_final_pre = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
+        is_final = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
                                                    case=False, na=False)
+        is_delayed = ((all_df['Progress'].str.contains(
+            'Delayed|Delay|Rain Delay|Interrupted|Suspended', case=False, na=False)) &
+                      (all_df['Start Time (MT)'] <= now))
+        is_unstarted = (all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) |
+                        (all_df['Start Time (MT)'] > now)) & ~is_delayed
+        is_live = ~is_final & ~is_unstarted & ~is_delayed
 
-    if st.session_state['filter_unavailable']:
-        all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_access_networks)) &
-                                        (all_df['Broadcast'].notna()))]
-    if st.session_state['filter_nonnational']:
-        all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_nat_networks)) &
-                                        (all_df['Broadcast'].notna()))]
+        all_df_live = all_df.loc[is_live & ((all_df['Live'] >= excitement_cutoff) | all_df['Live'].isna())].sort_values(
+            'Live', ascending=False)
+        all_df_delayed = all_df.loc[is_delayed].sort_values('Total', ascending=False)
+        all_df_final = all_df.loc[is_final].sort_values('Start Time (MT)', ascending=False)
 
-    all_df = all_df[all_df['League'].isin(selected_leagues)]
+        future_games = all_df.loc[is_unstarted]
+        all_df_soon = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later].sort_values(['Start Time (MT)', 'Total'],
+                                                                                                      ascending=[True, False])
+        all_df_later = future_games.loc[future_games['Start Time (MT)'] > one_hour_later].sort_values(['Start Time (MT)', 'Total'],
+                                                                                                      ascending=[True, False])
 
-    # Tennis next day filtering
-    tennis_next_filter = (
-            (all_df['Sport'].str.contains('Tennis')) &
-            (all_df['Start Time (MT)'].dt.hour == 22) &
-            (all_df['Start Time (MT)'].dt.minute == 0)
-    )
+        # Set colormap
+        colors = ['dimgray', 'darkgreen']
+        gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
-    all_df = all_df[~tennis_next_filter]
+        # live_cols = [col for col in all_df_live.columns if col != 'id']
+        if not all_df_live.empty:
+            st.subheader('🔴 Live Now')
+            # all_df_live = all_df_live[live_cols]
+            render_card_grid(all_df_live, index_col='Live', n_cols=4, is_live=True, show_details=True)
+            # pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
+            # for col in pct_cols:
+            #     if col in all_df_live.columns:
+            #         all_df_live[col] = all_df_live[col] * 100
+            # styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
+            # st.dataframe(styled, width='stretch', hide_index=True,
+            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+            #                                                                                format='h:mm a',
+            #                                                                                timezone='US/Mountain'),
+            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f'),
+            #                             'Live': st.column_config.NumberColumn('Live', format='%.0f'),
+            #                             'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
+            #                             'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
+            #                             'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
+            #                             'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
+        else:
+            st.write('No live games at this time')
 
-    # Time boundaries and status filters
-    now = pd.Timestamp.now(tz='US/Mountain')
-    one_hour_later = now + pd.Timedelta(hours=1)
+        # soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
+        #                    'Base_Stakes', 'Quality_Score', 'Closeness_Score']
+        if not all_df_delayed.empty:
+            st.subheader('⏸️ Weather Delay / Paused')
+            # all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
+            render_card_grid(all_df_delayed, index_col='Total', n_cols=4, show_details=True)
+            # styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+            # st.dataframe(styled, width='stretch', hide_index=True,
+            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
+            #                                                                                format='h:mm a',
+            #                                                                                timezone='US/Mountain'),
+            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
-    is_final = all_df['Progress'].str.contains(r'\b(?:final|ended|retired|postponed|canceled|walkover|FT)\b',
-                                               case=False, na=False)
-    is_delayed = ((all_df['Progress'].str.contains(
-        'Delayed|Delay|Rain Delay|Interrupted|Suspended', case=False, na=False)) &
-                  (all_df['Start Time (MT)'] <= now))
-    is_unstarted = (all_df['Progress'].str.contains('EST|EDT|Scheduled|Not started', case=False, na=False) |
-                    (all_df['Start Time (MT)'] > now)) & ~is_delayed
-    is_live = ~is_final & ~is_unstarted & ~is_delayed
+        if not all_df_soon.empty:
+            st.subheader('⏳ Starting in the next hour')
+            # all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
+            render_card_grid(all_df_soon, index_col='Total', n_cols=3, show_score=False,
+                             use_start_time_label=True, show_details=True)
+            # styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+            # st.dataframe(styled, width='stretch', hide_index=True,
+            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
+            #                                                                                format='h:mm a',
+            #                                                                                timezone='US/Mountain'),
+            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
-    all_df_live = all_df.loc[is_live & ((all_df['Live'] >= excitement_cutoff) | all_df['Live'].isna())].sort_values(
-        'Live', ascending=False)
-    all_df_delayed = all_df.loc[is_delayed].sort_values('Total', ascending=False)
-    all_df_final = all_df.loc[is_final].sort_values('Start Time (MT)', ascending=False)
+        if not all_df_later.empty:
+            st.subheader('📅 Later Today')
+            # all_df_later = all_df_later[[col for col in soon_later_cols if col in all_df_later.columns]]
+            render_card_grid(all_df_later, index_col='Total', n_cols=3, show_score=False,
+                             use_start_time_label=True, show_details=True)
+            # styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
+            # st.dataframe(styled, width='stretch', hide_index=True, column_config={
+            #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
+            # 'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
-    future_games = all_df.loc[is_unstarted]
-    all_df_soon = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later].sort_values(['Start Time (MT)', 'Total'],
-                                                                                                  ascending=[True, False])
-    all_df_later = future_games.loc[future_games['Start Time (MT)'] > one_hour_later].sort_values(['Start Time (MT)', 'Total'],
-                                                                                                  ascending=[True, False])
+        if not all_df_final.empty:
+            st.subheader('✅ Finished')
+            finished_leagues = (all_df_final['League'].dropna().unique().tolist())
+            finished_leagues.sort()
 
-    # Set colormap
-    colors = ['dimgray', 'darkgreen']
-    gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
+            for lg in finished_leagues:
+                lg_df = all_df_final[all_df_final['League'] == lg].copy()
 
-    # live_cols = [col for col in all_df_live.columns if col != 'id']
-    if not all_df_live.empty:
-        st.subheader('🔴 Live Now')
-        # all_df_live = all_df_live[live_cols]
-        render_card_grid(all_df_live, index_col='Live', n_cols=4, is_live=True, show_details=True)
-        # pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
-        # for col in pct_cols:
-        #     if col in all_df_live.columns:
-        #         all_df_live[col] = all_df_live[col] * 100
-        # styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
-        # st.dataframe(styled, width='stretch', hide_index=True,
-        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-        #                                                                                format='h:mm a',
-        #                                                                                timezone='US/Mountain'),
-        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f'),
-        #                             'Live': st.column_config.NumberColumn('Live', format='%.0f'),
-        #                             'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
-        #                             'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
-        #                             'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
-        #                             'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
-    else:
-        st.write('No live games at this time')
+                if lg_df.empty:
+                    continue
 
-    # soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
-    #                    'Base_Stakes', 'Quality_Score', 'Closeness_Score']
-    if not all_df_delayed.empty:
-        st.subheader('⏸️ Weather Delay / Paused')
-        # all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
-        render_card_grid(all_df_delayed, index_col='Total', n_cols=4, show_details=True)
-        # styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        # st.dataframe(styled, width='stretch', hide_index=True,
-        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-        #                                                                                format='h:mm a',
-        #                                                                                timezone='US/Mountain'),
-        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+                if 'ATP' in lg or 'WTA' in lg:
+                    finished_tourneys = lg_df['Stage'].unique().tolist()
+                    for trny in finished_tourneys:
+                        trny_df = lg_df[lg_df['Stage'] == trny].copy()
+                        lg_trny = f'{lg}: {trny}'
 
-    if not all_df_soon.empty:
-        st.subheader('⏳ Starting in the next hour')
-        # all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
-        render_card_grid(all_df_soon, index_col='Total', n_cols=3, show_score=False,
-                         use_start_time_label=True, show_details=True)
-        # styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        # st.dataframe(styled, width='stretch', hide_index=True,
-        #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
-        #                                                                                format='h:mm a',
-        #                                                                                timezone='US/Mountain'),
-        #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
+                        st.markdown(f'### {lg_trny}')
+                        trny_df = trny_df.sort_values('Start Time (MT)', ascending=False)
+                        render_finished_card_grid(trny_df)
+                        # trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                        # st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
+                        #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+                else:
+                    st.markdown(f'### {lg}')
+                    lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
+                    render_finished_card_grid(lg_df)
+                    # if (lg == 'ATP') or (lg == 'WTA'):
+                    # lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
+                    # else:
+                    #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
 
-    if not all_df_later.empty:
-        st.subheader('📅 Later Today')
-        # all_df_later = all_df_later[[col for col in soon_later_cols if col in all_df_later.columns]]
-        render_card_grid(all_df_later, index_col='Total', n_cols=3, show_score=False,
-                         use_start_time_label=True, show_details=True)
-        # styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-        # st.dataframe(styled, width='stretch', hide_index=True, column_config={
-        #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
-        # 'Total': st.column_config.NumberColumn('Total', format='%.0f')})
-
-    if not all_df_final.empty:
-        st.subheader('✅ Finished')
-        finished_leagues = (all_df_final['League'].dropna().unique().tolist())
-        finished_leagues.sort()
-
-        for lg in finished_leagues:
-            lg_df = all_df_final[all_df_final['League'] == lg].copy()
-
-            if lg_df.empty:
-                continue
-
-            if 'ATP' in lg or 'WTA' in lg:
-                finished_tourneys = lg_df['Stage'].unique().tolist()
-                for trny in finished_tourneys:
-                    trny_df = lg_df[lg_df['Stage'] == trny].copy()
-                    lg_trny = f'{lg}: {trny}'
-
-                    st.markdown(f'### {lg_trny}')
-                    trny_df = trny_df.sort_values('Start Time (MT)', ascending=False)
-                    render_finished_card_grid(trny_df)
-                    # trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-                    # st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
+                    # st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
                     #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
-            else:
-                st.markdown(f'### {lg}')
-                lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
-                render_finished_card_grid(lg_df)
-                # if (lg == 'ATP') or (lg == 'WTA'):
-                # lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-                # else:
-                #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
 
-                # st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
-                #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
+        quota_remain, quota_used = fetch_odds_api_quota()
+        if not np.isnan(quota_remain):
+            st.caption(f"Odds API Requests Remaining: {quota_remain:.0f} (used: {quota_used:.0f})")
 
-    quota_remain, quota_used = fetch_odds_api_quota()
-    if not np.isnan(quota_remain):
-        st.caption(f"Odds API Requests Remaining: {quota_remain:.0f} (used: {quota_used:.0f})")
+    else:
+        st.write('No games scheduled for today (or waiting for baseline to cache)')
 
-else:
-    st.write('No games scheduled for today (or waiting for baseline to cache)')
+elif selected_day == 'Yesterday':
+    # Process yesterday's games/matches
+    all_df_yesterday = pd.DataFrame()
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        futures = {
+            executor.submit(process_yesterday_league, sport, league): (sport, league)
+            for sport, league in SPORT_LEAGUES
+        }
+        for future in as_completed(futures):
+            sport, league = futures[future]
+            try:
+                result = future.result()
+            except Exception as e:
+                import traceback
+                st.warning(f"Failed to process {sport} ({league}): {e}")
+                st.code(traceback.format_exc())
+                continue
+            if result is None:
+                continue
+            yest_sp_df = result
+            all_df_yesterday = yest_sp_df.copy() if all_df_yesterday.empty else pd.concat([all_df_yesterday, yest_sp_df])
+
+    all_df_yesterday = all_df_yesterday.reset_index(drop=True)
+
+    st.subheader('✅ Finished')
+    finished_leagues = (all_df_yesterday['League'].dropna().unique().tolist())
+    finished_leagues.sort()
+
+    for lg in finished_leagues:
+        lg_df = all_df_yesterday[all_df_yesterday['League'] == lg].copy()
+
+        if lg_df.empty:
+            continue
+
+        if 'ATP' in lg or 'WTA' in lg:
+            finished_tourneys = lg_df['Stage'].unique().tolist()
+            for trny in finished_tourneys:
+                trny_df = lg_df[lg_df['Stage'] == trny].copy()
+                lg_trny = f'{lg}: {trny}'
+
+                st.markdown(f'### {lg_trny}')
+                trny_df = trny_df.sort_values('Start Time (MT)', ascending=True)
+                render_finished_card_grid(trny_df)
+        else:
+            st.markdown(f'### {lg}')
+            lg_df = lg_df.sort_values('Start Time (MT)', ascending=True)
+            render_finished_card_grid(lg_df)
+
+else: # tomorrow
+    # Process tomorrow's games/matches
+    all_df_tomorrow = pd.DataFrame()
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        futures = {
+            executor.submit(process_tomorrow_league, sport, league): (sport, league)
+            for sport, league in SPORT_LEAGUES
+        }
+        for future in as_completed(futures):
+            sport, league = futures[future]
+            try:
+                result = future.result()
+            except Exception as e:
+                import traceback
+
+                st.warning(f"Failed to process {sport} ({league}): {e}")
+                st.code(traceback.format_exc())
+                continue
+            if result is None:
+                continue
+            tmrw_sp_df = result
+            all_df_tomorrow = tmrw_sp_df.copy() if all_df_tomorrow.empty else pd.concat(
+                [all_df_tomorrow, tmrw_sp_df])
+
+    all_df_tomorrow = all_df_tomorrow.reset_index(drop=True)
+
+    # Apply TV filters
+    if st.session_state['filter_unavailable']:
+        all_df_tomorrow = all_df_tomorrow[(~all_df_tomorrow["Broadcast"].isin(non_access_networks)) &
+                                          (all_df_tomorrow['Broadcast'].notna())]
+    if st.session_state['filter_nonnational']:
+        all_df_tomorrow = all_df_tomorrow[(~all_df_tomorrow["Broadcast"].isin(non_nat_networks)) &
+                                          (all_df_tomorrow['Broadcast'].notna())]
+
+    st.subheader('📅 Tomorrow')
+    tomorrow_leagues = (all_df_tomorrow['League'].dropna().unique().tolist())
+    tomorrow_leagues.sort()
+
+    for lg in tomorrow_leagues:
+        lg_df = all_df_tomorrow[all_df_tomorrow['League'] == lg].copy()
+
+        if lg_df.empty:
+            continue
+
+        if 'ATP' in lg or 'WTA' in lg:
+            tomorrow_tourneys = lg_df['Stage'].unique().tolist()
+            for trny in tomorrow_tourneys:
+                trny_df = lg_df[lg_df['Stage'] == trny].copy()
+                lg_trny = f'{lg}: {trny}'
+
+                st.markdown(f'### {lg_trny}')
+                trny_df = trny_df.sort_values('Start Time (MT)', ascending=True)
+                render_card_grid(trny_df, index_col=None, show_score=False, use_start_time_label=True, show_details=True)
+        else:
+            st.markdown(f'### {lg}')
+            lg_df = lg_df.sort_values('Start Time (MT)', ascending=True)
+            render_card_grid(lg_df, index_col=None, show_score=False, use_start_time_label=True, show_details=True)
