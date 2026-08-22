@@ -1035,6 +1035,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         df['set_summary'] = df.apply(build_set_summary, axis=1)
         df['Score'] = df['Score'] + ' (' + df['set_summary'] + ')'
+        df['Score_Compact'] = df['Score_Compact'] + ' (' + df['set_summary'] + ')'
 
         # Calculate excitement ranking
         df['Contribution_home4'] = df.get('Contribution_home4', 0) / 100.0
