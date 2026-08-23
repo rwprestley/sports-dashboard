@@ -112,7 +112,8 @@ wta_coarse = build_coarse_table(wta_winprob)
 atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp',
             'Coleman Wong': 'Chak Lam Coleman Wong',
             'Juncheng Shang': 'Shang Juncheng',
-            'Jan Lennard Struff': 'Jan-Lennard Struff'}
+            'Jan Lennard Struff': 'Jan-Lennard Struff',
+            'Yibing Wu': 'Wu Yibing'}
 wta_dict = {'Caty McNally': 'Catherine McNally',
             'Ludmilla Samsonova': 'Liudmila Samsonova',
             'Yulia Starodubtseva': 'Yuliia Starodubtseva',
@@ -1431,8 +1432,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     if run == 'Live':
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
         df['Away Win Pre %'] = df.get('away_odds_pre', np.nan)
-        df['Home Win %'] = df.get('home_odds_live', np.nan)
-        df['Away Win %'] = df.get('away_odds_live', np.nan)
+        df['Home Win %'] = df.get('home_odds_live', df.get('home_win_prob', np.nan))
+        df['Away Win %'] = df.get('away_odds_live', df.get('away_win_prob', np.nan))
         df['Draw %'] = df.get('draw_odds_live', np.nan)
         show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %', 'Away Win Pre %',
                           'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Closeness_Score', 'Late_Game_Bonus',
