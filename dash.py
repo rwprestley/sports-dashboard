@@ -783,7 +783,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
         df.loc[(df['headline'].str.contains('Game', na=False)) |
                (df['headline'].str.contains('Makeup from', na=False)) |
-               (df['headline'].str.contains('AVCA First Serve', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
+               (df['headline'].str.contains('AVCA First Serve', na=False)) |
+               (df['headline'].str.contains('Little League Classic', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
         df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
         df['Stage'] = df['headline'].fillna(df['stage'])
 
