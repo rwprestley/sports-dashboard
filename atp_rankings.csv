@@ -1,1001 +1,1001 @@
 ,Rank,Player,Age,Country,Points,Move
-0,1,Jannik Sinner,25,ITA,13450,
-1,2,Carlos Alcaraz,23,ESP,8160,
-2,3,Alexander Zverev,29,GER,8090,
-3,4,Felix Auger-Aliassime,26,CAN,4740,
-4,5,Novak Djokovic,39,SRB,3760,
-5,6,Ben Shelton,23,USA,3670,+4
-6,7,Daniil Medvedev,30,RUS,3580,-1
-7,8,Alex de Minaur,27,AUS,3560,-1
-8,9,Taylor Fritz,28,USA,3375,-1
-9,10,Flavio Cobolli,24,ITA,3330,-1
-10,11,Rafael Jodar,19,ESP,2621,+4
-11,12,Learner Tien,20,USA,2545,+7
-12,13,Alexander Bublik,29,KAZ,2525,-2
-13,14,Jiri Lehecka,24,CZE,2470,-2
-14,15,Lorenzo Musetti,24,ITA,2415,-2
-15,16,Jakub Mensik,20,CZE,2395,+1
-16,17,Casper Ruud,27,NOR,2385,-3
-17,18,Andrey Rublev,28,RUS,2230,-2
-18,19,Valentin Vacherot,27,MON,2186,-1
-19,20,Luciano Darderi,24,ITA,2175,+2
-20,21,Arthur Fils,22,FRA,2140,+3
-21,22,Brandon Nakashima,25,USA,2135,+9
-22,23,Frances Tiafoe,28,USA,2130,-3
-23,24,Tommy Paul,29,USA,2075,-3
-24,25,Francisco Cerundolo,28,ARG,1970,-2
-25,26,Joao Fonseca,19,BRA,1800,+1
-26,27,Alejandro Davidovich Fokina,27,ESP,1780,-2
-27,28,Arthur Rinderknech,31,FRA,1723,+1
-28,29,Alejandro Tabilo,29,CHI,1688,-3
-29,30,Ugo Humbert,28,FRA,1585,-2
-30,31,Tomas Martin Etcheverry,27,ARG,1470,-1
+0,1,Jannik Sinner,25,ITA,12800,
+1,2,Alexander Zverev,29,GER,7790,+1
+2,3,Carlos Alcaraz,23,ESP,7160,-1
+3,4,Felix Auger-Aliassime,26,CAN,4640,
+4,5,Novak Djokovic,39,SRB,3770,
+5,6,Flavio Cobolli,24,ITA,3720,+4
+6,7,Alex de Minaur,27,AUS,3650,+1
+7,8,Daniil Medvedev,30,RUS,3580,-1
+8,9,Ben Shelton,23,USA,3480,-3
+9,10,Taylor Fritz,28,USA,3475,-1
+10,11,Arthur Fils,22,FRA,3140,+10
+11,12,Frances Tiafoe,28,USA,2680,+11
+12,13,Rafael Jodar,19,ESP,2671,-2
+13,14,Lorenzo Musetti,24,ITA,2605,+1
+14,15,Learner Tien,20,USA,2565,-3
+15,16,Alexander Bublik,29,KAZ,2525,-3
+16,17,Brandon Nakashima,25,USA,2485,+5
+17,18,Jakub Mensik,20,CZE,2445,-2
+18,19,Jiri Lehecka,24,CZE,2420,-5
+19,20,Casper Ruud,27,NOR,2385,-3
+20,21,Tommy Paul,29,USA,2225,+3
+21,22,Luciano Darderi,24,ITA,2175,-2
+22,23,Valentin Vacherot,27,MON,2168,-4
+23,24,Andrey Rublev,28,RUS,2080,-6
+24,25,Francisco Cerundolo,28,ARG,1980,
+25,26,Joao Fonseca,20,BRA,1800,
+26,27,Alejandro Davidovich Fokina,27,ESP,1730,
+27,28,Alejandro Tabilo,29,CHI,1688,+1
+28,29,Arthur Rinderknech,31,FRA,1683,-1
+29,30,Ugo Humbert,28,FRA,1545,
+30,31,Tomas Martin Etcheverry,27,ARG,1440,
 31,32,Alexander Blockx,21,BEL,1396,
-32,33,Zizou Bergs,27,BEL,1365,+1
-33,34,Matteo Arnaldi,25,ITA,1349,+1
-34,35,Cameron Norrie,30,GBR,1345,+2
-35,36,Ignacio Buse,22,PER,1335,-3
-36,37,Arthur Fery,24,GBR,1285,-1
-37,38,Raphael Collignon,24,BEL,1222,
-38,39,Karen Khachanov,30,RUS,1140,
-39,40,Daniel Merida,21,ESP,1117,+23
-40,41,Alex Michelsen,21,USA,1090,+1
-41,42,Matteo Berrettini,30,ITA,1085,-2
-42,43,Jan Lennard Struff,36,GER,1069,-2
-43,44,Mariano Navone,25,ARG,1066,
-44,45,Terence Atmane,24,FRA,1057,+1
-45,46,Jaume Munar,29,ESP,1050,-1
-46,47,Nuno Borges,29,POR,1045,+8
-47,48,Denis Shapovalov,27,CAN,1045,-5
-48,49,Stefanos Tsitsipas,28,GRE,1020,+4
-49,50,Thiago Agustin Tirante,25,ARG,1011,+15
-50,51,Juan Manuel Cerundolo,24,ARG,1006,+1
-51,52,Adrian Mannarino,38,FRA,1005,-5
-52,53,Sebastian Baez,25,ARG,1005,-5
-53,54,Luca Van Assche,22,FRA,1001,-5
-54,55,Yannick Hanfmann,34,GER,986,+2
-55,56,Tallon Griekspoor,30,NED,985,+13
-56,57,Quentin Halys,29,FRA,980,-3
-57,58,Ethan Quinn,22,USA,979,-7
-58,59,Botic van de Zandschulp,30,NED,969,+11
-59,60,Corentin Moutet,27,FRA,965,-1
-60,61,Roman Andres Burruchaga,24,ARG,962,-5
-61,62,Tomas Machac,25,CZE,960,-4
-62,63,Fabian Marozsan,26,HUN,950,-2
-63,64,Sebastian Korda,26,USA,950,-14
-64,65,Daniel Altmaier,27,GER,944,-5
-65,66,Miomir Kecmanovic,26,SRB,930,-4
-66,67,Martin Landaluce,20,ESP,922,-3
-67,68,Kamil Majchrzak,30,POL,917,-1
-68,69,Hubert Hurkacz,29,POL,915,+3
-69,70,Adolfo Daniel Vallejo,22,PAR,914,-4
-70,71,Vit Kopriva,29,CZE,886,
-71,72,Pablo Carreno Busta,35,ESP,885,-4
-72,73,Hamad Medjedovic,23,SRB,854,
-73,74,Jenson Brooksby,25,USA,840,
-74,75,Alex Molcan,28,SVK,791,
-75,76,Camilo Ugo Carabelli,27,ARG,790,
-76,77,Jan Choinski,30,GBR,770,
-77,78,Valentin Royer,25,FRA,768,
-78,79,Jaime Faria,23,POR,762,
-79,80,Marin Cilic,37,CRO,751,+5
-80,81,Mattia Bellucci,25,ITA,751,-1
-81,82,Marton Fucsovics,34,HUN,750,+1
-82,83,Marcos Giron,33,USA,750,-2
-83,84,Zachary Svajda,23,USA,749,+3
-84,85,Arthur Gea,21,FRA,744,-3
-85,86,James Duckworth,34,AUS,743,
-86,87,Facundo Diaz Acosta,25,ARG,732,-3
-87,88,Lorenzo Sonego,31,ITA,718,
-88,89,Aleksandr Shevchenko,25,KAZ,699,
-89,90,Sho Shimabukuro,29,JPN,697,+4
-90,91,Marco Trungelliti,36,ARG,693,-1
-91,92,Giovanni Mpetshi Perricard,23,FRA,690,-1
-92,93,Coleman Wong,22,HKG,680,-1
-93,94,Martin Damm,22,USA,677,+6
-94,95,Rinky Hijikata,25,AUS,673,-2
-95,96,Aleksandar Kovacevic,27,USA,673,-1
-96,97,Hugo Gaston,25,FRA,672,-1
-97,98,Adam Walton,27,AUS,670,-1
-98,99,Aleksandar Vukic,30,AUS,666,+2
-99,100,Benjamin Bonzi,30,FRA,656,+3
-100,101,Dino Prizmic,21,CRO,652,-3
-101,102,Holger Rune,23,DEN,650,-3
-102,103,Roman Safiullin,29,RUS,648,-1
-103,104,Damir Dzumhur,34,BIH,632,
-104,105,Gabriel Diallo,24,CAN,625,+3
-105,106,Jesper de Jong,26,NED,618,-1
-106,107,Jacob Fearnley,25,GBR,617,+3
-107,108,Emilio Nava,24,USA,604,-2
-108,109,Francisco Comesana,25,ARG,603,-2
-109,110,Michael Zheng,22,USA,595,+3
-110,111,Titouan Droguet,25,FRA,594,+8
-111,112,Shintaro Mochizuki,23,JPN,577,+5
-112,113,Toby Samuel,23,GBR,576,-4
-113,114,Dalibor Svrcina,23,CZE,574,-3
-114,115,Patrick Kypson,26,USA,570,-3
-115,116,Otto Virtanen,25,FIN,564,-2
-116,117,Eliot Spizzirri,24,USA,557,-2
-117,118,Yibing Wu,26,CHN,553,-2
-118,119,Kyrian Jacquet,25,FRA,551,+2
-119,120,Yunchaokete Bu,24,CHN,546,-2
-120,121,Zsombor Piros,26,HUN,542,+2
-121,122,Nicolas Mejia,26,COL,530,+7
-122,123,Vilius Gaubas,21,LTU,523,-3
-123,124,Dane Sweeny,25,AUS,518,-2
-124,125,Stan Wawrinka,41,SUI,513,-1
-125,126,Henrique Rocha,22,POR,509,-1
-126,127,Sebastian Ofner,30,AUT,505,-1
-127,128,Alexei Popyrin,27,AUS,500,+11
-128,129,Christopher O'Connell,32,AUS,491,+4
-129,130,Pablo Llamas Ruiz,23,ESP,489,-3
-130,131,Leandro Riedi,24,SUI,487,-3
-131,132,Nikoloz Basilashvili,34,GEO,482,-2
-132,133,Gustavo Heide,24,BRA,474,-2
-133,134,Jurij Rodionov,27,AUT,463,-2
-134,135,Andrea Pellegrino,29,ITA,454,-1
-135,136,Alexandre Muller,29,FRA,445,-1
-136,137,Cristian Garin,30,CHI,438,-1
-137,138,Grigor Dimitrov,35,BUL,432,-1
-138,139,Arthur Cazaux,23,FRA,432,-1
-139,140,Stefano Travaglia,34,ITA,429,
-140,141,Hugo Dellien,33,BOL,426,
-141,142,Reilly Opelka,28,USA,421,
-142,143,Jack Draper,24,GBR,410,
-143,144,Mackenzie McDonald,31,USA,405,
-144,145,Tom Gentzsch,22,GER,402,+40
-145,146,Dusan Lajovic,36,SRB,400,+3
-146,147,Tomas Barrios Vera,28,CHI,400,-2
-147,148,Nishesh Basavareddy,21,USA,399,-2
-148,149,Timofey Skatov,25,KAZ,391,-2
-149,150,Joel Schwarzler,20,AUT,390,+32
-150,151,Pedro Martinez,29,ESP,386,-3
-151,152,Soonwoo Kwon,28,KOR,381,+1
-152,153,Chris Rodesch,25,LUX,377,-3
-153,154,Juan Carlos Prado Angelo,21,BOL,375,-3
-154,155,Nicolai Budkov Kjaer,19,NOR,373,-3
-155,156,Zdenek Kolar,29,CZE,370,-2
-156,157,Stefanos Sakellaridis,21,GRE,368,-2
-157,158,Zhizhen Zhang,29,CHN,365,-2
-158,159,Mark Lajal,23,EST,361,-2
-159,160,Daniil Glinka,26,EST,357,+6
-160,161,Borna Gojo,28,CRO,354,+2
-161,162,Alex Bolt,33,AUS,354,-4
-162,163,Clement Tabur,26,FRA,353,-4
-163,164,Bernard Tomic,33,AUS,352,-4
-164,165,Rei Sakamoto,20,JPN,350,
-165,166,Francesco Maestrelli,23,ITA,349,-5
-166,167,Billy Harris,31,GBR,349,-5
-167,168,Luca Nardi,23,ITA,346,-4
-168,169,Gauthier Onclin,25,BEL,339,-2
-169,170,Tristan Boyer,25,USA,338,-2
-170,171,Lukas Neumayer,23,AUT,334,-2
-171,172,Elmer Møller,23,DEN,333,+12
-172,173,Marco Cecchinato,33,ITA,332,-3
-173,174,Federico Cina,19,ITA,324,+4
-174,175,Lloyd Harris,29,RSA,323,+4
-175,176,Max Alcala Gurri,23,ESP,323,-5
-176,177,Jack Pinnington Jones,23,GBR,322,-5
-177,178,Gonzalo Bueno,22,PER,322,-5
-178,179,Jerome Kym,23,SUI,321,+26
-179,180,Michael Mmoh,28,USA,321,+1
-180,181,Federico Agustin Gomez,29,ARG,320,-7
-181,182,Remy Bertola,27,SUI,319,-6
-182,183,Roberto Bautista Agut,38,ESP,318,-6
-183,184,Luka Mikrut,22,CRO,317,-4
-184,185,Alexis Galarneau,27,CAN,314,-10
-185,186,Taro Daniel,33,JPN,311,-3
-186,187,David Jorda Sanchis,32,ESP,305,-1
-187,188,Tristan Schoolkate,25,AUS,302,-1
-188,189,Andrea Guerrieri,27,ITA,302,+24
-189,190,Roberto Carballes Baena,33,ESP,299,-2
-190,191,Vitaliy Sachko,29,UKR,298,-2
-191,192,Ugo Blanchet,27,FRA,296,-2
-192,193,Lautaro Midon,22,ARG,293,-2
-193,194,Diego Dedura,18,GER,291,-1
-194,195,Lorenzo Giustino,34,ITA,290,+3
-195,196,Gianluca Cadenasso,21,ITA,289,-4
-196,197,Moez Echargui,33,TUN,287,-3
-197,198,Keegan Smith,28,USA,287,-3
-198,199,Yoshihito Nishioka,30,JPN,286,-3
-199,200,Colton Smith,23,USA,283,-3
-200,201,Liam Broady,32,GBR,282,-2
-201,202,Thiago Seyboth Wild,26,BRA,281,-2
-202,203,Harry Wendelken,24,GBR,281,-2
-203,204,Edas Butvilas,22,LTU,280,+64
-204,205,Clement Chidekh,25,FRA,280,-3
-205,206,Daniel Rincon,23,ESP,274,-3
-206,207,Luka Pavlovic,26,FRA,273,-3
-207,208,Henri Squire,25,GER,273,+3
-208,209,Pol Martin Tiffon,27,ESP,269,-3
-209,210,Andre Ilagan,25,USA,269,+33
-210,211,Laslo Djere,31,SRB,268,-4
-211,212,Elias Ymer,30,SWE,266,-4
-212,213,Rio Noguchi,27,JPN,265,-3
-213,214,Moise Kouame,17,FRA,263,-2
-214,215,Guy den Ouden,24,NED,263,+7
-215,216,Liam Draxl,24,CAN,261,-7
-216,217,Nikolas Sanchez Izquierdo,27,ESP,261,-3
-217,218,Kimmer Coppejans,32,BEL,260,-3
-218,219,Braden Shick,22,USA,260,-3
-219,220,Henry Searle,20,GBR,259,-3
-220,221,Felix Gill,24,GBR,259,-3
-221,222,Francesco Passaro,25,ITA,258,-3
-222,223,Dan Added,27,FRA,254,-3
-223,224,Darwin Blanch,18,USA,249,-3
-224,225,Genaro Alberto Olivieri,28,ARG,249,-2
-225,226,August Holmgren,28,DEN,247,-2
-226,227,Oliver Crawford,27,GBR,247,-2
-227,228,Juncheng Shang,21,CHN,245,+53
-228,229,Stefano Napolitano,31,ITA,245,-3
-229,230,Gilles Arnaud Bailly,20,BEL,245,-3
-230,231,Frederico Ferreira Silva,31,POR,245,-3
-231,232,Raul Brancaccio,29,ITA,244,+5
-232,233,Guido Ivan Justo,28,ARG,244,-4
-233,234,Maks Kasnikowski,23,POL,243,-3
-234,235,Kilian Feldbausch,20,SUI,241,-5
-235,236,Juan Pablo Varillas,30,PER,240,-4
-236,237,Franco Roncadelli,26,URU,240,-4
-237,238,Giulio Zeppieri,24,ITA,239,-4
-238,239,Sumit Nagal,29,IND,239,-4
-239,240,Alejandro Moro Canas,25,ESP,239,-4
-240,241,Jay Clarke,28,GBR,236,-3
-241,242,Max Houkes,26,NED,235,
-242,243,James McCabe,23,AUS,235,-4
-243,244,Yi Zhou,21,CHN,234,-4
-244,245,Yu-hsiou Hsu,27,TWN,232,-4
-245,246,Marc-Andrea Husler,30,SUI,230,-2
-246,247,Florent Bax,27,FRA,227,
-247,248,Max Basing,23,GBR,226,+2
-248,249,Pavel Kotov,27,RUS,226,-4
-249,250,Andrej Nedic,21,BIH,226,-4
-250,251,Matej Dodig,21,CRO,225,+6
-251,252,Harold Mayot,24,FRA,223,+3
-252,253,Abdullah Shelbayh,22,JOR,222,+14
-253,254,Felix Balshaw,20,FRA,220,-6
-254,255,Martin Krumich,23,CZE,220,-6
-255,256,Andy Andrade,27,ECU,219,-5
-256,257,Buvaysar Gadamauri,26,BEL,219,-5
-257,258,Hugo Grenier,30,FRA,218,-5
-258,259,Alex Barrena,23,ARG,218,+2
-259,260,Michele Ribecai,23,ITA,218,+5
-260,261,Kaichi Uchida,31,JPN,218,-7
-261,262,Matias Soto,27,CHI,214,-6
-262,263,Joao Lucas Reis Da Silva,26,BRA,214,-5
-263,264,Mili Poljicak,22,CRO,213,-5
-264,265,Franco Agamenone,33,ITA,213,-3
-265,266,Cezar Cretu,25,ROU,211,-6
-266,267,Ilia Simakin,22,RUS,210,+30
-267,268,Hynek Barton,22,CZE,210,-5
-268,269,Chun Hsin Tseng,25,TWN,209,+3
-269,270,Alastair Gray,28,GBR,209,-6
-270,271,Juan Bautista Torres,24,ARG,208,-5
-271,272,Daniel Elahi Galan,30,COL,207,-1
-272,273,Petr Bar Biryukov,24,RUS,207,+12
-273,274,Thiago Monteiro,32,BRA,204,+2
-274,275,Inaki Montes De La Torre,23,ESP,204,-6
-275,276,Giles Hussey,29,GBR,204,-6
-276,277,Nick Hardt,25,DOM,202,-4
-277,278,Pedro Boscardin Dias,23,BRA,201,-4
-278,279,Stefan Dostanic,24,USA,200,-4
-279,280,Sandro Kopp,26,AUT,200,+9
-280,281,Matheus Pucinelli De Almeida,25,BRA,199,-4
-281,282,Yankı Erel,25,TUR,199,-2
-282,283,Alvaro Guillen Meza,23,ECU,199,-5
-283,284,Filip Jianu,24,ROU,197,-5
-284,285,J.J. Wolf,27,USA,195,-3
-285,286,Matteo Martineau,27,FRA,195,-3
-286,287,Pierre Hugues Herbert,35,FRA,194,-3
-287,288,Juan Manuel La Serna,22,ARG,193,-2
-288,289,Charles Broom,28,GBR,192,-2
-289,290,Akira Santillan,29,JPN,191,+1
-290,291,Murphy Cassone,24,USA,190,-3
-291,292,Rodrigo Pacheco Mendez,21,MEX,190,+1
-292,293,Florian Broska,28,GER,189,-3
-293,294,David Goffin,35,BEL,188,-2
-294,295,Federico Bondioli,21,ITA,186,-1
-295,296,Stefan Kozlov,28,USA,185,-1
-296,297,Justin Engel,18,GER,185,-1
-297,298,Mert Alkaya,26,TUR,185,+1
-298,299,Philip Henning,25,RSA,184,-1
-299,300,Radu Mihai Papoe,23,ROU,184,+52
-300,301,Petr Nesterov,23,BUL,184,+63
-301,302,Miguel Damas,26,ESP,183,-2
-302,303,Sean Cuenin,22,FRA,181,-2
-303,304,Duje Ajdukovic,25,CRO,181,-2
-304,305,Gael Monfils,39,FRA,180,+42
-305,306,Filippo Romano,21,ITA,180,-3
-306,307,Philip Sekulic,22,AUS,180,-3
-307,308,Sergey Fomin,25,UZB,180,-3
-308,309,Maxim Mrva,19,CZE,178,+8
-309,310,Daniel Milavsky,24,USA,178,-4
-310,311,Matthew Dellavedova,26,AUS,178,-4
-311,312,Johannus Monday,24,GBR,177,+3
-312,313,Dali Blanch,23,USA,177,-5
-313,314,Hayato Matsuoka,21,JPN,177,-5
-314,315,Jay Friend,22,JPN,176,-1
-315,316,Igor Marcondes,29,BRA,175,-6
-316,317,Jordan Thompson,32,AUS,173,-6
-317,318,Max Schonhaus,19,GER,172,-6
-318,319,Luciano Emanuel Ambrogi,22,ARG,171,-6
-319,320,Andres Martin,25,USA,170,+20
-320,321,Gabriele Piraino,22,ITA,169,+83
-321,322,Gonzalo Villanueva,31,ARG,168,-6
-322,323,Carl Emil Overbeck,25,DEN,166,+21
-323,324,Fajing Sun,29,CHN,166,+2
-324,325,Tyler Zink,25,USA,165,-5
-325,326,Calvin Hemery,31,FRA,164,-8
-326,327,Marvin Moller,27,GER,164,-8
-327,328,Enrico Dalla Valle,28,ITA,164,-7
-328,329,Sascha Gueymard Wayenburg,23,FRA,164,-7
-329,330,Daniel Michalski,26,POL,163,+8
-330,331,Thomas Faurel,20,FRA,162,-8
-331,332,Petr Brunclik,20,CZE,162,-1
-332,333,Mikhail Kukushkin,38,KAZ,162,-9
-333,334,Eliakim Coulibaly,24,CIV,162,-9
-334,335,Murkel Dellien,28,BOL,162,-7
-335,336,Dominic Stricker,24,SUI,161,-9
-336,337,Mathys Erhard,24,FRA,161,+22
-337,338,Marko Topo,22,GER,160,+8
-338,339,Juan Estevez,20,ARG,160,-10
-339,340,Hernan Casanova,32,ARG,159,-10
-340,341,Antoine Ghibaudo,21,FRA,159,+10
-341,342,Max Hans Rehberg,22,GER,158,-10
-342,343,Ognjen Milic,19,SRB,158,-6
-343,344,Facundo Mena,33,ARG,157,-11
-344,345,Hamish Stewart,27,GBR,157,-11
-345,346,Yasutaka Uchiyama,34,JPN,156,-11
-346,347,Jan Kumstat,19,CZE,156,-11
-347,348,Michael Geerts,31,BEL,156,-9
-348,349,Tiago Pereira,22,POR,154,+40
-349,350,Juan Pablo Ficovich,29,ARG,153,-9
-350,351,Oriol Roca Batalla,33,ESP,153,-9
-351,352,Tiago Torres,24,POR,153,-9
-352,353,Raphael Perot,25,FRA,152,-8
-353,354,Ivan Marrero Curbelo,27,ESP,151,+6
-354,355,Edward Winter,21,AUS,149,-7
-355,356,Mitchell Krueger,32,USA,148,-7
-356,357,Anton Matusevich,25,GBR,147,-7
-357,358,Jake Delaney,29,AUS,145,-4
-358,359,Andrey Chepelev,28,RUS,144,-6
-359,360,Carlos Sanchez Jover,26,ESP,143,+17
-360,361,Mats Rosenkranz,27,GER,142,-6
-361,362,Marc Polmans,29,AUS,142,-6
-362,363,Francesco Forti,27,ITA,142,-6
-363,364,Tommaso Compagnucci,26,ITA,141,-6
-364,365,Geoffrey Blancaneaux,28,FRA,141,+49
-365,366,Nicolas Kicker,34,ARG,140,-1
-366,367,Alex Martinez,25,ESP,139,-6
-367,368,Manas Dhamne,18,IND,139,-6
-368,369,Lucas Poullain,30,FRA,139,+131
-369,370,Tung Lin Wu,28,TWN,138,-7
-370,371,Jacopo Vasami,18,ITA,137,-5
-371,372,Jonas Forejtek,25,CZE,137,-5
-372,373,Robin Bertrand,23,FRA,137,-5
-373,374,Ilya Ivashka,32,BLR,136,+28
-374,375,Andrea Collarini,34,ARG,136,-6
-375,376,Cruz Hewitt,17,AUS,136,-6
-376,377,Max Wiskandt,24,GER,135,-6
-377,378,Eduardo Ribeiro,28,BRA,134,-6
-378,379,Blaise Bicknell,24,JAM,134,-6
-379,380,Oliver Tarvet,22,GBR,132,+56
-380,381,Carlos Taberner,29,ESP,131,+28
-381,382,Cedrik Marcel Stebe,35,GER,131,-8
-382,383,Trevor Svajda,20,USA,131,
-383,384,Paul Jubb,26,GBR,131,-9
-384,385,Marek Gengel,30,CZE,131,-9
-385,386,Samuele Pieri,24,ITA,131,
-386,387,Dimitar Kuzmanov,33,BUL,131,-9
-387,388,Lilian Marmousez,24,FRA,130,-9
-388,389,Lucio Ratti,22,ARG,130,-9
-389,390,Garrett Johns,25,USA,130,-9
-390,391,Ioannis Xilas,25,GRE,130,-9
-391,392,Jack Kennedy,18,USA,129,-8
-392,393,Yuta Shimizu,27,JPN,129,-8
-393,394,Carlos Maria Zarate,21,ARG,128,-7
-394,395,Georgii Kravchenko,26,UKR,128,-7
-395,396,Oleg Prihodko,28,MKD,126,+29
-396,397,Daniel Masur,31,GER,125,-7
-397,398,Justin Boulais,24,CAN,125,-7
-398,399,Marat Sharipov,23,RUS,125,-7
-399,400,Dhakshineswar Suresh,26,IND,124,-7
-400,401,Andrew Fenty,26,USA,124,-7
-401,402,Andrej Martin,36,SVK,123,-7
-402,403,Lui Maxted,22,GBR,123,-7
-403,404,Arthur Nagel,23,FRA,123,-4
-404,405,Santiago Taverna,27,ARG,123,-8
-405,406,Arthur Weber,34,FRA,122,-8
-406,407,Stefan Palosi,26,ROU,122,-8
-407,408,Vadym Ursu,29,UKR,121,-7
-408,409,Laurent Lokoli,31,FRA,120,-6
-409,410,Sebastian Sorger,20,AUT,120,+69
-410,411,Juan Cruz Martin Manzano,21,ITA,120,-6
-411,412,Kasidit Samrej,25,THA,120,-6
-412,413,Patrick Zahraj,27,GER,119,-5
-413,414,Mateus Alves,25,BRA,118,+33
-414,415,Olle Wallin,24,SWE,118,-8
-415,416,Yosuke Watanuki,28,JPN,117,-6
-416,417,Nerman Fatic,31,BIH,117,-6
-417,418,Mees Rottgering,19,NED,117,-2
-418,419,Eric Vanshelboim,25,UKR,117,+1
-419,420,Johan Nikles,29,SUI,116,-8
-420,421,Sergio Callejon Hernando,21,ESP,116,-8
-421,422,Masamichi Imamura,27,JPN,116,-7
-422,423,Mika Brunold,21,SUI,115,-6
-423,424,Norbert Gombos,36,SVK,115,-6
-424,425,Beibit Zhukayev,25,KAZ,114,-6
-425,426,Semen Pankin,26,RUS,113,-5
-426,427,Massimo Giunta,22,ITA,113,-5
-427,428,Niels Visker,24,NED,113,-5
-428,429,Constantin Bittoun Kouzmine,27,FRA,113,-5
-429,430,Cannon Kingsley,25,USA,112,-4
-430,431,Cyril Vandermeersch,27,FRA,112,-4
-431,432,Vladyslav Orlov,31,UKR,112,-1
-432,433,Ozan Baris,22,USA,111,+53
-433,434,Valerio Aboian,24,ARG,111,-6
-434,435,Mika Petkovic,19,GER,111,-6
-435,436,Henry Bernet,19,SUI,110,-6
-436,437,James Trotter,27,JPN,109,-5
-437,438,Maximus Jones,21,THA,109,-5
-438,439,Yannik Kelm,21,GER,109,+2
-439,440,Thanasi Kokkinakis,30,AUS,108,-6
-440,441,Adrian Boitan,27,ROU,108,-6
-441,442,Dylan Dietrich,21,SUI,107,-5
-442,443,Corentin Denolly,29,FRA,107,-5
-443,444,Denis Yevseyev,33,KAZ,107,-5
-444,445,Spencer Johnson,23,USA,106,+79
-445,446,Alejo Sanchez Quilez,21,ESP,106,-6
-446,447,Omar Jasika,29,AUS,106,+45
-447,448,Bor Artnak,22,SLO,105,+12
-448,449,Robert Strombachs,26,LAT,105,-7
-449,450,Karim Bennani,18,MAR,104,-1
-450,451,Koki Matsuda,25,JPN,104,+27
-451,452,Luca Castelnuovo,29,SUI,104,-9
-452,453,Daniel Dutra da Silva,38,BRA,104,-9
-453,454,Ryan Peniston,30,GBR,103,-9
-454,455,Tom Paris,23,FRA,103,-9
-455,456,Renta Tokuda,28,JPN,103,-8
-456,457,Viktor Durasovic,29,NOR,103,+18
-457,458,Moerani Bouzige,27,AUS,103,+15
-458,459,Jie Cui,28,CHN,102,-9
-459,460,Alafia Ayeni,27,USA,101,-9
-460,461,Matthew William Donald,21,CZE,101,-8
-461,462,Carlo Alberto Caniato,20,ITA,101,-10
-462,463,Lorenzo Joaquin Rodriguez,26,ARG,101,-9
-463,464,Christian Langmo,30,USA,101,-9
-464,465,Gianmarco Ferrari,25,ITA,100,-9
-465,466,Javier Barranco Cosano,27,ESP,99,-9
-466,467,Daniel Siniakov,23,CZE,99,-9
-467,468,Eero Vasa,29,FIN,99,+12
-468,469,Maxime Chazal,33,FRA,99,-3
-469,470,Alex Hernandez,27,MEX,99,-11
-470,471,Sergi Perez Contri,28,ESP,98,-10
-471,472,Jack Loge,21,BEL,98,+13
-472,473,Jason Kubler,33,AUS,97,-11
-473,474,Reda Bennani,19,MAR,97,-11
-474,475,Emile Hudd,26,GBR,97,+42
-475,476,Filip Misolic,25,AUT,96,-12
-476,477,Blake Ellis,27,AUS,96,-12
-477,478,Ivan Gakhov,29,RUS,96,-9
-478,479,Kei Nishikori,36,JPN,95,-12
-479,480,Pedro Vives Marcos,25,ESP,95,-12
-480,481,Rudolf Molleker,25,GER,95,+7
-481,482,Luca Potenza,26,ITA,95,-12
-482,483,Quinn Vandecasteele,23,USA,95,-12
-483,484,Dusan Obradovic,25,SRB,95,-12
-484,485,Yassine Dlimi,23,MAR,94,-11
-485,486,Duncan Chan,21,CAN,93,+120
-486,487,Milos Karol,23,SVK,93,-11
-487,488,George Loffhagen,25,GBR,93,-11
-488,489,Sanhui Shin,29,KOR,93,+2
-489,490,Lorenzo Carboni,20,ITA,93,-9
-490,491,Karl Poling,27,USA,93,-9
-491,492,Thijs Boogaard,18,NED,92,-9
-492,493,Enzo Aguiard,24,AUS,92,-9
-493,494,Samir Banerjee,22,USA,91,+2
-494,495,Kenta Miyoshi,22,JPN,91,+30
-495,496,Li Tu,30,AUS,91,-9
-496,497,Patrick Schoen,21,SUI,91,-8
-497,498,Anton Shepp,23,NZL,91,-8
-498,499,Miguel Tobon,20,COL,91,-6
-499,500,Aziz Ouakaa,27,TUN,91,-6
-500,501,Andrea Picchione,28,ITA,90,-6
-501,502,Alexander Donski,28,BUL,90,+49
-502,503,Joaquin Aguilar Cardozo,21,URU,90,-6
-503,504,Dominik Palan,25,CZE,90,-6
-504,505,Giuseppe La Vela,25,ITA,90,-6
-505,506,Pedro Sakamoto,33,BRA,90,-5
-506,507,Alex Rybakov,29,USA,89,-5
-507,508,Ryan Nijboer,27,NED,89,-4
-508,509,Colin Sinclair,31,NMI,89,-6
-509,510,Cesar Bouchelaghem,22,FRA,88,-5
-510,511,Hikaru Shiraishi,26,JPN,88,-5
-511,512,Radu Albot,36,MDA,87,-5
-512,513,Khumoyun Sultanov,27,UZB,87,-5
-513,514,Benjamin Hassan,31,LBN,87,-5
-514,515,Filip Jeff Planinsek,25,SLO,87,-5
-515,516,Pavel Lagutin,21,RUS,86,+46
-516,517,Hiroki Moriya,35,JPN,86,-6
-517,518,Tai Sach,23,AUS,86,-6
-518,519,Tibo Colson,26,BEL,85,-6
-519,520,Fares Zakaria,25,EGY,85,-6
-520,521,Aidan McHugh,26,GBR,84,-6
-521,522,Fabrizio Andaloro,25,ITA,84,-6
-522,523,Federico Arnaboldi,26,ITA,84,-4
-523,524,Alex Marti Pujolras,27,ESP,83,-6
-524,525,Daniil Ostapenkov,23,BLR,83,+8
-525,526,Oleksii Krutykh,26,UKR,83,-4
-526,527,Pavle Marinkov,20,AUS,81,-7
-527,528,Paulo Andre Saraiva Dos Santos,26,BRA,81,-1
-528,529,Luca Staeheli,26,SUI,81,-8
-529,530,Louis Weßels,27,GER,81,-7
-530,531,Niels McDonald,18,GER,80,-5
-531,532,Izan Almazan Valiente,20,ESP,80,-4
-532,533,Jelle Sels,31,NED,80,-4
-533,534,Digvijay Pratap Singh,26,IND,80,+6
-534,535,Timo Legout,24,FRA,79,-5
-535,536,Maxim Zhukov,21,RUS,79,-5
-536,537,Joao Eduardo Schiessl,21,BRA,79,-5
-537,538,Sidharth Rawat,33,IND,79,-2
-538,539,Pietro Fellin,25,ITA,79,-5
-539,540,Michael Bassem Sobhy,22,EGY,78,-5
-540,541,Tomasz Berkieta,20,POL,78,+17
-541,542,Ivan Ivanov,17,BUL,78,+21
-542,543,Sebastian Gima,24,ROU,78,-6
-543,544,Christoph Negritu,32,GER,77,-6
-544,545,Luca Wiedenmann,28,GER,77,-6
-545,546,Gerard Campana Lee,21,KOR,77,+39
-546,547,Leo Borg,23,SWE,76,-6
-547,548,Kaylan Bigun,20,USA,76,-6
-548,549,Fausto Tabacco,24,ITA,76,-6
-549,550,Mitsuki Wei Kang Leong,22,MAS,76,-6
-550,551,Taha Baadi,25,MAR,75,-6
-551,552,Gavin Young,23,USA,75,
-552,553,Peter Makk,24,HUN,75,-7
-553,554,M Rifki Fitriadi,27,INA,75,-6
-554,555,Filip Peliwo,32,POL,75,-8
-555,556,Takuya Kumasaka,27,JPN,75,-7
-556,557,Alexander Binda,24,ITA,75,+14
-557,558,Toufik Sahtali,27,ALG,75,-8
-558,559,Matyas Fuele,27,HUN,74,-4
-559,560,Alec Beckley,25,RSA,74,-7
-560,561,Alan Magadan,25,MEX,74,-7
-561,562,Dimitris Sakellaridis,20,GRE,74,-6
-562,563,James Story,25,GBR,73,-6
-563,564,Alexander Weis,29,ITA,72,+30
-564,565,Carlos Lopez Montagud,26,ESP,72,+37
-565,566,Maxime Janvier,29,FRA,72,-7
-566,567,Felipe Meligeni Alves,28,BRA,71,-7
-567,568,Jacopo Berrettini,27,ITA,71,-7
-568,569,Lorenzo Angelini,20,ITA,71,-5
-569,570,Yanis Ghazouani Durand,26,FRA,71,-5
-570,571,Kokoro Isomura,23,JPN,71,-5
-571,572,Alexander Vasilev,19,BUL,70,-5
-572,573,Adrian Otzbach,28,GER,70,-5
-573,574,Aidan Kim,21,USA,69,+10
-574,575,Lukas Pokorny,24,SVK,69,-6
-575,576,Svyatoslav Gulin,23,RUS,69,-6
-576,577,Stefan Adrian Andreescu,24,ROU,69,+72
-577,578,Marcel Zielinski,25,POL,69,+11
-578,579,Kirill Kivattsev,28,RUS,69,-7
-579,580,Paul Inchauspe,22,FRA,68,+20
-580,581,Jamie Mackenzie,18,GER,68,-8
-581,582,Juan Sebastian Gomez,34,COL,68,-8
-582,583,Hyeon Chung,30,KOR,68,-8
-583,584,Viacheslav Bielinskyi,22,UKR,68,-8
-584,585,Alec Deckers,26,NED,68,-8
-585,586,Mukund Sasikumar,29,IND,68,-8
-586,587,John Echeverria,24,ESP,68,-8
-587,588,Mae Malige,20,FRA,68,-8
-588,589,Mario Gonzalez Fernandez,24,ESP,68,-8
-589,590,Imanol Lopez Morillo,26,ESP,68,+2
-590,591,Keegan Rice,20,CAN,67,-9
-591,592,Alexander Ritschard,32,SUI,67,-9
-592,593,Daniel de Jonge,27,NED,67,+14
-593,594,Ergi Kırkın,27,TUR,67,+14
-594,595,Robin Catry,24,FRA,67,+14
-595,596,Bruno Kuzuhara,22,USA,67,+19
-596,597,Branko Djuric,21,SRB,66,-11
-597,598,Amr Elsayed,27,EGY,66,-11
-598,599,Kuan Yi Lee,29,TWN,66,-11
-599,600,Evan Zhu,28,USA,66,-10
-600,601,Romain Faucon,23,BEL,66,-10
-601,602,Dragos Nicolae Madaras,28,SWE,65,-9
-602,603,Jacob Bradshaw,23,AUS,65,-8
-603,604,Karol Filar,27,POL,65,-8
-604,605,Pierre Delage,25,FRA,65,+75
-605,606,Guillaume Dalmasso,23,FRA,65,-9
-606,607,Karan Singh,23,IND,65,-9
-607,608,Nino Ehrenschneider,25,GER,65,-9
-608,609,Joao Domingues,32,POR,64,-8
-609,610,Lorenzo Bocchi,28,ITA,64,-7
-610,611,Marlon Vankan,25,GER,64,+7
-611,612,Stefan Popovic,23,SRB,64,-8
-612,613,Andrea Vavassori,31,ITA,63,-8
-613,614,Leonardo Rossi,24,ITA,63,-4
-614,615,Lukas Klein,28,SVK,62,-4
-615,616,Aidan Mayo,23,USA,62,+9
-616,617,Oleksandr Ovcharenko,24,UKR,62,-4
-617,618,Millen Hurrion,27,GBR,62,+52
-618,619,Andrew Paulson,24,CZE,61,-7
-619,620,Alberto Barroso Campos,30,ESP,61,-6
-620,621,Nicolas Tepmahc,25,FRA,61,-5
-621,622,Iliyan Radulov,21,BUL,60,-5
-622,623,S D Prajwal Dev,30,IND,60,+5
-623,624,Amir Omarkhanov,18,KAZ,60,+5
-624,625,Kai Wehnelt,30,GER,60,-6
-625,626,Amit Vales,21,ISR,60,+53
-626,627,Pablo Martinez Gomez,20,ESP,59,-7
-627,628,Erik Arutiunian,21,BLR,59,-7
-628,629,Aziz Dougaz,29,TUN,59,+61
-629,630,Aristotelis Thanos,25,GRE,59,+10
-630,631,Alan Fernando Rubio Fierros,27,MEX,59,-9
-631,632,Tsung Hao Huang,26,TWN,59,-9
-632,633,Etienne Donnet,25,FRA,58,-9
-633,634,Pierluigi Basile,19,ITA,58,-7
-634,635,Tuncay Duran,22,TUR,58,-9
-635,636,Dan Martin,27,CAN,58,-6
-636,637,Emilien Demanet,21,BEL,58,+21
-637,638,Strong Kirchheimer,31,USA,58,-7
-638,639,Maxwell McKennon,24,USA,58,-7
-639,640,Ignacio Monzon,28,ARG,58,-7
-640,641,Alexey Vatutin,33,RUS,57,-7
-641,642,Conner Huertas del Pino,30,PER,57,-7
-642,643,Fryderyk Lechno-Wasiutynski,21,POL,57,-7
-643,644,Matisse Bobichon,24,FRA,57,-7
-644,645,Maximo Zeitune,20,ARG,57,-7
-645,646,Saba Purtseladze,24,GEO,57,+13
-646,647,Giovanni Oradini,28,ITA,57,-8
-647,648,Shunsuke Mitsui,24,JPN,56,+4
-648,649,Radu David Turcanu,20,ROU,56,-1
-649,650,Chase Ferguson,27,AUS,56,-9
-650,651,Bruno Fernandez,22,BRA,56,-9
-651,652,Federico Iannaccone,27,ITA,56,-9
-652,653,Samuel Heredia,20,COL,56,-9
-653,654,Theo Papamalamis,20,FRA,55,+60
-654,655,Ryan Colby,22,USA,55,+9
-655,656,Alejandro Juan Mano,21,ESP,55,-11
-656,657,Pieter De Lange,20,NED,55,-10
-657,658,Tristan McCormick,27,USA,55,-12
-658,659,Ryan Seggerman,27,USA,54,-9
-659,660,Johan Alexander Rodriguez,22,COL,54,+2
-660,661,Joshua Sheehy,29,USA,54,-10
-661,662,Neil Oberleitner,27,AUT,54,-9
-662,663,Nikita Mashtakov,27,UKR,54,-9
-663,664,Peter Fajta,24,HUN,54,-9
-664,665,Leo Raquillet,20,FRA,54,-9
-665,666,Melios Efstathiou,27,CYP,54,-9
-666,667,Keisuke Saitoh,25,JPN,54,+14
-667,668,Naoya Honda,20,JPN,54,-8
-668,669,Brandon Holt,28,USA,53,-8
-669,670,Alfredo Perez,29,USA,53,-7
-670,671,Pedro Rodenas,22,ESP,53,+4
-671,672,Igor Kudriashov,22,RUS,52,-7
-672,673,Dmitry Popko,29,KAZ,52,-7
-673,674,Yaroslav Demin,20,RUS,52,-6
-674,675,Yuta Kawahashi,28,JPN,52,-8
-675,676,Tiago Cacao,28,POR,52,+19
-676,677,Ryan Dickerson,29,USA,52,-8
-677,678,Giorgio Tabacco,23,ITA,52,
-678,679,Yusuke Takahashi,28,JPN,52,+3
-679,680,Gabriele Bosio,25,ITA,52,-9
-680,681,Yurii Dzhavakian,33,UKR,52,-9
-681,682,Roger Pascual Ferra,20,ESP,51,-9
-682,683,Olaf Pieczkowski,22,POL,51,-9
-683,684,Karlis Ozolins,24,LAT,51,-8
-684,685,Gabriel Ghetu,18,ROU,51,+18
-685,686,Yuta Kikuchi,26,JPN,51,-9
-686,687,Andreja Petrovic,26,NOR,51,+19
-687,688,Andrea De Marchi,19,ITA,51,+106
-688,689,Samir Hamza Reguig,24,ALG,51,-6
-689,690,Gabriel Debru,20,FRA,50,-6
-690,691,Michael Antonius,16,USA,50,-6
-691,692,Oscar Weightman,24,GBR,50,+9
-692,693,Egor Agafonov,23,RUS,50,-7
-693,694,Thiago Cigarran,26,ARG,50,-7
-694,695,Oscar Jose Gutierrez,33,ESP,50,-7
-695,696,Timofei Derepasko,19,RUS,50,-7
-696,697,Nikolai Barsukov,19,GER,50,+31
-697,698,Arthur Bouquier,25,FRA,49,-7
-698,699,Mirza Basic,35,BIH,49,+13
-699,700,Sander Jong,26,NED,49,-8
-700,701,Samuel Vincent Ruggeri,24,ITA,49,-8
-701,702,Martin Van Der Meerschen,26,BEL,49,-8
-702,703,Nicolas Villalon,22,CHI,49,+2
-703,704,Leo Vithoontien,27,JPN,49,-8
-704,705,Orel Kimhi,22,ISR,48,-8
-705,706,Hady Habib,27,LBN,48,-8
-706,707,Adria Soriano Barrera,27,COL,48,-8
-707,708,Igor Gimenez,26,BRA,48,-8
-708,709,Nicolas Alvarez Varona,25,ESP,48,-7
-709,710,Dong Ju Kim,24,KOR,48,-6
-710,711,Vincent Marysko,20,GER,48,+15
-711,712,Marc Majdandzic,21,GER,48,-5
-712,713,Evan Bynoe,27,USA,48,-5
-713,714,Dragos Nicolae Cazacu,22,ROU,48,-5
-714,715,Shinji Hazawa,27,JPN,48,+5
-715,716,Michael Vrbensky,26,CZE,47,-6
-716,717,Daniel Jade,17,FRA,47,-6
-717,718,Maxence Beauge,26,FRA,47,-5
-718,719,Arklon Huertas Del Pino Cordova,32,PER,47,-4
-719,720,Ye Cong Mo,26,CHN,47,-4
-720,721,Matyas Cerny,24,CZE,47,-4
-721,722,Josip Simundza,21,CRO,47,-4
-722,723,Tianhui Zhang,20,CHN,47,-4
-723,724,Franco Ribero,26,ARG,47,+9
-724,725,Khololwam Montsi,23,RSA,46,-4
-725,726,Rafael Izquierdo Luque,26,ESP,46,-4
-726,727,Manish Sureshkumar,27,IND,46,
-727,728,Wilson Leite,34,BRA,46,+21
-728,729,Yanaki Milev,22,BUL,46,+21
-729,730,Hunter Heck,24,USA,45,+1
-730,731,Anton Arzhankin,23,RUS,45,-8
-731,732,Jakub Nicod,22,CZE,45,-8
-732,733,Daniel Antonio Nunez,25,CHI,45,-8
-733,734,Lorenzo Sciahbasi,20,ITA,44,-5
-734,735,Aleksandre Bakshi,29,GEO,44,-5
-735,736,Herman Hoeyeraal,24,NOR,44,+9
-736,737,Yuki Mochizuki,28,JPN,44,-5
-737,738,Maik Steiner,32,GER,44,-4
-738,739,Loann Massard,21,FRA,44,-4
-739,740,Daniele Rapagnetta,19,ITA,44,-4
-740,741,Seydina Andre,23,SEN,44,-4
-741,742,John Hallquist Lithen,24,SWE,44,+16
-742,743,Alessandro Pecci,25,ITA,43,-5
-743,744,Grigory Shebekin,21,RUS,43,+61
-744,745,Naoki Nakagawa,29,JPN,43,-6
-745,746,Ben Jones,28,GBR,43,-6
-746,747,Oskar Brostrom Poulsen,24,DEN,43,-1
-747,748,Santiago De La Fuente,24,ARG,43,-7
-748,749,Pawit Sornlaksup,26,THA,43,-1
-749,750,Isaac Becroft,25,NZL,43,+122
-750,751,Ignacio Parisca Romera,20,VEN,43,+5
-751,752,Michiel De Krom,28,NED,43,-10
-752,753,Kalin Ivanovski,22,MKD,42,-10
-753,754,Noa Vukadin,22,CRO,42,-10
-754,755,Michal Krajci,21,SVK,42,-8
-755,756,Matteo Covato,21,ITA,42,-5
-756,757,Nicolas Zanellato,24,BRA,42,
-757,758,Andres Santamarta Roig,19,ESP,41,-6
-758,759,Uisung Park,25,KOR,41,-6
-759,760,Juan Sebastian Osorio,28,COL,41,+3
-760,761,Adhithya Ganesan,20,USA,41,-7
-761,762,Ryan Fishback,24,USA,41,-7
-762,763,Rodrigo Alujas,23,MEX,41,+6
-763,764,Tim Handel,29,GER,41,+16
-764,765,Maxence Bertimon,26,FRA,41,+10
-765,766,Carles Hernandez,25,ESP,41,+20
-766,767,Joshua Charlton,27,AUS,41,-8
-767,768,Nicolas Jarry,30,CHI,40,-8
-768,769,Mate Valkusz,28,HUN,40,-8
-769,770,Vignesh Gogineni,22,USA,40,+312
-770,771,Matt Hulme,27,AUS,40,-9
-771,772,Fernando Cavallo,20,ARG,40,-8
-772,773,Attila Boros,22,HUN,40,-8
-773,774,Manuel Mazza,27,ITA,40,-8
-774,775,Sora Fukuda,28,JPN,40,+4
-775,776,Mert Naci Turker,28,TUR,40,-9
-776,777,Denis Klok,28,RUS,40,-4
-777,778,Marko Miladinovic,25,SRB,40,-10
-778,779,Daniel Salazar,25,COL,40,-5
-779,780,Aleksandr Braynin,26,UKR,40,-10
-780,781,Matthew Forbes,20,USA,39,-10
-781,782,Sebastian Gorzny,22,USA,39,+94
-782,783,Tomas Farjat,25,ARG,39,-11
-783,784,Matt Ponchet,22,FRA,39,
-784,785,Matt Kuhar,30,USA,39,
-785,786,Facundo Bagnis,36,ARG,38,-10
-786,787,Stuart Parker,29,GBR,38,-10
-787,788,Michael Agwi,22,IRL,38,
-788,789,Noah Zamora,23,USA,38,-6
-789,790,Scott Jones,28,AUS,38,+1
-790,791,Kasra Rahmani,19,IRI,38,-13
-791,792,Keshav Chopra,24,USA,38,
-792,793,Taisei Ichikawa,25,JPN,38,-12
-793,794,Emil Ruusuvuori,27,FIN,37,-12
-794,795,Ziga Sesko,18,SLO,37,+165
-795,796,Gabriele Pennaforti,25,ITA,37,-6
-796,797,Ryuki Matsuda,26,JPN,37,+9
-797,798,Nikola Slavic,25,SWE,37,-3
-798,799,Luca Castagnola,24,ITA,37,-1
-799,800,Alexis Gautier,29,FRA,36,-13
-800,801,Mariano Kestelboim,30,ARG,36,-12
-801,802,Alejandro Turriziani Alvarez,23,ESP,36,-9
-802,803,Benjamin Torrealba,21,CHI,36,+9
-803,804,Dinko Dinev,22,BUL,36,-8
-804,805,Nicholas David Ionel,23,ROU,36,-8
-805,806,Cosme Rolland De Ravel,22,FRA,35,+3
-806,807,Cooper Williams,21,USA,35,-8
-807,808,Jakub Paul,27,SUI,35,-8
-808,809,Andrew Johnson,16,USA,35,-8
-809,810,Thomas Fancutt,31,AUS,35,-8
-810,811,Filippo Moroni,25,ITA,35,-8
-811,812,Patrick Brady,21,GBR,35,+15
-812,813,Gian Luca Tanner,25,SUI,35,-9
-813,814,Stefan Horia Haita,19,ROU,35,+22
-814,815,Yannick Theodor Alexandrescou,18,FRA,35,+113
-815,816,Dimitris Azoidis,25,GRE,35,-3
-816,817,Francisco Rocha,26,POR,35,-10
-817,818,Sam Ryan Ziegann,28,AUS,35,+70
-818,819,Taiyo Yamanaka,24,JPN,35,-11
-819,820,Lucas Andrade Da Silva,21,BRA,34,-10
-820,821,Nicolas Oliveira,20,BRA,34,-5
-821,822,Dominik Recek,31,CZE,34,+25
-822,823,Abel Forger,21,NED,34,-12
-823,824,Conor Gannon,24,IRL,34,+191
-824,825,Michel Hopp,27,GER,34,-11
-825,826,Gabriele Maria Noce,30,ITA,34,+24
-826,827,Nicolas Jadoun,24,FRA,34,-12
-827,828,Gustavo Ribeiro De Almeida,20,BRA,33,+83
-828,829,Dan Alexandru Tomescu,27,ROU,33,-12
-829,830,Jose Pereira,35,BRA,33,-12
-830,831,Maximilian Homberg,23,GER,33,-12
-831,832,Benjamin Pietri,30,FRA,33,-12
-832,833,John Sperle,24,GER,33,-12
-833,834,Carles Cordoba,20,ESP,33,+7
-834,835,Alibek Kachmazov,24,RUS,32,-13
-835,836,Daniel Evans,36,GBR,32,-13
-836,837,Jangjun Kim,19,KOR,32,-13
-837,838,Luis Carlos Alvarez,21,MEX,32,-13
-838,839,Federico Coria,34,ARG,32,-13
-839,840,Alex Knaff,28,LUX,32,-12
-840,841,Adrian Andreev,25,BUL,32,+267
-841,842,Arda Azkara,23,TUR,32,-13
-842,843,Natan Rodrigues,24,BRA,32,-13
-843,844,Calvin Muller,26,GER,32,-13
-844,845,Alan Wazny,19,POL,32,+14
-845,846,Jorge Plans,24,ESP,32,-14
-846,847,Jack Anthrop,22,USA,31,+18
-847,848,Julio Cesar Porras,28,ARG,31,-15
-848,849,Arvid Nordquist,28,SWE,31,-15
-849,850,Guto Miguel,17,BRA,31,-15
-850,851,Hoyoung Roh,20,KOR,31,-14
-851,852,Nikolay Vylegzhanin,26,RUS,31,-14
-852,853,Yusuke Kusuhara,29,JPN,31,-14
-853,854,Stefano D'Agostino,22,ITA,31,-8
-854,855,Markus Molder,21,EST,31,+90
-855,856,Jesse Flores,31,CRC,31,-16
-856,857,Anas Mazdrashki,20,BUL,31,-9
-857,858,Andrea Fiorentini,25,ITA,31,-16
-858,859,Alvin Nicholas Tudorica,24,CAN,30,+219
-859,860,Jozef Kovalik,33,SVK,30,-17
-860,861,Jannik Opitz,28,GER,30,-17
-861,862,Keaton Hance,18,USA,30,-5
-862,863,Aleksa Ciric,26,SRB,30,-18
-863,864,Nicolas Robert,19,FRA,30,-15
-864,865,Joao Victor Couto Loureiro,23,BRA,30,-14
-865,866,Samuel Alejandro Linde Palacios,18,COL,30,-14
-866,867,Alaa Trifi,19,TUN,30,-14
-867,868,Manuel Plunger,24,ITA,29,-1
-868,869,Peter Bertran,30,DOM,29,-15
-869,870,Emon Van Loben Sels,21,USA,29,-15
-870,871,Tadeas Paroulek,26,CZE,29,-15
-871,872,Nitin Kumar Sinha,27,IND,29,+8
-872,873,William Grant,25,USA,29,-15
-873,874,Tom Zeuch,26,GER,29,+26
-874,875,Michael Zhu,34,USA,29,-15
-875,876,Kosuke Ogura,30,JPN,29,-15
-876,877,Lorenzo Claverie,23,VEN,28,-15
-877,878,Nicolas Moreno De Alboran,29,USA,28,-15
-878,879,Orlando Luz,28,BRA,28,-15
-879,880,Max Dahlin,20,SWE,28,-14
-880,881,Bryce Nakashima,22,USA,28,-6
-881,882,Thanapet Chanta,26,THA,28,-14
-882,883,Giulio Perego,23,ITA,28,+1
-883,884,Miles Jones,25,USA,28,-15
-884,885,Tomas Martinez,22,ARG,28,-15
-885,886,William Rejchtman Vinciguerra,19,SWE,28,-15
-886,887,Alexandre Aubriot,27,FRA,28,-14
-887,888,Matthew Summers,27,GBR,28,-14
-888,889,James Watt,26,NZL,27,-12
-889,890,Theodore Dean,24,USA,27,-12
-890,891,Charlie Robertson,19,GBR,27,+3
-891,892,Stijn Paardekooper,22,NED,27,-13
-892,893,Dominik Kellovsky,30,CZE,27,+2
-893,894,Felix Corwin,30,USA,27,-13
-894,895,Ronit Karki,18,USA,27,-12
-895,896,Bastian Malla,29,CHI,27,+52
-896,897,Xiaofei Wang,23,CHN,27,-12
-897,898,Nikita Belozertsev,17,UZB,27,-16
-898,899,Lorenzo Rottoli,24,ITA,27,-13
-899,900,Amaury Raynel,24,FRA,27,+16
-900,901,Niccolo Catini,28,ITA,27,-14
-901,902,Tomas Curras Abasolo,26,ESP,27,-13
-902,903,Grigoriy Lomakin,28,KAZ,27,-13
-903,904,Ali Yazdani,22,IRI,27,-1
-904,905,Alejandro Manzanera Pertusa,23,ESP,26,-14
-905,906,Gijs Brouwer,30,NED,26,+250
-906,907,Davide Tortora,25,ITA,26,-15
-907,908,Jason Jung,37,TWN,26,-15
-908,909,Nico Hipfl,20,AUT,26,+4
-909,910,Lorenzo Gagliardo,26,ARG,26,-14
-910,911,Maximilian Neuchrist,35,AUT,26,-14
-911,912,Tristan Stringer,20,USA,26,-14
-912,913,Hanyi Liu,25,CHN,26,-14
-913,914,Fermin Tenti,29,ARG,26,-13
-914,915,Finn Murgett,24,GBR,26,-13
-915,916,Kerem Yilmaz,19,TUR,26,+39
-916,917,Elmar Ejupovic,33,GER,25,-13
-917,917,Kyle Kang,21,USA,25,-13
-918,919,Nick Kyrgios,31,AUS,25,-13
-919,920,Zsombor Velcz,23,HUN,25,-13
-920,921,Facundo Juarez,28,ITA,25,-13
-921,922,Johannes Ingildsen,29,DEN,25,-13
-922,923,Luis Felipe Miguel,22,BRA,25,-13
-923,924,Ilya Snitari,24,MDA,25,-12
-924,925,Oliver Bonding,19,GBR,25,+1
-925,926,Ronald Hohmann,25,USA,25,+103
-926,927,Robert Guna,20,ROU,25,-13
-927,928,George Lazarov,21,BUL,25,+184
-928,929,Kristijan Juhas,25,SRB,25,-14
-929,930,Younes Lalami,25,MAR,25,-13
-930,931,Egor Pleshivtsev,19,RUS,25,-13
-931,932,Giannicola Misasi,25,ITA,25,-13
-932,933,Muhammad Shoaib,24,PAK,24,-13
-933,934,Christopher Eubanks,30,USA,24,-13
-934,935,Pierre Yves Bailly,22,BEL,24,-12
-935,936,Kriish Tyagi,19,IND,24,-12
-936,937,Ofek Shimanov,21,ISR,24,-15
-937,938,Dennis Novak,32,AUT,24,-13
-938,939,Jeffrey Von Der Schulenburg,24,SUI,24,-12
-939,940,Ivan Nedelko,40,RUS,24,-11
-940,941,Kenny de Schepper,39,FRA,24,+3
-941,942,Qian Sun,25,CHN,24,-12
-942,943,Christopher Li,23,PER,24,-12
-943,944,Ryotaro Taguchi,26,JPN,24,+5
-944,945,Yaojie Zeng,24,CHN,24,-13
-945,946,Jakub Filip,20,CZE,24,-13
-946,947,Mwendwa Mbithi,28,USA,24,+5
-947,948,Louis Larue,22,FRA,24,-14
-948,949,Pietro Marino,25,ITA,24,+34
-949,950,Wishaya Trongcharoenchaikul,31,THA,24,-15
-950,951,Daniil Sarksian,20,ARM,24,-15
-951,952,Nicolas Barrientos,39,COL,23,-15
-952,953,Pablo Perez Ramos,23,ESP,23,-15
-953,954,Martin Borisiouk,26,BLR,23,-15
-954,955,Noritaka Koizumi,23,JPN,23,-15
-955,956,Giovanni Fonio,28,ITA,23,-15
-956,957,Shunsuke Nakagawa,26,JPN,23,-15
-957,958,Kacper Szymkowiak,21,POL,23,-15
-958,959,Marc Van Der Merwe,32,RSA,23,-13
-959,960,Enzo Kohlmann De Freitas,19,BRA,23,+2
-960,961,Mikalai Haliak,28,BLR,23,-14
-961,962,Maxwell Exsted,19,USA,23,+33
-962,963,Charles Bertimon,26,FRA,23,+1
-963,964,Rocco Piatti,22,MON,23,-13
-964,965,Michele Mecarelli,19,ITA,23,-15
-965,966,Marcus Walters,28,GBR,23,-13
-966,967,Adan Freire Da Silva,27,FRA,23,-13
-967,968,Benjamin O'Connell,27,AUS,23,-12
-968,969,Lucas Gerch,31,GER,22,-12
-969,970,Patrick Maloney,26,USA,22,-12
-970,971,Iiro Vasa,23,FIN,22,+17
-971,972,Blu Baker,24,GBR,22,-13
-972,973,Bekkhan Atlangeriev,25,RUS,22,-12
-973,974,Marko Maksimovic,20,SRB,22,+22
-974,975,Oliver Okonkwo,26,GBR,22,-12
-975,976,Aryan Shah,20,IND,22,-11
-976,977,Duck-hee Lee,28,KOR,22,-11
-977,978,Kris Van Wyk,29,RSA,22,-11
-978,979,Aaron Funk,20,GER,22,
-979,980,Petros Tsitsipas,26,GRE,22,-12
-980,981,Karl Friberg,27,SWE,22,+35
-981,982,Aditya Vishal Balsekar,23,IND,22,+20
-982,983,Benjamin Thomas George,23,CAN,22,-14
-983,984,Karim Ibrahim,23,EGY,22,-14
-984,985,Antoine Escoffier,34,FRA,21,-14
-985,986,Luca Pow,21,GBR,21,-14
-986,987,Cezar Gabriel Papoe,18,ROU,21,+36
-987,988,Linus Lagerbohm,18,FIN,21,-15
-988,989,Micah Braswell,24,USA,21,-15
-989,990,Taym Al Azmeh,22,SYR,21,-15
-990,991,Matthew Thomson,26,USA,21,+53
-991,992,Chanyeong Oh,28,KOR,21,-16
-992,993,Axel Garcian,24,FRA,21,-2
-993,994,Ryo Tabata,18,JPN,21,-2
-994,995,Justin Roberts,29,BAH,21,-18
-995,996,Markus Malaszszak,22,THA,21,-18
-996,997,Julian Cundom,25,ARG,21,-17
-997,998,Dev Javia,24,IND,21,-17
-998,999,Yuta Tomida,19,JPN,21,-17
-999,1000,Niccolo Ciavarella,22,ITA,21,-16
+32,33,Cameron Norrie,31,GBR,1365,+2
+33,34,Matteo Arnaldi,25,ITA,1349,
+34,35,Zizou Bergs,27,BEL,1345,-2
+35,36,Ignacio Buse,22,PER,1310,
+36,37,Arthur Fery,24,GBR,1253,
+37,38,Raphael Collignon,24,BEL,1207,
+38,39,Daniel Merida,21,ESP,1157,+1
+39,40,Luca Van Assche,22,FRA,1140,+14
+40,41,Nuno Borges,29,POR,1135,+6
+41,42,Thiago Agustin Tirante,25,ARG,1125,+8
+42,43,Matteo Berrettini,30,ITA,1115,-1
+43,44,Jan Lennard Struff,36,GER,1089,-1
+44,45,Alex Michelsen,22,USA,1070,-4
+45,46,Hubert Hurkacz,29,POL,1070,+23
+46,47,Denis Shapovalov,27,CAN,1065,+1
+47,48,Mariano Navone,25,ARG,1065,-4
+48,49,Karen Khachanov,30,RUS,1050,-10
+49,50,Sebastian Baez,25,ARG,1044,+3
+50,51,Juan Manuel Cerundolo,24,ARG,1040,
+51,52,Quentin Halys,29,FRA,1030,+5
+52,53,Stefanos Tsitsipas,28,GRE,1000,-4
+53,54,Yannick Hanfmann,34,GER,991,+1
+54,55,Jaume Munar,29,ESP,990,-9
+55,56,Tallon Griekspoor,30,NED,975,
+56,57,Daniel Altmaier,27,GER,964,+8
+57,58,Tomas Machac,25,CZE,960,+4
+58,59,Roman Andres Burruchaga,24,ARG,960,+2
+59,60,Ethan Quinn,22,USA,949,-2
+60,61,Adolfo Daniel Vallejo,22,PAR,948,+9
+61,62,Corentin Moutet,27,FRA,935,-2
+62,63,Fabian Marozsan,26,HUN,930,
+63,64,Miomir Kecmanovic,26,SRB,925,+2
+64,65,Martin Landaluce,20,ESP,922,+2
+65,66,Pablo Carreno Busta,35,ESP,899,+6
+66,67,Adrian Mannarino,38,FRA,895,-15
+67,68,Sebastian Korda,26,USA,890,-4
+68,69,Vit Kopriva,29,CZE,883,+2
+69,70,Jaime Faria,23,POR,847,+9
+70,71,Botic van de Zandschulp,30,NED,834,-12
+71,72,Kamil Majchrzak,30,POL,827,-4
+72,73,Jenson Brooksby,25,USA,800,+1
+73,74,Valentin Royer,25,FRA,778,+4
+74,75,Jan Choinski,30,GBR,773,+2
+75,76,Camilo Ugo Carabelli,27,ARG,770,
+76,77,Marcos Giron,33,USA,765,+6
+77,78,Hamad Medjedovic,23,SRB,764,-5
+78,79,James Duckworth,34,AUS,763,+7
+79,80,Zachary Svajda,23,USA,759,+4
+80,81,Marin Cilic,37,CRO,751,-1
+81,82,Facundo Diaz Acosta,25,ARG,732,+5
+82,83,Marco Trungelliti,36,ARG,731,+8
+83,84,Alex Molcan,28,SVK,710,-9
+84,85,Rinky Hijikata,25,AUS,709,+10
+85,86,Arthur Gea,21,FRA,709,-1
+86,87,Sho Shimabukuro,29,JPN,705,+3
+87,88,Hugo Gaston,25,FRA,697,+9
+88,89,Aleksandar Kovacevic,27,USA,690,+7
+89,90,Terence Atmane,24,FRA,687,-45
+90,91,Lorenzo Sonego,31,ITA,683,-3
+91,92,Martin Damm,22,USA,675,+2
+92,93,Adam Walton,27,AUS,670,+5
+93,94,Coleman Wong,22,HKG,668,-1
+94,95,Aleksandar Vukic,30,AUS,659,+4
+95,96,Mattia Bellucci,25,ITA,656,-15
+96,97,Aleksandr Shevchenko,25,KAZ,655,-8
+97,98,Roman Safiullin,29,RUS,634,+5
+98,99,Jesper de Jong,26,NED,628,+7
+99,100,Jacob Fearnley,25,GBR,623,+7
+100,101,Dino Prizmic,21,CRO,618,
+101,102,Titouan Droguet,25,FRA,616,+9
+102,103,Damir Dzumhur,34,BIH,612,+1
+103,104,Giovanni Mpetshi Perricard,23,FRA,600,-12
+104,105,Christopher O'Connell,32,AUS,598,+24
+105,106,Michael Zheng,22,USA,590,+4
+106,107,Kyrian Jacquet,25,FRA,581,+12
+107,108,Otto Virtanen,25,FIN,574,+8
+108,109,Benjamin Bonzi,30,FRA,572,-9
+109,110,Toby Samuel,23,GBR,567,+3
+110,111,Emilio Nava,24,USA,561,-3
+111,112,Eliot Spizzirri,24,USA,557,+5
+112,113,Yibing Wu,26,CHN,551,+5
+113,114,Gabriel Diallo,24,CAN,550,-9
+114,115,Nicolas Mejia,26,COL,548,+7
+115,116,Patrick Kypson,26,USA,540,-1
+116,117,Shintaro Mochizuki,23,JPN,532,-5
+117,118,Zsombor Piros,26,HUN,530,+3
+118,119,Henrique Rocha,22,POR,513,+7
+119,120,Vilius Gaubas,21,LTU,511,+3
+120,121,Marton Fucsovics,34,HUN,510,-39
+121,122,Dane Sweeny,25,AUS,506,+2
+122,123,Francisco Comesana,25,ARG,503,-14
+123,124,Yunchaokete Bu,24,CHN,496,-4
+124,125,Sebastian Ofner,30,AUT,495,+2
+125,126,Pablo Llamas Ruiz,23,ESP,491,+4
+126,127,Stan Wawrinka,41,SUI,486,-2
+127,128,Gustavo Heide,24,BRA,474,+5
+128,129,Andrea Pellegrino,29,ITA,462,+6
+129,130,Alexei Popyrin,27,AUS,458,-2
+130,131,Leandro Riedi,24,SUI,457,
+131,132,Nikoloz Basilashvili,34,GEO,456,
+132,133,Holger Rune,23,DEN,450,-31
+133,134,Dalibor Svrcina,23,CZE,445,-20
+134,135,Cristian Garin,30,CHI,438,+2
+135,136,Stefanos Sakellaridis,21,GRE,435,+21
+136,137,Grigor Dimitrov,35,BUL,432,+1
+137,138,Alexandre Muller,29,FRA,430,-2
+138,139,Lloyd Harris,29,RSA,428,+36
+139,140,Hugo Dellien,33,BOL,422,+1
+140,141,Jack Draper,24,GBR,410,+2
+141,142,Arthur Cazaux,24,FRA,396,-3
+142,143,Jurij Rodionov,27,AUT,395,-9
+143,144,Tomas Barrios Vera,28,CHI,395,+3
+144,145,Tom Gentzsch,22,GER,393,
+145,146,Mackenzie McDonald,31,USA,390,-2
+146,147,Stefano Travaglia,34,ITA,388,-7
+147,148,Pedro Martinez,29,ESP,387,+3
+148,149,Nicolai Budkov Kjaer,19,NOR,379,+6
+149,150,Soonwoo Kwon,28,KOR,379,+2
+150,151,Chris Rodesch,25,LUX,377,+2
+151,152,Mark Lajal,23,EST,375,+7
+152,153,Reilly Opelka,28,USA,371,-11
+153,154,Zhizhen Zhang,29,CHN,365,+4
+154,155,Juan Carlos Prado Angelo,21,BOL,364,-1
+155,156,Daniil Glinka,26,EST,363,+4
+156,157,Rei Sakamoto,20,JPN,357,+8
+157,158,Gauthier Onclin,25,BEL,355,+11
+158,159,Clement Tabur,26,FRA,353,+4
+159,160,Taro Daniel,33,JPN,351,+26
+160,161,Billy Harris,31,GBR,349,+6
+161,162,Borna Gojo,28,CRO,349,-1
+162,163,Nishesh Basavareddy,21,USA,348,-15
+163,164,Alex Bolt,33,AUS,348,-2
+164,165,Jack Pinnington Jones,23,GBR,344,+12
+165,166,Marco Cecchinato,33,ITA,342,+7
+166,167,Dusan Lajovic,36,SRB,338,-21
+167,168,Francesco Maestrelli,23,ITA,337,-2
+168,169,Federico Agustin Gomez,29,ARG,332,+12
+169,170,Elmer Møller,23,DEN,331,+2
+170,171,Joel Schwarzler,20,AUT,324,-21
+171,172,Gonzalo Bueno,22,PER,322,+6
+172,173,Michael Mmoh,28,USA,321,+7
+173,174,Remy Bertola,27,SUI,319,+8
+174,175,Zdenek Kolar,29,CZE,318,-19
+175,176,Luka Mikrut,22,CRO,317,+8
+176,177,Max Alcala Gurri,23,ESP,317,-1
+177,178,Jerome Kym,23,SUI,315,+1
+178,179,Bernard Tomic,33,AUS,315,-15
+179,180,Tristan Schoolkate,25,AUS,313,+8
+180,181,Federico Cina,19,ITA,312,-7
+181,182,Tristan Boyer,25,USA,310,-12
+182,183,Alexis Galarneau,27,CAN,309,+2
+183,184,Andre Ilagan,25,USA,307,+26
+184,185,Clement Chidekh,25,FRA,304,+20
+185,186,Jan Kumstat,19,CZE,302,+161
+186,187,Andrea Guerrieri,27,ITA,301,+2
+187,188,Vitaliy Sachko,29,UKR,298,+3
+188,189,Lautaro Midon,22,ARG,293,+4
+189,190,Diego Dedura,18,GER,291,+4
+190,191,Lukas Neumayer,23,AUT,290,-20
+191,192,David Jorda Sanchis,32,ESP,289,-5
+192,193,Keegan Smith,28,USA,287,+5
+193,194,Gianluca Cadenasso,21,ITA,286,+2
+194,195,Edas Butvilas,22,LTU,286,+9
+195,196,Harry Wendelken,24,GBR,285,+7
+196,197,Liam Broady,32,GBR,282,+4
+197,198,Thiago Seyboth Wild,26,BRA,281,+4
+198,199,Ugo Blanchet,27,FRA,279,-7
+199,200,Moise Kouame,17,FRA,279,+14
+200,201,Lorenzo Giustino,34,ITA,279,-6
+201,202,Yoshihito Nishioka,30,JPN,276,-3
+202,203,Luka Pavlovic,26,FRA,273,+4
+203,204,Elias Ymer,30,SWE,272,+8
+204,205,Timofey Skatov,25,KAZ,272,-56
+205,206,Laslo Djere,31,SRB,271,+5
+206,207,Francesco Passaro,25,ITA,270,+15
+207,208,Daniel Rincon,23,ESP,270,-2
+208,209,Roberto Carballes Baena,33,ESP,269,-19
+209,210,Pol Martin Tiffon,27,ESP,269,-1
+210,211,Maxim Mrva,19,CZE,265,+98
+211,212,Guy den Ouden,24,NED,263,+3
+212,213,Felix Gill,24,GBR,262,+8
+213,214,Henri Squire,25,GER,261,-6
+214,215,Braden Shick,22,USA,260,+4
+215,216,Kimmer Coppejans,32,BEL,260,+2
+216,217,Liam Draxl,24,CAN,255,-1
+217,218,Rio Noguchi,27,JPN,255,-5
+218,219,Nikolas Sanchez Izquierdo,27,ESP,255,-2
+219,220,Chun Hsin Tseng,25,TWN,253,+49
+220,221,Colton Smith,23,USA,253,-21
+221,222,Genaro Alberto Olivieri,28,ARG,249,+3
+222,223,Raul Brancaccio,29,ITA,249,+9
+223,224,Oliver Crawford,27,GBR,247,+3
+224,225,Moez Echargui,33,TUN,247,-28
+225,226,Henry Searle,20,GBR,246,-6
+226,227,Juncheng Shang,21,CHN,245,+1
+227,228,Stefano Napolitano,31,ITA,245,+1
+228,229,Guido Ivan Justo,28,ARG,244,+4
+229,230,Roberto Bautista Agut,38,ESP,243,-47
+230,231,Kilian Feldbausch,20,SUI,241,+4
+231,232,Juan Pablo Varillas,30,PER,240,+4
+232,233,Alex Barrena,23,ARG,240,+26
+233,234,Sumit Nagal,29,IND,239,+5
+234,235,Alejandro Moro Canas,25,ESP,239,+5
+235,236,Frederico Ferreira Silva,31,POR,239,-5
+236,237,Max Houkes,26,NED,238,+5
+237,238,Luca Nardi,23,ITA,236,-70
+238,239,Jay Clarke,28,GBR,236,+2
+239,240,Gilles Arnaud Bailly,20,BEL,233,-10
+240,241,Darwin Blanch,18,USA,232,-17
+241,242,James McCabe,23,AUS,231,+1
+242,243,Andy Andrade,27,ECU,229,+13
+243,244,August Holmgren,28,DEN,228,-18
+244,245,Yi Zhou,21,CHN,228,-1
+245,246,Giulio Zeppieri,24,ITA,227,-8
+246,247,Pavel Kotov,27,RUS,226,+2
+247,248,J.J. Wolf,27,USA,225,+37
+248,249,Matej Dodig,21,CRO,225,+2
+249,250,Hayato Matsuoka,21,JPN,225,+64
+250,251,Marc-Andrea Husler,30,SUI,224,-5
+251,252,Andrej Nedic,21,BIH,220,-2
+252,253,Maks Kasnikowski,23,POL,220,-19
+253,254,Matheus Pucinelli De Almeida,25,BRA,219,+27
+254,255,Hugo Grenier,30,FRA,218,+3
+255,256,Abdullah Shelbayh,22,JOR,218,-3
+256,257,Felix Balshaw,20,FRA,218,-3
+257,258,Charles Broom,28,GBR,218,+31
+258,259,Juan Bautista Torres,24,ARG,218,+12
+259,260,Buvaysar Gadamauri,26,BEL,215,-3
+260,261,Matias Soto,27,CHI,214,+1
+261,262,Martin Krumich,23,CZE,214,-7
+262,263,Mili Poljicak,22,CRO,213,+1
+263,264,Harold Mayot,24,FRA,213,-12
+264,265,Filip Jianu,24,ROU,213,+19
+265,266,Max Basing,23,GBR,212,-18
+266,267,Franco Roncadelli,26,URU,212,-30
+267,268,Dominic Stricker,24,SUI,211,+68
+268,269,Ilia Simakin,22,RUS,210,-2
+269,270,Kaichi Uchida,32,JPN,210,-9
+270,271,Hynek Barton,22,CZE,210,-3
+271,272,Philip Henning,25,RSA,209,+27
+272,273,Sean Cuenin,22,FRA,208,+30
+273,274,Marvin Moller,27,GER,205,+53
+274,275,Thiago Monteiro,32,BRA,204,-1
+275,276,Michele Ribecai,23,ITA,204,-16
+276,277,Dan Added,27,FRA,203,-54
+277,278,Joao Lucas Reis Da Silva,26,BRA,202,-15
+278,279,Nick Hardt,25,DOM,200,-2
+279,280,Inaki Montes De La Torre,23,ESP,200,-5
+280,281,Alvaro Guillen Meza,23,ECU,199,+2
+281,282,Alastair Gray,28,GBR,198,-12
+282,283,Juan Manuel La Serna,22,ARG,197,+5
+283,284,Pedro Boscardin Dias,23,BRA,197,-6
+284,285,Franco Agamenone,33,ITA,196,-20
+285,286,Petr Bar Biryukov,24,RUS,196,-13
+286,287,Matteo Martineau,27,FRA,195,-1
+287,288,Pierre Hugues Herbert,35,FRA,194,-1
+288,289,Cezar Cretu,25,ROU,194,-23
+289,290,Giles Hussey,29,GBR,192,-14
+290,291,Sergey Fomin,25,UZB,192,+17
+291,292,Sandro Kopp,26,AUT,192,-12
+292,293,Carl Emil Overbeck,25,DEN,190,+30
+293,294,Rodrigo Pacheco Mendez,21,MEX,190,-2
+294,295,Stefan Kozlov,28,USA,189,+1
+295,296,Florian Broska,28,GER,189,-3
+296,297,Yu-hsiou Hsu,27,TWN,188,-52
+297,298,Mert Alkaya,26,TUR,185,
+298,299,Matthew Dellavedova,26,AUS,185,+12
+299,300,Petr Nesterov,23,BUL,184,+1
+300,301,Florent Bax,27,FRA,184,-54
+301,302,Federico Bondioli,21,ITA,184,-7
+302,303,Yankı Erel,25,TUR,182,-21
+303,304,Murphy Cassone,24,USA,182,-13
+304,305,Stefan Dostanic,24,USA,181,-26
+305,306,Igor Marcondes,29,BRA,181,+10
+306,307,Gael Monfils,39,FRA,180,-2
+307,308,Radu Mihai Papoe,23,ROU,180,-8
+308,309,Justin Engel,18,GER,179,-12
+309,310,David Goffin,35,BEL,178,-16
+310,311,Johannus Monday,24,GBR,178,+1
+311,312,Filippo Romano,21,ITA,178,-6
+312,313,Miguel Damas,26,ESP,177,-11
+313,314,Jay Friend,22,JPN,176,+1
+314,315,Max Hans Rehberg,22,GER,176,+27
+315,316,Daniel Milavsky,24,USA,175,-6
+316,317,Max Schonhaus,19,GER,174,+1
+317,318,Fajing Sun,29,CHN,174,+6
+318,319,Duje Ajdukovic,25,CRO,174,-15
+319,320,Luciano Emanuel Ambrogi,22,ARG,173,-1
+320,321,Gonzalo Villanueva,31,ARG,172,+1
+321,322,Michael Geerts,31,BEL,171,+26
+322,323,Andres Martin,25,USA,170,-3
+323,324,Daniel Michalski,26,POL,169,+6
+324,325,Calvin Hemery,31,FRA,168,+1
+325,326,Tyler Zink,25,USA,168,-1
+326,327,Nicolas Kicker,34,ARG,168,+39
+327,328,Akira Santillan,29,JPN,168,-38
+328,329,Oliver Tarvet,22,GBR,167,+51
+329,330,Anton Matusevich,25,GBR,166,+27
+330,331,Sascha Gueymard Wayenburg,23,FRA,164,-2
+331,332,Enrico Dalla Valle,28,ITA,164,-4
+332,333,Jordan Thompson,32,AUS,163,-16
+333,334,Daniel Elahi Galan,30,COL,163,-62
+334,335,Mikhail Kukushkin,38,KAZ,162,-2
+335,336,Eliakim Coulibaly,24,CIV,162,-2
+336,337,Raphael Perot,25,FRA,161,+16
+337,338,Mathys Erhard,24,FRA,161,-1
+338,339,Marko Topo,22,GER,160,-1
+339,340,Dali Blanch,23,USA,160,-27
+340,341,Lucas Poullain,30,FRA,160,+28
+341,342,Edward Winter,21,AUS,159,+13
+342,343,Ognjen Milic,19,SRB,158,
+343,344,Oriol Roca Batalla,33,ESP,158,+7
+344,345,Facundo Mena,33,ARG,157,-1
+345,346,Yasutaka Uchiyama,34,JPN,156,
+346,347,Hamish Stewart,27,GBR,156,-2
+347,348,Thomas Faurel,20,FRA,153,-17
+348,349,Tiago Torres,24,POR,153,+3
+349,350,Philip Sekulic,22,AUS,152,-43
+350,351,Ivan Marrero Curbelo,27,ESP,151,+3
+351,352,Tiago Pereira,22,POR,151,-3
+352,353,Antoine Ghibaudo,21,FRA,150,-12
+353,354,Mitchell Krueger,32,USA,148,+2
+354,355,Juan Estevez,20,ARG,147,-16
+355,356,Geoffrey Blancaneaux,28,FRA,144,+9
+356,357,Hernan Casanova,32,ARG,143,-17
+357,358,Jake Delaney,29,AUS,143,
+358,359,Petr Brunclik,20,CZE,142,-27
+359,360,Francesco Forti,27,ITA,142,+3
+360,361,Norbert Gombos,36,SVK,141,+63
+361,362,Lui Maxted,22,GBR,141,+41
+362,363,Gabriele Piraino,22,ITA,140,-42
+363,364,Eduardo Ribeiro,28,BRA,140,+14
+364,365,Tommaso Compagnucci,26,ITA,140,-1
+365,366,Marc Polmans,29,AUS,139,-4
+366,367,Alex Martinez,25,ESP,139,
+367,368,Cruz Hewitt,17,AUS,139,+8
+368,369,Tung Lin Wu,28,TWN,138,+1
+369,370,Murkel Dellien,28,BOL,138,-35
+370,371,Andrea Collarini,34,ARG,136,+4
+371,372,Manas Dhamne,18,IND,136,-4
+372,373,Dimitar Kuzmanov,33,BUL,135,+14
+373,374,Andrey Chepelev,28,RUS,135,-15
+374,375,Lucio Ratti,22,ARG,134,+14
+375,376,Carlos Sanchez Jover,26,ESP,134,-16
+376,377,Carlos Maria Zarate,21,ARG,133,+17
+377,378,Max Wiskandt,24,GER,132,-1
+378,379,Jacopo Vasami,18,ITA,131,-8
+379,380,Juan Pablo Ficovich,29,ARG,131,-30
+380,381,Jonas Forejtek,25,CZE,131,-9
+381,382,Marek Gengel,30,CZE,131,+3
+382,383,Blaise Bicknell,24,JAM,130,-4
+383,384,Georgii Kravchenko,26,UKR,130,+11
+384,385,Ilya Ivashka,32,BLR,129,-11
+385,386,Jack Kennedy,18,USA,129,+6
+386,387,Alejo Sanchez Quilez,21,ESP,129,+59
+387,388,Yuta Shimizu,27,JPN,129,+5
+388,389,Mees Rottgering,19,NED,127,+29
+389,390,Trevor Svajda,20,USA,125,-7
+390,391,Andrej Martin,36,SVK,125,+11
+391,392,Daniel Masur,31,GER,125,+5
+392,393,Samuele Pieri,24,ITA,125,-7
+393,394,Dhakshineswar Suresh,26,IND,124,+6
+394,395,Justin Boulais,24,CAN,123,+3
+395,396,Arthur Nagel,23,FRA,123,+8
+396,397,Mats Rosenkranz,28,GER,122,-36
+397,398,Arthur Weber,34,FRA,122,+8
+398,399,Masamichi Imamura,27,JPN,122,+23
+399,400,Carlos Taberner,29,ESP,121,-19
+400,401,Vadym Ursu,29,UKR,121,+7
+401,402,Omar Jasika,29,AUS,121,+45
+402,403,Robin Bertrand,23,FRA,121,-30
+403,404,Oleg Prihodko,28,MKD,120,-8
+404,405,Stefan Palosi,26,ROU,120,+2
+405,406,Garrett Johns,25,USA,120,-16
+406,407,Dylan Dietrich,21,SUI,119,+35
+407,408,Sebastian Sorger,20,AUT,119,+2
+408,409,Olle Wallin,24,SWE,119,+6
+409,410,Robert Strombachs,26,LAT,119,+39
+410,411,Patrick Zahraj,27,GER,119,+2
+411,412,Thanasi Kokkinakis,30,AUS,118,+28
+412,413,Mateus Alves,25,BRA,118,+1
+413,414,Andrew Fenty,26,USA,118,-13
+414,415,Yosuke Watanuki,28,JPN,117,+1
+415,416,Massimo Giunta,22,ITA,117,+11
+416,417,Johan Nikles,29,SUI,116,+3
+417,418,Ioannis Xilas,25,GRE,116,-27
+418,419,Benjamin Hassan,31,LBN,115,+95
+419,420,Semen Pankin,26,RUS,115,+6
+420,421,Eric Vanshelboim,25,UKR,115,-2
+421,422,Ozan Baris,22,USA,114,+11
+422,423,Henry Bernet,19,SUI,114,+13
+423,424,Mika Brunold,21,SUI,113,-1
+424,425,Maxime Chazal,33,FRA,113,+44
+425,426,Niels Visker,24,NED,113,+2
+426,427,Constantin Bittoun Kouzmine,27,FRA,113,+2
+427,428,Valerio Aboian,24,ARG,111,+6
+428,429,Mika Petkovic,19,GER,111,+6
+429,430,Santiago Taverna,27,ARG,111,-25
+430,431,Yannik Kelm,21,GER,109,+8
+431,432,Vladyslav Orlov,31,UKR,109,
+432,433,Javier Barranco Cosano,27,ESP,108,+33
+433,434,Laurent Lokoli,31,FRA,107,-25
+434,435,Nerman Fatic,31,BIH,107,-18
+435,436,Corentin Denolly,29,FRA,107,+7
+436,437,Juan Cruz Martin Manzano,21,ITA,107,-26
+437,438,Marat Sharipov,23,RUS,107,-39
+438,439,Matthew William Donald,21,CZE,107,+22
+439,440,Denis Yevseyev,33,KAZ,107,+4
+440,441,Timo Legout,24,FRA,106,+94
+441,442,Luca Staeheli,26,SUI,106,+87
+442,443,Viktor Durasovic,29,NOR,106,+14
+443,444,Spencer Johnson,23,USA,104,+1
+444,445,Karim Bennani,18,MAR,104,+5
+445,446,Cyril Vandermeersch,27,FRA,104,-15
+446,447,Jie Cui,28,CHN,104,+12
+447,448,Ryan Peniston,30,GBR,103,+6
+448,449,Tom Paris,23,FRA,103,+6
+449,450,Alafia Ayeni,27,USA,103,+10
+450,451,Rudolf Molleker,25,GER,103,+30
+451,452,Karl Poling,27,USA,103,+39
+452,453,Oleksii Krutykh,26,UKR,103,+73
+453,454,Moerani Bouzige,27,AUS,103,+4
+454,455,Luca Castelnuovo,29,SUI,102,-3
+455,456,Quinn Vandecasteele,23,USA,102,+27
+456,457,Daniel Dutra da Silva,38,BRA,102,-4
+457,458,James Trotter,27,JPN,101,-21
+458,459,Felipe Meligeni Alves,28,BRA,101,+108
+459,460,Joaquin Aguilar Cardozo,21,URU,101,+43
+460,461,Khumoyun Sultanov,27,UZB,101,+52
+461,462,Kenta Miyoshi,22,JPN,100,+33
+462,463,Beibit Zhukayev,25,KAZ,99,-38
+463,464,Cannon Kingsley,25,USA,99,-34
+464,465,Alex Hernandez,27,MEX,99,+5
+465,466,Emile Hudd,26,GBR,99,+9
+466,467,Christian Langmo,30,USA,99,-3
+467,468,Jack Loge,21,BEL,98,+4
+468,469,Jason Kubler,33,AUS,97,+4
+469,470,Blake Ellis,27,AUS,96,+7
+470,471,Alex Rybakov,29,USA,96,+36
+471,472,Eero Vasa,29,FIN,96,-4
+472,473,Ivan Gakhov,29,RUS,96,+5
+473,474,Carlo Alberto Caniato,20,ITA,96,-12
+474,475,Paulo Andre Saraiva Dos Santos,26,BRA,96,+53
+475,476,Sergi Perez Contri,28,ESP,96,-5
+476,477,Kei Nishikori,36,JPN,95,+2
+477,478,Lorenzo Carboni,20,ITA,95,+12
+478,479,Koki Matsuda,25,JPN,94,-28
+479,480,Renta Tokuda,28,JPN,94,-24
+480,481,Sergio Callejon Hernando,21,ESP,94,-60
+481,482,Kasidit Samrej,25,THA,94,-70
+482,483,Yassine Dlimi,23,MAR,93,+2
+483,484,Luca Potenza,26,ITA,93,-2
+484,485,Maximus Jones,21,THA,93,-47
+485,486,Louis Weßels,27,GER,93,+44
+486,487,Izan Almazan Valiente,20,ESP,93,+45
+487,488,Duncan Chan,21,CAN,92,-2
+488,489,Thijs Boogaard,18,NED,92,+3
+489,490,Niels McDonald,18,GER,92,+41
+490,491,Dusan Obradovic,25,SRB,92,-7
+491,492,Patrick Schoen,21,SUI,91,+5
+492,493,Anton Shepp,23,NZL,91,+5
+493,494,Adrian Boitan,27,ROU,91,-53
+494,495,Colin Sinclair,31,NMI,91,+14
+495,496,George Loffhagen,25,GBR,90,-8
+496,497,Radu Albot,36,MDA,90,+15
+497,498,Daniel Siniakov,23,CZE,90,-31
+498,499,Paul Jubb,26,GBR,90,-115
+499,500,Bor Artnak,22,SLO,90,-52
+500,501,Giuseppe La Vela,25,ITA,90,+4
+501,502,Dominik Palan,25,CZE,90,+2
+502,503,Pedro Sakamoto,33,BRA,90,+3
+503,504,Alex Marti Pujolras,27,ESP,89,+20
+504,505,Peter Makk,24,HUN,89,+48
+505,506,Cesar Bouchelaghem,22,FRA,88,+4
+506,507,Lilian Marmousez,24,FRA,87,-119
+507,508,Enzo Aguiard,24,AUS,87,-15
+508,509,Reda Bennani,19,MAR,87,-35
+509,510,Miguel Tobon,20,COL,87,-11
+510,511,Lorenzo Joaquin Rodriguez,26,ARG,87,-48
+511,512,Gianmarco Ferrari,25,ITA,86,-47
+512,513,Alan Magadan,25,MEX,86,+48
+513,514,Tibo Colson,26,BEL,85,+5
+514,515,Hiroki Moriya,35,JPN,85,+2
+515,516,Federico Arnaboldi,26,ITA,85,+7
+516,517,Hikaru Shiraishi,26,JPN,85,-6
+517,518,Tai Sach,23,AUS,85,
+518,519,Alexander Donski,28,BUL,84,-17
+519,520,Aziz Dougaz,29,TUN,84,+109
+520,521,Filip Jeff Planinsek,25,SLO,84,-6
+521,522,Milos Karol,23,SVK,83,-35
+522,523,Sanhui Shin,29,KOR,83,-34
+523,524,Joao Eduardo Schiessl,22,BRA,82,+13
+524,525,Ryan Nijboer,27,NED,82,-17
+525,526,Evan Zhu,28,USA,82,+74
+526,527,Aziz Ouakaa,27,TUN,82,-27
+527,528,Samir Banerjee,22,USA,81,-34
+528,529,Li Tu,30,AUS,81,-33
+529,530,Filip Misolic,25,AUT,80,-54
+530,531,Pedro Vives Marcos,25,ESP,79,-51
+531,532,Fabrizio Andaloro,25,ITA,79,-10
+532,533,Marcel Zielinski,25,POL,79,+45
+533,534,Gerard Campana Lee,21,KOR,79,+12
+534,535,Ivan Ivanov,17,BUL,78,+7
+535,536,Maxim Zhukov,21,RUS,77,
+536,537,Gavin Young,23,USA,77,+15
+537,538,Jelle Sels,31,NED,77,-5
+538,539,Luca Wiedenmann,28,GER,77,+6
+539,540,Takuya Kumasaka,27,JPN,76,+16
+540,541,Pavle Marinkov,20,AUS,75,-14
+541,542,Michael Bassem Sobhy,22,EGY,75,-2
+542,543,Mitsuki Wei Kang Leong,22,MAS,75,+7
+543,544,M Rifki Fitriadi,27,INA,75,+10
+544,545,Alexander Binda,24,ITA,75,+12
+545,546,Toufik Sahtali,27,ALG,75,+12
+546,547,Matyas Fuele,27,HUN,74,+12
+547,548,Daniil Ostapenkov,23,BLR,74,-23
+548,549,Digvijay Pratap Singh,26,IND,74,-15
+549,550,Pavel Lagutin,21,RUS,73,-34
+550,551,Leo Borg,23,SWE,73,-4
+551,552,Fares Zakaria,25,EGY,73,-32
+552,553,Kokoro Isomura,23,JPN,73,+18
+553,554,Filip Peliwo,32,POL,73,+1
+554,555,Dimitris Sakellaridis,20,GRE,73,+7
+555,556,Shunsuke Mitsui,24,JPN,72,+92
+556,557,Fausto Tabacco,24,ITA,72,-8
+557,558,Alec Deckers,26,NED,72,+27
+558,559,Jacopo Berrettini,27,ITA,71,+9
+559,560,Alec Beckley,25,RSA,71,
+560,561,Carlos Lopez Montagud,26,ESP,71,+4
+561,562,Daniel de Jonge,27,NED,71,+31
+562,563,Sidharth Rawat,33,IND,71,-25
+563,564,Lorenzo Angelini,20,ITA,71,+5
+564,565,Taha Baadi,25,MAR,70,-14
+565,566,Maxime Janvier,29,FRA,70,
+566,567,Kirill Kivattsev,28,RUS,70,+12
+567,568,Dragos Nicolae Madaras,28,SWE,69,+34
+568,569,Christoph Negritu,32,GER,69,-25
+569,570,Saba Purtseladze,25,GEO,69,+76
+570,571,Aidan McHugh,26,GBR,68,-50
+571,572,Hyeon Chung,30,KOR,68,+11
+572,573,Karol Filar,27,POL,68,+31
+573,574,John Echeverria,24,ESP,68,+13
+574,575,Mae Malige,20,FRA,68,+13
+575,576,Keegan Rice,20,CAN,67,+15
+576,577,Pietro Fellin,25,ITA,67,-38
+577,578,Robin Catry,24,FRA,67,+17
+578,579,Sebastian Gima,24,ROU,67,-36
+579,580,Paul Inchauspe,22,FRA,66,
+580,581,Aidan Mayo,23,USA,66,+35
+581,582,Amr Elsayed,27,EGY,66,+16
+582,583,Stefan Adrian Andreescu,24,ROU,66,-6
+583,584,Yanis Ghazouani Durand,26,FRA,66,-14
+584,585,Nino Ehrenschneider,25,GER,66,+23
+585,586,Aidan Kim,21,USA,65,-12
+586,587,Jacob Bradshaw,23,AUS,65,+16
+587,588,Amit Vales,21,ISR,65,+38
+588,589,Guillaume Dalmasso,23,FRA,65,+17
+589,590,Pierre Delage,25,FRA,65,+15
+590,591,Imanol Lopez Morillo,26,ESP,65,-1
+591,592,Iliyan Radulov,21,BUL,64,+30
+592,593,Joao Domingues,32,POR,64,+16
+593,594,Kai Wehnelt,30,GER,64,+31
+594,595,Karan Singh,23,IND,64,+12
+595,596,Romain Faucon,23,BEL,64,+5
+596,597,Andrea Vavassori,31,ITA,63,+16
+597,598,Andrew Paulson,24,CZE,63,+21
+598,599,Martin Van Der Meerschen,26,BEL,63,+103
+599,600,Kaylan Bigun,20,USA,63,-52
+600,601,Lorenzo Bocchi,28,ITA,63,+9
+601,602,Mario Gonzalez Fernandez,24,ESP,63,-13
+602,603,Leonardo Rossi,24,ITA,63,+11
+603,604,Erik Arutiunian,21,BLR,62,+24
+604,605,Juan Sebastian Gomez,34,COL,62,-23
+605,606,Jamie Mackenzie,18,GER,62,-25
+606,607,Mukund Sasikumar,29,IND,62,-21
+607,608,Millen Hurrion,27,GBR,62,+10
+608,609,Fryderyk Lechno-Wasiutynski,21,POL,61,+34
+609,610,Lukas Pokorny,24,SVK,61,-35
+610,611,Branko Djuric,21,SRB,61,-14
+611,612,Kuan Yi Lee,29,TWN,61,-13
+612,613,Alexander Weis,29,ITA,60,-49
+613,614,S D Prajwal Dev,30,IND,60,+9
+614,615,Amir Omarkhanov,18,KAZ,60,+9
+615,616,Nicolas Tepmahc,25,FRA,60,+5
+616,617,Cedrik Marcel Stebe,35,GER,59,-235
+617,618,Alexander Vasilev,19,BUL,59,-46
+618,619,Alan Fernando Rubio Fierros,27,MEX,59,+12
+619,620,Gabriel Ghetu,18,ROU,59,+65
+620,621,Svyatoslav Gulin,23,RUS,59,-45
+621,622,Pierluigi Basile,19,ITA,58,+12
+622,623,Oleksandr Ovcharenko,24,UKR,58,-6
+623,624,Dan Martin,27,CAN,58,+12
+624,625,Bruno Kuzuhara,22,USA,58,-29
+625,626,Stefan Popovic,23,SRB,58,-14
+626,627,Conner Huertas del Pino,30,PER,57,+15
+627,628,Tuncay Duran,22,TUR,57,+7
+628,629,Theo Papamalamis,20,FRA,57,+25
+629,630,Tsung Hao Huang,26,TWN,57,+2
+630,631,Adrian Otzbach,28,GER,57,-58
+631,632,Ignacio Monzon,28,ARG,57,+8
+632,633,Matisse Bobichon,24,FRA,56,+11
+633,634,Marlon Vankan,25,GER,56,-23
+634,635,Pieter De Lange,20,NED,56,+22
+635,636,Tomasz Berkieta,20,POL,56,-95
+636,637,Maximo Zeitune,20,ARG,56,+8
+637,638,Federico Iannaccone,27,ITA,56,+14
+638,639,Maxwell McKennon,24,USA,56,
+639,640,Chase Ferguson,27,AUS,55,+10
+640,641,Bruno Fernandez,22,BRA,55,+10
+641,642,Naoya Honda,20,JPN,55,+26
+642,643,Samuel Heredia,20,COL,55,+10
+643,644,Giovanni Oradini,28,ITA,55,+3
+644,645,Neil Oberleitner,27,AUT,54,+17
+645,646,Nikita Mashtakov,27,UKR,54,+17
+646,647,Ryan Colby,22,USA,54,+8
+647,648,Alberto Barroso Campos,30,ESP,54,-28
+648,649,Melios Efstathiou,27,CYP,54,+17
+649,650,Giorgio Tabacco,23,ITA,54,+28
+650,651,Brandon Holt,28,USA,53,+18
+651,652,James Story,25,GBR,53,-89
+652,653,Thiago Cigarran,26,ARG,53,+41
+653,654,John Hallquist Lithen,24,SWE,53,+88
+654,655,Roger Pascual Ferra,20,ESP,52,+27
+655,656,Viacheslav Bielinskyi,22,UKR,52,-72
+656,657,Alejandro Juan Mano,21,ESP,52,-1
+657,658,Dmitry Popko,29,KAZ,52,+15
+658,659,Leo Raquillet,20,FRA,52,+6
+659,660,Ergi Kırkın,27,TUR,52,-66
+660,661,Yuta Kawahashi,28,JPN,52,+14
+661,662,Yuki Mochizuki,28,JPN,52,+75
+662,663,Tiago Cacao,28,POR,52,+13
+663,664,Pablo Martinez Gomez,20,ESP,51,-37
+664,665,Karlis Ozolins,24,LAT,51,+19
+665,666,Yaroslav Demin,20,RUS,51,+8
+666,667,Egor Agafonov,23,RUS,51,+26
+667,668,Keisuke Saitoh,25,JPN,51,-1
+668,669,Gabriel Debru,20,FRA,50,+21
+669,670,Michael Antonius,16,USA,50,+21
+670,671,Yurii Dzhavakian,33,UKR,50,+10
+671,672,Samir Hamza Reguig,24,ALG,50,+17
+672,673,Ryan Seggerman,27,USA,49,-14
+673,674,Arthur Bouquier,25,FRA,49,+24
+674,675,Mirza Basic,35,BIH,49,+24
+675,676,Stefan Horia Haita,19,ROU,49,+138
+676,677,Pedro Rodenas,22,ESP,49,-6
+677,678,Samuel Vincent Ruggeri,24,ITA,49,+23
+678,679,Dong Ju Kim,24,KOR,49,+31
+679,680,Sander Jong,26,NED,49,+20
+680,681,Andreja Petrovic,26,NOR,49,+6
+681,682,Strong Kirchheimer,31,USA,49,-44
+682,683,Gabriele Bosio,25,ITA,49,-3
+683,684,Shinji Hazawa,27,JPN,49,+31
+684,685,Adria Soriano Barrera,27,COL,48,+22
+685,686,Nicolas Alvarez Varona,25,ESP,48,+23
+686,687,Andrea De Marchi,19,ITA,48,+1
+687,688,Yusuke Takahashi,28,JPN,48,-9
+688,689,Isaac Becroft,25,NZL,48,+61
+689,690,Leo Vithoontien,27,JPN,48,+14
+690,691,Dragos Nicolae Cazacu,22,ROU,48,+23
+691,692,Timofei Derepasko,19,RUS,48,+4
+692,693,Daniel Jade,17,FRA,47,+24
+693,694,Maxence Beauge,26,FRA,47,+24
+694,695,Arklon Huertas Del Pino Cordova,32,PER,47,+24
+695,696,Ziga Sesko,18,SLO,47,+99
+696,697,Josip Simundza,21,CRO,47,+25
+697,698,Rafael Izquierdo Luque,26,ESP,47,+28
+698,699,Ryan Dickerson,29,USA,47,-22
+699,700,Franco Ribero,26,ARG,47,+24
+700,701,Nicolas Villalon,22,CHI,47,+2
+701,702,Marc Majdandzic,21,GER,47,+10
+702,703,Lukas Klein,28,SVK,46,-88
+703,704,Khololwam Montsi,23,RSA,46,+21
+704,705,Anton Arzhankin,23,RUS,46,+26
+705,706,Santiago De La Fuente,24,ARG,46,+42
+706,707,Daniel Salazar,25,COL,46,+72
+707,708,Michael Vrbensky,26,CZE,45,+8
+708,709,Olaf Pieczkowski,22,POL,45,-26
+709,710,Hunter Heck,24,USA,45,+20
+710,711,Daniel Antonio Nunez,25,CHI,45,+22
+711,712,Manish Sureshkumar,27,IND,45,+15
+712,713,Wilson Leite,34,BRA,45,+15
+713,714,Nikolai Barsukov,19,GER,45,-17
+714,715,Aleksandre Bakshi,29,GEO,44,+20
+715,716,Herman Hoeyeraal,24,NOR,44,+20
+716,717,Vincent Marysko,20,GER,44,-6
+717,718,Tristan McCormick,27,USA,44,-60
+718,719,Loann Massard,21,FRA,44,+20
+719,720,Oscar Jose Gutierrez,33,ESP,44,-25
+720,721,Orel Kimhi,23,ISR,43,-16
+721,722,Alexey Vatutin,33,RUS,43,-81
+722,723,Jakub Nicod,22,CZE,43,+9
+723,724,Grigory Shebekin,21,RUS,43,+20
+724,725,Maik Steiner,32,GER,43,+13
+725,726,Oskar Brostrom Poulsen,24,DEN,43,+21
+726,727,Pawit Sornlaksup,27,THA,43,+22
+727,728,Emilien Demanet,21,BEL,43,-91
+728,729,Seydina Andre,23,SEN,43,+12
+729,730,Nicolas Zanellato,24,BRA,43,+27
+730,731,Noa Vukadin,22,CRO,42,+23
+731,732,Alexander Ritschard,32,SUI,42,-140
+732,733,Alessandro Pecci,25,ITA,42,+10
+733,734,Juan Sebastian Osorio,28,COL,42,+26
+734,735,Peter Fajta,24,HUN,42,-71
+735,736,Michal Krajci,21,SVK,42,+19
+736,737,Ignacio Parisca Romera,21,VEN,42,+14
+737,738,Alfredo Perez,29,USA,41,-68
+738,739,Igor Kudriashov,22,RUS,41,-67
+739,740,Andres Santamarta Roig,19,ESP,41,+18
+740,741,Adhithya Ganesan,20,USA,41,+20
+741,742,Matteo Covato,21,ITA,41,+14
+742,743,Daniele Rapagnetta,19,ITA,41,-3
+743,744,Evan Bynoe,27,USA,41,-31
+744,745,Carles Hernandez,25,ESP,41,+21
+745,746,Joshua Charlton,27,AUS,41,+21
+746,747,Nicolas Jarry,30,CHI,40,+21
+747,748,Kalin Ivanovski,22,MKD,40,+5
+748,749,Vignesh Gogineni,22,USA,40,+21
+749,750,Joshua Sheehy,29,USA,40,-89
+750,751,Matt Hulme,27,AUS,40,+20
+751,752,Ye Cong Mo,26,CHN,40,-32
+752,753,Uisung Park,25,KOR,40,+6
+753,754,Manuel Mazza,27,ITA,40,+20
+754,755,Radu David Turcanu,20,ROU,40,-106
+755,756,Aleksandr Braynin,26,UKR,40,+24
+756,757,Taisei Ichikawa,25,JPN,40,+36
+757,758,Matthew Forbes,20,USA,39,+23
+758,759,Luis Carlos Alvarez,21,MEX,39,+79
+759,760,Sebastian Gorzny,22,USA,39,+22
+760,761,Ben Jones,28,GBR,39,-15
+761,762,Noah Zamora,23,USA,39,+27
+762,763,Rares Teodor Pieleanu,19,ROU,39,+323
+763,764,Mert Naci Turker,28,TUR,39,+12
+764,765,Rodrigo Alujas,23,MEX,39,-2
+765,766,Andrea Picchione,28,ITA,38,-265
+766,767,Mate Valkusz,28,HUN,38,+2
+767,768,Lucas Andrade Da Silva,21,BRA,38,+52
+768,769,Patrick Brady,21,GBR,38,+43
+769,770,Tomas Farjat,25,ARG,38,+13
+770,771,Matyas Cerny,24,CZE,38,-50
+771,771,Abel Forger,21,NED,38,+52
+772,773,Naoki Nakagawa,29,JPN,38,-28
+773,774,Matt Ponchet,22,FRA,38,+10
+774,775,Kasra Rahmani,19,IRI,38,+16
+775,776,Attila Boros,22,HUN,38,-3
+776,777,Keshav Chopra,24,USA,38,+15
+777,778,Matt Kuhar,30,USA,38,+7
+778,779,Benjamin Pietri,30,FRA,38,+53
+779,780,Michiel De Krom,28,NED,38,-28
+780,781,Emil Ruusuvuori,27,FIN,37,+13
+781,782,Lorenzo Sciahbasi,20,ITA,37,-48
+782,783,Ryuki Matsuda,26,JPN,37,+14
+783,784,Karl Friberg,27,SWE,37,+197
+784,785,Dimitris Azoidis,25,GRE,37,+31
+785,786,Tim Handel,29,GER,37,-22
+786,787,Nikola Slavic,25,SWE,37,+11
+787,788,Alexis Gautier,29,FRA,36,+12
+788,789,Hady Habib,28,LBN,36,-83
+789,790,Thomas Fancutt,31,AUS,36,+20
+790,791,Yannick Theodor Alexandrescou,18,FRA,36,+24
+791,792,Scott Jones,28,AUS,36,-2
+792,793,Stefano D'Agostino,22,ITA,36,+61
+793,794,Fernando Cavallo,20,ARG,36,-22
+794,795,Alejandro Turriziani Alvarez,23,ESP,36,+7
+795,796,Dinko Dinev,22,BUL,36,+8
+796,797,Cosme Rolland De Ravel,22,FRA,35,+9
+797,798,Nicolas Oliveira,20,BRA,35,+23
+798,799,Andrew Johnson,17,USA,35,+10
+799,800,Arvid Nordquist,28,SWE,35,+49
+800,801,Gian Luca Tanner,25,SUI,35,+12
+801,802,Jeffrey Von Der Schulenburg,24,SUI,35,+137
+802,803,Francisco Rocha,26,POR,35,+14
+803,804,Walid Ahouda,22,MAR,34,+444
+804,805,Stuart Parker,29,GBR,34,-18
+805,806,Cooper Williams,21,USA,34,+1
+806,807,Jack Anthrop,22,USA,34,+40
+807,808,Gustavo Ribeiro De Almeida,20,BRA,34,+20
+808,809,Aristotelis Thanos,25,GRE,34,-179
+809,810,Oscar Weightman,24,GBR,34,-118
+810,811,Maximilian Homberg,23,GER,34,+20
+811,812,Sam Ryan Ziegann,28,AUS,34,+6
+812,813,Benjamin Torrealba,21,CHI,34,-10
+813,814,Luca Castagnola,24,ITA,34,-15
+814,815,Kosuke Ogura,30,JPN,34,+61
+815,816,Alibek Kachmazov,24,RUS,33,+19
+816,817,Arda Azkara,23,TUR,33,+25
+817,818,Conor Gannon,24,IRL,33,+6
+818,819,Nicholas David Ionel,23,ROU,33,-14
+819,820,John Sperle,24,GER,33,+13
+820,821,Carles Cordoba,20,ESP,33,+13
+821,822,Taiyo Yamanaka,24,JPN,33,-3
+822,823,Jorge Plans,24,ESP,33,+23
+823,824,Daniel Evans,36,GBR,32,+12
+824,825,Jangjun Kim,19,KOR,32,+12
+825,826,Etienne Donnet,25,FRA,32,-193
+826,827,Johan Alexander Rodriguez,22,COL,32,-167
+827,828,Jannik Opitz,28,GER,32,+33
+828,829,Mariano Kestelboim,30,ARG,32,-28
+829,830,Alex Knaff,28,LUX,32,+10
+830,831,Adrian Andreev,25,BUL,32,+10
+831,832,Jose Pereira,35,BRA,32,-2
+832,833,Markus Molder,21,EST,32,+22
+833,834,Oskari Paldanius,19,FIN,32,+218
+834,835,Denis Klok,28,RUS,32,-58
+835,836,Michel Hopp,27,GER,32,-11
+836,837,Alan Wazny,19,POL,32,+8
+837,838,Nicolas Robert,19,FRA,32,+26
+838,839,Gabriele Maria Noce,30,ITA,32,-13
+839,840,Marko Miladinovic,25,SRB,32,-62
+840,841,Julio Cesar Porras,28,ARG,31,+7
+841,842,Igor Gimenez,26,BRA,31,-134
+842,843,Yusuke Kusuhara,29,JPN,31,+10
+843,844,Hoyoung Roh,20,KOR,31,+7
+844,845,Natan Rodrigues,24,BRA,31,-2
+845,846,Calvin Muller,26,GER,31,-2
+846,847,Jesse Flores,31,CRC,31,+9
+847,848,Tom Zeuch,26,GER,31,+26
+848,849,Alvin Nicholas Tudorica,24,CAN,30,+10
+849,850,Guto Miguel,17,BRA,30,
+850,851,Keaton Hance,18,USA,30,+11
+851,852,Michael Agwi,22,IRL,30,-64
+852,853,Dominik Recek,31,CZE,30,-31
+853,854,Nico Hipfl,20,AUT,30,+55
+854,855,Sora Fukuda,28,JPN,30,-80
+855,856,Miles Jones,25,USA,30,+28
+856,857,Tianhui Zhang,20,CHN,30,-134
+857,858,Yanaki Milev,22,BUL,30,-129
+858,859,Fermin Tenti,29,ARG,30,+55
+859,860,Samuel Alejandro Linde Palacios,18,COL,30,+6
+860,861,Alaa Trifi,19,TUN,30,+6
+861,862,Manuel Plunger,24,ITA,29,+6
+862,863,Jakub Paul,27,SUI,29,-55
+863,864,Dan Alexandru Tomescu,27,ROU,29,-35
+864,865,Bryce Nakashima,22,USA,29,+16
+865,866,Nitin Kumar Sinha,27,IND,29,+6
+866,867,Egor Pleshivtsev,19,RUS,29,+64
+867,868,Nicolas Jadoun,24,FRA,29,-41
+868,869,Giannicola Misasi,25,ITA,29,+63
+869,870,Lorenzo Claverie,23,VEN,28,+7
+870,871,Facundo Bagnis,36,ARG,28,-85
+871,872,Nicolas Moreno De Alboran,29,USA,28,+6
+872,873,Orlando Luz,28,BRA,28,+6
+873,874,Max Dahlin,20,SWE,28,+6
+874,875,Jozef Kovalik,33,SVK,28,-15
+875,876,Thanapet Chanta,26,THA,28,+6
+876,877,Yuta Kikuchi,26,JPN,28,-191
+877,878,Niccolo Catini,28,ITA,28,+23
+878,879,William Rejchtman Vinciguerra,19,SWE,28,+7
+879,880,Tomas Martinez,23,ARG,28,+5
+880,881,Joao Victor Couto Loureiro,23,BRA,28,-16
+881,882,Andrea Fiorentini,25,ITA,28,-24
+882,883,Matthew Summers,27,GBR,28,+5
+883,884,James Watt,26,NZL,27,+5
+884,885,Nikolay Vylegzhanin,26,RUS,27,-33
+885,886,Theodore Dean,24,USA,27,+4
+886,887,Davide Tortora,25,ITA,27,+20
+887,888,Stijn Paardekooper,22,NED,27,+4
+888,889,Ronit Karki,18,USA,27,+6
+889,890,William Grant,25,USA,27,-17
+890,891,Giulio Perego,23,ITA,27,-8
+891,892,Bastian Malla,29,CHI,27,+4
+892,893,Michele Mecarelli,19,ITA,27,+72
+893,894,Michael Zhu,34,USA,27,-19
+894,895,Tomas Curras Abasolo,26,ESP,27,+7
+895,896,Grigoriy Lomakin,28,KAZ,27,+7
+896,897,Federico Coria,34,ARG,26,-58
+897,898,Gijs Brouwer,30,NED,26,+8
+898,899,Jason Jung,37,TWN,26,+9
+899,900,Charlie Robertson,19,GBR,26,-9
+900,901,Hanyi Liu,25,CHN,26,+12
+901,902,Goncalo Marques,20,POR,26,+133
+902,903,Felix Corwin,30,USA,26,-9
+903,904,Nikita Belozertsev,17,UZB,26,-6
+904,905,Lorenzo Rottoli,24,ITA,26,-6
+905,906,Maxwell Exsted,19,USA,26,+56
+906,907,Anas Mazdrashki,20,BUL,26,-50
+907,908,Finn Murgett,24,GBR,26,+7
+908,909,Kerem Yilmaz,19,TUR,26,+7
+909,910,Elmar Ejupovic,33,GER,25,+7
+910,911,Nick Kyrgios,31,AUS,25,+8
+911,912,Zsombor Velcz,23,HUN,25,+8
+912,913,Johannes Ingildsen,29,DEN,25,+9
+913,914,Patrick Maloney,26,USA,25,+56
+914,915,Filippo Moroni,25,ITA,25,-104
+915,916,Dominik Kellovsky,30,CZE,25,-23
+916,917,Robert Guna,20,ROU,25,+10
+917,918,Tristan Stringer,20,USA,25,-6
+918,919,Marcello Serafini,24,ITA,25,+276
+919,920,Ronald Hohmann,25,USA,25,+6
+920,921,George Lazarov,21,BUL,25,+7
+921,922,Ryan Fishback,24,USA,25,-160
+922,923,Aryan Shah,20,IND,25,+53
+923,924,Marcus Walters,28,GBR,25,+42
+924,925,Maxence Bertimon,26,FRA,25,-160
+925,926,Muhammad Shoaib,24,PAK,24,+7
+926,927,Christopher Eubanks,30,USA,24,+7
+927,928,Pierre Yves Bailly,22,BEL,24,+7
+928,929,Kriish Tyagi,19,IND,24,+7
+929,930,Ofek Shimanov,21,ISR,24,+7
+930,931,Dennis Novak,32,AUT,24,+7
+931,932,Christopher Li,23,PER,24,+11
+932,933,Ivan Nedelko,40,RUS,24,+7
+933,934,Kenny de Schepper,39,FRA,24,+7
+934,935,Mikalai Haliak,28,BLR,24,+26
+935,936,Xiaofei Wang,23,CHN,24,-39
+936,937,Kristijan Juhas,25,SRB,24,-8
+937,938,Amaury Raynel,24,FRA,24,-38
+938,939,Aaron Funk,20,GER,24,+40
+939,940,Ryotaro Taguchi,26,JPN,24,+4
+940,941,Rocco Piatti,22,MON,24,+23
+941,942,Pietro Marino,25,ITA,24,+7
+942,943,Daniil Sarksian,20,ARM,24,+8
+943,944,Nicolas Barrientos,39,COL,23,+8
+944,945,Max Purcell,28,AUS,23,+101
+945,946,Pablo Perez Ramos,23,ESP,23,+7
+946,947,Ilya Snitari,24,MDA,23,-23
+947,948,Peter Bertran,30,DOM,23,-79
+948,949,Noritaka Koizumi,23,JPN,23,+6
+949,950,Oliver Bonding,19,GBR,23,-25
+950,951,Giovanni Fonio,28,ITA,23,+5
+951,952,Linus Lagerbohm,18,FIN,23,+36
+952,953,Maximilian Neuchrist,35,AUT,23,-42
+953,954,Marc Van Der Merwe,32,RSA,23,+5
+954,955,Lorenzo Comino,20,ITA,23,+125
+955,956,Charles Bertimon,26,FRA,23,+7
+956,957,Mickael Kaouk,18,FRA,23,+51
+957,958,Ali Yazdani,22,IRI,23,-54
+958,959,Lucas Gerch,31,GER,22,+10
+959,960,Shunsuke Nakagawa,26,JPN,22,-3
+960,961,Luca Pow,21,GBR,22,+25
+961,962,Aleksa Ciric,26,SRB,22,-99
+962,963,Iiro Vasa,23,FIN,22,+8
+963,964,Bekkhan Atlangeriev,25,RUS,22,+9
+964,965,Lorenzo Gagliardo,26,ARG,22,-55
+965,966,Ryo Tabata,18,JPN,22,+28
+966,967,Axel Nefve,26,USA,22,+40
+967,968,Marko Maksimovic,20,SRB,22,+6
+968,969,Yaojie Zeng,24,CHN,22,-24
+969,970,Oliver Okonkwo,26,GBR,22,+5
+970,971,Kris Van Wyk,29,RSA,22,+7
+971,972,Petros Tsitsipas,26,GRE,22,+8
+972,973,Jakub Filip,20,CZE,22,-27
+973,974,Rafael Tosetto,27,BRA,22,+40
+974,975,Adan Freire Da Silva,27,FRA,22,-8
+975,976,Benjamin O'Connell,27,AUS,22,-8
+976,977,Wishaya Trongcharoenchaikul,31,THA,22,-27
+977,978,Jeremy Gschwendtner,28,GBR,22,+40
+978,979,Karim Ibrahim,23,EGY,22,+5
+979,980,Antoine Escoffier,34,FRA,21,+5
+980,981,Taym Al Azmeh,22,SYR,21,+9
+981,982,Micah Braswell,24,USA,21,+7
+982,983,Matthew Thomson,26,USA,21,+8
+983,984,Axel Garcian,24,FRA,21,+9
+984,985,Salvador Price,21,COL,21,+52
+985,986,Justin Roberts,29,BAH,21,+9
+986,987,Markus Malaszszak,22,THA,21,+9
+987,988,Mwendwa Mbithi,28,USA,21,-41
+988,989,Julian Cundom,25,ARG,21,+8
+989,990,Aditya Vishal Balsekar,23,IND,21,-8
+990,991,Andrea Colombo,23,ITA,21,+68
+991,992,Alexandre Aubriot,27,FRA,21,-105
+992,993,Yuta Tomida,19,JPN,21,+6
+993,994,Niklas Schell,27,GER,21,+32
+994,995,Martin Borisiouk,26,BLR,20,-41
+995,996,Aoran Wang,29,CHN,20,+7
+996,997,Yun seong Chung,28,KOR,20,+100
+997,998,Lars Goran Verwerft,23,BEL,20,+438
+998,999,Elgin Khoeblal,24,NED,20,+5
+999,1000,Ajeet Rai,27,NZL,20,+22
