@@ -1207,6 +1207,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if not odds.empty:
                 odds = odds.drop(columns=['id'], errors='ignore')
                 df = pd.merge(df, odds, how='left', on='index2')
+            else:
+                df['h2h_home_avg'] = np.nan
+                df['h2h_away_avg'] = np.nan
 
             home_pre = pd.to_numeric(df.get('h2h_home_avg'), errors='coerce')
             away_pre = pd.to_numeric(df.get('h2h_away_avg'), errors='coerce')
