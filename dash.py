@@ -781,12 +781,15 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['league_stage'] = df['league'] + '_' + df['season_slug']
         df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
     else:
-        df.loc[~df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['headline']
-        df.loc[(df['headline'].str.contains('Game', na=False)) |
-               (df['headline'].str.contains('Makeup from', na=False)) |
-               (df['headline'].str.contains('AVCA First Serve', na=False)) |
-               (df['headline'].str.contains('Little League Classic', na=False)), 'league_stage'] = df['league'] + '_' + df['stage']
-        df.loc[df['headline'].isna(), 'league_stage'] = df['league'] + '_' + df['stage']
+        headline_key = df['league'] + '_' + df['headline']
+        stage_key = df['league'] + '_' + df['stage']
+        known_keys = set(mults['league_stage'])
+
+        df['league_stage'] = np.where(
+            df['headline'].notna() & headline_key.isin(known_keys),
+            headline_key,
+            stage_key
+        )
         df['Stage'] = df['headline'].fillna(df['stage'])
 
     # Safely merge the series summary without duplicating text
