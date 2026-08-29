@@ -28,6 +28,7 @@ logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").set
 #======================================================================================================================#
 #  USER VARIABLES - UPDATE AS NEEDED
 #======================================================================================================================#
+# --- SPORTS AND LEAGUES ---
 SPORT_LEAGUES = [
     ('🏐 Volleyball', 'womens-college-volleyball'),
     ('🏈 Football', 'college-football'),
@@ -42,22 +43,122 @@ SPORT_LEAGUES = [
     ('🎾 Tennis', 'wta'),
     ('⚽ Soccer', 'fifa.world')
 ]
-non_nat_networks = ['ESPN+', 'SEC+', 'SECN+', 'Big 12 Now', 'ACC Network Extra', 'ACCNX', 'NBA League Pass',
-                    'NFL+', 'BTN+', 'B1G+', 'Flosports', 'NHL Power Play on ESPN+', 'NEC Front Row',
-                    'ESPN+/Hulu', 'ACC Extra', 'MW Network', 'Flo Hoops', 'MLB.TV', 'ESPN Unlmtd/MLB.TV', 'TC+',
-                    'ESPN Unlmtd', 'WUSA9/CBS Miami', 'WIVB/WSOC-TV Channel 9',
-                    'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
-                    'WNBA League Pass/NBC Sports BO/Vegas 34'
-                    'WNBA League Pass/Spectrum Sports Net/MNMT']
-non_access_networks = ['Big 12 Now', 'NBA League Pass', 'BTN+', 'B1G+', 'Flosports', 'CBSSN', 'NEC Front Row',
-                       'NHL Network', 'NHLN', 'NHL Net', 'NBA TV', 'MW Network', 'Flo Hoops', 'WUSA9/CBS Miami',
-                       'WIVB/WSOC-TV Channel 9', 'WNBA League Pass/Fox 5 New York/Liberty Live/NBC Sports BO',
-                       'WNBA League Pass/Spectrum Sports Net/MNMT', 'WNBA League Pass/NBC Sports/BO/Vegas 34']
 
+# --- BROADCASTER CLASSIFICATION ---
+BROADCAST_CABLE_NETWORKS = {
+    'ABC', 'CBS', 'NBC', 'FOX', 'FS1', 'FS2', 'CW', 'ION',
+    'ESPN', 'ESPN2', 'ESPNU', 'ESPNEWS',
+    'TNT', 'TBS', 'TRUTV', 'USA',
+    'NFLN', 'NBA TV', 'MLBN', 'NHLN', 'GOLF',
+    'TELEMUNDO', 'UNIVISION', 'ACCN', 'SECN', 'BTN',
+    'PAC-12 NETWORK', 'TENNIS CHANNEL', 'CBSSN'
+
+}
+STREAMING_NETWORKS = {
+    'PEACOCK', 'PARAMOUNT+', 'APPLE TV+', 'HBO MAX', 'PRIME VIDEO', 'HULU', 'YOUTUBE'
+}
+NATIONAL_NETWORKS = BROADCAST_CABLE_NETWORKS | STREAMING_NETWORKS
+
+ACCESSIBLE_NETWORKS = {
+    'ABC', 'CBS', 'NBC', 'FOX', 'FS1', 'FS2', 'CW', 'ION',
+    'ESPN', 'ESPN2', 'ESPNU', 'ESPNEWS',
+    'TNT', 'TBS', 'TRUTV',
+    'ACCN', 'SECN', 'BTN', 'TENNIS CHANNEL',
+    'PEACOCK', 'PARAMOUNT+', 'APPLE TV+', 'HBO MAX', 'PRIME VIDEO', 'HULU', 'YOUTUBE',
+    'ESPN+', 'MLB.TV', 'NHL POWER PLAY ON ESPN+', 'TC+', 'ACCNX',
+}
+# Normalize known variants/typos down to a canonical key before classifying
+BROADCAST_ALIASES = {
+    'ESPN UNLMTD': 'ESPN+',
+    'ESPN UNLIMITED': 'ESPN+',
+    'HBO MAX': 'MAX',
+    'AMAZON PRIME VIDEO': 'PRIME VIDEO',
+    'AMAZON PRIME': 'PRIME VIDEO',
+    'FOX SPORTS 1': 'FS1',
+    'FOX SPORTS 2': 'FS2',
+    'THE CW': 'CW',
+    'NFL NETWORK': 'NFLN',
+    'USA NET': 'USA',
+    'USA NETWORK': 'USA',
+    'NHL NETWORK': 'NHLN',
+    'ACC NETWORK': 'ACCN',
+    'SEC NETWORK': 'SECN',
+    'BIG TEN NETWORK': 'BTN',
+    'GOLF CHANNEL': 'GOLF',
+    'TELE': 'TELEMUNDO',
+    'UNIV': 'UNIVISION',
+    'APPLE TV': 'APPLE TV+',
+    'MAX': 'HBO MAX',
+    'NHL POWER PLAY': 'NHL POWER PLAY ON ESPN+',
+    'SEC+': 'SECN+',
+    'ACC NETWORK EXTRA': 'ACCNX',
+    'ACC EXTRA': 'ACCNX',
+    'B1G+': 'BTN+',
+    'CBS SPORTS NETWORK': 'CBSSN'
+}
+
+def canon_network(name):
+    """Normalize a single broadcaster name for lookup"""
+    key = name.strip().upper()
+    return BROADCAST_ALIASES.get(key, key)
+
+def classify_broadcast(raw_broadcast):
+    """
+    Given a raw (possibley slash-concateneted) broadcast string, return a tuple of:
+        (display_name, is_national, is_accessible)
+
+    is_national / is_accessible are each True if ANY component broadcast feed qualifities
+
+    display_name is picked using a 5-level rank per item (lower wins):
+        0 = accessible AND broadcast/cable
+        1 = accessible AND streaming
+        2 = broadcast/cable (not accessible)
+        3 = national streaming (not accessible)
+        4 = local / unrecognized
+    """
+    if not raw_broadcast or pd.isna(raw_broadcast):
+        return None, False, False
+
+    tokens = [t.strip() for t in str(raw_broadcast).split('/') if t.strip()]
+    if not tokens:
+        return None, False, False
+
+    is_national = False
+    is_accessible = False
+    best_rank = 5
+    best_token = tokens[0]
+    for token in tokens:
+        canon = canon_network(token)
+        token_broadcast_cable = canon in BROADCAST_CABLE_NETWORKS
+        token_streaming = canon in STREAMING_NETWORKS
+        token_national = token_broadcast_cable or token_streaming
+        token_accessible = canon in ACCESSIBLE_NETWORKS
+        is_national = is_national or token_national
+        is_accessible = is_accessible or token_accessible
+
+        if token_accessible and token_broadcast_cable:
+            rank = 0
+        elif token_accessible:
+            rank = 1
+        elif token_broadcast_cable:
+            rank = 2
+        elif token_streaming:
+            rank = 3
+        else:
+            rank = 4
+        if rank < best_rank:
+            best_rank = rank
+            best_token = token
+
+    return best_token, is_national, is_accessible
+
+
+# --- TENNIS TOURNEY MAPPING ---
 TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open'
 }
 
+# --- ODDS API AND CACHING DETAILS ---
 API_KEY = st.secrets.get('odds_api', {}).get('api_key', None)
 REGIONS = 'us'  # uk | us | eu | au. Multiple can be specified if comma delimited
 MARKETS = 'h2h'  # h2h | spreads | totals. Multiple can be specified if comma-delimited
@@ -791,7 +892,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             stage_key
         )
         df['Stage'] = df['headline'].fillna(df['stage'])
-
+ 
     # Safely merge the series summary without duplicating text
     def format_stage(row):
         stage = str(row['Stage']) if pd.notna(row['Stage']) else ''
@@ -1429,25 +1530,21 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df.loc[df['Broadcast'].isnull() & df['Sport'].str.contains('Tennis', na=False), 'Broadcast'] = 'TC+'
     df['League'] = df['league']
 
-    # Sort and simplify output for display
-    show_cols = ['id', 'Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Score', 'Progress', 'Total',
-                 'Start Time (MT)', 'Score_Compact', 'home_winner', 'away_winner', 'Away Score', 'Home Score',
-                 'tennis_score_string']
-    if run == 'Pre-Event':
-        show_cols.extend(['home_odds_pre', 'away_odds_pre', 'Base_Stakes', 'Quality_Score', 'Closeness_Score'])
+    # Classify the (possibly multi-broadcast) broadcast string down to a single best display name
+    #   plus national/accessible flags
+    classified = df['Broadcast'].apply(classify_broadcast)
+    df['Broadcast_Display'] = classified.apply(lambda x: x[0])
+    df['is_national'] = classified.apply(lambda x: x[1])
+    df['is_accessible'] = classified.apply(lambda x: x[2])
+
     if run == 'Live':
         df['Home Win Pre %'] = df.get('home_odds_pre', np.nan)
         df['Away Win Pre %'] = df.get('away_odds_pre', np.nan)
         df['Home Win %'] = df.get('home_odds_live', df.get('home_win_prob', np.nan))
         df['Away Win %'] = df.get('away_odds_live', df.get('away_win_prob', np.nan))
         df['Draw %'] = df.get('draw_odds_live', np.nan)
-        show_cols.extend(['Live', 'Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %', 'Away Win Pre %',
-                          'Base_Stakes', 'Quality_Score', 'Live_Closeness', 'Closeness_Score', 'Late_Game_Bonus',
-                          'serve_ambiguous', 'Live_low', 'Live_high',
-                          'Live_Closeness_low', 'Live_Closeness_high', 'Late_Game_Bonus_low', 'Late_Game_Bonus_high',
-                          'Home_Win_Pct_low', 'Home_Win_Pct_high', 'Away_Win_Pct_low', 'Away_Win_Pct_high'])
 
-    return df[[col for col in show_cols if col in df.columns]], rem, use
+    return df, rem, use
 
 def get_espn_daily_baseline(sport, league, force_refresh=False):
     # Setup GitHub Gist variables
@@ -1682,6 +1779,7 @@ def text_color_for_bg(r, g, b):
 def get_finished_score_display(row):
     away_score, home_score = row.get('Away Score'), row.get('Home Score')
     tennis_str = row.get('tennis_score_string')
+    set_summary = row.get('set_summary') # volleyball per-set scores
 
     if pd.isna(away_score) or pd.isna(home_score):
         return row.get('Score_Compact')  # fallback for postponed/abnormal statuses
@@ -1691,10 +1789,15 @@ def get_finished_score_display(row):
         if pd.notna(tennis_str) and tennis_str != '':
             flipped_sets = re.sub(r'(\d+)-(\d+)', lambda m: f"{m.group(2)}-{m.group(1)}", tennis_str)
             result += f" ({flipped_sets})"
+        elif pd.notna(set_summary) and set_summary != '':
+            flipped_sets = re.sub(r'(\d+)-(\d+)', lambda m: f"{m.group(2)}-{m.group(1)}", set_summary)
+            result += f" ({flipped_sets})"
     else:
         result = f"{int(away_score)}-{int(home_score)}"
         if pd.notna(tennis_str) and tennis_str != '':
             result += f" ({tennis_str})"
+        elif pd.notna(set_summary) and set_summary != '':
+            result += f" ({set_summary})"
 
     return result
 
@@ -1730,9 +1833,10 @@ def render_game_card(row, index_col='Live', show_score=True,
     if pd.notna(row.get('Stage')):
         top_left_text += f" · {row['Stage']}"
 
+    broadcast_label = row.get('Broadcast_Display') if pd.notna(row.get('Broadcast_Display')) else row.get('Broadcast')
     broadcast_html = (f"<span style='font-size:12px;background:rgba(59,130,246,0.18);color:#3b82f6;"
-                      f"padding:3px 8px;border-radius:6px;display:inline-block;font-weight:500;'>{row['Broadcast']}</span>"
-                      if pd.notna(row.get('Broadcast')) else '')
+                      f"padding:3px 8px;border-radius:6px;display:inline-block;font-weight:500;'>{broadcast_label}</span>"
+                      if pd.notna(broadcast_label) else '')
     score_html = (f"<div style='font-size:17px;font-weight:500;color:var(--text-color);margin-top:4px;'>{row['Score_Compact']}</div>"
                   if show_score and pd.notna(row.get('Score_Compact')) else '')
 
@@ -1834,6 +1938,16 @@ def render_finished_card_grid(df, n_cols=4):
             with col:
                 render_finished_card(row)
 
+def render_upcoming_sort_control(state_key):
+    """Render a Start Time / Excitement Index sort radio and return (sort_cols, sort_ascending)."""
+    mode = st.radio("Sort by", ('Start Time', 'Excitement Index'),
+                     index=('Start Time', 'Excitement Index').index(st.session_state[state_key]),
+                     horizontal=True, key=f'{state_key}_radio')
+    st.session_state[state_key] = mode
+    if mode == 'Excitement Index':
+        return ['Total', 'Start Time (MT)'], [False, True]
+    return ['Start Time (MT)', 'Total'], [True, False]
+
 #======================================================================================================================#
 #  MAIN EXECUTION AND UI
 #======================================================================================================================#
@@ -1842,6 +1956,8 @@ st.title('Unified Sports Dashboard')
 
 if 'filter_nonnational' not in st.session_state: st.session_state['filter_nonnational'] = False
 if 'filter_unavailable' not in st.session_state: st.session_state['filter_unavailable'] = False
+if 'soon_sort_mode' not in st.session_state: st.session_state['soon_sort_mode'] = 'Start Time'
+if 'later_sort_mode' not in st.session_state: st.session_state['later_sort_mode'] = 'Start Time'
 
 if 'day_selector' not in st.session_state:
     now_mt = datetime.now(pytz.timezone('US/Mountain'))
@@ -1953,7 +2069,7 @@ if selected_day == 'Today':
                                               default=stored_selection)
 
             excitement_cutoff = st.number_input("Minimum Excitement Index",
-                                                min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+                                                min_value=0, max_value=150, value=0, step=5)
 
         st.session_state['leagues_filter_stored'] = selected_leagues
 
@@ -1962,11 +2078,9 @@ if selected_day == 'Today':
                                                        case=False, na=False)
 
         if st.session_state['filter_unavailable']:
-            all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_access_networks)) &
-                                            (all_df['Broadcast'].notna()))]
+            all_df = all_df[is_final_pre | (all_df['is_accessible'] & all_df['Broadcast'].notna())]
         if st.session_state['filter_nonnational']:
-            all_df = all_df[is_final_pre | ((~all_df["Broadcast"].isin(non_nat_networks)) &
-                                            (all_df['Broadcast'].notna()))]
+            all_df = all_df[is_final_pre | (all_df['is_national'] & all_df['Broadcast'].notna())]
 
         all_df = all_df[all_df['League'].isin(selected_leagues)]
 
@@ -1998,72 +2112,37 @@ if selected_day == 'Today':
         all_df_final = all_df.loc[is_final].sort_values('Start Time (MT)', ascending=False)
 
         future_games = all_df.loc[is_unstarted]
-        all_df_soon = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later].sort_values(['Start Time (MT)', 'Total'],
-                                                                                                      ascending=[True, False])
-        all_df_later = future_games.loc[future_games['Start Time (MT)'] > one_hour_later].sort_values(['Start Time (MT)', 'Total'],
-                                                                                                      ascending=[True, False])
+        all_df_soon_raw = future_games.loc[future_games['Start Time (MT)'] <= one_hour_later]
+        all_df_later_raw = future_games.loc[future_games['Start Time (MT)'] > one_hour_later]
 
         # Set colormap
         colors = ['dimgray', 'darkgreen']
         gra_gre = LinearSegmentedColormap.from_list("GrayToGreen", colors)
 
-        # live_cols = [col for col in all_df_live.columns if col != 'id']
         if not all_df_live.empty:
             st.subheader('🔴 Live Now')
-            # all_df_live = all_df_live[live_cols]
             render_card_grid(all_df_live, index_col='Live', n_cols=4, is_live=True, show_details=True)
-            # pct_cols = ['Home Win %', 'Away Win %', 'Draw %', 'Home Win Pre %']
-            # for col in pct_cols:
-            #     if col in all_df_live.columns:
-            #         all_df_live[col] = all_df_live[col] * 100
-            # styled = all_df_live.style.background_gradient(subset=['Live'], cmap=gra_gre, vmin=0, vmax=100)
-            # st.dataframe(styled, width='stretch', hide_index=True,
-            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-            #                                                                                format='h:mm a',
-            #                                                                                timezone='US/Mountain'),
-            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f'),
-            #                             'Live': st.column_config.NumberColumn('Live', format='%.0f'),
-            #                             'Home Win %': st.column_config.NumberColumn('Home Win %', format='%.0f%%'),
-            #                             'Away Win %': st.column_config.NumberColumn('Away Win %', format='%.0f%%'),
-            #                             'Draw %': st.column_config.NumberColumn('Draw %', format='%.0f%%'),
-            #                             'Home Win Pre %': st.column_config.NumberColumn('Home Win Pre %', format='%.0f%%')})
+
         else:
             st.write('No live games at this time')
 
-        # soon_later_cols = ['Sport', 'League', 'Stage', 'Game', 'Broadcast', 'Total', 'Start Time (MT)',
-        #                    'Base_Stakes', 'Quality_Score', 'Closeness_Score']
         if not all_df_delayed.empty:
             st.subheader('⏸️ Weather Delay / Paused')
-            # all_df_delayed = all_df_delayed[[col for col in soon_later_cols if col in all_df_delayed.columns]]
             render_card_grid(all_df_delayed, index_col='Total', n_cols=4, show_details=True)
-            # styled = all_df_delayed.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-            # st.dataframe(styled, width='stretch', hide_index=True,
-            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn("Start Time (MT)",
-            #                                                                                format='h:mm a',
-            #                                                                                timezone='US/Mountain'),
-            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
-        if not all_df_soon.empty:
+        if not all_df_soon_raw.empty:
             st.subheader('⏳ Starting in the next hour')
-            # all_df_soon = all_df_soon[[col for col in soon_later_cols if col in all_df_soon.columns]]
+            sort_cols, sort_asc = render_upcoming_sort_control('soon_sort_mode')
+            all_df_soon = all_df_soon_raw.sort_values(sort_cols, ascending=sort_asc)
             render_card_grid(all_df_soon, index_col='Total', n_cols=3, show_score=False,
                              use_start_time_label=True, show_details=True)
-            # styled = all_df_soon.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-            # st.dataframe(styled, width='stretch', hide_index=True,
-            #              column_config={'Start Time (MT)': st.column_config.DatetimeColumn('Start Time (MT)',
-            #                                                                                format='h:mm a',
-            #                                                                                timezone='US/Mountain'),
-            #                             'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
-        if not all_df_later.empty:
+        if not all_df_later_raw.empty:
             st.subheader('📅 Later Today')
-            # all_df_later = all_df_later[[col for col in soon_later_cols if col in all_df_later.columns]]
+            sort_cols, sort_asc = render_upcoming_sort_control('later_sort_mode')
+            all_df_later = all_df_later_raw.sort_values(sort_cols, ascending=sort_asc)
             render_card_grid(all_df_later, index_col='Total', n_cols=3, show_score=False,
                              use_start_time_label=True, show_details=True)
-            # styled = all_df_later.style.background_gradient(subset=['Total'], cmap=gra_gre, vmin=0, vmax=100)
-            # st.dataframe(styled, width='stretch', hide_index=True, column_config={
-            #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain'),
-            # 'Total': st.column_config.NumberColumn('Total', format='%.0f')})
 
         if not all_df_final.empty:
             st.subheader('✅ Finished')
@@ -2085,20 +2164,10 @@ if selected_day == 'Today':
                         st.markdown(f'### {lg_trny}')
                         trny_df = trny_df.sort_values('Start Time (MT)', ascending=False)
                         render_finished_card_grid(trny_df)
-                        # trny_df = trny_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-                        # st.dataframe(trny_df, width='stretch', hide_index=True, column_config={
-                        #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
                 else:
                     st.markdown(f'### {lg}')
                     lg_df = lg_df.sort_values('Start Time (MT)', ascending=False)
                     render_finished_card_grid(lg_df)
-                    # if (lg == 'ATP') or (lg == 'WTA'):
-                    # lg_df = lg_df[['Game', 'Stage', 'Score', 'Start Time (MT)']]
-                    # else:
-                    #     lg_df = lg_df[['Game', 'Score', 'Start Time (MT)']]
-
-                    # st.dataframe(lg_df, width='stretch', hide_index=True, column_config={
-                    #     'Start Time (MT)': st.column_config.DatetimeColumn(format='h:mm a', timezone='US/Mountain')})
 
         quota_remain, quota_used = fetch_odds_api_quota()
         if not np.isnan(quota_remain):
@@ -2185,11 +2254,9 @@ else: # tomorrow
 
     # Apply TV filters
     if st.session_state['filter_unavailable']:
-        all_df_tomorrow = all_df_tomorrow[(~all_df_tomorrow["Broadcast"].isin(non_access_networks)) &
-                                          (all_df_tomorrow['Broadcast'].notna())]
+        all_df_tomorrow = all_df_tomorrow[all_df_tomorrow['is_accessible'] & all_df_tomorrow['Broadcast'].notna()]
     if st.session_state['filter_nonnational']:
-        all_df_tomorrow = all_df_tomorrow[(~all_df_tomorrow["Broadcast"].isin(non_nat_networks)) &
-                                          (all_df_tomorrow['Broadcast'].notna())]
+        all_df_tomorrow = all_df_tomorrow[all_df_tomorrow['is_national'] & all_df_tomorrow['Broadcast'].notna()]
 
     st.subheader('📅 Tomorrow')
     tomorrow_leagues = (all_df_tomorrow['League'].dropna().unique().tolist())
