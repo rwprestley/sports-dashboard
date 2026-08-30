@@ -69,7 +69,7 @@ NU,northwestern,Northwestern,Northwestern Wildcats,Northwestern Wildcats,Northwe
 FLA,florida,Florida,Florida Gators,Florida Gators,Florida,68,Florida,4,48,0,0,0,0,,
 ARK,arkansas,Arkansas,Arkansas Razorbacks,Arkansas Razorbacks,Arkansas,69,Arkansas,15,104,0,0,0,0,,
 MEM,memphis,Memphis,Memphis Tigers,Memphis Tigers,Memphis,70,Memphis,135,216,0,0,0,0,,
-NDSU,north-dakota-st,North Dakota State,,North Dakota St Bison,N Dakota St,71,North Dakota State,114,47,0,0,0,0,,y
+NDSU,north-dakota-st,North Dakota State,North Dakota St Bison,North Dakota St Bison,N Dakota St,71,North Dakota State,114,47,0,0,0,0,,
 MD,maryland,Maryland,Maryland Terrapins,Maryland Terrapins,Maryland,72,Maryland,138,14,0,0,0,0,,
 WIS,wisconsin,Wisconsin,Wisconsin Badgers,Wisconsin Badgers,Wisconsin,73,Wisconsin,25,85,2.5,0,2.5,0,,
 JVST,jacksonville-st,Jacksonville State,Jacksonville State Gamecocks,Jacksonville St Gamecocks,Jacksonville St,74,Jacksonville State,216,221,0,0,0,0,,
@@ -135,7 +135,7 @@ UTEP,utep,UTEP,UTEP Miners,UTEP Miners,UTEP,133,UTEP,268,271,0,0,0,0,,
 SHSU,sam-houston-st,Sam Houston State,Sam Houston State Bearkats,Sam Houston St Bearkats,Sam Houston St,134,Sam Houston State,107,181,0,0,0,0,,
 GAST,georgia-st,Georgia State,Georgia State Panthers,Georgia St Panthers,Georgia St,135,Georgia State,307,232,0,0,0,0,,
 CLT,charlotte,Charlotte,Charlotte 49ers,Charlotte 49ers,Charlotte,136,Charlotte,173,171,0,0,0,0,,
-SAC,sacramento-st,Sacramento State,,Sacramento St Hornets,CS Sacramento,137,Sacramento State,269,204,0,0,0,0,,y
+SAC,sacramento-st,Sacramento State,Sacramento St Hornets,Sacramento St Hornets,CS Sacramento,137,Sacramento State,269,204,0,0,0,0,,
 MASS,massachusetts,UMass,UMass Minutemen,Massachusetts Minutemen,,138,UMass,201,98,0,0,0,0,,
 MTST,montana-st,Montana State,,,Montana St,139,Montana State,128,69,0,0,0,0,139,y
 MONT,montana,Montana,Montana Grizzlies,Montana Grizzlies,Montana,140,Montana,194,270,0,0,0,0,140,y

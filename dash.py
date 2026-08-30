@@ -220,7 +220,9 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Yulia Starodubtseva': 'Yuliia Starodubtseva',
             'Xinyu Wang': 'Wang Xinyu',
             'Xiyu Wang': 'Wang Xiyu',
-            'Shuai Zhang': 'Zhang Shuai'}
+            'Shuai Zhang': 'Zhang Shuai',
+            'Mccartney Kessler': 'McCartney Kessler',
+            'Carol Lee': 'Carol Young Suh Lee'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
 
@@ -1428,7 +1430,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
                     df = pd.merge(df, odds, how='left', on='index2')
                     df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
-                    df = df.sort_values('time_diff').groupby('index2').first().reset_index()
+                    df = df.sort_values('time_diff').groupby('id', as_index=False).first()
         else:
             df['h2h_home_avg'] = np.nan
             df['h2h_away_avg'] = np.nan
@@ -1508,7 +1510,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     if not tv_data_sport.empty:
         df = pd.merge(df, tv_data_sport[bcols + ['index', 'sm_time']], how='left', on='index')
         df['time_diff2'] = (df['sm_time'] - df['startDate_ET']).abs()
-        df = df.sort_values('time_diff2').groupby('index').first().reset_index()
+        df = df.sort_values('time_diff2').groupby('id').first().reset_index()
         df['Broadcast'] = df['broadcaster_1']
         df['Broadcast'] = df['Broadcast'].replace('', None)
 
