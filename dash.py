@@ -297,6 +297,22 @@ def sort_specific_teams(row, col1_name, col2_name):
     # Join the sorted names with a separator
     return f"{sorted_teams_list[0]}_{sorted_teams_list[1]}"
 
+def compute_late_game_bonus(game_per, per_diff, tiebreak_bonus):
+    """
+    Late game excitement bonus = how late the game is X how close it is, plus any tiebreak bonuses.
+    "How late" is tiered (OT / extra periods = 20, final regulation period = 15, ~last two thirds = 8, else 0)
+    "How close" provides full weight when per_diff <= 0.20 (e.g., max win prob of 60%) and decays linearly to
+        zero by per_diff <= 0.80 (e.g., max win prob of 90%)
+    """
+    period_conditions = [game_per > 1, game_per >= 1, game_per >= 0.75]
+    period_choices = [20, 15, 8]
+    base_bonus = np.select(period_conditions, period_choices, default=0)
+
+    per_diff_filled = per_diff.fillna(1.0) # unknown closeness --> treat as not close, no bonus
+    closeness_mult = np.clip(1 - np.clip(per_diff_filled - 0.20, 0, None) / 0.60, 0, 1)
+
+    return base_bonus * closeness_mult + tiebreak_bonus.fillna(0)
+
 def normalize_rank_for_contrib(raw_rank, league, rank_map):
     try:
         rank = float(raw_rank)
@@ -1148,38 +1164,30 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Contribution_away4'] = df.get('Contribution_away4', 0) / 100.0
         df['rank_contrib_total'] = df['Contribution_home4'] + df['Contribution_away4']
         # df['rank_contrib_diff'] = 1 - abs(df['Contribution_home3'] - df['Contribution_away3'])
-        df['bonus'] = df.get('like_dislike_vb_home2', 0) + df.get('like_dislike_vb_away2', 0)
-        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
-        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
+
+        # Preference bonuses and quality scores
+        df['Preference_Bonus'] = (df.get('like_dislike_vb_home2', 0) +
+                                  df.get('like_dislike_vb_away2', 0)).clip(upper=15)
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15).clip(upper=30)
 
         if run == 'Pre-Event':
             df['Closeness_Score'] = 15  # assume mid-point since we don't have pre-event odds
-            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
         else: # Live
             # Dynamic contributions to excitement rank - needed for live calculation
             df['away_win_prob'] = 1 - df.get('home_win_prob', 0.5)
             df['per_diff_live'] = abs(df.get('home_win_prob', 0.5) - df['away_win_prob'])
 
             # Map game completion statuses to late-game excitement bonuses
-            conditions = [
-                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
-                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
-                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
-            ]
-
-            choices = [20, 15, 8]
-            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
-            # df['score_mult'] = 0
-            # df['upset'] = 0.5
+            df['Late_Game_Bonus'] = compute_late_game_bonus(df['game_per'], df['per_diff_live'], df['Tiebreak_Bonus'])
             df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
 
             # Handle missing odds / NaN propogation
-            if 'Late_Game_Bonus' in df.columns:
-                df['Late_Game_Bonus'] = df['Late_Game_Bonus'].fillna(0)  # don't assume bonuses
             if 'Live_Closeness' in df.columns:
                 df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
-            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+            df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
+                          df['Late_Game_Bonus'] + df['Preference_Bonus'])
             # df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
             #             1 - df['rank_contrib_total'] * df['rank_contrib_diff']) + df['bonus'] + df['score_mult']) * (
             #                           (1 - df['per_diff_live']) * df['game_per']) * (
@@ -1291,20 +1299,20 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['rank_contrib_total'] = df['Contribution_home2'] + df['Contribution_away2']
 
         # Establish player bonuses
-        bonus_map = {'carlos alcaraz': 1.5, 'coco gauff': 1.5, 'novak djokovic': 1.25, 'naomi osaka': 1.25,
-                     'frances tiafoe': 0.75, 'alexandra eala': 1, 'ben shelton': 1, 'jasmine paolini': 0.75,
-                     'joao fonseca': 0.75, 'taylor fritz': 0.5, 'jessica pegula': 0.5, 'danielle collins': 0.5,
-                     'madison keys': 0.5, 'taylor townsend': 0.5, 'learner tien': 0.5, 'karolina muchova': 0.25,
-                     'elina svitolina': 0.25, 'victoria azarenka': -0.25, 'aryna sabalenka': -0.25,
-                     'jannik sinner': -0.25, 'andrey rublev': -0.8}
+        bonus_map = {'carlos alcaraz': 15, 'coco gauff': 15, 'novak djokovic': 12.5, 'naomi osaka': 12.5,
+                     'frances tiafoe': 7.5, 'alexandra eala': 10, 'ben shelton': 10, 'jasmine paolini': 7.5,
+                     'joao fonseca': 7.5, 'taylor fritz': 5, 'jessica pegula': 5, 'danielle collins': 5,
+                     'madison keys': 5, 'taylor townsend': 5, 'learner tien': 5, 'karolina muchova': 2.5,
+                     'elina svitolina': 2.5, 'victoria azarenka': -2.5, 'aryna sabalenka': -2.5,
+                     'jannik sinner': -2.5, 'andrey rublev': -5}
         df['bonus_home'] = df['Player_home_index'].map(bonus_map)
         df['bonus_away'] = df['Player_away_index'].map(bonus_map)
         df['bonus_home'] = df['bonus_home'].fillna(0)
         df['bonus_away'] = df['bonus_away'].fillna(0)
-        df['bonus'] = df['bonus_home'] + df['bonus_away']
 
-        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
-        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
+        # Preference bonuses and quality scores
+        df['Preference_Bonus'] = (df['bonus_home'] + df['bonus_away']).clip(upper=15)
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15).clip(upper=30)
 
         if run == 'Pre-Event':
             odds, rem, use = fetch_odds_api(sport=sport, league=league)
@@ -1322,7 +1330,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             per_diff_pre = abs(home_pre - away_pre)
 
             df['Closeness_Score'] = (30 * (1 - (per_diff_pre ** 0.5))).fillna(15)
-            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
         else: # Live
             # Dynamic contributions to excitement rank - needed for live calculation
             df['away_win_prob'] = 1 - df.get('win_probability', 0.5)
@@ -1333,40 +1341,23 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['away_odds_live'] = df['away_win_prob']
 
             # Map game completion statuses to late-game excitement bonuses
-            conditions = [
-                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
-                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
-                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
-            ]
-
-            choices = [20, 15, 8]
-            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
-            # df['score_mult'] = 0
-            # df['upset'] = 0.5
+            df['Late_Game_Bonus'] = compute_late_game_bonus(df['game_per'], df['per_diff_live'], df['Tiebreak_Bonus'])
             df['Live_Closeness'] = 30 * (1 - (df['per_diff_live'] ** 0.5))
 
             # Handle missing odds / NaN propogation
-            if 'Late_Game_Bonus' in df.columns:
-                df['Late_Game_Bonus'] = df['Late_Game_Bonus'].fillna(0)  # don't assume bonuses
             if 'Live_Closeness' in df.columns:
                 df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
-            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+            df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
+                          df['Late_Game_Bonus'] + df['Preference_Bonus'])
 
             for label, wp_col in [('home_serve', 'win_prob_if_home_serves'), ('away_serve', 'win_prob_if_away_serves')]:
                 per_diff = abs(df[wp_col] - (1 - df[wp_col]))
                 df[f'Live_Closeness_{label}'] = (30 * (1 - (per_diff ** 0.5))).fillna(15)
 
-                conditions = [
-                    (df['game_per'] > 1) & (per_diff <= 0.20),
-                    (df['game_per'] >= 1) & (per_diff <= 0.20),
-                    (df['game_per'] >= 0.75) & (per_diff <= 0.20)
-                ]
-                df[f'Late_Game_Bonus_{label}'] = np.select(conditions, [20, 15, 8], default=0) + df[
-                    'Tiebreak_Bonus'].fillna(0)
-
+                df[f'Late_Game_Bonus_{label}'] = compute_late_game_bonus(df['game_per'], per_diff, df['Tiebreak_Bonus'])
                 df[f'Live_{label}'] = df['Base_Stakes'] + df['Quality_Score'] + df[f'Live_Closeness_{label}'] + df[
-                    f'Late_Game_Bonus_{label}']
+                    f'Late_Game_Bonus_{label}'] + df['Preference_Bonus']
 
             df['Live_low'] = df[['Live_home_serve', 'Live_away_serve']].min(axis=1)
             df['Live_high'] = df[['Live_home_serve', 'Live_away_serve']].max(axis=1)
@@ -1474,8 +1465,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         else:
             df['bonus'] = df.get('Bonus_home', 0) + df.get('Bonus_away', 0)
 
-        df['Quality_Score'] = (df['rank_contrib_total'] * 15) + df['bonus']
-        df['Quality_Score'] = df['Quality_Score'].clip(upper=30)
+        # Preference bonuses and quality scores
+        df['Preference_Bonus'] = df['bonus'].clip(upper=15)
+        df['Quality_Score'] = (df['rank_contrib_total'] * 15).clip(upper=30)
 
         if run == 'Pre-Event':
             # Dynamic contributions to excitement rank - calculated pre-event
@@ -1484,7 +1476,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['Closeness_Score'] = df['Closeness_Score'].fillna(15)
             # df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 * (
             #             1 - df['per_diff_pre']))
-            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score']
+            df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
 
         if run == 'Live':
             # Calculate total game score component of excitement index
@@ -1500,15 +1492,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['Live_Closeness'] = (30 * (1 - (per_diff_final ** 0.5))).fillna(15)
 
             # Map game completion statuses to late-game excitement bonuses
-            conditions = [
-                (df['game_per'] > 1) & (df['per_diff_live'] <= 0.20),  # OT & close game
-                (df['game_per'] >= 1) & (df['per_diff_live'] <= 0.20),  # Final period & close game
-                (df['game_per'] >= 0.75) & (df['per_diff_live'] <= 0.20)  # Late 3rd Qtr & Close
-            ]
-            choices = [20, 15, 8]
-            df['Late_Game_Bonus'] = np.select(conditions, choices, default=0) + df['Tiebreak_Bonus']
-
-            df['Live'] = df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] + df['Late_Game_Bonus']
+            df['Late_Game_Bonus'] = compute_late_game_bonus(df['game_per'], df['per_diff_live'], df['Tiebreak_Bonus'])
+            df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
+                          df['Late_Game_Bonus'] + df['Preference_Bonus'])
 
     tv_league_map = {'womens-college-volleyball': 'CVB', 'college-football': 'CFB', 'mens-college-basketball': 'MCBB',
                      'womens-college-basketball': 'WCBB'}
@@ -1743,6 +1729,7 @@ def show_game_detail(row):
             ('Quality score', row.get('Quality_Score'), row.get('Quality_Score')),
             ('Live closeness', row.get('Live_Closeness_low'), row.get('Live_Closeness_high')),
             ('Late-game bonus', row.get('Late_Game_Bonus_low'), row.get('Late_Game_Bonus_high')),
+            ('Preference bonus', row.get('Preference_Bonus'), row.get('Preference_Bonus')),
         ]
         for label, low, high in components:
             if pd.notna(low) and pd.notna(high):
@@ -1756,6 +1743,7 @@ def show_game_detail(row):
             ('Quality score', row.get('Quality_Score')),
             (closeness_label, closeness_val),
             ('Late-game bonus', row.get('Late_Game_Bonus')),
+            ('Preference bonus', row.get('Preference_Bonus')),
         ]
         for label, val in components:
             if pd.notna(val):

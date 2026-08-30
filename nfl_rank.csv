@@ -3,22 +3,22 @@ Seattle Seahawks,1,SEA,0
 Los Angeles Rams,2,LAR,0
 New England Patriots,3,NE,0
 Jacksonville Jaguars,4,JAX,0
-Buffalo Bills,5,BUF,0.5
+Buffalo Bills,5,BUF,5
 Houston Texans,6,HOU,0
 Denver Broncos,7,DEN,0
 Detroit Lions,8,DET,0
 San Francisco 49ers,9,SF,0
-Philadelphia Eagles,10,PHI,-0.5
+Philadelphia Eagles,10,PHI,-5
 Indianapolis Colts,11,IND,0
-Kansas City Chiefs,12,KC,-0.5
-Green Bay Packers,13,GB,2
-Los Angeles Chargers,14,LAC,0.5
+Kansas City Chiefs,12,KC,-5
+Green Bay Packers,13,GB,20
+Los Angeles Chargers,14,LAC,5
 Chicago Bears,15,CHI,0
 Baltimore Ravens,16,BAL,0
 Minnesota Vikings,17,MIN,0
 Pittsburgh Steelers,18,PIT,0
 Tampa Bay Buccaneers,19,TB,0
-Dallas Cowboys,20,DAL,-0.5
+Dallas Cowboys,20,DAL,-5
 Atlanta Falcons,21,ATL,0
 New York Giants,22,NYG,0
 Carolina Panthers,23,CAR,0

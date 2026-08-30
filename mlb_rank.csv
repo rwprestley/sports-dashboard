@@ -1,9 +1,9 @@
 Team,Team2,Abbrev,Rank,Bonus
-Milwaukee Brewers,Milwaukee Brewers,MIL,1,2
-Los Angeles Dodgers,Los Angeles Dodgers,LAD,2,-0.5
+Milwaukee Brewers,Milwaukee Brewers,MIL,1,20
+Los Angeles Dodgers,Los Angeles Dodgers,LAD,2,-5
 Chicago Cubs,Chicago Cubs,CHC,3,0
 Atlanta Braves,Atlanta Braves,ATL,4,0
-New York Yankees,New York Yankees,NYY,5,-0.5
+New York Yankees,New York Yankees,NYY,5,-5
 Boston Red Sox,Boston Red Sox,BOS,6,0
 Detroit Tigers,Detroit Tigers,DET,7,0
 Tampa Bay Rays,Tampa Bay Rays,TB,8,0
@@ -14,14 +14,14 @@ Miami Marlins,Miami Marlins,MIA,12,0
 San Diego Padres,San Diego Padres,SD,13,0
 Washington Nationals,Washington Nationals,WSH,14,0
 Arizona Diamondbacks,Arizona Diamondbacks,ARI,15,0
-St. Louis Cardinals,St. Louis Cardinals,STL,16,-0.25
-Cleveland Guardians,Cleveland Guardians,CLE,17,0.25
+St. Louis Cardinals,St. Louis Cardinals,STL,16,-2.5
+Cleveland Guardians,Cleveland Guardians,CLE,17,2.5
 Baltimore Orioles,Baltimore Orioles,BAL,18,0
-New York Mets,New York Mets,NYM,19,-0.25
+New York Mets,New York Mets,NYM,19,-2.5
 Houston Astros,Houston Astros,HOU,20,0
 Texas Rangers,Texas Rangers,TEX,21,0
 Minnesota Twins,Minnesota Twins,MIN,22,0
-Toronto Blue Jays,Toronto Blue Jays,TOR,23,0.25
+Toronto Blue Jays,Toronto Blue Jays,TOR,23,2.5
 Seattle Mariners,Seattle Mariners,SEA,24,0
 Los Angeles Angels,Los Angeles Angels,LAA,25,0
 San Francisco Giants,San Francisco Giants,SF,26,0

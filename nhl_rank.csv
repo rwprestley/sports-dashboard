@@ -1,5 +1,5 @@
 Team,Team (Odds API),Rank,Abbrev,Bonus
-Colorado Avalanche,Colorado Avalanche,1,COL,0.25
+Colorado Avalanche,Colorado Avalanche,1,COL,2.5
 Carolina Hurricanes,Carolina Hurricanes,2,CAR,0
 Dallas Stars,Dallas Stars,3,DAL,0
 Buffalo Sabres,Buffalo Sabres,4,BUF,0
@@ -20,14 +20,14 @@ Columbus Blue Jackets,Columbus Blue Jackets,18,CBJ,0
 New York Islanders,New York Islanders,19,NYI,0
 Los Angeles Kings,Los Angeles Kings,20,LA,0
 New Jersey Devils,New Jersey Devils,21,NJ,0
-San Jose Sharks,San Jose Sharks,22,SJ,0.25
-St. Louis Blues,St Louis Blues,23,STL,1
+San Jose Sharks,San Jose Sharks,22,SJ,2.5
+St. Louis Blues,St Louis Blues,23,STL,2.5
 Nashville Predators,Nashville Predators,24,NSH,0
 Florida Panthers,Florida Panthers,25,FLA,0
 Winnipeg Jets,Winnipeg Jets,26,WPG,0
-Seattle Kraken,Seattle Kraken,27,SEA,0.25
+Seattle Kraken,Seattle Kraken,27,SEA,2.5
 Toronto Maple Leafs,Toronto Maple Leafs,28,TOR,0
 New York Rangers,New York Rangers,29,NYR,0
 Calgary Flames,Calgary Flames,30,CGY,0
 Chicago Blackhawks,Chicago Blackhawks,31,CHI,0
-Vancouver Canucks,Vancouver Canucks,32,VAN,0.25
+Vancouver Canucks,Vancouver Canucks,32,VAN,2.5
