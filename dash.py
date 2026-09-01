@@ -355,7 +355,7 @@ def normalize_rank_for_contrib(raw_rank, league, rank_map):
         scaled_rank = 1 + (np.sqrt(rank) - 1) * 29 / (np.sqrt(max_rank) - 1)
         return round(max(1, min(30, scaled_rank)))
 
-@st.cache_data
+@st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_active_tennis_keys(tour: str):
     """tour = 'atp' or 'wta'. Returns odds-api sport_keys for currently active tournaments on that tour."""
     if not API_KEY:
@@ -893,7 +893,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         }
         df['points'] = df['Point Level'].map(tennis_points)
         df.loc[df['Point Level'] != 'GRAND SLAM', 'best_of'] = 3
-        df.loc[df['Point Level'] == 'GRAND SLAM', 'best_of'] = 5
+        df.loc[(df['Point Level'] == 'GRAND SLAM') & ('atp' in league), 'best_of'] = 5
+        df.loc[~((df['Point Level'] == 'GRAND SLAM') & ('atp' in league)), 'best_of'] = 3
         df['league_stage'] = df['league'] + df['points'].astype('Int64').astype(str) + '_' + df['round']
         df['tourney'] = df['tourney'].replace(TOURNEY_MAP)
         df['Stage'] = df['tourney'] + ' (' + df['round'] + ')'
@@ -911,7 +912,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             stage_key
         )
         df['Stage'] = df['headline'].fillna(df['stage'])
- 
+
     # Safely merge the series summary without duplicating text
     def format_stage(row):
         stage = str(row['Stage']) if pd.notna(row['Stage']) else ''
@@ -1989,6 +1990,7 @@ with col2:
     if st.button('⚠️ Rebuild Daily Baseline'):
         # Clean the odds API cache just in case the nulls are stuck there
         fetch_odds_api.clear()
+        fetch_active_tennis_keys.clear()
         # Set a flag to trigger the rebuild on the next rerun
         st.session_state['force_rebuild'] = True
         st.rerun()
