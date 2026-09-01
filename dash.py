@@ -214,7 +214,8 @@ atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp',
             'Coleman Wong': 'Chak Lam Coleman Wong',
             'Juncheng Shang': 'Shang Juncheng',
             'Jan Lennard Struff': 'Jan-Lennard Struff',
-            'Yibing Wu': 'Wu Yibing'}
+            'Yibing Wu': 'Wu Yibing',
+            'Yunchaokete Bu': 'Bu Yunchaokete'}
 wta_dict = {'Caty McNally': 'Catherine McNally',
             'Ludmilla Samsonova': 'Liudmila Samsonova',
             'Yulia Starodubtseva': 'Yuliia Starodubtseva',
@@ -304,17 +305,29 @@ def compute_late_game_bonus(game_per, per_diff, tiebreak_bonus):
     """
     Late game excitement bonus = how late the game is X how close it is, plus any tiebreak bonuses.
     "How late" is tiered (OT / extra periods = 20, final regulation period = 15, ~last two thirds = 8, else 0)
-    "How close" provides full weight when per_diff <= 0.20 (e.g., max win prob of 60%) and decays linearly to
-        zero by per_diff <= 0.80 (e.g., max win prob of 90%)
+    "How close" is essentially just a blowout exclusion: full bonus unless the outcomes is essentially decided
+        (>90% win prob), decaying to zero only by true near-certainty (97% win prob)
     """
     period_conditions = [game_per > 1, game_per >= 1, game_per >= 0.75]
     period_choices = [20, 15, 8]
     base_bonus = np.select(period_conditions, period_choices, default=0)
 
     per_diff_filled = per_diff.fillna(1.0) # unknown closeness --> treat as not close, no bonus
-    closeness_mult = np.clip(1 - np.clip(per_diff_filled - 0.20, 0, None) / 0.60, 0, 1)
+    closeness_mult = np.clip(1 - np.clip(per_diff_filled - 0.80, 0, None) / 0.14, 0, 1)
 
     return base_bonus * closeness_mult + tiebreak_bonus.fillna(0)
+
+def compute_decisiveness_multiplier(per_diff_live, floor=0.2):
+    """
+    Discount for Quality_Score and Preference_Bonus once the live outcome is largely decided. These
+    two components represent "how good/appealing is this matchup on paper" - currently disconnected
+    from how the game is actually going, so a maxed-out quality+preference combo can keep a blowout
+    sitting near the top of the board regardless of score. Full weight through ~90% win prob, decaying
+    linearly to `floor` (not all the way to zero - a personal favorite or a great matchup arguably
+    deserves some residual credit even in a blowout) by ~99%.
+    """
+    per_diff_filled = per_diff_live.fillna(0)
+    return np.clip(1 - np.clip(per_diff_filled - 0.80, 0, None) / 0.18, floor, 1)
 
 def normalize_rank_for_contrib(raw_rank, league, rank_map):
     try:
@@ -1190,6 +1203,11 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if 'Live_Closeness' in df.columns:
                 df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
+            decisiveness_mult = compute_decisiveness_multiplier(df['per_diff_live'])
+            df['Quality_Score_Base'] = df['Quality_Score']
+            df['Preference_Bonus_Base'] = df['Preference_Bonus']
+            df['Quality_Score'] = df['Quality_Score'] * decisiveness_mult
+            df['Preference_Bonus'] = df['Preference_Bonus'] * decisiveness_mult
             df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
                           df['Late_Game_Bonus'] + df['Preference_Bonus'])
             # df['Live'] = (df['mult'] * (df['rank_contrib_total'] * df['rank_contrib_diff'] + df['game_per'] * (
@@ -1336,6 +1354,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['Closeness_Score'] = (30 * (1 - (per_diff_pre ** 0.5))).fillna(15)
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
         else: # Live
+            # Shade primitive live win-probablities towards pre-game odds probabilities, where they exist.
+            #   Shrink towards the pre-game prior early, let live evidence increasingly override it as the match
+            #   progresses. Uses total games played so far (not game_per) as the progress signal for greater
+            #   fidelity.
+            expected_total_games = df['best_of'].map({3: 20, 5:33}).fillna(20)
+            tennis_progress = (df.get('total_games', 0).fillna(0) / expected_total_games).clip(upper=1.0)
+            live_weight = tennis_progress ** 1.5
+            prior_weight = 1 - live_weight
+            pregame_prob_raw = df.get('home_odds_pre', pd.Series(np.nan, index=df.index))
+
+            for col in ['win_probability', 'win_prob_if_home_serves', 'win_prob_if_away_serves']:
+                df[col] = prior_weight * pregame_prob_raw.fillna(df[col]) + live_weight * df[col]
+
             # Dynamic contributions to excitement rank - needed for live calculation
             df['away_win_prob'] = 1 - df.get('win_probability', 0.5)
             df['per_diff_live'] = abs(df.get('win_probability', 0.5) - df['away_win_prob'])
@@ -1352,6 +1383,11 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             if 'Live_Closeness' in df.columns:
                 df['Live_Closeness'] = df['Live_Closeness'].fillna(15) # midpoint
 
+            decisiveness_mult = compute_decisiveness_multiplier(df['per_diff_live'])
+            df['Quality_Score_Base'] = df['Quality_Score']
+            df['Preference_Bonus_Base'] = df['Preference_Bonus']
+            df['Quality_Score'] = df['Quality_Score'] * decisiveness_mult
+            df['Preference_Bonus'] = df['Preference_Bonus'] * decisiveness_mult
             df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
                           df['Late_Game_Bonus'] + df['Preference_Bonus'])
 
@@ -1497,6 +1533,12 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
             # Map game completion statuses to late-game excitement bonuses
             df['Late_Game_Bonus'] = compute_late_game_bonus(df['game_per'], df['per_diff_live'], df['Tiebreak_Bonus'])
+
+            decisiveness_mult = compute_decisiveness_multiplier(df['per_diff_live'])
+            df['Quality_Score_Base'] = df['Quality_Score']
+            df['Preference_Bonus_Base'] = df['Preference_Bonus']
+            df['Quality_Score'] = df['Quality_Score'] * decisiveness_mult
+            df['Preference_Bonus'] = df['Preference_Bonus'] * decisiveness_mult
             df['Live'] = (df['Base_Stakes'] + df['Quality_Score'] + df['Live_Closeness'] +
                           df['Late_Game_Bonus'] + df['Preference_Bonus'])
 
@@ -1729,29 +1771,32 @@ def show_game_detail(row):
     if bool(row.get('serve_ambiguous')) and pd.notna(row.get('Live_low')):
         st.caption("Server unclear — showing range across both scenarios")
         components = [
-            ('Base stakes', row.get('Base_Stakes'), row.get('Base_Stakes')),
-            ('Quality score', row.get('Quality_Score'), row.get('Quality_Score')),
-            ('Live closeness', row.get('Live_Closeness_low'), row.get('Live_Closeness_high')),
-            ('Late-game bonus', row.get('Late_Game_Bonus_low'), row.get('Late_Game_Bonus_high')),
-            ('Preference bonus', row.get('Preference_Bonus'), row.get('Preference_Bonus')),
+            ('Base stakes', row.get('Base_Stakes'), row.get('Base_Stakes'), None),
+            ('Quality score', row.get('Quality_Score'), row.get('Quality_Score'), row.get('Quality_Score_Base')),
+            ('Live closeness', row.get('Live_Closeness_low'), row.get('Live_Closeness_high'), None),
+            ('Late-game bonus', row.get('Late_Game_Bonus_low'), row.get('Late_Game_Bonus_high'), None),
+            ('Preference bonus', row.get('Preference_Bonus'), row.get('Preference_Bonus'), row.get('Preference_Bonus_Base')),
         ]
-        for label, low, high in components:
+        for label, low, high, base in components:
             if pd.notna(low) and pd.notna(high):
-                if abs(high - low) < 0.05:
-                    st.write(f"{label}: {low:.1f}")
-                else:
-                    st.write(f"{label}: {low:.1f}–{high:.1f}")
+                line = f"{label}: {low:.1f}" if abs(high - low) < 0.05 else f"{label}: {low:.1f}-{high:.1f}"
+                if pd.notna(base) and abs(base - low) >= 0.1:
+                    line += f" (base: {base:.1f})"
+                st.write(line)
     else:
         components = [
-            ('Base stakes', row.get('Base_Stakes')),
-            ('Quality score', row.get('Quality_Score')),
-            (closeness_label, closeness_val),
-            ('Late-game bonus', row.get('Late_Game_Bonus')),
-            ('Preference bonus', row.get('Preference_Bonus')),
+            ('Base stakes', row.get('Base_Stakes'), None),
+            ('Quality score', row.get('Quality_Score'), row.get('Quality_Score_Base')),
+            (closeness_label, closeness_val, None),
+            ('Late-game bonus', row.get('Late_Game_Bonus'), None),
+            ('Preference bonus', row.get('Preference_Bonus'), row.get('Preference_Bonus_Base')),
         ]
-        for label, val in components:
+        for label, val, base in components:
             if pd.notna(val):
-                st.write(f"{label}: {val:.1f}")
+                line = f"{label}: {val:.1f}"
+                if pd.notna(base) and abs(base - val) >= 0.1:
+                    line += f" (base: {base:.1f})"
+                st.write(line)
 
 def excitement_color(value, vmin=0, vmax=100):
     """Interpolate background color from white (low) to red (high)."""
