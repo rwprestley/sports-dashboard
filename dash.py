@@ -209,7 +209,7 @@ def build_coarse_table(exact_df, best_of_col='Best of', key_col='score_key',
 atp_coarse = build_coarse_table(atp_winprob)
 wta_coarse = build_coarse_table(wta_winprob)
 
-# Manual corrections for ATP and WTA player names (to match ESPN data)
+# Manual corrections for ATP and WTA player names in ranking data (to match ESPN data)
 atp_dict = {'Botic van de Zandschulp': 'Botic Van De Zandschulp',
             'Coleman Wong': 'Chak Lam Coleman Wong',
             'Juncheng Shang': 'Shang Juncheng',
@@ -227,6 +227,11 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Qinwen Zheng': 'Zheng Qinwen'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
+
+# Manual corrections for ATP and WTA player names in odds data (to match ESPN data)
+TENNIS_PLAYER_MAP = {
+    'aguilar daniel merida': 'daniel merida',
+}
 
 #======================================================================================================================#
 #  FUNCTIONS
@@ -517,9 +522,11 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             draw_prices_per = [col + '_per' for col in draw_prices]
             df['h2h_draw_avg'] = df[draw_prices_per].mean(axis=1)
 
-        # Format start times and create index for merging
+        # Normalize player / team names
         df['away_team'] = df['away_team'].apply(lambda x: remove_diacritics(x))
         df['home_team'] = df['home_team'].apply(lambda x: remove_diacritics(x))
+
+        # Format start times and create indices for mapping
         df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
         df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
 
@@ -531,6 +538,8 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         elif 'Tennis' in sport:
             df['away_team'] = df['away_team'].apply(normalize_name)
             df['home_team'] = df['home_team'].apply(normalize_name)
+            df['away_team'] = df['away_team'].replace(TENNIS_PLAYER_MAP)
+            df['home_team'] = df['home_team'].replace(TENNIS_PLAYER_MAP)
             df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
                                                                      'away_team',
                                                                      'home_team'), axis=1) +
@@ -848,14 +857,14 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     # Clean up team and game names - add rankings in brackets
     if 'college' in league:
-        df['Away'] = df.get('Team (Full)_away', df['away_team_displayName'])
-        df['Home'] = df.get('Team (Full)_home', df['home_team_displayName'])
+        df['Away'] = df.get('Team (Full)_away', pd.Series(index=df.index, dtype=object)).fillna(df['away_team_displayName'])
+        df['Home'] = df.get('Team (Full)_home', pd.Series(index=df.index, dtype=object)).fillna(df['home_team_displayName'])
     elif league == 'mlb':
-        df['Away'] = df.get('Team2_away', df['away_team_displayName'])
-        df['Home'] = df.get('Team2_home', df['home_team_displayName'])
+        df['Away'] = df.get('Team2_away', pd.Series(index=df.index, dtype=object)).fillna(df['away_team_displayName'])
+        df['Home'] = df.get('Team2_home', pd.Series(index=df.index, dtype=object)).fillna(df['home_team_displayName'])
     else:
-        df['Away'] = df.get('Team_away', df['away_team_displayName'])
-        df['Home'] = df.get('Team_home', df['home_team_displayName'])
+        df['Away'] = df.get('Team_away', pd.Series(index=df.index, dtype=object)).fillna(df['away_team_displayName'])
+        df['Home'] = df.get('Team_home', pd.Series(index=df.index, dtype=object)).fillna(df['home_team_displayName'])
 
     df.loc[df['away_team_rank'].notnull(), 'Away'] = \
         (df['Away'].astype(str) + ' [' + df['away_team_rank'].astype('Int64').astype(str) + ']')
@@ -915,8 +924,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['league_stage'] = df['league'] + '_' + df['season_slug']
         df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
     else:
-        headline_key = df['league'] + '_' + df['headline']
-        stage_key = df['league'] + '_' + df['stage']
+        headline_key = df['league'].astype(str) + '_' + df['headline'].astype(str)
+        stage_key = df['league'].astype(str) + '_' + df['stage'].astype(str)
         known_keys = set(mults['league_stage'])
 
         df['league_stage'] = np.where(
@@ -1576,6 +1585,18 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['Away Win %'] = df.get('away_odds_live', df.get('away_win_prob', np.nan))
         df['Draw %'] = df.get('draw_odds_live', np.nan)
 
+    if run == 'Pre-Event':
+        today_et = datetime.now(ZoneInfo('US/Eastern')).date()
+        candidates = df[(df['Sport'] != '🏐 Volleyball') & (df['Date'] == today_et)]
+        missing = candidates[candidates.get('home_odds_pre', pd.Series(np.nan, index=df.index)).isna() &
+                             candidates.get('away_odds_pre', pd.Series(np.nan, index=df.index)).isna()]
+    # else:
+    #     missing = df[df.get('home_odds_live', pd.Series(np.nan, index=df.index)).isna() &
+    #                  df.get('away_odds_live', pd.Series(np.nan, index=df.index)).isna()]
+        if not missing.empty:
+            print(f"[missing {run.lower()} odds] {sport} ({league}): " +
+                  ", ".join(missing['Game'].fillna('(unknown matchup)').tolist()))
+
     return df, rem, use
 
 def get_espn_daily_baseline(sport, league, force_refresh=False):
@@ -1720,6 +1741,11 @@ def process_tomorrow_league(sport, league):
     df['Date'] = df['id'].map(dates_utc).dt.tz_convert(mountain).dt.strftime('%Y-%m-%d')
     tomorrow_str = (datetime.now(mountain) + timedelta(days=1)).strftime('%Y-%m-%d')
     return df.loc[df['Date'] == tomorrow_str]
+
+@st.fragment
+def render_details_button(row):
+    if st.button("Details", key=f"details_{row['id']}", width='stretch'):
+        show_game_detail(row)
 
 @st.dialog("Game details")
 def show_game_detail(row):
@@ -1916,8 +1942,7 @@ def render_game_card(row, index_col='Live', show_score=True,
     st.markdown(card_html, unsafe_allow_html=True)
 
     if show_details:
-        if st.button("Details", key=f"details_{row['id']}", width='stretch'):
-            show_game_detail(row)
+        render_details_button(row)
 
 
 def render_card_grid(df, index_col='Live', n_cols=3, show_score=True,
@@ -1933,7 +1958,8 @@ def render_card_grid(df, index_col='Live', n_cols=3, show_score=True,
                                  show_details=show_details)
 
 def render_finished_card(row):
-    away_name, home_name = row['Game'].split(' @ ', 1) if ' @ ' in row['Game'] else (row['Game'], '')
+    game_val = row['Game'] if pd.notna(row['Game']) else f"{row.get('Away', '')} @ {row.get('Home', '')}"
+    away_name, home_name = game_val.split(' @ ', 1) if ' @ ' in game_val else (game_val, '')
 
     if row.get('away_winner') == True:
         game_html = (f"<span style='font-weight:600;color:var(--text-color);'>{away_name}</span> "
