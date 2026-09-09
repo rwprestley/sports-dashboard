@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
-Seattle Seahawks,1,SEA,0
-Los Angeles Rams,2,LAR,0
-New England Patriots,3,NE,0
-Jacksonville Jaguars,4,JAX,0
-Buffalo Bills,5,BUF,5
-Houston Texans,6,HOU,0
-Denver Broncos,7,DEN,0
+Los Angeles Rams,1,LAR,0
+Buffalo Bills,2,BUF,5
+Seattle Seahawks,3,SEA,0
+Baltimore Ravens,4,BAL,0
+San Francisco 49ers,5,SF,0
+Los Angeles Chargers,6,LAC,5
+Green Bay Packers,7,GB,20
 Detroit Lions,8,DET,0
-San Francisco 49ers,9,SF,0
+Kansas City Chiefs,9,KC,-5
 Philadelphia Eagles,10,PHI,-5
-Indianapolis Colts,11,IND,0
-Kansas City Chiefs,12,KC,-5
-Green Bay Packers,13,GB,20
-Los Angeles Chargers,14,LAC,5
-Chicago Bears,15,CHI,0
-Baltimore Ravens,16,BAL,0
-Minnesota Vikings,17,MIN,0
-Pittsburgh Steelers,18,PIT,0
-Tampa Bay Buccaneers,19,TB,0
-Dallas Cowboys,20,DAL,-5
-Atlanta Falcons,21,ATL,0
-New York Giants,22,NYG,0
-Carolina Panthers,23,CAR,0
-Miami Dolphins,24,MIA,0
+Dallas Cowboys,11,DAL,-5
+Cincinnati Bengals,12,CIN,0
+Houston Texans,13,HOU,0
+New England Patriots,14,NE,0
+Denver Broncos,15,DEN,0
+Jacksonville Jaguars,16,JAX,0
+Chicago Bears,17,CHI,0
+Tampa Bay Buccaneers,18,TB,0
+Indianapolis Colts,19,IND,0
+Minnesota Vikings,20,MIN,0
+Pittsburgh Steelers,21,PIT,0
+Washington Commanders,22,WSH,0
+New York Giants,23,NYG,0
+Atlanta Falcons,24,ATL,0
 New Orleans Saints,25,NO,0
-Cincinnati Bengals,26,CIN,0
-Washington Commanders,27,WSH,0
-Cleveland Browns,28,CLE,0
-Arizona Cardinals,29,ARI,0
-Las Vegas Raiders,30,LV,0
-Tennessee Titans,31,TEN,0
-New York Jets,32,NYJ,0
+Carolina Panthers,26,CAR,0
+Tennessee Titans,27,TEN,0
+Las Vegas Raiders,28,LV,0
+New York Jets,29,NYJ,0
+Cleveland Browns,30,CLE,0
+Arizona Cardinals,31,ARI,0
+Miami Dolphins,32,MIA,0
