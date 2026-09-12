@@ -71,7 +71,6 @@ ACCESSIBLE_NETWORKS = {
 BROADCAST_ALIASES = {
     'ESPN UNLMTD': 'ESPN+',
     'ESPN UNLIMITED': 'ESPN+',
-    'HBO MAX': 'MAX',
     'AMAZON PRIME VIDEO': 'PRIME VIDEO',
     'AMAZON PRIME': 'PRIME VIDEO',
     'FOX SPORTS 1': 'FS1',
@@ -95,6 +94,23 @@ BROADCAST_ALIASES = {
     'ACC EXTRA': 'ACCNX',
     'B1G+': 'BTN+',
     'CBS SPORTS NETWORK': 'CBSSN'
+}
+
+# Pretty-cased display names for canonical network keys (only needed for
+# multi-word / mixed-case brands — pure acronyms like ESPN, FOX, ACCN read
+# fine in caps and don't need an entry)
+DISPLAY_NAMES = {
+    'APPLE TV+': 'Apple TV+',
+    'HBO MAX': 'HBO Max',
+    'PRIME VIDEO': 'Prime Video',
+    'PEACOCK': 'Peacock',
+    'PARAMOUNT+': 'Paramount+',
+    'HULU': 'Hulu',
+    'YOUTUBE': 'YouTube',
+    'TC+': 'Tennis Channel+',
+    'ACCNX': 'ACC Network Extra',
+    'NHL POWER PLAY ON ESPN+': 'NHL Power Play on ESPN+',
+    'BTN+': 'B1G+',
 }
 
 def canon_network(name):
@@ -125,7 +141,7 @@ def classify_broadcast(raw_broadcast):
 
     is_national = False
     is_accessible = False
-    best_rank = 5
+    best_rank = 6
     best_token = tokens[0]
     for token in tokens:
         canon = canon_network(token)
@@ -138,17 +154,19 @@ def classify_broadcast(raw_broadcast):
 
         if token_accessible and token_broadcast_cable:
             rank = 0
-        elif token_accessible:
+        elif token_accessible and token_streaming:
             rank = 1
         elif token_broadcast_cable:
             rank = 2
         elif token_streaming:
             rank = 3
-        else:
+        elif token_accessible:
             rank = 4
+        else:
+            rank = 5
         if rank < best_rank:
             best_rank = rank
-            best_token = token
+            best_token = DISPLAY_NAMES.get(canon, canon) if canon != token.strip().upper() else token
 
     return best_token, is_national, is_accessible
 
