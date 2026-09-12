@@ -1555,10 +1555,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         if run == 'Pre-Event':
             # Dynamic contributions to excitement rank - calculated pre-event
             df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
-            df['Closeness_Score'] = 30 * (1 - (df['per_diff_pre'] ** 0.5))
-            df['Closeness_Score'] = df['Closeness_Score'].fillna(15)
-            # df['Total'] = ((df['mult'] * df['rank_contrib_total'] * df['rank_contrib_diff'] + df['bonus']) / 1.5 * (
-            #             1 - df['per_diff_pre']))
+            df['Closeness_Score'] = 30 * (1 - (per_diff_pre ** 0.5))
+            df.loc[no_line_offered, 'Closeness_Score'] = 3  # no line offered --> assume lopsided
+            df['Closeness_Score'] = df['Closeness_Score'].fillna(15)  # true unknowns --> assume neutral midpoint
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
 
         if run == 'Live':
