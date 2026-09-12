@@ -1525,10 +1525,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         if 'h2h_draw_avg' in df.columns:
             df['Draw_Prob'] = df['Draw_Prob'].fillna(df['h2h_draw_avg'])
 
-        if run == 'Pre-Event':
-            df['home_odds_pre'] = df['Home_Win_Prob']
-            df['away_odds_pre'] = df['Away_Win_Prob']
-        else: # Live
+        if run == 'Live':
             df['home_odds_live'] = df['Home_Win_Prob']
             df['away_odds_live'] = df['Away_Win_Prob']
             df['draw_odds_live'] = df['Draw_Prob']
@@ -1554,7 +1551,21 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         if run == 'Pre-Event':
             # Dynamic contributions to excitement rank - calculated pre-event
-            df['per_diff_pre'] = abs(df.get('home_odds_pre', 0.5) - df.get('away_odds_pre', 0.5))
+            home_pre = pd.to_numeric(df.get('h2h_home_avg'), errors='coerce')
+            away_pre = pd.to_numeric(df.get('h2h_away_avg'), errors='coerce')
+            df['home_odds_pre'] = home_pre
+            df['away_odds_pre'] = away_pre
+            per_diff_pre = abs(home_pre - away_pre)
+
+            # 'commence_time_ET' only exists on rows where odds API matches via index2.
+            # If it's present but per_diff_pre is still NaN, the game was found but no bookmaker
+            # is offering a h2h line on it - usually because it's a lopsided mismatch.
+            # Treat that as a likely blowout (low closeness) rather than the neutral midpoint
+            # used for genuine merge failures.
+            odds_matched = df['commence_time_ET'].notna() if 'commence_time_ET' in df.columns \
+                else pd.Series(False, index=df.index)
+            no_line_offered = odds_matched & per_diff_pre.isna()
+
             df['Closeness_Score'] = 30 * (1 - (per_diff_pre ** 0.5))
             df.loc[no_line_offered, 'Closeness_Score'] = 3  # no line offered --> assume lopsided
             df['Closeness_Score'] = df['Closeness_Score'].fillna(15)  # true unknowns --> assume neutral midpoint
