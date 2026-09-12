@@ -547,12 +547,13 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         # Format start times and create indices for mapping
         df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
         df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
+        df['commence_merge_date'] = (df['commence_time_ET'] - timedelta(hours=1)).dt.date
 
         if 'basketball' in league:
             df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
                                                                      'away_team',
                                                                      'home_team'), axis=1) +
-                            df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                            df['commence_merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         elif 'Tennis' in sport:
             df['away_team'] = df['away_team'].apply(normalize_name)
             df['home_team'] = df['home_team'].apply(normalize_name)
@@ -561,9 +562,9 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
                                                                      'away_team',
                                                                      'home_team'), axis=1) +
-                            df['commence_time_ET'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                            df['commence_merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         else:
-            df['index2'] = (df['away_team'] + df['home_team'] + df['commence_time_ET'].apply(
+            df['index2'] = (df['away_team'] + df['home_team'] + df['commence_merge_date'].apply(
                 lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         # df.to_csv('odds_api_output_' + key + '.csv')
 
@@ -839,6 +840,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df = df.merge(wta_tourneys[['tourney_key', 'Point Level']], how='left', on='tourney_key')
             df = df[df['Point Level'] != 'WTA 125']
 
+    if len(df) == 0:
+        return pd.DataFrame(), np.nan, np.nan
+
     # Clean top-25 ranking data
     df['home_team_rank'] = df['home_team_rank'].replace(99, np.nan).astype(float)
     df['away_team_rank'] = df['away_team_rank'].replace(99, np.nan).astype(float)
@@ -895,6 +899,7 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     df['startDate_ET'] = df['startDate_UTC'].dt.tz_convert('US/Eastern')
     df['Start Time (MT)'] = df['startDate_UTC'].dt.tz_convert('US/Mountain')
     df['Date'] = df['startDate_ET'].dt.date
+    df['merge_date'] = (df['startDate_ET'] - timedelta(hours=1)).dt.date # shifted cutoff
 
     # Format score and game clock
     df['Away Score'] = df['away_team_score'].replace({'': np.nan})
@@ -1066,49 +1071,49 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     # Create indices to merge broadcast and odds data
     if league == 'mlb':
         df['index'] = (df['Team2_away'] + df['Team2_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df['Team_away'] + df['Team_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif 'college' in league:
         if 'volleyball' in sport.lower():
             df['index'] = (df['Team (Full)_away2'] + df['Team (Full)_home2'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                           df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             df['index2'] = np.nan
         else:
             df['index'] = (df['Team (Full)_away'] + df['Team (Full)_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                           df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             if 'basketball' in league:
                 df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
                                                                         'Team (Odds API BB)_away',
                                                                         'Team (Odds API BB)_home'), axis=1) +
-                                df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                                df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
                     # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
                     #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             else:
                 df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                           df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                           df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif league == 'nhl':
         df['index'] = (df['Team_away'] + df['Team_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif (league == 'nba') | (league == 'fifa.world'):
         df['index'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = df['index']
     elif 'tennis' in sport.lower():
         df['Player_away_index'] = df['Player_away'].fillna('').apply(normalize_name)
         df['Player_home_index'] = df['Player_home'].fillna('').apply(normalize_name)
         df['index'] = (df['Player_away_index'] + df['Player_home_index'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df.apply(lambda row:
                                  sort_specific_teams(row,'Player_away_index','Player_home_index'), axis=1) +
-                        df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     else:
         df['index'] = (df['Team_away'] + df['Team_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df['Team_away'] + df['Team_home'] +
-                       df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
     rem, use = np.nan, np.nan
 
@@ -1378,7 +1383,18 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             df['away_odds_pre'] = away_pre
             per_diff_pre = abs(home_pre - away_pre)
 
-            df['Closeness_Score'] = (30 * (1 - (per_diff_pre ** 0.5))).fillna(15)
+            # 'commence_time_ET' only exists on rows where odds API matches via index2.
+            # If it's present but per_diff_pre is still NaN, the game was found but no bookmaker
+            # is offering a h2h line on it - usually because it's a lopsided mismatch.
+            # Treat that as a likely blowout (low closeness) rather than the neutral midpoint
+            # used for genuine merge failures.
+            odds_matched = df['commence_time_ET'].notna() if 'commence_time_ET' in df.columns \
+                else pd.Series(False, index=df.index)
+            no_line_offered = odds_matched & per_diff_pre.isna()
+
+            df['Closeness_Score'] = 30 * (1 - (per_diff_pre ** 0.5))
+            df.loc[no_line_offered, 'Closeness_Score'] = 3 # no line offered --> assume lopsided
+            df['Closeness_Score'] = df['Closeness_Score'].fillna(15) # true unknowns --> assume neutral midpoint
             df['Total'] = df['Base_Stakes'] + df['Quality_Score'] + df['Closeness_Score'] + df['Preference_Bonus']
         else: # Live
             # Shade primitive live win-probablities towards pre-game odds probabilities, where they exist.
@@ -1662,12 +1678,10 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     sp_df_pre, _, _ = process_espn_events(sp_df, sport=sport, league=league, run='Pre-Event')
     if sp_df_pre.empty: return pd.DataFrame()
 
-    # Use the original API startDate_UTC for accurate daily filtering
-    dates_utc = pd.to_datetime(sp_df.drop_duplicates('id').set_index('id')['startDate'], utc=True)
-    sp_df_pre['Date'] = sp_df_pre['id'].map(dates_utc).dt.tz_convert(mountain).dt.strftime('%Y-%m-%d')
-
-    # Filter for today
-    today_df = sp_df_pre.loc[sp_df_pre['Date'] == today_str]
+    # Filter for today - use Eastern time to match across datasets
+    eastern = pytz.timezone('US/Eastern')
+    today_et = datetime.now(eastern).date()
+    today_df = sp_df_pre.loc[sp_df_pre['Date'] == today_et]
 
     # Save fresh data back to the Gist
     if not today_df.empty:
@@ -1693,6 +1707,19 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
     return today_df
 
+def find_missing_pre_odds(pre_df_date, league):
+    """Games in today's baseline with no pre-event odds merged in."""
+    if league == 'womens-college-volleyball' or pre_df_date.empty:
+        return []
+    if 'home_odds_pre' not in pre_df_date.columns:
+        return []
+    no_odds = pre_df_date['home_odds_pre'].isna() & pre_df_date['away_odds_pre'].isna()
+    if 'commence_time_ET' in pre_df_date.columns:
+        merge_failed = no_odds & pre_df_date['commence_time_ET'].isna()
+    else:
+        merge_failed = no_odds
+    return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
+
 # Process league data in parallel to boost speed efficiency
 def process_one_league(sport, league, force_rebuild):
     """Body of the old per-iteration for-loop, for a single sport-league"""
@@ -1700,6 +1727,8 @@ def process_one_league(sport, league, force_rebuild):
 
     if pre_df_date.empty:
         return None
+
+    missing_odds = find_missing_pre_odds(pre_df_date, league)
 
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Live')
 
@@ -1734,7 +1763,7 @@ def process_one_league(sport, league, force_rebuild):
     # Usage statistics
     usage = (rem_sp, used_sp) if should_run_odds else None
 
-    return live_sp_df, usage
+    return live_sp_df, usage, missing_odds
 
 def process_yesterday_league(sport, league):
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Look-Back')
@@ -2092,6 +2121,7 @@ if selected_day == 'Today':
     # Process today's games/matches
     all_df = pd.DataFrame()
     remaining, used = [], []
+    all_missing_odds = []
 
     with ThreadPoolExecutor(max_workers=6) as executor:
         futures = {
@@ -2109,11 +2139,14 @@ if selected_day == 'Today':
                 continue
             if result is None:
                 continue
-            live_sp_df, usage = result
+            live_sp_df, usage, missing_odds = result
+            all_missing_odds.extend(missing_odds)
             all_df = live_sp_df.copy() if all_df.empty else pd.concat([all_df, live_sp_df])
             if usage:
                 remaining.append(usage[0])
                 used.append(usage[1])
+    if all_missing_odds:
+        st.warning("Missing pre-event odds for:\n" + "\n".join(f"- {g}" for g in all_missing_odds))
 
     # ------------------------------------------
     # Filter and categorize view
