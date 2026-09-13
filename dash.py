@@ -173,7 +173,8 @@ def classify_broadcast(raw_broadcast):
 
 # --- TENNIS TOURNEY MAPPING ---
 TOURNEY_MAP = {
-    'National Bank Open presented by Rogers': 'Canadian Open'
+    'National Bank Open presented by Rogers': 'Canadian Open',
+    'Guadalajara Open presentado por Santander': 'Guadalajara Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
