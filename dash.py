@@ -175,6 +175,7 @@ def classify_broadcast(raw_broadcast):
 TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open',
     'Guadalajara Open presentado por Santander': 'Guadalajara Open',
+    'SP Open': 'Sao Paulo Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
@@ -243,7 +244,8 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Shuai Zhang': 'Zhang Shuai',
             'Mccartney Kessler': 'McCartney Kessler',
             'Carol Lee': 'Carol Young Suh Lee',
-            'Qinwen Zheng': 'Zheng Qinwen'}
+            'Qinwen Zheng': 'Zheng Qinwen',
+            'Xiaodi You': 'You Xiaodi'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
 
