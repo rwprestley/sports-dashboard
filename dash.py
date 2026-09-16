@@ -2159,7 +2159,8 @@ if selected_day == 'Today':
                 remaining.append(usage[0])
                 used.append(usage[1])
     if all_missing_odds:
-        st.warning("Missing pre-event odds for:\n" + "\n".join(f"- {g}" for g in all_missing_odds))
+        with st.expander(f"⚠️ Missing pre-event odds for {len(all_missing_odds)} game(s)"):
+            st.warning("\n".join(f"- {g}" for g in all_missing_odds))
 
     # ------------------------------------------
     # Filter and categorize view
