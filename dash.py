@@ -567,8 +567,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
                                                                      'home_team'), axis=1) +
                             df['commence_merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         else:
-            df['index2'] = (df['away_team'] + df['home_team'] + df['commence_merge_date'].apply(
-                lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+            df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                     'away_team',
+                                                                     'home_team'), axis=1) +
+                            df['commence_merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         # df.to_csv('odds_api_output_' + key + '.csv')
 
         return df, r_remain, r_used
@@ -791,7 +793,8 @@ def fetch_espn_events(sport, league, mode):
             df = pd.DataFrame(rows)
 
             # Remove preseason / exhibition games
-            if league == 'wnba' and 'season_slug' in df.columns: df = df[df['season_slug'] != 'preseason']
+            if ((league == 'wnba') | (league == 'nhl')) and 'season_slug' in df.columns:
+                df = df[df['season_slug'] != 'preseason']
             if league == 'mlb': df = df[df['stage'] != 'EXH']
 
         except Exception as e:
@@ -1075,8 +1078,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     if league == 'mlb':
         df['index'] = (df['Team2_away'] + df['Team2_home'] +
                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        df['index2'] = (df['Team_away'] + df['Team_home'] +
-                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        df['index2'] = (df.apply(lambda row: sort_specific_teams(row, 'Team_away', 'Team_home'), axis=1) +
+                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif 'college' in league:
         if 'volleyball' in sport.lower():
             df['index'] = (df['Team (Full)_away2'] + df['Team (Full)_home2'] +
@@ -1093,17 +1096,24 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     # (df['Team (Odds API BB)_away'] + df['Team (Odds API BB)_home'] +
                     #             df['Date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
             else:
-                df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
-                           df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+                df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                         'Team (Odds API)_away',
+                                                                         'Team (Odds API)_home'), axis=1) +
+                                df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif league == 'nhl':
         df['index'] = (df['Team_away'] + df['Team_home'] +
                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        df['index2'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
+        df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                 'Team (Odds API)_away',
+                                                                 'Team (Odds API)_home'), axis=1) +
                         df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif (league == 'nba') | (league == 'fifa.world'):
         df['index'] = (df['Team (Odds API)_away'] + df['Team (Odds API)_home'] +
                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        df['index2'] = df['index']
+        df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
+                                                                 'Team (Odds API)_away',
+                                                                 'Team (Odds API)_home'), axis=1) +
+                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif 'tennis' in sport.lower():
         df['Player_away_index'] = df['Player_away'].fillna('').apply(normalize_name)
         df['Player_home_index'] = df['Player_home'].fillna('').apply(normalize_name)
@@ -1115,8 +1125,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     else:
         df['index'] = (df['Team_away'] + df['Team_home'] +
                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
-        df['index2'] = (df['Team_away'] + df['Team_home'] +
-                       df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
+        df['index2'] = (df.apply(lambda row: sort_specific_teams(row, 'Team_away', 'Team_home'), axis=1) +
+                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
 
     rem, use = np.nan, np.nan
 
