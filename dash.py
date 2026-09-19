@@ -1684,16 +1684,18 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
         # Extract the specific file's content
         if filename in gist_content.get('files', {}):
             file_content = gist_content['files'][filename].get('content', '{}')
-            league_data = json.loads(file_content)
+            if file_content:
+                league_data = json.loads(file_content)
     except Exception as e:
         print(f'Failed to read cached data for {league_key}: {e.response.status_code}')
         print(e.response.text)
+        league_data = {}
 
     # Check if there is valid, fresh data for this league
     if not force_refresh and league_data.get('date') == today_str:
-        return pd.DataFrame(league_data[league_key]['data'])
+        return pd.DataFrame(league_data['data'])
 
-    # If stale or missing, fetch new baseline
+    # If stale, missing, or corrupted, fetch new baseline
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
     if sp_df.empty: return pd.DataFrame()
 
