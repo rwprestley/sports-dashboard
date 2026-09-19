@@ -1720,7 +1720,8 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
             }
         }
         try:
-            requests.patch(gist_url, json=payload, headers=headers, timeout=10)
+            resp = requests.patch(gist_url, json=payload, headers=headers, timeout=10)
+            resp.raise_for_status()
         except Exception as e:
             print(f'Failed to save to GitHub cache for {league_key}: {e}')
 
