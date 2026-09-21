@@ -176,7 +176,7 @@ TOURNEY_MAP = {
     'National Bank Open presented by Rogers': 'Canadian Open',
     'Guadalajara Open presentado por Santander': 'Guadalajara Open',
     'SP Open': 'Sao Paulo Open',
-    'Singapore Open presented by BNP Paripas': 'Singapore Open',
+    'Singapore Open presented by BNP Paribas': 'Singapore Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
