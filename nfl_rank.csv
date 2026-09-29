@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
 San Francisco 49ers,1,SF,0
-Buffalo Bills,2,BUF,5
-Kansas City Chiefs,3,KC,-5
-Baltimore Ravens,4,BAL,0
-Dallas Cowboys,5,DAL,-5
-Seattle Seahawks,6,SEA,0
-Los Angeles Rams,7,LAR,0
-Jacksonville Jaguars,8,JAX,0
+Kansas City Chiefs,2,KC,-5
+Seattle Seahawks,3,SEA,0
+Jacksonville Jaguars,4,JAX,0
+Buffalo Bills,5,BUF,5
+Los Angeles Rams,6,LAR,0
+Baltimore Ravens,7,BAL,0
+Dallas Cowboys,8,DAL,-5
 Detroit Lions,9,DET,0
-New England Patriots,10,NE,0
-Cincinnati Bengals,11,CIN,0
-Philadelphia Eagles,12,PHI,-5
+Cincinnati Bengals,10,CIN,0
+Denver Broncos,11,DEN,0
+Minnesota Vikings,12,MIN,0
 Houston Texans,13,HOU,0
-Green Bay Packers,14,GB,20
-Minnesota Vikings,15,MIN,0
-Denver Broncos,16,DEN,0
-New York Giants,17,NYG,0
-New Orleans Saints,18,NO,0
-Indianapolis Colts,19,IND,0
-Tampa Bay Buccaneers,20,TB,0
-Los Angeles Chargers,21,LAC,5
-Carolina Panthers,22,CAR,0
-Chicago Bears,23,CHI,0
+New England Patriots,14,NE,0
+Los Angeles Chargers,15,LAC,5
+Philadelphia Eagles,16,PHI,-5
+Green Bay Packers,17,GB,20
+Indianapolis Colts,18,IND,0
+New Orleans Saints,19,NO,0
+Chicago Bears,20,CHI,0
+Carolina Panthers,21,CAR,0
+Las Vegas Raiders,22,LV,0
+Washington Commanders,23,WSH,0
 Pittsburgh Steelers,24,PIT,0
-Las Vegas Raiders,25,LV,0
-New York Jets,26,NYJ,0
-Washington Commanders,27,WSH,0
-Tennessee Titans,28,TEN,0
-Atlanta Falcons,29,ATL,0
-Arizona Cardinals,30,ARI,0
-Cleveland Browns,31,CLE,0
+New York Jets,25,NYJ,0
+Atlanta Falcons,26,ATL,0
+Arizona Cardinals,27,ARI,0
+Cleveland Browns,28,CLE,0
+Tennessee Titans,29,TEN,0
+Tampa Bay Buccaneers,30,TB,0
+New York Giants,31,NYG,0
 Miami Dolphins,32,MIA,0

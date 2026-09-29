@@ -4,25 +4,25 @@ Los Angeles Dodgers,Los Angeles Dodgers,LAD,2,-5
 Chicago Cubs,Chicago Cubs,CHC,3,0
 New York Yankees,New York Yankees,NYY,4,-5
 Atlanta Braves,Atlanta Braves,ATL,5,0
-Tampa Bay Rays,Tampa Bay Rays,TB,6,0
+Tampa Bay Rays,Tampa Bay Rays,TB,6,5
 Boston Red Sox,Boston Red Sox,BOS,7,0
 Detroit Tigers,Detroit Tigers,DET,8,0
-Chicago White Sox,Chicago White Sox,CHW,9,0
+Chicago White Sox,Chicago White Sox,CHW,9,2.5
 San Diego Padres,San Diego Padres,SD,10,0
 Pittsburgh Pirates,Pittsburgh Pirates,PIT,11,0
-Philadelphia Phillies,Philadelphia Phillies,PHI,12,0
-Washington Nationals,Washington Nationals,WSH,13,0
-Cleveland Guardians,Cleveland Guardians,CLE,14,2.5
-Arizona Diamondbacks,Arizona Diamondbacks,ARI,15,0
+Philadelphia Phillies,Philadelphia Phillies,PHI,12,-2.5
+Cleveland Guardians,Cleveland Guardians,CLE,13,2.5
+Arizona Diamondbacks,Arizona Diamondbacks,ARI,14,0
+Washington Nationals,Washington Nationals,WSH,15,0
 Miami Marlins,Miami Marlins,MIA,16,0
-St. Louis Cardinals,St. Louis Cardinals,STL,17,-2.5
-Baltimore Orioles,Baltimore Orioles,BAL,18,0
-Texas Rangers,Texas Rangers,TEX,19,0
+Baltimore Orioles,Baltimore Orioles,BAL,17,0
+St. Louis Cardinals,St. Louis Cardinals,STL,18,-2.5
+Houston Astros,Houston Astros,HOU,19,0
 New York Mets,New York Mets,NYM,20,-2.5
-Toronto Blue Jays,Toronto Blue Jays,TOR,21,2.5
-Seattle Mariners,Seattle Mariners,SEA,22,0
-Houston Astros,Houston Astros,HOU,23,0
-Minnesota Twins,Minnesota Twins,MIN,24,0
+Texas Rangers,Texas Rangers,TEX,21,0
+Toronto Blue Jays,Toronto Blue Jays,TOR,22,2.5
+Minnesota Twins,Minnesota Twins,MIN,23,0
+Seattle Mariners,Seattle Mariners,SEA,24,0
 San Francisco Giants,San Francisco Giants,SF,25,0
 Los Angeles Angels,Los Angeles Angels,LAA,26,0
 Kansas City Royals,Kansas City Royals,KC,27,0

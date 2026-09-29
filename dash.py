@@ -177,6 +177,8 @@ TOURNEY_MAP = {
     'Guadalajara Open presentado por Santander': 'Guadalajara Open',
     'SP Open': 'Sao Paulo Open',
     'Singapore Tennis Open presented by BNP Paribas': 'Singapore Open',
+    'AITO Hangzhou Open': 'Hangzhou Open',
+    'Kinoshita Group Japan Open Tennis Championships': 'Japan Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
