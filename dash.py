@@ -796,7 +796,7 @@ def fetch_espn_events(sport, league, mode):
             df = pd.DataFrame(rows)
 
             # Remove preseason / exhibition games
-            if ((league == 'wnba') | (league == 'nhl')) and 'season_slug' in df.columns:
+            if ((league == 'wnba') | (league == 'nhl') | (league == 'nba')) and 'season_slug' in df.columns:
                 df = df[df['season_slug'] != 'preseason']
             if league == 'mlb': df = df[df['stage'] != 'EXH']
 
@@ -1730,7 +1730,7 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
     return today_df
 
-def find_missing_pre_odds(pre_df_date, league):
+def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
     """Games in today's baseline with no pre-event odds merged in."""
     if league == 'womens-college-volleyball' or pre_df_date.empty:
         return []
@@ -1741,6 +1741,7 @@ def find_missing_pre_odds(pre_df_date, league):
         merge_failed = no_odds & pre_df_date['commence_time_ET'].isna()
     else:
         merge_failed = no_odds
+    merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids)
     return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
 
 # Process league data in parallel to boost speed efficiency
@@ -1751,12 +1752,14 @@ def process_one_league(sport, league, force_rebuild):
     if pre_df_date.empty:
         return None
 
-    missing_odds = find_missing_pre_odds(pre_df_date, league)
-
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Live')
 
     if sp_df.empty:
         return None
+
+    is_done = sp_df['status_description'].str.contains(r'\b(?:final|retired|walkover|FT)\b', case=False, na=False)
+    finished_ids = set(sp_df.loc[is_done, 'id'])
+    missing_odds = find_missing_pre_odds(pre_df_date, league, finished_ids)
 
     is_live_mask = (
         ~sp_df['status_description'].str.contains(r'\b(?:final|scheduled|EDT|EST|FT)\b', case=False, na=False))
@@ -1932,6 +1935,10 @@ def get_finished_score_display(row):
         elif pd.notna(set_summary) and set_summary != '':
             result += f" ({set_summary})"
 
+    extra = re.search(r'Final/(\w+)', str(row.get('Progress', '')))
+    if extra:
+        result += f" ({extra.group(1)})"
+
     return result
 
 def render_game_card(row, index_col='Live', show_score=True,
@@ -2046,6 +2053,14 @@ def render_finished_card(row):
     score_html = (
         f"<div style='font-size:15px;font-weight:500;color:var(--text-color);margin-top:4px;'>{score_text}</div>"
         if pd.notna(score_text) else '')
+
+    stage = row.get('Stage')
+    is_tennis = 'ATP' in str(row.get('League', '')) or 'WTA' in str(row.get('League', ''))
+    show_stage = (pd.notna(stage) and str(stage).strip() != '' and not is_tennis
+                  and not re.search(r'regular season|preseason', str(stage), re.I))
+    stage_html = (f"<div style='font-size:12px;color:var(--text-color);opacity:0.6;margin-top:2px;'>{stage}</div>"
+                  if show_stage else '')
+
     start_time = row.get('Start Time (MT)')
     time_str = start_time.strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
 
@@ -2057,6 +2072,7 @@ def render_finished_card(row):
         f"</div>"
         f"<div style='font-size:14px;margin-top:4px;'>{game_html}</div>"
         f"{score_html}"
+        f"{stage_html}"
         f"</div>"
     )
     st.markdown(card_html, unsafe_allow_html=True)
