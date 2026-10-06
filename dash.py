@@ -179,6 +179,7 @@ TOURNEY_MAP = {
     'Singapore Tennis Open presented by BNP Paribas': 'Singapore Open',
     'AITO Hangzhou Open': 'Hangzhou Open',
     'Kinoshita Group Japan Open Tennis Championships': 'Japan Open',
+    'Rolex Shanghai Masters': 'Shanghai Masters',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
