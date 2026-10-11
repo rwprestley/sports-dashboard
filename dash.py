@@ -180,6 +180,7 @@ TOURNEY_MAP = {
     'AITO Hangzhou Open': 'Hangzhou Open',
     'Kinoshita Group Japan Open Tennis Championships': 'Japan Open',
     'Rolex Shanghai Masters': 'Shanghai Masters',
+    'Dongfeng Voyah Wuhan Open': 'Wuhan Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
@@ -516,7 +517,7 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
             r_remain = this_remain if pd.isna(r_remain) else min(r_remain, this_remain)
             r_used = this_used if pd.isna(r_used) else max(r_used, this_used)
 
-        df = flatten_odds(odds_json)
+        df = flatten_odds(all_rows)
         if df.empty:
             return df, r_remain, r_used
 
@@ -595,7 +596,8 @@ def fetch_espn_events(sport, league, mode):
         yesterday = today - timedelta(days=1)
         dates = [yesterday.strftime('%Y%m%d')]
     else:
-        dates = [today.strftime('%Y%m%d')]
+        tomorrow = today + timedelta(days=1)
+        dates = [today.strftime('%Y%m%d'), tomorrow.strftime('%Y%m%d')]
 
     sport_parse = sport[2:].lower()
     all_df = pd.DataFrame()
@@ -1705,10 +1707,10 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     sp_df_pre, _, _ = process_espn_events(sp_df, sport=sport, league=league, run='Pre-Event')
     if sp_df_pre.empty: return pd.DataFrame()
 
-    # Filter for today - use Eastern time to match across datasets
-    eastern = pytz.timezone('US/Eastern')
-    today_et = datetime.now(eastern).date()
-    today_df = sp_df_pre.loc[sp_df_pre['Date'] == today_et]
+    # Filter for today - use Mountain time  ## old - Eastern time to match across datasets
+    # eastern = pytz.timezone('US/Eastern')
+    today_mt = datetime.now(mountain).date()
+    today_df = sp_df_pre.loc[sp_df_pre['Start Time (MT)'].dt.date == today_mt]
 
     # Save fresh data back to the Gist
     if not today_df.empty:
@@ -1771,6 +1773,16 @@ def process_one_league(sport, league, force_rebuild):
     # 2. Must not be Volleyball match
     should_run_odds = len(sp_df_live) > 0 and league != 'womens-college-volleyball'
 
+    # Active / live games filter
+    live_game_mask = ~sp_df['status_shortDetail'].str.contains(
+        r'\b(?:final|finished|postponed|scheduled|EDT|EST|Not started|walkover|FT)\b', case=False, na=False)
+
+    # Only trigger API call if any game is active and missing ESPN win probabilities
+    needs_live_odds = (should_run_odds and 'Tennis' not in sport and (
+        sp_df.loc[live_game_mask, 'Home_Win_Prob'].isna().any() or
+        sp_df.loc[live_game_mask, 'Away_Win_Prob'].isna().any()
+    ))
+
     # Setup base data for merge
     merge_cols = ['id', 'Total']
     if 'home_odds_pre' in pre_df_date.columns: merge_cols.extend(['home_odds_pre', 'away_odds_pre'])
@@ -1790,7 +1802,7 @@ def process_one_league(sport, league, force_rebuild):
     # Usage statistics
     usage = (rem_sp, used_sp) if should_run_odds else None
 
-    return live_sp_df, usage, missing_odds
+    return live_sp_df, usage, missing_odds, needs_live_odds
 
 def process_yesterday_league(sport, league):
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Look-Back')
@@ -2135,7 +2147,7 @@ with col_r:
         st.button(f'{next_day} ➡️', on_click=step_day, args=(1,), width='stretch')
 
 st.divider()
-col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
+col1, col2, col3 = st.columns([1, 1, 1])
 with col1:
     filter_unavailable = st.checkbox('🚫 Show Only Accessible Games', value=st.session_state.get('filter_unavailable'))
     st.session_state['filter_unavailable'] = filter_unavailable
@@ -2154,6 +2166,7 @@ with col2:
         st.rerun()
 
 selected_day = st.session_state['day_selector']
+odds_refresh_targets = []
 if selected_day == 'Today':
     # Catch the rebuild flag (defaults to False, resets to False after popping)
     force_rebuild = st.session_state.pop('force_rebuild', False)
@@ -2179,7 +2192,9 @@ if selected_day == 'Today':
                 continue
             if result is None:
                 continue
-            live_sp_df, usage, missing_odds = result
+            live_sp_df, usage, missing_odds, needs_live_odds = result
+            if needs_live_odds:
+                odds_refresh_targets.append((sport, league))
             all_missing_odds.extend(missing_odds)
             all_df = live_sp_df.copy() if all_df.empty else pd.concat([all_df, live_sp_df])
             if usage:
@@ -2192,23 +2207,15 @@ if selected_day == 'Today':
     # ------------------------------------------
     # Filter and categorize view
     # ------------------------------------------
+    with col2:
+        if st.button('🔄 Refresh Odds', disabled=not odds_refresh_targets,
+                     help='Re-fetch odds for live games with no real-time win probability'):
+            for sport_to_refresh, league_to_refresh in odds_refresh_targets:
+                fetch_odds_api.clear(sport_to_refresh, league_to_refresh)
+            st.rerun()
+
     if not all_df.empty:
         all_df = all_df.reset_index(drop=True)
-        with col3:
-            # Use a radio button to select the scope of the odds refresh
-            refresh_scope = st.radio(
-                "Odds Refresh Scope",
-                ('Live & Accessible Sports', 'All Sports (Today)'),
-                index=0,  # Default to the more efficient 'Live Sports'
-                key='odds_refresh_scope'
-            )
-
-            if st.button('🔄 Refresh Odds'):
-                # Only clear and fetch odds for sports currently identified as having live events
-                refresh_targets = [(s, lg) for s, lg in SPORT_LEAGUES if s != '🏐 Volleyball']
-                for sport_to_refresh, league_to_refresh in refresh_targets:
-                    fetch_odds_api.clear(sport_to_refresh, league_to_refresh)
-                st.rerun()
 
         available_leagues = sorted(all_df['League'].dropna().unique().tolist())
 
@@ -2219,7 +2226,7 @@ if selected_day == 'Today':
         # never gets passed as an invalid default
         stored_selection = [lg for lg in st.session_state['leagues_filter_stored'] if lg in available_leagues]
 
-        with col4:
+        with col3:
             selected_leagues = st.multiselect("Filter by League",
                                               options=available_leagues,
                                               default=stored_selection)
