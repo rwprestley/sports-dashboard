@@ -250,7 +250,8 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Mccartney Kessler': 'McCartney Kessler',
             'Carol Lee': 'Carol Young Suh Lee',
             'Qinwen Zheng': 'Zheng Qinwen',
-            'Xiaodi You': 'You Xiaodi'}
+            'Xiaodi You': 'You Xiaodi',
+            'Hanyu Gao': 'Guo Hanyu'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
 

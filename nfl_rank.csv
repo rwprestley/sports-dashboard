@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
 San Francisco 49ers,1,SF,0
 Jacksonville Jaguars,2,JAX,0
-Chicago Bears,3,CHI,0
+Minnesota Vikings,3,MIN,0
 Kansas City Chiefs,4,KC,-5
-Minnesota Vikings,5,MIN,0
-Seattle Seahawks,6,SEA,0
-Las Vegas Raiders,7,LV,0
+Seattle Seahawks,5,SEA,0
+Baltimore Ravens,6,BAL,0
+Chicago Bears,7,CHI,0
 Buffalo Bills,8,BUF,5
-Baltimore Ravens,9,BAL,0
-Carolina Panthers,10,CAR,0
-Cincinnati Bengals,11,CIN,0
-Dallas Cowboys,12,DAL,-5
+Cincinnati Bengals,9,CIN,0
+New England Patriots,10,NE,0
+Detroit Lions,11,DET,0
+Carolina Panthers,12,CAR,0
 New York Giants,13,NYG,0
-Los Angeles Rams,14,LAR,0
-Indianapolis Colts,15,IND,0
-New Orleans Saints,16,NO,0
-Detroit Lions,17,DET,0
-New York Jets,18,NYJ,0
-Pittsburgh Steelers,19,PIT,0
-New England Patriots,20,NE,0
-Cleveland Browns,21,CLE,0
-Atlanta Falcons,22,ATL,0
-Philadelphia Eagles,23,PHI,-5
-Denver Broncos,24,DEN,0
-Tampa Bay Buccaneers,25,TB,0
-Houston Texans,26,HOU,0
-Tennessee Titans,27,TEN,0
-Arizona Cardinals,28,ARI,0
-Green Bay Packers,29,GB,10
-Washington Commanders,30,WSH,0
-Los Angeles Chargers,31,LAC,5
+Las Vegas Raiders,14,LV,0
+Pittsburgh Steelers,15,PIT,0
+Los Angeles Rams,16,LAR,0
+Dallas Cowboys,17,DAL,-5
+Houston Texans,18,HOU,0
+Atlanta Falcons,19,ATL,0
+New York Jets,20,NYJ,0
+Green Bay Packers,21,GB,10
+Tampa Bay Buccaneers,22,TB,0
+Denver Broncos,23,DEN,0
+Indianapolis Colts,24,IND,0
+Cleveland Browns,25,CLE,0
+Philadelphia Eagles,26,PHI,-5
+New Orleans Saints,27,NO,0
+Washington Commanders,28,WSH,0
+Los Angeles Chargers,29,LAC,5
+Tennessee Titans,30,TEN,0
+Arizona Cardinals,31,ARI,0
 Miami Dolphins,32,MIA,0
