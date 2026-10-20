@@ -181,7 +181,7 @@ TOURNEY_MAP = {
     'Kinoshita Group Japan Open Tennis Championships': 'Japan Open',
     'Rolex Shanghai Masters': 'Shanghai Masters',
     'Dongfeng Voyah Wuhan Open': 'Wuhan Open',
-    'Grand Prix Auvergne-Rhone-Alpes': 'Lyon Open',
+    'Grand Prix Auvergne-Rhône-Alpes': 'Lyon Open',
     'BNP Paribas Fortis European Open': 'European Open',
     'Kinoshita Group Japan Open': 'Japan Open',
     'BNB Ningbo Open': 'Ningbo Open',
