@@ -185,6 +185,8 @@ TOURNEY_MAP = {
     'BNP Paribas Fortis European Open': 'European Open',
     'Kinoshita Group Japan Open': 'Japan Open',
     'BNB Ningbo Open': 'Ningbo Open',
+    'Rolex Paris Masters': 'Paris Masters',
+    'Prudential Hong Kong Tennis Open': 'Hong Kong Tennis Open',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
