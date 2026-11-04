@@ -591,6 +591,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         print(f"[fetch_odds_api] {sport}/{league} failed: {type(e).__name__}: {e}")
         return pd.DataFrame(), np.nan, np.nan
 
+df, rem, use = fetch_odds_api('🏀 Basketball', 'womens-college-basketball')
+df.to_csv('test.csv')
+end
+
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
     print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
@@ -1754,7 +1758,9 @@ def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
     today_key = (datetime.now(ZoneInfo('US/Eastern')) - timedelta(hours=1)).date()
     is_today = pd.to_datetime(pre_df_date['merge_date']).dt.date == today_key
     has_players = ~pre_df_date['Game'].str.contains(r'\bTBD\b', case=False, na=False)
-    merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids) & is_today & has_players
+    start_et = pd.to_datetime(pre_df_date['startDate_UTC'], utc=True, errors='coerce').dt.tz_convert('US/Eastern')
+    has_real_time = start_et.dt.time != datetime.time(0, 0)
+    merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids) & is_today & has_players & has_real_time
     return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
 
 # Process league data in parallel to boost speed efficiency
