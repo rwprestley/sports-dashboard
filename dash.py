@@ -1403,8 +1403,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                 df['h2h_home_avg'] = np.nan
                 df['h2h_away_avg'] = np.nan
 
-            home_pre = pd.to_numeric(df.get('h2h_home_avg'), errors='coerce')
-            away_pre = pd.to_numeric(df.get('h2h_away_avg'), errors='coerce')
+            home_pre = pd.to_numeric(df.get('h2h_home_avg', pd.Series(np.nan, index=df.index)), errors='coerce')
+            away_pre = pd.to_numeric(df.get('h2h_away_avg', pd.Series(np.nan, index=df.index)), errors='coerce')
             df['home_odds_pre'] = home_pre
             df['away_odds_pre'] = away_pre
             per_diff_pre = abs(home_pre - away_pre)
@@ -1577,8 +1577,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
         if run == 'Pre-Event':
             # Dynamic contributions to excitement rank - calculated pre-event
-            home_pre = pd.to_numeric(df.get('h2h_home_avg'), errors='coerce')
-            away_pre = pd.to_numeric(df.get('h2h_away_avg'), errors='coerce')
+            home_pre = pd.to_numeric(df.get('h2h_home_avg', pd.Series(np.nan, index=df.index)), errors='coerce')
+            away_pre = pd.to_numeric(df.get('h2h_away_avg', pd.Series(np.nan, index=df.index)), errors='coerce')
             df['home_odds_pre'] = home_pre
             df['away_odds_pre'] = away_pre
             per_diff_pre = abs(home_pre - away_pre)
@@ -1751,7 +1751,10 @@ def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
         merge_failed = no_odds & pre_df_date['commence_time_ET'].isna()
     else:
         merge_failed = no_odds
-    merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids)
+    today_key = (datetime.now(ZoneInfo('US/Eastern')) - timedelta(hours=1)).date()
+    is_today = pd.to_datetime(pre_df_date['merge_date']).dt.date == today_key
+    has_players = ~pre_df_date['Game'].str.contains(r'\bTBD\b', case=False, na=False)
+    merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids) & is_today & has_players
     return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
 
 # Process league data in parallel to boost speed efficiency
