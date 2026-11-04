@@ -1755,7 +1755,7 @@ def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
     is_today = pd.to_datetime(pre_df_date['merge_date']).dt.date == today_key
     has_players = ~pre_df_date['Game'].str.contains(r'\bTBD\b', case=False, na=False)
     start_et = pd.to_datetime(pre_df_date['startDate_UTC'], utc=True, errors='coerce').dt.tz_convert('US/Eastern')
-    has_real_time = start_et.dt.time != datetime.time(0, 0)
+    has_real_time = (start_et.dt.hour != 0) | (start_et.dt.minute != 0)
     merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids) & is_today & has_players & has_real_time
     return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
 
