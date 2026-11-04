@@ -591,10 +591,6 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         print(f"[fetch_odds_api] {sport}/{league} failed: {type(e).__name__}: {e}")
         return pd.DataFrame(), np.nan, np.nan
 
-df, rem, use = fetch_odds_api('🏀 Basketball', 'womens-college-basketball')
-df.to_csv('test.csv')
-end
-
 @st.cache_data(ttl=LIVE_CACHE_TTL_SECONDS)
 def fetch_espn_events(sport, league, mode):
     print(f"Fetching ESPN data for {sport} ({league}) — mode: {mode}")
