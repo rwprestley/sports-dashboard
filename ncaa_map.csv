@@ -210,7 +210,7 @@ MORE,morehead-st,Morehead State,,Morehead St Eagles,Morehead St,200,Morehead Sta
 CAM,campbell,Campbell,Campbell Fighting Camels,Campbell Fighting Camels,Campbell,154,Campbell,209,162,0,0,0,0,154,y
 WCU,western-caro,Western Carolina,Western Carolina Catamounts,Western Carolina Catamounts,W Carolina,200,Western Carolina,210,354,0,0,0,0,,y
 RICH,,Richmond,Richmond Spiders,Richmond Spiders,,167,Richmond,211,51,,,0,0,167,y
-PV,prairie-view,Prairie View,Prairie View A&M Panthers,Prairie View A&M Panthers,Prairie View,200,Prairie View A&M,212,358,0,0,0,0,,y
+PV,prairie-view,Prairie View,Prairie View A&M Panthers,Prairie View Panthers,Prairie View,200,Prairie View A&M,212,358,0,0,0,0,,y
 SPU,st-peters,St Peter's,Saint Peter's Peacocks,Saint Peter's Peacocks,St Peter's,,Saint Peter's,213,344,0,0,0,0,,
 SBU,,St. Bonaventure,St. Bonaventure Bonnies,St. Bonaventure Bonnies,,,Saint Bonaventure,214,207,0,0,0,0,,
 QUIN,quinnipiac,Quinnipiac,Quinnipiac Bobcats,Quinnipiac Bobcats,Quinnipiac,,Quinnipiac,215,66,0,0,0,0,,
@@ -288,7 +288,7 @@ PRES,presbyterian,Presbyterian,Presbyterian Blue Hose,Presbyterian Blue Hose,Pre
 NORF,norfolk-st,Norfolk State,Norfolk St Spartans,Norfolk St Spartans,Norfolk St,200,Norfolk State,287,188,0,0,0,0,,y
 HAMP,hampton,Hampton,,Hampton Pirates,Hampton,200,Hampton,288,337,0,0,0,0,,y
 TAR,tarleton-st,Tarleton,Tarleton State Texans,Tarleton State Texans,Tarleton St,139,Tarleton State,289,238,0,0,0,0,139,y
-UNA,north-ala,North Alabama,,,North Alabama,200,North Alabama,290,191,0,0,0,0,,y
+UNA,north-ala,North Alabama,,North Alabama Lions,North Alabama,200,North Alabama,290,191,0,0,0,0,,y
 AMER,american,American,,,American Univ,,American,291,329,0,0,0,0,,
 NJIT,njit,NJIT,NJIT Highlanders,NJIT Highlanders,NJIT,,NJIT,292,155,0,0,0,0,,
 SUU,southern-utah,Southern Utah,Southern Utah Thunderbirds,Southern Utah Thunderbirds,Southern Utah,200,Southern Utah,293,208,0,0,0,0,,y
