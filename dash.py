@@ -188,7 +188,8 @@ TOURNEY_MAP = {
     'Rolex Paris Masters': 'Paris Masters',
     'Prudential Hong Kong Tennis Open': 'Hong Kong Tennis Open',
     'Bybit Stockholm Open': 'Stockholm Open',
-    'FAGE WTA Finals Indian Wells': 'WTA Finals'
+    'FAGE WTA Finals Indian Wells': 'WTA Finals',
+    'Nitto ATP Finals': 'ATP Finals',
 }
 
 # --- ODDS API AND CACHING DETAILS ---
