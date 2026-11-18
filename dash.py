@@ -1538,6 +1538,9 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                     # Drop the Odds API to prevent 'id' collisions
                     odds = odds.drop(columns=['id'], errors='ignore')
 
+                    if run == 'Pre-Event':
+                        df['odds_hint'] = build_odds_hints(df, odds)
+
                     df = pd.merge(df, odds, how='left', on='index2')
                     df['time_diff'] = (df['commence_time_ET'] - df['startDate_ET']).abs()
                     df = df.sort_values('time_diff').groupby('id', as_index=False).first()
@@ -1710,6 +1713,11 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     if not force_refresh and league_data.get('date') == today_str:
         return pd.DataFrame(league_data['data'])
 
+    # Clear cache to ensure the app is using today's fresh data, not old caches
+    fetch_odds_api.clear(sport, league)
+    if 'Tennis' in sport:
+        fetch_active_tennis_keys.clear(league)
+
     # If stale, missing, or corrupted, fetch new baseline
     sp_df = fetch_espn_events(sport=sport, league=league, mode='Pre-Event')
     if sp_df.empty: return pd.DataFrame()
@@ -1743,6 +1751,27 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
     return today_df
 
+def build_odds_hints(df, odds, window_min=20):
+    """For ESPN rows whose index2 has no Odds API match, show our key names plus nearby Odds API games."""
+    hints = pd.Series(None, index=df.index, dtype=object)
+    unmatched = ~df['index2'].isin(odds['index2'])
+    for i in df.index[unmatched]:
+        key = str(df.at[i, 'index2'])
+        espn_names = key[:-10].split('_')          # strip the mm/dd/YYYY suffix
+        ours = ' / '.join(n if n else '(no mapping)' for n in espn_names)
+
+        start = df.at[i, 'startDate_UTC']
+        near = odds[(odds['commence_time_UTC'] - start).abs() <= pd.Timedelta(minutes=window_min)] \
+            if pd.notna(start) else odds.iloc[0:0]
+        shared = near[near['away_team'].isin(espn_names) | near['home_team'].isin(espn_names)]
+        if not shared.empty:
+            near = shared
+
+        theirs = '; '.join(near['away_team'] + ' @ ' + near['home_team']) if not near.empty \
+            else f'no Odds API game within ±{window_min} min'
+        hints[i] = f'ours: {ours} | Odds API: {theirs}'
+    return hints
+
 def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
     """Games in today's baseline with no pre-event odds merged in."""
     if league == 'womens-college-volleyball' or pre_df_date.empty:
@@ -1760,7 +1789,9 @@ def find_missing_pre_odds(pre_df_date, league, finished_ids=()):
     start_et = pd.to_datetime(pre_df_date['startDate_UTC'], utc=True, errors='coerce').dt.tz_convert('US/Eastern')
     has_real_time = (start_et.dt.hour != 0) | (start_et.dt.minute != 0)
     merge_failed = merge_failed & ~pre_df_date['id'].isin(finished_ids) & is_today & has_players & has_real_time
-    return pre_df_date.loc[merge_failed, 'Game'].dropna().tolist()
+    out = pre_df_date.loc[merge_failed & pre_df_date['Game'].notna()]
+    hints = out['odds_hint'] if 'odds_hint' in out.columns else pd.Series(None, index=out.index)
+    return list(zip(out['Game'], hints))
 
 # Process league data in parallel to boost speed efficiency
 def process_one_league(sport, league, force_rebuild):
@@ -2217,7 +2248,12 @@ if selected_day == 'Today':
                 used.append(usage[1])
     if all_missing_odds:
         with st.expander(f"⚠️ Missing pre-event odds for {len(all_missing_odds)} game(s)"):
-            st.warning("\n".join(f"- {g}" for g in all_missing_odds))
+            lines = []
+            for game, hint in all_missing_odds:
+                lines.append(f"- {game}")
+                if pd.notna(hint) and hint:
+                    lines.append(f"    - {hint}")
+            st.warning("\n".join(lines))
 
     # ------------------------------------------
     # Filter and categorize view
