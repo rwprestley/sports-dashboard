@@ -269,6 +269,11 @@ TENNIS_PLAYER_MAP = {
     'aguilar daniel merida': 'daniel merida',
 }
 
+# Manual corrections for women's basketball teams
+WBB_TEAM_MAP = {
+    'Oklahoma St Cowgirls': 'Oklahoma St Cowboys'
+}
+
 #======================================================================================================================#
 #  FUNCTIONS
 #======================================================================================================================#
@@ -566,6 +571,10 @@ def fetch_odds_api(sport: str, league: str) -> DataFrame | tuple[DataFrame, str,
         df['commence_time_UTC'] = pd.to_datetime(df['commence_time'], errors='coerce', utc=True)
         df['commence_time_ET'] = df['commence_time_UTC'].dt.tz_convert('US/Eastern')
         df['commence_merge_date'] = (df['commence_time_ET'] - timedelta(hours=1)).dt.date
+
+        if league == 'womens-college-basketball':
+            df['away_team'] = df['away_team'].replace(WBB_TEAM_MAP)
+            df['home_team'] = df['home_team'].replace(WBB_TEAM_MAP)
 
         if 'basketball' in league:
             df['index2'] = (df.apply(lambda row: sort_specific_teams(row,
@@ -2013,7 +2022,7 @@ def render_game_card(row, index_col='Live', show_score=True,
 
     if use_start_time_label:
         start_time = row.get('Start Time (MT)')
-        progress = start_time.strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
+        progress = start_time.tz_convert(USER_TZ).strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
     else:
         progress = row.get('Progress', '')
         if pd.notna(progress) and 'Tennis' in str(row.get('Sport', '')):
@@ -2121,7 +2130,7 @@ def render_finished_card(row):
                   if show_stage else '')
 
     start_time = row.get('Start Time (MT)')
-    time_str = start_time.strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
+    time_str = start_time.tz_convert(USER_TZ).strftime('%I:%M %p').lstrip('0') if pd.notna(start_time) else ''
 
     card_html = (
         f"<div style='border:1px solid rgba(128,128,128,0.25);border-radius:12px;padding:10px 16px;margin-bottom:10px;opacity:0.7;'>"
@@ -2161,6 +2170,7 @@ def render_upcoming_sort_control(state_key):
 #======================================================================================================================#
 st.set_page_config(page_title='Unified Sports Dashboard', layout='wide')
 st.title('Unified Sports Dashboard')
+USER_TZ = st.context.timezone or 'US/Mountain'
 
 if 'filter_nonnational' not in st.session_state: st.session_state['filter_nonnational'] = False
 if 'filter_unavailable' not in st.session_state: st.session_state['filter_unavailable'] = False
@@ -2191,6 +2201,8 @@ with col_mid:
 with col_r:
     if next_day:
         st.button(f'{next_day} ➡️', on_click=step_day, args=(1,), width='stretch')
+
+st.caption(f"Times shown in {USER_TZ}")
 
 st.divider()
 col1, col2, col3 = st.columns([1, 1, 1])
