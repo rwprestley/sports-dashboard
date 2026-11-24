@@ -90,7 +90,7 @@ ARMY,army,Army,Army Black Knights,Army Knights,Army,88,Army,326,58,472,0,0,0,0,,
 GASO,ga-southern,Georgia Southern,Georgia Southern Eagles,Georgia Southern Eagles,Ga Southern,89,Georgia Southern,212,103,404,0,0,0,0,,
 APP,appalachian-st,Appalachian State,Appalachian State Mountaineers,Appalachian St Mountaineers,Appalachian St,90,Appalachian State,139,253,482,0,0,0,0,,
 M-OH,miami-oh,Miami (OH),Miami (OH) RedHawks,Miami (OH) RedHawks,Miami OH,91,Miami (OH),43,42,176,0,0,0,0,,
-UL,la-lafayette,Louisiana Lafayette,Louisiana Ragin Cajuns,Louisiana Ragin Cajuns,Louisiana,92,Louisiana,281,329,702,0,0,0,0,,
+UL,la-lafayette,Louisiana Lafayette,Louisiana Ragin Cajuns,Louisiana Ragin' Cajuns,Louisiana,92,Louisiana,281,329,702,0,0,0,0,,
 OHIO,ohio,Ohio,Ohio Bobcats,Ohio Bobcats,Ohio,93,Ohio,182,158,433,0,0,0,0,,
 JXST,jacksonville-st,Jacksonville State,Jacksonville State Gamecocks,Jacksonville St Gamecocks,Jacksonville St,94,Jacksonville State,208,230,532,0,0,0,0,,
 SDSU,san-diego-st,San Diego State,San Diego State Aztecs,San Diego St Aztecs,San Diego St,95,San Diego State,40,49,184,0,0,0,0,,
@@ -166,7 +166,7 @@ ETSU,east-tenn-st,ETSU,East Tennessee St Buccaneers,East Tennessee St Buccaneers
 UTC,chattanooga,Chattanooga,Chattanooga Mocs,Chattanooga Mocs,Chattanooga,165,Chattanooga,248,168,581,0,0,0,0,165,y
 BRY,bryant,Bryant,,Bryant Bulldogs,Bryant,166,Bryant,338,163,667,0,0,0,0,166,y
 UNA,north-ala,North Alabama,,North Alabama Lions,North Alabama,167,North Alabama,293,173,633,0,0,0,0,167,y
-AAMU,alabama-am,Alabama A&M,,,Alabama A&M,168,Alabama A&M,291,176,635,0,0,0,0,168,y
+AAMU,alabama-am,Alabama A&M,,Alabama A&M Bulldogs,Alabama A&M,168,Alabama A&M,291,176,635,0,0,0,0,168,y
 JKST,jackson-st,Jackson State,Jackson St Tigers,Jackson St Tigers,Jackson St,169,Jackson State,253,303,725,0,0,0,0,169,y
 BUT,butler,Butler,Butler Bulldogs,Butler Bulldogs,Butler,170,Butler,151,119,440,0,0,0,0,170,y
 MORG,morgan-st,Morgan State,,Morgan St Bears,Morgan St,171,Morgan State,255,354,780,0,0,0,0,171,y
@@ -181,7 +181,7 @@ MUR,murray-st,Murray State,Murray State Racers,Murray St Racers,Murray St,200,Mu
 URI,rhode-island,Rhode Island,Rhode Island Rams,Rhode Island Rams,Rhode Island,200,Rhode Island,109,83,392,0,0,0,0,,y
 GTWN,georgetown,Georgetown,,,Georgetown,200,Georgetown,62,153,415,0,0,0,0,,y
 PENN,penn,Pennsylvania,,,Penn,200,Penn,142,94,436,0,0,0,0,,y
-DAV,davidson,Davidson,,,Davidson,200,Davidson,112,128,440,0,0,0,0,,y
+DAV,davidson,Davidson,,Davidson Wildcats,Davidson,200,Davidson,112,128,440,0,0,0,0,,y
 RICH,,Richmond,Richmond Spiders,Richmond Spiders,,200,Richmond,203,59,462,,,0,0,,y
 TOW,towson,Towson,Towson Tigers,Towson Tigers,Towson,200,Towson,122,151,473,0,0,0,0,,y
 HOW,howard,Howard,,,Howard,200,Howard,138,146,484,0,0,0,0,,y
@@ -358,7 +358,7 @@ LEM,le-moyne,Le Moyne,Le Moyne Dolphins,Le Moyne Dolphins,Le Moyne,,Le Moyne,292
 UPST,usc-upstate,South Carolina Upstate,,South Carolina Upstate Spartans,SC Upstate,,South Carolina Upstate,354,262,616,0,0,0,0,,
 L-MD,loyola-maryland,Loyola Maryland,Loyola Marymount Lions,Loyola Marymount Lions,Loyola MD,,Loyola-Maryland,345,278,623,0,0,0,0,,
 SPU,st-peters,St Peter's,Saint Peter's Peacocks,Saint Peter's Peacocks,St Peter's,,Saint Peter's,289,345,634,0,0,0,0,,
-KC,umkc,Missouri - Kansas City,,,Missouri KC,,UMKC,351,290,641,0,0,0,0,,
+KC,umkc,Missouri - Kansas City,,UMKC Kangaroos,Missouri KC,,UMKC,351,290,641,0,0,0,0,,
 CAN,canisius,Canisius,Canisius Golden Griffins,Canisius Golden Griffins,Canisius,,Canisius,335,317,652,0,0,0,0,,
 COPP,coppin-st,Coppin State,,Coppin St Eagles,Coppin St,,Coppin State,353,301,654,0,0,0,0,,
 BELL,bellarmine,Bellarmine,Bellarmine Knights,Bellarmine Knights,Bellarmine,,Bellarmine,315,353,668,0,0,0,0,,
