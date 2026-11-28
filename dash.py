@@ -200,6 +200,7 @@ ODDS_FORMAT = 'american'  # decimal | american
 DATE_FORMAT = 'iso'  # iso | unix
 LIVE_CACHE_TTL_SECONDS = 60 # 1 minute for live ESPN events
 ODDS_API_SEMAPHORE = threading.Semaphore(2) # cap concurrent Odds API requests
+GIST_WRITE_LOCK = threading.Lock()
 #======================================================================================================================#
 # Read in data
 try:
@@ -263,6 +264,9 @@ wta_dict = {'Caty McNally': 'Catherine McNally',
             'Hanyu Guo': 'Guo Hanyu'}
 atp_rank['Player'] = atp_rank['Player'].replace(atp_dict)
 wta_rank['Player'] = wta_rank['Player'].replace(wta_dict)
+
+BASELINE_COLS = ['id', 'Total', 'home_odds_pre', 'away_odds_pre', 'Closeness_Score',
+                 'commence_time_ET', 'merge_date', 'Game', 'startDate_UTC', 'odds_hint']
 
 # Manual corrections for ATP and WTA player names in odds data (to match ESPN data)
 TENNIS_PLAYER_MAP = {
@@ -1673,8 +1677,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
     if run == 'Pre-Event':
         today_et = datetime.now(ZoneInfo('US/Eastern')).date()
         candidates = df[(df['Sport'] != '🏐 Volleyball') & (df['Date'] == today_et)]
-        missing = candidates[candidates.get('home_odds_pre', pd.Series(np.nan, index=df.index)).isna() &
-                             candidates.get('away_odds_pre', pd.Series(np.nan, index=df.index)).isna()]
+        missing = candidates[candidates.get('home_odds_pre', pd.Series(np.nan, index=candidates.index)).isna() &
+                             candidates.get('away_odds_pre', pd.Series(np.nan, index=candidates.index)).isna()]
     # else:
     #     missing = df[df.get('home_odds_live', pd.Series(np.nan, index=df.index)).isna() &
     #                  df.get('away_odds_live', pd.Series(np.nan, index=df.index)).isna()]
@@ -1711,12 +1715,16 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
 
         # Extract the specific file's content
         if filename in gist_content.get('files', {}):
-            file_content = gist_content['files'][filename].get('content', '{}')
+            file_info = gist_content['files'][filename]
+            file_content = file_info.get('content') or ''
+            if file_info.get('truncated') or not file_content:
+                file_content = requests.get(file_info['raw_url'], timeout=10).text
             if file_content:
                 league_data = json.loads(file_content)
     except Exception as e:
         print(f'Failed to read cached data for {league_key}: {e}')
-        league_data = {}
+        if not force_refresh:
+            return pd.DataFrame()
 
     # Check if there is valid, fresh data for this league
     if not force_refresh and league_data.get('date') == today_str:
@@ -1738,25 +1746,26 @@ def get_espn_daily_baseline(sport, league, force_refresh=False):
     # eastern = pytz.timezone('US/Eastern')
     today_mt = datetime.now(mountain).date()
     today_df = sp_df_pre.loc[sp_df_pre['Start Time (MT)'].dt.date == today_mt]
+    today_df = today_df[[c for c in BASELINE_COLS if c in today_df.columns]]
 
     # Save fresh data back to the Gist
-    if not today_df.empty:
-        # Use pandas to safely serialize Timestamps, then load back to dict
-        safe_data = json.loads(today_df.to_json(orient='records', date_format='iso'))
+    # Use pandas to safely serialize Timestamps, then load back to dict
+    safe_data = json.loads(today_df.to_json(orient='records', date_format='iso'))
 
-        # Format payload specifically for Github Gist API (using PATCH to update)
-        payload = {
-            "files": {
-                filename: {
-                    "content": json.dumps({'date': today_str, 'data': safe_data}, indent=2)
-                }
+    # Format payload specifically for Github Gist API (using PATCH to update)
+    payload = {
+        "files": {
+            filename: {
+                "content": json.dumps({'date': today_str, 'data': safe_data})
             }
         }
-        try:
+    }
+    try:
+        with GIST_WRITE_LOCK:
             resp = requests.patch(gist_url, json=payload, headers=headers, timeout=10)
             resp.raise_for_status()
-        except Exception as e:
-            print(f'Failed to save to GitHub cache for {league_key}: {e}')
+    except Exception as e:
+        print(f'Failed to save to GitHub cache for {league_key}: {e}')
 
     return today_df
 
