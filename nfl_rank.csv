@@ -1,33 +1,33 @@
 Team,Rank,Abbrev,Bonus
 Jacksonville Jaguars,1,JAX,0
-Buffalo Bills,2,BUF,5
-San Francisco 49ers,3,SF,0
-Cincinnati Bengals,4,CIN,0
-Kansas City Chiefs,5,KC,-2
+San Francisco 49ers,2,SF,0
+Buffalo Bills,3,BUF,5
+Kansas City Chiefs,4,KC,-2
+Cincinnati Bengals,5,CIN,0
 Los Angeles Rams,6,LAR,0
-Detroit Lions,7,DET,0
-Chicago Bears,8,CHI,0
-Minnesota Vikings,9,MIN,0
-Seattle Seahawks,10,SEA,0
-Tampa Bay Buccaneers,11,TB,0
+Chicago Bears,7,CHI,0
+Detroit Lions,8,DET,0
+Seattle Seahawks,9,SEA,0
+Houston Texans,10,HOU,0
+Minnesota Vikings,11,MIN,0
 Pittsburgh Steelers,12,PIT,0
-Houston Texans,13,HOU,0
-Denver Broncos,14,DEN,0
-New York Giants,15,NYG,0
-Green Bay Packers,16,GB,10
-Dallas Cowboys,17,DAL,-5
-Carolina Panthers,18,CAR,0
-New England Patriots,19,NE,0
+Dallas Cowboys,13,DAL,-5
+New York Giants,14,NYG,0
+Denver Broncos,15,DEN,0
+New England Patriots,16,NE,0
+Carolina Panthers,17,CAR,0
+Tampa Bay Buccaneers,18,TB,0
+Green Bay Packers,19,GB,10
 Washington Commanders,20,WSH,0
 Cleveland Browns,21,CLE,0
-New Orleans Saints,22,NO,0
+New York Jets,22,NYJ,0
 Las Vegas Raiders,23,LV,0
-Baltimore Ravens,24,BAL,0
-Atlanta Falcons,25,ATL,0
-New York Jets,26,NYJ,0
-Indianapolis Colts,27,IND,0
-Tennessee Titans,28,TEN,0
-Philadelphia Eagles,29,PHI,-5
-Miami Dolphins,30,MIA,0
+New Orleans Saints,24,NO,0
+Baltimore Ravens,25,BAL,0
+Philadelphia Eagles,26,PHI,-5
+Atlanta Falcons,27,ATL,0
+Indianapolis Colts,28,IND,0
+Miami Dolphins,29,MIA,0
+Tennessee Titans,30,TEN,0
 Los Angeles Chargers,31,LAC,5
 Arizona Cardinals,32,ARI,0

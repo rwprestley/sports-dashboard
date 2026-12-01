@@ -275,7 +275,8 @@ TENNIS_PLAYER_MAP = {
 
 # Manual corrections for women's basketball teams
 WBB_TEAM_MAP = {
-    'Oklahoma St Cowgirls': 'Oklahoma St Cowboys'
+    'Oklahoma St Cowgirls': 'Oklahoma St Cowboys',
+    'Massachusetts Minutewomen': 'Massachusetts Minutemen'
 }
 
 #======================================================================================================================#

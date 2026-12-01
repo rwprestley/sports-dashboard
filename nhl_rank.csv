@@ -1,33 +1,33 @@
 Team,Team (Odds API),Rank,Abbrev,Bonus
 Carolina Hurricanes,Carolina Hurricanes,1,CAR,0
 Minnesota Wild,Minnesota Wild,2,MIN,0
-Edmonton Oilers,Edmonton Oilers,3,EDM,0
-Colorado Avalanche,Colorado Avalanche,4,COL,0.25
-Boston Bruins,Boston Bruins,5,BOS,0
-New Jersey Devils,New Jersey Devils,6,NJ,0
-Tampa Bay Lightning,Tampa Bay Lightning,7,TB,0
-Vegas Golden Knights,Vegas Golden Knights,8,VGK,0
-Montreal Canadiens,Montreal Canadiens,9,MTL,0
-Ottawa Senators,Ottawa Senators,10,OTT,0
+Colorado Avalanche,Colorado Avalanche,3,COL,0.25
+Edmonton Oilers,Edmonton Oilers,4,EDM,0
+New Jersey Devils,New Jersey Devils,5,NJ,0
+Boston Bruins,Boston Bruins,6,BOS,0
+Vegas Golden Knights,Vegas Golden Knights,7,VGK,0
+Ottawa Senators,Ottawa Senators,8,OTT,0
+Tampa Bay Lightning,Tampa Bay Lightning,9,TB,0
+Dallas Stars,Dallas Stars,10,DAL,0
 Florida Panthers,Florida Panthers,11,FLA,0
-New York Rangers,New York Rangers,12,NYR,0
-Dallas Stars,Dallas Stars,13,DAL,0
-Nashville Predators,Nashville Predators,14,NSH,0
-New York Islanders,New York Islanders,15,NYI,0
-Anaheim Ducks,Anaheim Ducks,16,ANA,0
-Washington Capitals,Washington Capitals,17,WSH,0
-Utah Mammoth,Utah Mammoth,18,UTA,0
-St. Louis Blues,St Louis Blues,19,STL,1
-Winnipeg Jets,Winnipeg Jets,20,WPG,0
-Seattle Kraken,Seattle Kraken,21,SEA,0.25
+New York Islanders,New York Islanders,12,NYI,0
+Nashville Predators,Nashville Predators,13,NSH,0
+St. Louis Blues,St Louis Blues,14,STL,1
+Anaheim Ducks,Anaheim Ducks,15,ANA,0
+Utah Mammoth,Utah Mammoth,16,UTA,0
+Winnipeg Jets,Winnipeg Jets,17,WPG,0
+New York Rangers,New York Rangers,18,NYR,0
+Seattle Kraken,Seattle Kraken,19,SEA,0.25
+Washington Capitals,Washington Capitals,20,WSH,0
+Montreal Canadiens,Montreal Canadiens,21,MTL,0
 Detroit Red Wings,Detroit Red Wings,22,DET,0
 Toronto Maple Leafs,Toronto Maple Leafs,23,TOR,0
-Pittsburgh Penguins,Pittsburgh Penguins,24,PIT,0
-Columbus Blue Jackets,Columbus Blue Jackets,25,CBJ,0
-Los Angeles Kings,Los Angeles Kings,26,LA,0
-Buffalo Sabres,Buffalo Sabres,27,BUF,0
-San Jose Sharks,San Jose Sharks,28,SJ,0.25
+Los Angeles Kings,Los Angeles Kings,24,LA,0
+Buffalo Sabres,Buffalo Sabres,25,BUF,0
+Pittsburgh Penguins,Pittsburgh Penguins,26,PIT,0
+Columbus Blue Jackets,Columbus Blue Jackets,27,CBJ,0
+Philadelphia Flyers,Philadelphia Flyers,28,PHI,0
 Calgary Flames,Calgary Flames,29,CGY,0
-Philadelphia Flyers,Philadelphia Flyers,30,PHI,0
-Vancouver Canucks,Vancouver Canucks,31,VAN,0.25
-Chicago Blackhawks,Chicago Blackhawks,32,CHI,0
+Chicago Blackhawks,Chicago Blackhawks,30,CHI,0
+San Jose Sharks,San Jose Sharks,31,SJ,0.25
+Vancouver Canucks,Vancouver Canucks,32,VAN,0.25
