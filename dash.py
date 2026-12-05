@@ -741,6 +741,7 @@ def fetch_espn_events(sport, league, mode):
                         'max_periods': comp.get('format', {}).get('regulation', {}).get('periods', {}),
                         'displayClock': comp.get('status', {}).get('displayClock'),
                         'headline': clean_headline,
+                        'headline_full': raw_headline,
                         'series_summary': comp.get('series', {}).get('summary') or event.get('series', {}).get('summary'),
                         'Home_Win_Prob': float(espn_home_prob) if espn_home_prob is not None else np.nan,
                         'Away_Win_Prob': float(espn_away_prob) if espn_away_prob is not None else np.nan
@@ -983,16 +984,19 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df['league_stage'] = df['league'] + '_' + df['season_slug']
         df['Stage'] = df['season_slug'].str.replace('-', ' ').str.title()
     else:
-        headline_key = df['league'].astype(str) + '_' + df['headline'].astype(str)
+        full_key = df['league'].astype(str) + '_' + df['headline_full'].astype(str)
+        short_key = df['league'].astype(str) + '_' + df['headline'].astype(str)
         stage_key = df['league'].astype(str) + '_' + df['stage'].astype(str)
         known_keys = set(mults['league_stage'])
 
-        df['league_stage'] = np.where(
-            df['headline'].notna() & headline_key.isin(known_keys),
-            headline_key,
-            stage_key
-        )
-        df['Stage'] = df['headline'].fillna(df['stage'])
+        df['league_stage'] = np.select(
+            [df['headline_full'].notna() & full_key.isin(known_keys),
+             df['headline'].notna() & short_key.isin(known_keys)],
+            [full_key, short_key],
+            default=stage_key)
+
+        label_map = mults.set_index('league_stage')['stage_label'].dropna()
+        df['Stage'] = df['league_stage'].map(label_map).fillna(df['headline']).fillna(df['stage'])
 
     # Safely merge the series summary without duplicating text
     def format_stage(row):
@@ -1145,8 +1149,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                                                                  'Team (Odds API)_home'), axis=1) +
                         df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
     elif 'tennis' in sport.lower():
-        df['Player_away_index'] = df['Player_away'].fillna('').apply(normalize_name)
-        df['Player_home_index'] = df['Player_home'].fillna('').apply(normalize_name)
+        df['Player_away_index'] = df['away_team_displayName'].fillna('').apply(normalize_name)
+        df['Player_home_index'] = df['home_team_displayName'].fillna('').apply(normalize_name)
         df['index'] = (df['Player_away_index'] + df['Player_home_index'] +
                        df['merge_date'].apply(lambda x: pd.to_datetime(x).strftime('%m/%d/%Y')))
         df['index2'] = (df.apply(lambda row:
@@ -1292,10 +1296,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
 
     elif 'tennis' in sport.lower():
         # Compress ranks onto 1-30 scale
-        if 'Rank_away2' in df.columns:
-            df['Rank_away2'] = df['Rank_away2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
-        if 'Rank_home2' in df.columns:
-            df['Rank_home2'] = df['Rank_home2'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_away' in df.columns:
+            df['Rank_away'] = df['Rank_away'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
+        if 'Rank_home' in df.columns:
+            df['Rank_home'] = df['Rank_home'].apply(lambda x: normalize_rank_for_contrib(x, league, rank_map))
 
         # Merge with rank contribution data
         df = pd.merge(df, contrib, how='left', left_on='Rank_away', right_on='Rank')
