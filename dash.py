@@ -1307,7 +1307,8 @@ def process_espn_events(df, sport, league, run, run_odds=True):
                       suffixes=('_away2', '_home2'))
 
         # Merge with historic win percentage data, by league
-        for col in ('current_tb_away', 'current_tb_home'):
+        for col in ('current_tb_away', 'current_tb_home',
+                    'current_set_games_away', 'current_set_games_home'):
             if col not in df.columns:
                 df[col] = np.nan
         mask = ~df['current_tb_away'].isna()
