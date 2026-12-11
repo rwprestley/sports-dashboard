@@ -995,6 +995,13 @@ def process_espn_events(df, sport, league, run, run_odds=True):
             [full_key, short_key],
             default=stage_key)
 
+        hit = df['league_stage'] != stage_key  # matched an exact headline key
+        for _, p in mults.dropna(subset=['pattern']).iterrows():
+            m = (~hit & (df['league'] == p['league']) &
+                 df['headline_full'].str.contains(p['pattern'], case=False, regex=True, na=False))
+            df.loc[m, 'league_stage'] = p['league_stage']
+            hit |= m
+
         label_map = mults.set_index('league_stage')['stage_label'].dropna()
         df['Stage'] = df['league_stage'].map(label_map).fillna(df['headline']).fillna(df['stage'])
 
