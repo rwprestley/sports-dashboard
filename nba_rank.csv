@@ -1,31 +1,31 @@
 Team,Team (Odds API),Abbrev,Rank,Bonus
 San Antonio Spurs,San Antonio Spurs,SA,1,2.5
-Minnesota Timberwolves,Minnesota Timberwolves,MIN,2,2.5
-Houston Rockets,Houston Rockets,HOU,3,0.0
-Boston Celtics,Boston Celtics,BOS,4,-5.0
+Boston Celtics,Boston Celtics,BOS,2,-5.0
+Minnesota Timberwolves,Minnesota Timberwolves,MIN,3,2.5
+Houston Rockets,Houston Rockets,HOU,4,0.0
 Memphis Grizzlies,Memphis Grizzlies,MEM,5,0.0
 Los Angeles Lakers,Los Angeles Lakers,LAL,6,-5.0
-Portland Trail Blazers,Portland Trail Blazers,POR,7,0.0
-Detroit Pistons,Detroit Pistons,DET,8,0.0
-Atlanta Hawks,Atlanta Hawks,ATL,9,0.0
-New York Knicks,New York Knicks,NY,10,0.0
-Oklahoma City Thunder,Oklahoma City Thunder,OKC,11,-2.5
-Philadelphia 76ers,Philadelphia 76ers,PHI,12,0.0
-Toronto Raptors,Toronto Raptors,TOR,13,0.0
-Miami Heat,Miami Heat,MIA,14,0.0
-Denver Nuggets,Denver Nuggets,DEN,15,0.0
-Cleveland Cavaliers,Cleveland Cavaliers,CLE,16,0.0
-Dallas Mavericks,Dallas Mavericks,DAL,17,0.0
-Golden State Warriors,Golden State Warriors,GS,18,0.0
-Indiana Pacers,Indiana Pacers,IND,19,0.0
-Orlando Magic,Orlando Magic,ORL,20,0.0
-Phoenix Suns,Phoenix Suns,PHX,21,0.0
+Detroit Pistons,Detroit Pistons,DET,7,0.0
+Portland Trail Blazers,Portland Trail Blazers,POR,8,0.0
+New York Knicks,New York Knicks,NY,9,0.0
+Oklahoma City Thunder,Oklahoma City Thunder,OKC,10,-2.5
+Miami Heat,Miami Heat,MIA,10,0.0
+Atlanta Hawks,Atlanta Hawks,ATL,12,0.0
+Dallas Mavericks,Dallas Mavericks,DAL,13,0.0
+Toronto Raptors,Toronto Raptors,TOR,14,0.0
+Orlando Magic,Orlando Magic,ORL,15,0.0
+Golden State Warriors,Golden State Warriors,GS,16,0.0
+Indiana Pacers,Indiana Pacers,IND,17,0.0
+Denver Nuggets,Denver Nuggets,DEN,18,0.0
+Philadelphia 76ers,Philadelphia 76ers,PHI,19,0.0
+Phoenix Suns,Phoenix Suns,PHX,20,0.0
+Cleveland Cavaliers,Cleveland Cavaliers,CLE,21,0.0
 Utah Jazz,Utah Jazz,UTAH,22,0.0
-LA Clippers,Los Angeles Clippers,LAC,23,0.0
+Chicago Bulls,Chicago Bulls,CHI,23,0.0
 Brooklyn Nets,Brooklyn Nets,BKN,24,0.0
-Washington Wizards,Washington Wizards,WSH,25,0.0
-New Orleans Pelicans,New Orleans Pelicans,NO,26,0.0
-Chicago Bulls,Chicago Bulls,CHI,27,0.0
-Charlotte Hornets,Charlotte Hornets,CHA,28,0.0
+New Orleans Pelicans,New Orleans Pelicans,NO,25,0.0
+LA Clippers,Los Angeles Clippers,LAC,26,0.0
+Charlotte Hornets,Charlotte Hornets,CHA,27,0.0
+Washington Wizards,Washington Wizards,WSH,28,0.0
 Milwaukee Bucks,Milwaukee Bucks,MIL,29,10.0
 Sacramento Kings,Sacramento Kings,SAC,30,0.0
