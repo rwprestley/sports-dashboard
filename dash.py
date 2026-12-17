@@ -218,7 +218,7 @@ try:
     wta_rank = pd.read_csv('wta_rankings.csv')
     fifa_rank = pd.read_csv('fifa_rank.csv')
     tv_data = pd.read_csv('broadcast_data.csv') # TV broadcast data
-    ncaavb_winprob = pd.read_csv('ncaavb_winprob.csv')
+    ncaavb_winprob = pd.read_csv('ncaavb_wp\\ncaavb_winprob.csv')
     atp_winprob = pd.read_csv('tennis_wp/atp_2020s_wp_matrix.csv')
     wta_winprob = pd.read_csv('tennis_wp/wta_2020s_wp_matrix.csv')
 except Exception as e:
