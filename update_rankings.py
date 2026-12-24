@@ -176,7 +176,7 @@ LEAGUES = [
      },
     {'sport': 'basketball',
      'league': 'ncaam',
-     'fetch': lambda: fetch_warren_nolan('basketball', 'elo'),
+     'fetch': lambda: fetch_warren_nolan('basketball', 'net'),
      'path': BASE / 'ncaa_map.csv',
      'allow_missing': True,
      'key': 'bb_rank_key',
@@ -185,7 +185,7 @@ LEAGUES = [
      },
     {'sport': 'basketball',
      'league': 'ncaaw',
-     'fetch': lambda: fetch_warren_nolan('basketballw', 'elo'),
+     'fetch': lambda: fetch_warren_nolan('basketballw', 'net'),
      'path': BASE / 'ncaa_map.csv',
      'allow_missing': True,
      'key': 'bb_rank_key',
@@ -205,7 +205,7 @@ LEAGUES = [
      'key': 'Team (Massey FB)',
      'rank_col': 'Rank',
      'allow_missing': True,
-     'active': True
+     'active': False
      },
     {'sport': 'football',
      'league': 'nfl',
