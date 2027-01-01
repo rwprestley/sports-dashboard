@@ -88,6 +88,15 @@ all_df_live_no_odds = all_df_live.loc[all_df_live['Home Win %'].notna()]
 dropped = len(all_df_live) - len(all_df_live_no_odds)
 print(dropped)              # dropped because of lack of live odds
 
+# Keep games without excitement indices from breaking the script
+no_index = all_df_live_no_odds['Live'].isna()
+if no_index.any():
+    cols = ['League', 'Game', 'Progress', 'Base_Stakes', 'Quality_Score',
+            'Live_Closeness', 'Late_Game_Bonus', 'Preference_Bonus']
+    print('Live games with no index:')
+    print(all_df_live_no_odds[no_index].reindex(columns=cols).to_string())
+all_df_live_no_odds = all_df_live_no_odds[~no_index]
+
 alerts = all_df_live_no_odds.loc[all_df_live_no_odds['Live'].round() >= 50].sort_values('Live', ascending=False)
 alerts['excite_cat'] = 'Interested'
 alerts.loc[alerts['Live'].round() >= 75, 'excite_cat'] = 'Must-watch'

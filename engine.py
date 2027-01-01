@@ -945,6 +945,10 @@ def process_espn_events(df, sport, league, run, run_odds=True):
         df = pd.merge(df, ncaa, how='left', left_on=f'home_team_abbrev', right_on='Team',
                       suffixes=('_away2', '_home2'))
 
+    # Teams missing from ncaa_map (e.g., non-D1 opponents) get a neutral preference (0)
+    pref_cols = [c for c in df.columns if c.startswith('like_dislike_')]
+    df[pref_cols] = df[pref_cols].fillna(0)
+
     # Clean up team and game names - add rankings in brackets
     if 'college' in league:
         df['Away'] = df.get('Team (Full)_away', pd.Series(index=df.index, dtype=object)).fillna(
